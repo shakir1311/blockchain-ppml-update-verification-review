@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the supplementary material of the CSR paper as one Excel file: the included studies with their facts, the examination of the content, the results of poisoning experiments, the measured overheads, and the studies excluded after the full-text assessment with the criterion not met. Facts and pages only; no text of the papers is reproduced.
+"""Writes the supplementary material of the CSR paper as one Excel file: the included studies with their facts, the examination of the content, the results of poisoning experiments, the measured overheads, the studies excluded after the full-text assessment with the criterion not met, and the controls of the search, the selection and the verification (Table S6). Facts and pages only; no text of the papers is reproduced.
 Usage: scripts/.venv/bin/python csr-review/paper/supplementary.py NAME      writes csr-review/paper/build/NAME/Supplementary-material.xlsx"""
 import json, re, sys
 import make_paper as M, data as D, stats as ST, xlsxwriter
@@ -46,4 +46,15 @@ for i, s in SH.items():
     k, _, w = D.F.recommend(s, res); m = re.match(r'Criterion (\d) \(([^)]*)\) is not met: (.*)$', w, re.S); assert m, (i, k, w); v = VR.get(i, {}); ex.append([D.html.unescape(s['title']), v.get('year', ''), v.get('venue', '') or v.get('event', ''), v.get('doi', ''), {'6': 4}.get(m.group(1), int(m.group(1))), {'1': 'Blockchain', '2': 'Update confidentiality', '3': 'Update verification', '6': 'Publication (venue)'}[m.group(1)], say(m.group(3))])
 ex.sort(key=lambda r: (r[4], r[0].lower())); assert len(ex) == P['numbers']['flow']['excluded']
 n5 = sheet('S5 Excluded studies', 'Table S5. Studies excluded after the full-text assessment', 'The first criterion that the study does not meet, with the reason. A study may fail further criteria. Criterion 4, venue of recognised quality: a journal in the first quartile of the SCImago Journal Rank 2025 in at least one category, or a conference ranked A*, A or B in the ICORE 2026 conference ranking; workshops do not qualify.', [('No.', 5), ('Title', 60), ('Year', 6), ('Venue', 36), ('DOI', 24), ('Criterion', 8), ('Name of the criterion', 18), ('Reason', 90)], [[n] + r for n, r in enumerate(ex, 1)])
-W.close(); print(out.relative_to(D.ROOT), n1, n2, n3, n4, n5)
+# Table S6: the controls of the search, the selection and the verification, whose numbers left the text (round24.py)
+X, FL = P['numbers']['x'], P['numbers']['flow']; G = next(v for k, v in json.loads((D.CSR / 'search/VALIDATION.json').read_text())['variants'].items() if k.startswith('G ')); FB = json.loads((D.ROOT / 'fact-checks/csr-v4-fable1/REPORT.json').read_text())
+assert all(not g[1][0] for g in G['lost']), 'a design that the search string did not match names a blockchain'
+ctl = [['Search', 'Eligible designs known from preliminary searches of the same databases that the chosen search string matched', f"{G['eligible returned']}; the {len(G['lost'])} designs not matched name no blockchain in the title, the abstract or the keywords"],
+       ['Search', 'Records returned by the preliminary searches but not by the final search, added to the records to be screened (Fig. 4)', FL['earlier']],
+       ['Full-text assessment', 'Reports for which criteria 1 to 3 were judged in at least two independent readings of the full text', f"{X['twice']} of {FL['read']}"],
+       ['Full-text assessment', 'Reports excluded by criterion 4 before the assessment of criteria 1 to 3', X['by_rank']],
+       ['Full-text assessment', 'Reports excluded by criterion 4 after they had been assessed and had met criteria 1 to 3 (listed in Table S5)', X['venue_assessed']],
+       ['Verification', 'Errors inserted deliberately into the statements under comparison and detected by the two further independent readings', f"{X['planted_found']} of {X['planted']}"],
+       ['Verification', 'Errors inserted deliberately into the statements and detected by the final comparison of the manuscript with the full texts (one reading by a further model)', f"{FB['planted found']} of {FB['planted']}"]]
+n6 = sheet('S6 Controls', 'Table S6. Controls of the search, the selection and the verification', 'The numbers on which the description of the method in Sections 4.2, 4.5 and 4.8 rests. Fig. 4 shows the complete flow of the selection.', [('Stage', 20), ('Control', 90), ('Result', 50)], ctl, land=False)
+W.close(); print(out.relative_to(D.ROOT), n1, n2, n3, n4, n5, n6)

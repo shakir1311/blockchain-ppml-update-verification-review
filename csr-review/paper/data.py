@@ -19,7 +19,7 @@ for i, f in FACT.items():
     for r in r_: [r.update(claimed=x['claimed'], evaluated=x['evaluated'], page=r['page'] or x['page']) for x in ATT_DEC if (x['id'], x['attack']) == (i, r['attack'])]
     f['attacks_claimed'] = [{**r, 'attack': ATK[r['attack']]} for r in r_ if r['claimed'] == 'yes']; f['attacks_tested'] = [{**r, 'attack': ATK[r['attack']], 'attackers': r['adversaries']} for r in r_ if r['evaluated'] == 'yes']
 # Setting, blockchain, roles, stored items and verification apart from the content: the double reading by definitions that do not overlap (settings.py), with the decisions on the values that changed (settings/DECISIONS.json).
-SET = {i: json.loads((R.OUT / 'settings/FINAL' / f'{i}.json').read_text())['facts'] for i in FACT}; SETD = json.loads((R.OUT / 'settings/DECISIONS.json').read_text()); SETDEC = {(d['category'], d['id']): d['value'] for d in SETD}; SETROW = {(d['category'], d['id']): {k: d[k] for k in ('how', 'who', 'what', 'page')} for d in SETD if 'how' in d}
+SET = {i: json.loads((R.OUT / 'settings/FINAL' / f'{i}.json').read_text())['facts'] for i in FACT}; SETD = json.loads((R.OUT / 'settings/DECISIONS.json').read_text()); SETDEC = {(d['category'], d['id']): d['value'] for d in SETD}; SETROW = {(d['category'], d['id']): {k: d[k] for k in ('how', 'who', 'what', 'page')} for d in SETD if 'how' in d}; SETROW.update({(d['category'], d['id']): {'page': d['page'], 'quote': d['quote'], 'detail': d['reason'].split(': ', 1)[-1]} for d in SETD if 'quote' in d and 'how' not in d})      # decisions with a quotation (apply_fable.py): their page and reason replace those of the reading that had said no
 for i, f in FACT.items():
     n_ = SET[i]
     for k in ('domain', 'iot', 'arrangement', 'combiner', 'access', 'platform', 'code'):
@@ -59,6 +59,8 @@ def techniques(i):
     T = [(FAM[t['technique']], t['technique'], t['scheme']) for t in KEYS[i]['techniques']]; keep = OBJ.get(i) or {f for f, _, _ in T}; T = [t for t in T if t[0] in keep]
     return T + [(m['method'], m['method'], m['scheme']) for m in FACT[i]['methods'] if m['method'] in keep - {t[0] for t in T} and m['concealed_from_combiner'] == 'yes']
 for i, f in FACT.items(): f['id'] = i
+for d in DEC:
+    if d['field'] == 'no differential privacy': FACT[d['id']]['methods'] = [m for m in FACT[d['id']]['methods'] if m['method'] != 'differential privacy']      # the procedure makes the noise sum to zero, so it is a mask (fact check csr-v4-fable1, apply_fable.py)
 
 
 def concealing(f): return {t[0] for t in techniques(f['id'])}
@@ -73,6 +75,8 @@ COMP = 'correct computation of the training'
 FORM = [('the protected update itself', 'Protected update'), ('a proof about the concealed update', 'Proof'), ('the update inside an enclave', 'Enclave'), ('a projection, hash, sign or selected part of the update', 'Reduced version'), ('a copy of the update with noise', 'Copy with noise'), ('sums of several updates', 'Group sums'), ('the readable update', 'Readable update'), ('the update before its concealment, at the participant', 'Before concealment'), ('information other than the update', 'Other information'), ('not explained', 'Not explained')]
 CONC = [f for f, _ in FORM[:4]]
 for t in EXAM['C0908']['tests'][:1]: EXAM['C0908']['tests'].append({**t, 'test': 'accuracy or loss of the model'})      # one proof attests a training step and the accuracy on a validation subset (p. 8)
+for d in DEC:
+    if d['field'] == 'add test': EXAM[d['id']]['tests'].append({**EXAM[d['id']]['tests'][0], 'test': d['value']})      # a test that the explanation of the same record names (record_fix_3570.py)
 for d in DEC:
     if d['field'] == 'form': [t.update(form=d['value']) for t in EXAM[d['id']]['tests'] if t['form'] == d['from']]
     if d['field'] == 'distribution' and d['id'] in EVID: [r.update(distribution=d['value']) for r in EVID[d['id']]['poisoning']]

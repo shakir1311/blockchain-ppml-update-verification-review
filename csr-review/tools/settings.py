@@ -26,14 +26,14 @@ clients: the largest number of learning participants (clients, devices, parties)
 
 roles: for each of the following, "yes" or "no" for the blockchain (its ledger, nodes or contracts) of the design.
 "records the training": information on updates, models or rounds is written to the ledger.
-"checks the updates": the nodes or a contract examine individual updates before they are used: their content, or a proof, hash or signature of the update. A check of the aggregate alone does not count.
-"checks proofs": the nodes or a contract verify zero-knowledge proofs.
-"pays rewards or keeps reputation": the ledger or a contract computes, pays or records rewards, deposits, penalties, reputation or contribution scores.
+"checks the updates": the nodes or a contract examine individual updates before they are used: their content, or a proof, hash or signature of the update. A check of the aggregate alone does not count. Nodes of the blockchain, or a committee that it elects, count also when they check outside the ledger; parties that are not nodes of the blockchain do not count.
+"checks proofs": the nodes or a contract verify zero-knowledge proofs (nodes or an elected committee also outside the ledger, as for "checks the updates").
+"pays rewards or keeps reputation": the ledger or a contract computes, pays or records rewards, deposits, penalties, reputation or contribution scores. A score that a committee or a server computes and that the ledger does not record does not count, nor do the results of a quality audit.
 "manages identity or access": participants are registered on it, or it stores or checks identities, public keys or certificates, or decides on admission or access. That a permissioned blockchain has authorised members is not enough.
 "replaces the server": the authors state that the blockchain takes the place of the central server or aggregator, or the design has no server because the nodes or a contract combine the updates.
 
 on_chain: for each of the following, "yes" when the paper says that it is written to the ledger or is submitted in a transaction to a contract (what is submitted remains on the ledger), else "no". Off-chain storage does not count.
-"updates in plaintext" (individual updates or sums of them, readable); "updates with noise only"; "encrypted, masked or shared updates" (the ciphertexts, masked values or shares themselves); "hash, commitment or address of updates" (also of encrypted ones); "global model" (itself, encrypted or not); "hash or address of the global model"; "zero-knowledge proofs"; "identifiers, keys or signatures of participants"; "reputation, contribution or payment" (scores, weights, deposits, rewards); "training data or records" (training or test data, or descriptions of them).
+"updates in plaintext" (individual updates or sums of them, readable); "updates with noise only"; "encrypted, masked or shared updates" (the ciphertexts, masked values or shares themselves); "hash, commitment or address of updates" (also of encrypted ones); "global model" (itself, encrypted or not); "hash or address of the global model"; "zero-knowledge proofs"; "identifiers, keys or signatures of participants"; "reputation, contribution or payment" (scores, weights, deposits, rewards); "training data or records" (training or test data, or descriptions of them; a hash of a data set is neither).
 
 verification, apart from the content of the updates: for each of the following "yes" or "no", with the means (how) and the verifying party (who); how "other" and who "not stated" for "no".
 "correct training": another party verifies that an individual update was computed as agreed (proof, attestation, repetition of the training).

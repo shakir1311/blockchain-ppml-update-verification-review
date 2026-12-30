@@ -16,6 +16,7 @@ OPTIONS  --decisions FILE   findings that were read on the page and rejected (so
          --since NAME,NAME   statements that an earlier check confirmed, unchanged in wording and source, are taken over and not read again
          --packet N          statements in one reading (default 30; short yes-or-no facts allow 45)
          --plant SHARE       share of the packets that receive one planted error (default 0.3; 0 switches it off)   --model NAME   default claude-sonnet-5-5
+         --single            one reader instead of two (each statement is read once); the planted errors are then extra statements, so that no true statement goes unread   --judge-model NAME   the model that decides the doubts (default: --model)
 SOURCES  a CSV or JSON file: key, path (a PDF, or a folder made by scripts/run_extraction.sh). Without an entry, a key is looked for as a folder of that name in the paper folders of the workspace.
          A PDF without a verified text is sent through scripts/run_extraction.sh first (OCR-verified text, page pictures); nothing is extracted ad hoc.
 EXAMPLE  python3 .claude/skills/check-facts/fact_check.py run v2-table5 --claims claims.csv --definitions rules.md --jobs 12"""
@@ -123,7 +124,8 @@ def plant(items, r):
     """One statement of a packet made false: a changed number, the value of another source for the same field, or a negation. Returns (position, false statement) or None."""
     c = []
     for n, x in enumerate(items):
-        s = x['statement']; nums = [] if 'others]' in s else [m for m in re.finditer(r'(?<![\w.\[–-])\d+(?:[.,]\d+)?(?![\w\]–-])', s) if not re.fullmatch(r'(19|20)\d\d', m[0])]
+        s = x['statement']; nums = [] if re.search(r'others\]|another work\]|\b\d+\s+(?:of the\s+\d+\s+)?(?:designs|studies|reports|surveys)\b', s) else [m for m in re.finditer(r'(?<![\w.\[–-])\d+(?:[.,]\d+)?(?![\w\]–)-])', s) if not re.fullmatch(r'(19|20)\d\d', m[0])
+            and not re.match(r'\s+(?:of the\s+)?(?:\w+\s+){0,2}(?:designs?|studies|reports?|surveys?|records?|works?)\b', s[m.end():]) and not re.search(r'(?:\b[Pp]age|\bp\.|\bpp\.)\s*$', s[:m.start()])]      # only what the source itself states: never a count of the review, a value of another work or the number of a list item
         if nums: m = r.choice(nums); d = m[0]; k = next((i for i, ch in enumerate(d) if ch.isdigit() and ch != '0'), 0); c.append((n, s[:m.start()] + d[:k] + str((int(d[k]) + r.randint(2, 6) - 1) % 9 + 1) + d[k + 1:] + s[m.end():]))
         alt = [y for y in ALL.get(x['field'], ()) if y not in TRUE.get(x['source'], {s}) and len(y) < 110] if x['field'] not in ('sentence', 'table row') else []
         if alt and len(s) < 110: c.append((n, r.choice(alt)))
@@ -140,6 +142,9 @@ def load(name):
     return d, J
 
 
+READERS = lambda J: ('reader-1',) if J.get('single') else ('reader-1', 'reader-2')      # --single: one reader; its doubts go to the judge
+
+
 def packets(J, only=None):
     """[(source, part, items)]: at most PACKET statements in one reading."""
     by = collections.OrderedDict(); [by.setdefault(x['source'], []).append(x) for x in J['items'] if not x.get('taken over')]
@@ -151,7 +156,12 @@ def planted(J):
     f = HOME / J['name'] / 'PLANTED.json'; out = {}      # fixed once, before the first reading
     if f.exists(): return ld(f)
     for k, part, L in packets(J):
-        r = random.Random(f'{J["name"]}/{k}/{part}'); x = r.random(); w = 'reader-1' if x < J['plant'] else 'reader-2' if x < 2 * J['plant'] else None
+        r = random.Random(f'{J["name"]}/{k}/{part}'); x = r.random()
+        if J.get('single'):      # an extra statement: the value that another source has for one of the fields of this packet, which this source does not have
+            c = [(y, v) for y in L if y['field'] not in ('sentence', 'table row') for v in ALL.get(y['field'], ()) if v not in TRUE.get(k, ()) and len(v) < 110]
+            if x < J['plant'] and c: y, v = r.choice(c); out[f'reader-1/{k}/{part}'] = {'id': -y['id'], 'false': v, 'true': None, 'field': y['field'], 'extra': True}
+            continue
+        w = 'reader-1' if x < J['plant'] else 'reader-2' if x < 2 * J['plant'] else None
         if w and (p := plant(L, r)): out[f'{w}/{k}/{part}'] = {'id': L[p[0]]['id'], 'false': p[1], 'true': L[p[0]]['statement']}
     dump(f, out); return out
 
@@ -178,7 +188,7 @@ def prepare(a):
     dec = {(str(r['source']), r['field'], r['statement']): r for r in table(a.decisions)} if a.decisions else {}
     for x in I:
         if (r := dec.get((x['source'], x['field'], x['statement']))) and not x.get('taken over'): x['taken over'] = 'editor'; x['decision'] = f"{r['reason']} (p. {r['page']})"
-    dump(d / 'ITEMS.json', {'name': a.name, 'from': str(a.claims or a.document), 'model': a.model, 'plant': a.plant, 'packet': a.packet, 'definitions': pathlib.Path(a.definitions).read_text(encoding='utf-8') if a.definitions else '', 'folders': F, 'items': I})
+    dump(d / 'ITEMS.json', {'name': a.name, 'from': str(a.claims or a.document), 'model': a.model, 'single': a.single, 'judge_model': a.judge_model or a.model, 'plant': a.plant, 'packet': a.packet, 'definitions': pathlib.Path(a.definitions).read_text(encoding='utf-8') if a.definitions else '', 'folders': F, 'items': I})
     no = [k for k, f in F.items() if not f]; print(f'{len(I)} statements about {len(F)} sources; taken over from earlier checks: {sum("taken over" in x for x in I)}; without a text: {", ".join(no) or "none"}')
 
 
@@ -215,6 +225,7 @@ def read_one(w, k, part, L, J, d, P):
     if out.exists(): return f'{w} {k} part {part}: there'
     f = pathlib.Path(J['folders'][k]); p = P.get(f'{w}/{k}/{part}'); O = L[:]
     if w == 'reader-2': random.Random(k + str(part)).shuffle(O)
+    if p and p.get('extra'): O.insert(random.Random(f'{k}{part}x').randint(0, len(O)), {'id': p['id'], 'field': p['field'], 'statement': p['false'], 'meaning': '', 'context': ''})
     body = f'THIS SOURCE: {k}\n\nSTATEMENTS\n' + '\n'.join(line(n, x, p['false'] if p and p['id'] == x['id'] else x['statement']) for n, x in enumerate(O, 1)) + '\n\nFULL TEXT\n' + full_text(f)
     try: a, m = ask(J['model'], RULES + (f'\n\nDEFINITIONS\n{J["definitions"]}' if J['definitions'] else ''), body, f, READ)
     except Exception as e: return f'{w} {k} part {part}: FAILED {e}'      # noqa: BLE001
@@ -228,7 +239,7 @@ def results(d, J, P):
     """{id: {reader: result}} without the planted ones, and for each planted error whether its reader found it."""
     out = collections.defaultdict(dict); found = collections.Counter(); lost = []
     for k, part, L in packets(J):
-        for w in ('reader-1', 'reader-2'):
+        for w in READERS(J):
             f = d / w / f'{re.sub(r"[^\w.-]+", "-", k)}-{part}.json'; p = P.get(f'{w}/{k}/{part}')
             for r in ld(f)['results'] if f.exists() else []:
                 if p and p['id'] == r['id']:
@@ -251,7 +262,8 @@ def judge_one(k, part, L, J, d):
     out = d / 'judge' / f'{re.sub(r"[^\w.-]+", "-", k)}-{part}.json'
     if out.exists(): return f'judge {k} part {part}: there'
     f = pathlib.Path(J['folders'][k]); T = pages(f); body = [{'flag': n, 'statement': f'{x["field"]}: {x["statement"]}', 'meaning': x['meaning'], 'context': x['context'], 'readers': [{a: v[a] for a in ('verdict', 'correct', 'why', 'page', 'quote', 'proof')} for v in r.values()]} for n, (x, r) in enumerate(L, 1)]
-    try: a, m = ask(J['model'], THIRD + (f'\n\nDEFINITIONS\n{J["definitions"]}' if J['definitions'] else ''), f'THIS SOURCE: {k}\n\n{json.dumps(body, ensure_ascii=False, indent=1)}\n\nFULL TEXT\n{full_text(f)}', f, JUDGE)
+    third = THIRD if not J.get('single') else THIRD.replace('Two readers compared statements about one source with that source, independently, and doubted', 'A reader compared statements about one source with that source and doubted').replace('never by the number of readers. Readers can', 'never by the reader alone. The reader can')
+    try: a, m = ask(J.get('judge_model') or J['model'], third + (f'\n\nDEFINITIONS\n{J["definitions"]}' if J['definitions'] else ''), f'THIS SOURCE: {k}\n\n{json.dumps(body, ensure_ascii=False, indent=1)}\n\nFULL TEXT\n{full_text(f)}', f, JUDGE)
     except Exception as e: return f'judge {k} part {part}: FAILED {e}'      # noqa: BLE001
     got = {r['flag']: r for r in a['decisions']}; rows = []
     for n, (x, r) in enumerate(L, 1):
@@ -265,7 +277,7 @@ def work(f, L, jobs):
         for r in cf.as_completed([ex.submit(f, *x) for x in L]): print(r.result(), flush=True); bad += 'FAILED' in r.result()
     return bad
 def read(a):
-    d, J = load(a.name); P = planted(J); return work(lambda w, k, part, L: read_one(w, k, part, L, J, d, P), [(w, k, part, L) for k, part, L in packets(J, a.only) for w in ('reader-1', 'reader-2')], a.jobs)
+    d, J = load(a.name); P = planted(J); return work(lambda w, k, part, L: read_one(w, k, part, L, J, d, P), [(w, k, part, L) for k, part, L in packets(J, a.only) for w in READERS(J)], a.jobs)
 def judge(a):
     d, J = load(a.name); P = planted(J); return work(lambda k, part, L: judge_one(k, part, L, J, d), [(k, n // PACKET + 1, L[n:n + PACKET]) for k, L in doubts(d, J, P).items() if not a.only or k in a.only for n in range(0, len(L), PACKET)], a.jobs)
 
@@ -278,13 +290,13 @@ def report(a):
     for x in J['items']:
         r = R.get(x['id'], {}); v = D.get(x['id']); f = J['folders'].get(x['source'])
         if x.get('taken over'): out.append({**x, 'result': 'right', 'correct': '', 'why': x.get('decision') or f'confirmed in the check {x["taken over"]}', 'page': 0, 'quote': '', 'proof': 'decided on the page' if x.get('decision') else 'earlier check'}); continue
-        s = 'no text of the source' if not f else 'not read' if len(r) + any(p['id'] == x['id'] for p in P.values()) < 2 else 'not decided' if x['id'] in need and (not v or v['decision'] == 'no answer') else 'right' if x['id'] not in need or v['decision'] == 'the statement is right' else 'wording' if v['kind'] == 'wording' else 'wrong'
+        s = 'no text of the source' if not f else 'not read' if len(r) + any(p['id'] == x['id'] for p in P.values()) < len(READERS(J)) else 'not decided' if x['id'] in need and (not v or v['decision'] == 'no answer') else 'right' if x['id'] not in need or v['decision'] == 'the statement is right' else 'wording' if v['kind'] == 'wording' else 'wrong'
         p = v if x['id'] in need and v else next((y for y in r.values() if y['proof'] == 'on the page'), next(iter(r.values()), {})); out.append({**x, 'result': s, 'correct': p.get('correct', ''), 'why': p.get('why', ''), 'page': p.get('page', 0), 'quote': p.get('quote', ''), 'proof': p.get('proof', '')})
-    true = {x['id'] for x in out if x['result'] == 'right'}; lost = [p for p in lost if p['id'] in true]      # an error planted in a statement that is itself false can make it true, and proves nothing
-    C = collections.Counter(x['result'] for x in out); pl, fo = (sum(v for (i, k), v in found.items() if k == q and i in true) for q in ('planted', 'found')); share = f'{fo} of {pl} planted errors found ({100 * fo / pl:.0f}%)' if pl else 'no errors were planted'
+    true = {x['id'] for x in out if x['result'] == 'right'}; lost = [p for p in lost if p['id'] in true or p['id'] < 0]      # an extra planted statement (negative id) is false by construction      # an error planted in a statement that is itself false can make it true, and proves nothing
+    C = collections.Counter(x['result'] for x in out); pl, fo = (sum(v for (i, k), v in found.items() if k == q and (i in true or i < 0)) for q in ('planted', 'found')); share = f'{fo} of {pl} planted errors found ({100 * fo / pl:.0f}%)' if pl else 'no errors were planted'
     link = lambda x: next((f'<a href="{esc(q.as_uri())}#page={x["page"] or 1}">p. {x["page"] or "–"}</a>' for q in sorted(pathlib.Path(J['folders'][x['source']]).glob('*.pdf'))), f'p. {x["page"]}') if J['folders'].get(x['source']) else ''
     row = lambda x: f'<tr><td>{esc(x["source"])}</td><td><b>{esc(x["field"])}</b><br>{esc(x["statement"])}</td><td>{esc(x["correct"]) or "–"}</td><td>{esc(x["why"])}<br><span class="q">“{esc(x["quote"])}”</span> {link(x)}</td></tr>'
-    head = '<table><colgroup><col style="width:11%"><col style="width:36%"><col style="width:23%"><col style="width:30%"></colgroup><tr><th>Source</th><th>Statement</th><th>Correct</th><th>Reason and passage</th></tr>'; H = [f'<!doctype html><meta charset="utf-8"><title>Fact check: {esc(a.name)}</title><style>{CSS}</style><h1>Fact check against the original PDFs: {esc(a.name)}</h1><p>Statements from: {esc(J["from"])}. Every statement was compared with its source by two independent readers ({esc(J["model"])}); every doubt, and every confirmation without a quotation that stands on its page, was decided by a third reader. A finding is a proposal: it is read on the page before anything is changed.</p>']
+    head = '<table><colgroup><col style="width:11%"><col style="width:36%"><col style="width:23%"><col style="width:30%"></colgroup><tr><th>Source</th><th>Statement</th><th>Correct</th><th>Reason and passage</th></tr>'; H = [f'<!doctype html><meta charset="utf-8"><title>Fact check: {esc(a.name)}</title><style>{CSS}</style><h1>Fact check against the original PDFs: {esc(a.name)}</h1><p>Statements from: {esc(J["from"])}. {"Every statement was compared with its source by one reader (" + esc(J["model"]) + "); every doubt, and every confirmation without a quotation that stands on its page, was decided on the page by a second reader (" + esc(J.get("judge_model") or J["model"]) + ")." if J.get("single") else "Every statement was compared with its source by two independent readers (" + esc(J["model"]) + "); every doubt, and every confirmation without a quotation that stands on its page, was decided by a third reader."} A finding is a proposal: it is read on the page before anything is changed.</p>']
     H.append(f'<p><b>{len(out)} statements about {len(J["folders"])} sources:</b> <span class="ok">{C["right"]} right</span>, <span class="bad">{C["wrong"]} wrong</span>, {C["wording"]} to be reworded, {C["not decided"]} not decided, {C["not read"]} not read, {C["no text of the source"]} without a text. <b>Reliability of the readers:</b> {share}. Statements confirmed with a quotation found on its page by script: {sum(x["proof"] == "on the page" for x in out if x["result"] == "right")}; the others state an absence or rest on a picture.</p>')
     for t, k in (('Wrong or not supported', 'wrong'), ('Right in substance, to be reworded', 'wording'), ('Not decided', 'not decided'), ('Not read', 'not read'), ('No text of the source', 'no text of the source')):
         if C[k]: H.append(f'<h2>{t} ({C[k]})</h2>{head}{"".join(row(x) for x in out if x["result"] == k)}</table>')
@@ -298,7 +310,7 @@ def report(a):
 if __name__ == '__main__':
     q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q.add_argument('command', choices=['prepare', 'read', 'judge', 'report', 'run']); q.add_argument('name')
     for o in ('--claims', '--document', '--sources', '--definitions', '--decisions'): q.add_argument(o)
-    q.add_argument('--only', type=lambda s: set(s.split(','))); q.add_argument('--since', type=lambda s: s.split(','), default=[]); q.add_argument('--packet', type=int, default=PACKET); q.add_argument('--jobs', type=int, default=8); q.add_argument('--plant', type=float, default=.3); q.add_argument('--model', default='claude-sonnet-5-5'); a = q.parse_args()
+    q.add_argument('--only', type=lambda s: set(s.split(','))); q.add_argument('--since', type=lambda s: s.split(','), default=[]); q.add_argument('--packet', type=int, default=PACKET); q.add_argument('--jobs', type=int, default=8); q.add_argument('--plant', type=float, default=.3); q.add_argument('--model', default='claude-sonnet-5-5'); q.add_argument('--single', action='store_true', help='one reader instead of two; the planted errors are extra statements'); q.add_argument('--judge-model', dest='judge_model', default=None, help='model of the reader who decides the doubts (default: --model)'); a = q.parse_args()
     if not re.fullmatch(r'[\w.-]+', a.name): sys.exit('NAME: letters, digits, dots and hyphens only')
     if a.plant > .5: sys.exit('--plant: at most 0.5, so that every true statement is still read')
     if a.command == 'prepare': prepare(a)

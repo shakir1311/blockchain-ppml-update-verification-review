@@ -31,7 +31,7 @@ python3 .claude/skills/check-facts/fact_check.py run NAME --claims fact-checks/i
 
 1. A PDF without a verified text first goes through `scripts/run_extraction.sh` (OCR-verified text and page pictures); never an ad hoc extraction.
 2. Two readers compare every statement with the full text; for numbers in tables and figures they open the picture of the page or the PDF itself. Each confirmation needs a page and a quotation, and the script looks for the quotation on that page.
-3. In about a third of the packets of each reader one statement is made false on purpose. The share of these that the reader finds is printed in the report; below 90% the check is repeated or the statements are cut into smaller packets.
+3. In about a third of the packets of each reader one statement is made false on purpose (`--plant`), and only in a value that the source itself states: never a count of the review ("35 designs"), a value of another work or the number of a list item, which a reader of one source cannot check (: such plants had made the share of version 4 fall to 33%). The share of these that the reader finds is printed in the report; below 90% the check is repeated or the statements are cut into smaller packets.
 4. Every doubt, and every confirmation without a quotation that stands on its page, goes to a third reader, who decides on the page.
 
 ## What Claude does with the result

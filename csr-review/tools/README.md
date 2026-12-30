@@ -82,3 +82,13 @@ The scripts are listed in the order of the review. The instructions for the lang
 | `fact_sheets_v3.py` | Writes the fact sheets of the included studies from the settled facts that the paper uses: every value with its page and the quotation that shows it, for the author's own check. |
 | `find_figures.py` | Finds figures and tables on a subject in every paper held, so that cues are taken from reputed literature before anything of our own is drawn or composed. |
 | `problem_figure.py` | Draws the problem of the review as one round of training under three arrangements of the updates (in plaintext, concealed, concealed with a zero-knowledge proof), and marks the stage at which the problem arises. |
+
+## Checks of the text
+
+| Script | Purpose |
+|---|---|
+| `read_text.py` | The text of the CSR paper for reading, without rendering anything: build/NAME.md as the full build writes it, and build/NAME.read.md, in which every table and figure marker is replaced by its caption, its note and its cells, so that readers see the tables. |
+| `terms_csr.py` | Abbreviations of the CSR paper used before their definition, defined twice, or never defined, the critical words a review does not use about included studies, sentences that stand twice, and two clauses joined by a semicolon (L03); read on the built text. |
+| `ai_detect_csr.py` | Checks the prose of a built text of the CSR paper with the local open-source AI-text detectors of the IEEE pipeline (scripts/paper_ppml/ai_detect.py), unit by unit. |
+| `rathore_lessons_csr.py` | Learns from every read of the CSR paper as Dr Rathore: sorts each correction of the reports in csr-review/paper/reads/ into a lesson of the writing rulebook (.claude/skills/write-as-rathore/LESSONS.md), counts the lessons per read and lists the corrections that no lesson covers, so that a rule is added for them. |
+| `changes_doc.py` | The changes of a working draft of the CSR paper against the last delivered version, sentence by sentence, as one printable page for the author's approval: every changed sentence before and after with the changed words marked and the reason of the change, every new sentence, and every removed sentence, each to be accounted for. |

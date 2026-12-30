@@ -17,6 +17,8 @@ import copy, json, os, pathlib, shutil, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]; HERE = ROOT / 'notes-verifier'                   # its PDF viewer is used as it is
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(HERE)]
 TEST = '--self-test' in sys.argv
+DEBUG = os.environ.get('PPML_DEBUG') == '1'
+if DEBUG: os.environ['QT_LOGGING_RULES'] = 'qt.qpa.input*=true;qt.qpa.window=true;qt.qpa.application=true;qt.qpa.events*=true;qt.qpa.mouse*=true;qt.qpa.cursor*=true'
 if TEST: os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 from PySide6 import QtCore, QtGui, QtWidgets as W
 from PySide6.QtCore import Qt
@@ -51,8 +53,11 @@ class Window(W.QMainWindow):
         self.answer = W.QPlainTextEdit(); self.answer.setMaximumHeight(92); self.answer.textChanged.connect(self.changed); m.addWidget(self.answer); self.area = W.QVBoxLayout(); m.addLayout(self.area, 1)
         self.note = W.QLineEdit(placeholderText='Note (optional)'); m.addWidget(self.note)
         self.choice = W.QWidget(); cl = W.QHBoxLayout(self.choice); cl.setContentsMargins(0, 0, 0, 0); self.pick = {}
-        for k, lab in F.DECISIONS.items(): b = W.QPushButton(lab); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.clicked.connect(lambda _=False, k=k: self.decide(k)); cl.addWidget(b); self.pick[k] = b
+        for k, lab in F.DECISIONS.items(): b = W.QPushButton(f'{lab}   ({k[0].upper()})'); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.clicked.connect(lambda _=False, k=k: self.decide(k)); cl.addWidget(b); self.pick[k] = b
         m.addWidget(self.choice); self.ok = W.QPushButton(); self.ok.setStyleSheet('font-weight:600; padding:9px'); self.ok.setFocusPolicy(Qt.FocusPolicy.NoFocus); self.ok.clicked.connect(self.confirm); m.addWidget(self.ok)
+        self.keys = []      # as in the screening app of the IEEE version; a text field keeps its letters
+        for seq, fn in (('I', lambda: self.key_decide('include')), ('E', lambda: self.key_decide('exclude')), ('J', lambda: self.step(1)), ('Right', lambda: self.step(1)), ('K', lambda: self.step(-1)), ('Left', lambda: self.step(-1))):
+            sc = QtGui.QShortcut(QtGui.QKeySequence(seq), self, activated=fn); sc.setAutoRepeat(False); self.keys.append(sc)
         self.state = W.QLabel(); m.addWidget(self.state); self.app_ = W.QLabel(); self.app_.setWordWrap(True); self.app_.setStyleSheet('background:#eef3f8; color:#1d2330; padding:8px'); m.addWidget(self.app_)
         p = nv.Paths(HERE); self.pdf = nv.PdfView(p); self.pdf.message.connect(lambda t: self.statusBar().showMessage(t, 8000)); [sp.addWidget(x) for x in (left, mid, self.pdf)]; sp.setSizes([260, 680, 620]); self.fill_list()
 
@@ -63,7 +68,7 @@ class Window(W.QMainWindow):
         for s in self.studies:
             if t in (s['id'] + s['title']).lower(): it = W.QListWidgetItem(self.line(s)); it.setData(Qt.ItemDataRole.UserRole, s['id']); self.list.addItem(it)
         self.list.blockSignals(False); self.count()
-        if self.list.count() and self.s is None: self.list.setCurrentRow(0)
+        if self.list.count() and self.s is None: self.list.setCurrentRow(next((j for j in range(self.list.count()) if not self.rec.get(self.list.item(j).data(Qt.ItemDataRole.UserRole), {}).get('decision')), 0))      # the first study not yet decided
     def line(self, s):
         d = self.rec.get(s['id'], {}).get('decision', {}).get('is'); a = self.advice.get(s['id'])
         return (f'✔ {F.DECISIONS[d]}: ' if d else f'{F.DECISIONS[a[0]]}{"" if a[1] else "?"}: ' if a else '') + s['title']
@@ -102,6 +107,12 @@ class Window(W.QMainWindow):
         d = self.rec.get(s['id'], {}).get('decision'); self.note.setText((d or {}).get('note', '')); self.state.setText(f'You decided: {F.DECISIONS[d["is"]]}' if d else 'Not decided yet.')
         [x.setStyleSheet('padding:9px' + ('; font-weight:600' if d and d['is'] == n else '')) for n, x in self.pick.items()]; self.filling = False; r = row('r4') or row('r1')
         if r: QtCore.QTimer.singleShot(0, lambda: self.pdf.go_to_page(int(r['page']), r['quote']))
+
+    def key_decide(self, k):
+        if self.choice.isVisible(): self.decide(k)
+        else: self.statusBar().showMessage('I and E decide on the page "Decide".', 6000)
+    def step(self, d):
+        if self.list.count(): self.list.setCurrentRow(max(0, min(self.list.count() - 1, self.list.currentRow() + d)))
 
     def decide(self, k):
         sec = time.monotonic() - self.opened
@@ -172,6 +183,50 @@ class Window(W.QMainWindow):
         else: self.show_q(self.qi)
 
 
+class Watch(QtCore.QObject):
+    """Writes to the log every press of the mouse (the kind of control, never a text) and every delay of the window over one second, so that a window that does not react can be explained."""
+    def __init__(self, app): super().__init__(app); self.last = time.monotonic(); app.installEventFilter(self); app.applicationStateChanged.connect(lambda s: nv.log(f'  application {s.name}')); self.t = QtCore.QTimer(self); self.t.timeout.connect(self.beat); self.t.start(500)
+    def beat(self):
+        now = time.monotonic(); late = now - self.last - .5; self.last = now
+        if late > 1: nv.log(f'  the window did not react for {late:.1f} s')
+    def eventFilter(self, o, e):
+        if e.type() == QtCore.QEvent.Type.MouseButtonPress and isinstance(o, W.QWidget): nv.log(f'  mouse press on {type(o).__name__}{"" if o.isEnabled() else " (disabled)"}')
+        return False
+
+
+class Debug(QtCore.QObject):
+    """Verbose mode: events of input, focus, activation and the cursor; the stacks of all threads when the event loop stops for more than 1.5 s."""
+    def __init__(self, app):
+        import threading; super().__init__(app); E = QtCore.QEvent.Type; self.kinds = {E.MouseButtonPress, E.MouseButtonRelease, E.MouseButtonDblClick, E.FocusIn, E.FocusOut, E.WindowActivate, E.WindowDeactivate, E.ApplicationStateChange, E.Enter, E.Leave, E.CursorChange, E.Show, E.Hide, E.WindowBlocked, E.WindowUnblocked, E.Close, E.ShortcutOverride, E.KeyPress}
+        self.beat = time.monotonic(); app.installEventFilter(self); self.t = QtCore.QTimer(self); self.t.timeout.connect(lambda: setattr(self, 'beat', time.monotonic())); self.t.start(200); threading.Thread(target=self.dog, daemon=True).start(); nv.log('DEBUG verbose mode on')
+    def dog(self):
+        import faulthandler; stuck = False
+        while True:
+            time.sleep(.5); late = time.monotonic() - self.beat
+            if late > 1.5 and not stuck: stuck = True; nv.log(f'DEBUG the event loop has not run for {late:.1f} s; stacks of all threads:'); sys.stdout.flush(); faulthandler.dump_traceback(file=sys.stdout, all_threads=True); sys.stdout.flush()
+            elif late < .5 and stuck: stuck = False; nv.log('DEBUG the event loop runs again')
+    def eventFilter(self, o, e):
+        if e.type() in self.kinds:
+            w = o if isinstance(o, W.QWidget) else None; nv.log(f'DEBUG event {e.type().name} on {type(o).__name__}' + (f' enabled={w.isEnabled()} visible={w.isVisible()} window_active={w.isActiveWindow()}' if w else '') + (f' modal={W.QApplication.activeModalWidget()} popup={W.QApplication.activePopupWidget()} override_cursor={W.QApplication.overrideCursor()}' if e.type().name.startswith('Mouse') else ''))
+        return False
+
+
+def timed(f, slow=0.0):
+    """logs a call of the window with its duration (calls of slow, PDF work, only when they take longer than slow seconds)"""
+    import functools
+    @functools.wraps(f)
+    def g(*a, **k):
+        t = time.monotonic(); slow or nv.log(f'DEBUG -> {f.__qualname__}'); r = f(*a, **k); d = time.monotonic() - t
+        if not slow or d > slow: nv.log(f'DEBUG <- {f.__qualname__} {d:.2f} s')
+        return r
+    return g
+
+
+if DEBUG:
+    for n in ('open', 'show_decision', 'decide', 'show_q', 'fill', 'jump', 'confirm', 'fill_list', 'refresh_list', 'clear', 'appraisal', 'changed'): setattr(Window, n, timed(getattr(Window, n)))
+    for c, n in ((nv.PdfView, 'open'), (nv.PdfView, 'go_to_page'), (nv.PdfView, 'page_image'), (nv.PdfView, '_refit'), (nv.PdfView, '_relayout'), (nv.PageWidget, 'paintEvent')): setattr(c, n, timed(getattr(c, n), .15))
+
+
 def self_test(out):
     out = pathlib.Path(out).resolve(); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); [shutil.copy2(f, out) for f in D.glob('*.json') if f.name != 'AUTHOR-READING.json']      # copies only
     a = W.QApplication(sys.argv); w = Window(out); w.show(); a.processEvents(); ok = [('only designs recommended for inclusion are listed', len(w.studies) == w.list.count() and all(x[0] == 'include' for x in w.advice.values()) and len(w.studies) == len(w.advice))]
@@ -182,7 +237,7 @@ def self_test(out):
     w.list.setCurrentRow(next(k for k, s in enumerate(w.studies) if flips(s))); a.processEvents(); i = w.s['id']; disk = lambda: json.loads((out / f'{i}.json').read_text())
     ok.append(('nothing is confirmed or decided in advance', not w.rec)); ok.append(('a design opens on its recommendation', w.dec.isChecked() and not w.choice.isHidden() and w.ok.isHidden()))
     for _ in range(30): a.processEvents(); QtCore.QThread.msleep(20)
-    w.grab().save(str(out / 'decide.png')); w.decide('include'); ok.append(('a decision within a second is ignored', not w.rec)); w.opened -= 5; w.decide('exclude'); ok.append(('a decision is recorded with the recommendation and the next paper opens', w.rec[i]['decision']['is'] == 'exclude' and w.rec[i]['decision']['recommended'] in F.DECISIONS and w.s['id'] != i)); w.rec.clear(); w.open(i); w.show_q(0); w.confirm(); ok.append(('a press within a second is ignored', not w.rec)); w.opened -= 5; w.confirm(); ok.append(('a right answer is confirmed and the next question opens', w.rec[i]['r1']['how'] == 'confirmed' and w.qi == 1))
+    w.grab().save(str(out / 'decide.png')); w.decide('include'); ok.append(('a decision within a second is ignored', not w.rec)); ok.append(('the keys I, E, J, Right, K and Left are set', [x.key().toString() for x in w.keys] == ['I', 'E', 'J', 'Right', 'K', 'Left'])); w.opened -= 5; w.keys[1].activated.emit(); ok.append(('a decision is recorded with the recommendation and the next paper opens', w.rec[i]['decision']['is'] == 'exclude' and w.rec[i]['decision']['recommended'] in F.DECISIONS and w.s['id'] != i)); w.rec.clear(); w.open(i); w.show_q(0); w.confirm(); ok.append(('a press within a second is ignored', not w.rec)); w.opened -= 5; w.confirm(); ok.append(('a right answer is confirmed and the next question opens', w.rec[i]['r1']['how'] == 'confirmed' and w.qi == 1))
     w.show_q(4); before = R.appraise(w.s)['a2']; t, cols = w.tables['Attacks']; c = [x for x, _ in cols].index('tested'); k = next(j for j, r in enumerate(w.rows('Attacks')) if r['tested'] == 'yes'); t.item(k, c).setText('no'); a.processEvents()
     ok.append(('the appraisal follows a correction at once', R.appraise(w.s)['a2'] != before)); w.opened -= 5; w.confirm(); ok.append(("the correction is saved and Sonnet's answer kept", disk()['answers']['r5']['tables']['Attacks'][k]['tested'] == 'no' and json.loads((out / 'history' / f'{i}-sonnet.json').read_text())['answers']['r5']['tables']['Attacks'][k]['tested'] == 'yes' and w.rec[i]['r5']['how'] == 'corrected'))
     v = Window(out); ok.append(('the record survives a restart', set(v.rec[i]) == {'r1', 'r5'})); ok.append(('every step is in the log', len(open(out / 'AUTHOR-READING-LOG.jsonl').readlines()) == 3)); w.show_q(4)
@@ -196,4 +251,4 @@ if __name__ == '__main__':
     if not list(D.glob('*.json')): W.QMessageBox.information(None, 'PPML Reading', 'No study has been read yet.'); sys.exit(0)
     if not (F.S / 'RESULT4-all.csv').exists(): print('The records of the screening are not in this copy. They are contained in the archive at https://doi.org/10.5281/zenodo.25775929: copy its folder csr-review/screening/ to this place.', flush=True); W.QMessageBox.information(None, 'PPML Reading', 'The records of the screening are not in this copy. They are contained in the archive at https://doi.org/10.5281/zenodo.25775929: copy its folder csr-review/screening/ to this place.'); sys.exit(1)
     if not lock.tryLock(200): W.QMessageBox.warning(None, 'PPML Reading', 'The app is already open.'); sys.exit(1)
-    w = Window(); w.show(); sys.exit(a.exec())
+    watch = Watch(a); debug = Debug(a) if DEBUG else None; w = Window(); w.show(); w.list.setFocus(); w.raise_(); w.activateWindow(); nv.log(f'window shown, {len(w.studies)} studies'); sys.exit(a.exec())
