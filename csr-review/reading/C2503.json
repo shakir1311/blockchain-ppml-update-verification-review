@@ -1,0 +1,567 @@
+{
+ "id": "C2503",
+ "kind": "design",
+ "title": "CoPiFL: A collusion-resistant and privacy-preserving federated learning crowdsourcing scheme using blockchain and homomorphic encryption",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Federated learning crowdsourcing (image classification); no specific IoT setting stated",
+  "learning arrangement": "central server (crowdsourcing platform aggregates)",
+  "ledger type": "private chain",
+  "platform": "Ethereum-style: Ganache, Solidity smart contracts",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model parameters are hidden by matrix-based homomorphic encryption from the aggregating platform (CSP) and chain readers; boss and workers hold the matrices. Pseudo-identities hide users from attackers and boss, but the CSP keeps the mapping.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "CSP, attackers and anyone reading the chain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "boss and workers (Q and noise matrix b; paper says Q could be public, b private)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "CSP and anyone reading the chain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "boss and workers (boss decrypts with Q and b)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "attackers linking blockchain transactions",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "CSP (stores the mapping of real and pseudo identity)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "boss (second pseudo-identity PPID, against collusion)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "CSP (keeps the PPID-to-address map locally)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "readers of the chain (random number R used to make pseudo-identities)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts publish and join tasks, create pseudo-identities, issue the matrix Q, record models and accuracies, and compute rewards. On-chain: pseudo-identities, task details, encrypted local and aggregated parameters, accuracies and rewards. The CSP aggregates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Boss pseudo-identity, task ID and model description",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted random number R used for pseudo-identities",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Worker pseudo-identities, task ID and matrix Q",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted local parameters with CSP-issued worker pseudo-identity",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted aggregated parameters",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Accuracy results with worker pseudo-identity and model block height",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Users list, contribution levels and final rewards",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumption. The design relies on the CSP (aggregation, plagiarism check, identity mapping, rewards), the boss (accuracy evaluation) and key-holding workers (keeping the noise matrix private).",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Crowdsourcing platform (CSP)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Boss",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Boss and workers (holders of the noise matrix b)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The CSP rejects duplicate encrypted submissions as plagiarism without reading them. The boss measures the accuracy of the decrypted aggregate and of workers' models, which drives greedy selection and rewards. Aggregation correctness is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Whether an encrypted submission duplicates an earlier one (plagiarism)",
+      "who checks": "CSP",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of each worker's model, used for rewards",
+      "who checks": "Boss",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of the aggregated parameters on the boss's data",
+      "who checks": "Boss",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to free-riding, plagiarism, boss-worker collusion, attacks on the central server, encryption attacks and de-anonymisation. None is tested experimentally; support is design argument and a UC-model security analysis.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious workers who join but do not finish the task",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Boss colluding with some workers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attackers who attack or eavesdrop on the CSP",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Anyone with blockchain access who links transactions to identify users",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Workers who copy other workers' solutions",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "free riding",
+      "named in the paper": "free-biding attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "plagiarism",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between boss and workers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "central server attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "ciphertext-only, plaintext-known, chosen-plaintext and chosen-ciphertext attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "de-anonymization",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data integrity",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious workers, plagiarism of other workers' solutions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Ubuntu machine with a Ganache private chain and CIFAR10, ten workers by default. Measured contract gas, pseudo-identity generation time, and encryption and decryption time against AES and Pillar.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one machine: Ubuntu 18.04, dual-core 1.6 GHz, 8 GB; Ganache private chain; PyTorch",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 workers by default",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10 (AlexNet, ResNet, VGG)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AES",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pillar (additive homomorphic encryption)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard Ethereum account generation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Training by a single worker",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, proposed method",
+      "value": "ResNet about 4 s; AlexNet 15 s; VGG about 397 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Decryption time, proposed method",
+      "value": "ResNet about 4.5 s; AlexNet 233 s; VGG about 275 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption time, Pillar baseline",
+      "value": "ResNet about 161 s; AlexNet 685 s; VGG over 1400 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, task publishing contract",
+      "value": "392801 transaction gas; 371739 execution gas",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, task joining contract",
+      "value": "60303 transaction gas; 69349 execution gas",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, model evaluation contract",
+      "value": "451722 transaction gas; 392801 execution gas",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, reward distribution contract",
+      "value": "2238544 transaction gas; 2043508 execution gas",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time to generate 1000 pseudo-identities",
+      "value": "10.251 ms (standard method 67.209 ms)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose only more efficient FL, better user privacy and collusion prevention. The paper shows a CSP holding identities, shared encryption matrices, duplicate-only plagiarism detection, untested attacks and single-machine evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The central CSP aggregates, checks plagiarism and holds the real-to-pseudo identity mapping",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "All workers in a task share the same encryption matrices",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Plagiarism detection relies on submissions producing identical encrypted results",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security is argued through a UC-model analysis; no attack is run experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Investigate more efficient approaches for FL tasks",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Further work on protecting user privacy and preventing collusion",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Matrix decryption of AlexNet and VGG is much slower than AES",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

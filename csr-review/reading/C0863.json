@@ -1,0 +1,342 @@
+{
+ "id": "C0863",
+ "kind": "design",
+ "title": "CAT-SATO: A Confidence-Adaptive Secure Task Offloading Reinforcement Learning Approach in Aerial Edge Computing",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "UAV-assisted aerial edge computing task offloading (IoT/IIoT, 5G/6G)",
+  "learning arrangement": "central (single DRL agent for offloading; no federated learning)",
+  "ledger type": "lightweight consortium blockchain",
+  "platform": "not stated",
+  "consensus": "UAV as primary accounting node; block accepted when more than two-thirds of UE nodes verify hash consistency"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Not federated learning. UE task data (location, size) are Paillier-encrypted and sent to the UAV, which holds the secret key and can decrypt. Ciphertext is not put on-chain; only hashes and signatures are.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "eavesdroppers on the wireless link; the UAV aggregates ciphertexts without decrypting individual ones",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "UAV (key distribution center) holds the secret key λ and delivers it to each UE",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "eavesdroppers during key delivery",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "UAV and UE",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium blockchain gives tamper-proof, traceable records of transmissions. It stores only UE identity, hash of encrypted data and signature per transaction. It does not aggregate or verify model updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "UE identity identifier",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash digest of encrypted data",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "digital signature",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "block index, timestamp, previous and current block hashes",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The UAV must be trusted as key distributor, relay, block producer and node admitter. UEs admitted as nodes are trusted for consensus. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "UAV as key distribution center and relay",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "UAV as primary accounting node and admission authority",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "admitted UE nodes (two-thirds majority)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The UAV checks each UE's signature and hash on the encrypted data, so it sees only ciphertext for this check. UE nodes check block hash consistency. No check of model update quality.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature over SHA-256 hash of encrypted data",
+      "who checks": "UAV",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "block hash consistency before appending",
+      "who checks": "UE nodes (more than two-thirds)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to eavesdropping, tampering, malicious or unauthorised nodes and single point of failure on-chain. No attack is tested experimentally; experiments cover only offloading cost.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "eavesdroppers/man-in-the-middle on open wireless links",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious or unauthorized nodes (UEs/UAVs)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious nodes / unauthorized UAVs or UEs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python/PyTorch simulation of one UAV, an edge cloud and 10-50 UEs, compared with DDPGCO, SACCO, Edge-only, Cloud-only and Random. Only system cost, convergence and ablations are measured; security overhead is not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python 3.8 and PyTorch; 200 m x 200 m area; no hardware stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 30, 50 UEs",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 episodes (convergence plots); ablation 2500 steps",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated environment with parameters in Table I; no public data set",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DDPGCO",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SACCO",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Edge-only, Cloud-only, Random",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "System cost reduction vs DDPGCO at N=50",
+      "value": "21.62% lower",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ablation: per-task SC without state normalization",
+      "value": "0.7928 vs 0.6991 (full)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan real-world deployment tests and to quantify the actual resource cost of the security mechanisms, which was not measured. Security is not tested against attacks, and the UAV is a trusted single party.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Actual resource consumption of the security mechanisms is not yet quantified",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Real-world deployment in heterogeneous networks",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack experiments; evaluation only measures system cost",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "UAV acts as trusted key distributor, decrypts data and leads consensus",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "id": "3136",
+ "kind": "design",
+ "title": "A blockchain-assisted secure federated learning architecture for intrusion detection in internet of things networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT intrusion detection (smart mining/IIoT, general IoT); CICIoT2023",
+  "learning arrangement": "central coordinator aggregating, with blockchain validation layer (federated learning)",
+  "ledger type": "permissioned (private) blockchain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw traffic data stays on the clients. The paper says only 'encrypted model parameters' are shared, but it names no encryption scheme, key holder or secure aggregation. The coordinator reads validated updates to aggregate them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "federation network (not specified)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "coordinator / blockchain / other parties",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain validates and logs client updates, computes and stores trust scores through smart contracts, and handles identity validation. Stored on-chain: model updates and trust scores. Whether updates are stored as weights or as hashes is unclear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client model updates (weights/gradients)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Trust scores per client",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trust-free design. It assumes communication channels and the blockchain are secure. The FL coordinator does the final aggregation, and the permissioned network and smart contracts do the validation. Neither is analysed as a trust risk.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain systems and communication channels (assumed secure)",
+      "for what": "both",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Federated learning coordinator (central orchestration entity)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts on the blockchain check each client update and compute trust scores from validation accuracy, consistency and history. The coordinator then aggregates with trust weights. Whether the checker reads the update in plaintext is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "update consistency with the global trend, validation accuracy, historical reliability, giving trust scores",
+      "who checks": "smart contracts on the permissioned blockchain",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trust-weighted aggregation down-weights low-trust clients",
+      "who checks": "FL coordinator",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Clients are assumed malicious. The paper claims mitigation of model poisoning, data poisoning, free-riding, Sybil and Byzantine clients. Only one experiment is run: accuracy against the share of malicious clients, from 97% at 0% to 75% at 50%.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "IoT clients (malicious or Byzantine)",
+      "behaviour": "malicious",
+      "how many": "0–50% of clients in the experiment; otherwise not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–50% malicious clients",
+      "result": "accuracy 97% with no attackers, falling to 75% at 50% malicious",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-rider attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Byzantine clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "It was simulated with Python and Hyperledger Fabric on CICIoT2023, over 50 rounds with PBFT. B-FL accuracy was 98.9%, beating centralized, FL, RF and SVM. Blockchain overhead was 8–15%, with 50–130 ms latency for 10–50 nodes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a development environment: Python 3.9, TensorFlow/PyTorch, Hyperledger Fabric; IoT clients simulated as nodes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIoT2023 (105 IoT devices, 33 attack types)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 to 50 nodes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized IDS, standard FL, Random Forest, SVM, standalone CNN",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain latency vs nodes (10 to 50)",
+      "value": "50 to 130 ms",
+      "measured on": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication cost vs nodes (10 to 50)",
+      "value": "1.0 to 4.2 MB",
+      "measured on": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Smart contract execution latency",
+      "value": "25–40 ms per update",
+      "measured on": "not stated",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Overall computational overhead vs FL",
+      "value": "8–15 percent",
+      "measured on": "not stated",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name blockchain overhead on constrained devices, the assumption of stable client participation, generalization to unseen attacks and simple trust scoring. The evidence shows simulation only, one attack tested, and no encryption or key details.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Blockchain adds computation and communication overhead for resource-constrained edge devices; lighter consensus needed",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Assumes stable client participation; adaptive selection and asynchronous FL are proposed",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Trust evaluation relies on behavioral consistency; better reputation models and game-theoretic protection are proposed",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only the share of malicious clients was varied; Sybil, free-rider and data poisoning were not tested",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated in simulation on one dataset; unseen and zero-day attacks may differ",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,485 @@
+{
+ "id": "C0319",
+ "kind": "design",
+ "title": "MASH: Mask Shuffling-Based Federated Learning for Both Cross-Silo and Cross-Device Environments",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-silo and cross-device federated learning (organisations such as hospitals and banks; mobile and IoT devices)",
+  "learning arrangement": "central aggregator, with clients arranged in groups for mask shuffling",
+  "ledger type": "consortium",
+  "platform": "Ethereum test network",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client gradients are masked from the aggregator and other clients. Mask seeds are Paillier-encrypted (last client holds the key) inside layered ECIES encryption; shuffling hides which client sent which seed.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregator and other parties on public channels",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client holds its own mask seed; the last client Pn derives its mask from the sum of the others",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "other clients (mask seeds; only their sum is decrypted)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the last client Pn (Paillier private key)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "clients earlier in the sequence than the layers allow (layered ECIES over encrypted seeds)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the subsequent clients, each with its ECIES private key for one layer",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other clients (which client produced which seed ciphertext)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "anyone who sees the published commitment (additive vector commitment)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "global model",
+      "from whom": "parties other than the clients (optional fixed offsets hide the aggregated gradient; details omitted)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the clients",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers clients' public keys, supplies public randomness to order clients, and its smart contract checks the aggregation using commitments. Public keys and commitments go on-chain; gradients do not.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Clients' Paillier public keys",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Clients' ECIES public keys",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each client's commitment Ci to its gradient",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment C to the aggregated gradient",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Clients must follow the protocol, not collude and supply authentic gradients. The blockchain and smart contract are treated as reliable. The aggregator may be actively malicious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Clients (including the last client, which holds the Paillier key)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients not colluding with each other",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients as sources of authentic input gradients",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain, its consensus and smart contract",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only aggregation correctness is checked: a smart contract, and per the proofs each client, compares commitments without reading gradients. Client updates are not checked for quality or authenticity; they are assumed authentic.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Commitment to the aggregate equals the combination of all clients' commitments",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Each honest client checks the same commitment equation on the aggregated gradient",
+      "who checks": "each client",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against gradient inference, a forging aggregator, client collusion and de-anonymisation, by proofs and arguments only. No attack is tested experimentally. Client forgery and poisoning are not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "all may be curious; no two collude",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator",
+      "behaviour": "malicious",
+      "how many": "one aggregator",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer the clients' gradients; training data inferred from leaked gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "forgery attacks on aggregated gradients by the aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "anonymity (identifying which client made a ciphertext)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "forgery or poison attacks by clients",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Timing and communication were measured on one 96-core cloud server simulating 10 to 10,000 clients, with verification on an Ethereum test network. No training data set or attack experiment is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation of clients on an Alibaba Cloud server (Intel Xeon Cooper Lake, 96 cores, 786 G memory, Ubuntu 22.04); verification on an Ethereum test network",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 100, 1,000 and 10,000",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "EfAgg (seed concealing and neutralising)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RiseFL (seed concealing and neutralising)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "e-SeaFL (commitment computation cost)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SVFL (commitment computation cost)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/AIParadigm/Mask_Shuffle",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Processing time per client, n=10^4, d=10^5",
+      "value": "about 0.35 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Aggregator time, n=10^4, d=10^5",
+      "value": "about 242 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total epoch time, n=10, d=10^10, 10 processes",
+      "value": "7363.75 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Batch AVC commitment time, d=10^8",
+      "value": "0.6 s (e-SeaFL 160 s, SVFL 130 s)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Smart contract verification gas, n=10^4, d=10^5",
+      "value": "9×10^9 gas",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Outgoing communication per client, cross-device (d=10^5)",
+      "value": "2.0 MB",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Outgoing communication per client, cross-silo (n=10, d=10^8)",
+      "value": "2002.8 MB",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregator incoming communication, n=10^4, d=10^5",
+      "value": "20028.6 MB",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Client forgery and poisoning remain open and are future work. Privacy assumes honest, non-colluding clients. No attacks or training are tested, costs come from a cloud server, and verification gas grows with client numbers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Explore methods to resist forgery or poisoning attacks by clients",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Client inputs are assumed authentic because input forgery is an open problem",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "m−1 colluding members of a group can infer the remaining member's gradients",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Gradients are too large to upload to Ethereum because of gas cost, so only commitments are verified on-chain",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security rests on proofs and arguments; the experiments measure overall performance, not attacks",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "At 10^10 dimensions with 10 clients, each client needs about an hour and aggregation another hour",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "A group with a faulty or slow client is discarded entirely from the epoch",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

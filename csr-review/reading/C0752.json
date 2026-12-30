@@ -1,0 +1,437 @@
+{
+ "id": "C0752",
+ "kind": "design",
+ "title": "SharBipole: Secure and Scalable Sharding Blockchain-Based Federated Learning Against Poisoning Attacks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Generic IoT/edge federated learning (smartphones, computers, in-vehicle processors); image datasets",
+  "learning arrangement": "decentralised, sharded committees aggregate; clients train locally",
+  "ledger type": "sharding blockchain (BFT committees)",
+  "platform": "not stated",
+  "consensus": "Tendermint BFT within each shard (Propose, Pre-vote, Pre-commit, Commit)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients add Gaussian DP noise and encrypt updates with a one-time AES key, but then submit the key, so committee peers decrypt and read noisy updates. Noise only partly hides them. Encryption mainly stops free-riding.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "committee peers and public observers of the blockchain",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "other clients (copying) before key phase",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each client, then submitted to committee peers",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain, run by sharded BFT committees, records registration, encrypted updates and keys, agrees on aggregation results, stores the global update hash for integrity checks, and decides rewards. Stored items include client IPs and public keys.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "client IP addresses and public keys",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted noise-perturbed client updates",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of global update and signature",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Each shard committee must have fewer than one third Byzantine nodes (n≥3f+1) for consensus safety and liveness; committees are re-elected periodically. The paper does not claim nobody is trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "shard committee peers (under 1/3 Byzantine per shard)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "task publisher (initialises sporadic-adversary estimate, sets deadlines)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Committee peers decrypt updates with the submitted keys, so they read them fully, and filter them with the Bipole cosine-similarity metrics. Signatures and multi-signatures check origin and aggregation. Clients check the global update hash on-chain.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity metrics csm and css filter collusive and sporadic updates",
+      "who checks": "committee peers",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client signature on the update",
+      "who checks": "committee peers",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "shard aggregation result by BFT consensus and BLS multi-signature",
+      "who checks": "committee peers of other shards",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the global update",
+      "who checks": "clients",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Design claims to mitigate targeted and untargeted poisoning, free-riding, inference and single point of failure. Tests cover MR, DBA, label flipping, edge-case, Fang, Min-Max, Min-Sum, MPAF attacks at up to 60% adversaries; free-riding and inference are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine adaptive adversary: malicious clients and corrupted nodes",
+      "behaviour": "malicious",
+      "how many": "up to 60% malicious clients in tests; fewer than 1/3 per shard",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "semi-honest clients submitting DP-compliant poisoned updates",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "backdoor",
+      "named in the paper": "Model replacement (MR)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "60%",
+      "result": "ASR below 3%; entirely ineffective",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "DBA",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "60%",
+      "result": "ASR below 3%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping (FLIP)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "60%",
+      "result": "ASR 2.344%",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Edge-case (EDGE)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "60%",
+      "result": "limited effectiveness; DACC 1.0",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Fang, Min-Max, MPAF untargeted",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5% and 20%",
+      "result": "satisfactory defence, comparable to FLAME",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Min-Sum",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "5% and 20%",
+      "result": "may be ineffective; attack has minimal impact",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated FL experiments on F-MNIST, E-MNIST and CIFAR-10 with 100 clients per round, compared with several defences. BLS operations benchmarked on one PC. Overhead is below 1.1 ms per endorsement; no full-system blockchain deployment or small-device measurement.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Experiment PC, Intel Core i9-14900KF (BLS benchmark); FL simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "500 clients, 100 per round (targeted); 100 (untargeted)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "committee sizes 32, 64, 128, 256 (BLS benchmark)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "60 additional rounds after pre-training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "F-MNIST, E-MNIST, CIFAR-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RLR, FoolsGold, FLTrust, FLAME, RoseAgg (targeted); Median, Normbound, Krum, FLTrust, FLAME (untargeted)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "BLS signature verification latency",
+      "value": "≈0.77 ms across committee sizes",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "BLS aggregation latency",
+      "value": "below 0.33 ms for n=256",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "end-to-end endorsement latency and throughput",
+      "value": "0.82–1.10 ms; 912–1223 endorsements/s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "on-chain cross-shard overhead per shard per round",
+      "value": "(s−1)·(32 B hash + 48 B signature)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors report weak edge-case defence, loss of robustness at strict privacy (ε=1), and Min-Sum weakness. Evidence shows no end-to-end blockchain or device measurement, and updates are readable by committee peers. No future work stated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "limited effectiveness against edge-case backdoor attack",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "strict privacy budget makes defence severely vulnerable",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Min-Sum attack may evade detection",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "committee peers decrypt and read updates; one-third Byzantine bound per shard",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "overhead measured only as BLS benchmark on a PC, no real devices or deployed chain",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "untargeted poisoning tested only at 5% and 20% attackers",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

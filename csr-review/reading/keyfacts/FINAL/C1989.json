@@ -1,0 +1,276 @@
+{
+ "id": "C1989",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PPVFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 6,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central server (CS)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "scheme not named; TFHE library used in one of four test setups",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "Algorithm 3 decrypts the aggregate with one secret key sk; the party that holds it is not named",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "mechanism not named; applied in the aggregation at the central server",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 11,
+   "quote": ""
+  },
+  "platform": {
+   "value": "other named platform",
+   "detail": "Swarm Network (described as constructed on Ethereum); blockchain run on Amazon EC2 instances; version not stated",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Byzantine Fault Tolerance (no specific protocol named)",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "ECDSA public keys of the nodes and digital signatures of their updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "local model updates; whether they are written encrypted or in plaintext is not stated",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "aggregated gradients (gradient average) written to the blockchain",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "ECDSA signature of each model update is verified before aggregation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Nodes compare the received global model with their local model through a smart contract",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 60,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Retinal Fundus Multi-Disease Image Dataset (RFMiD), Glaucoma dataset",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "average execution time per iteration 1.12 s for 10 clients, rising to 1.98 s for 60 clients",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "figure only",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Nodes send homomorphically encrypted model updates to a central server for aggregation with differential privacy; ECDSA signatures recorded on a blockchain verify updates, and nodes check the global model through a smart contract.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On severe glaucoma test cases, the scheme reached a Dice coefficient of 0.918 and a Hausdorff distance of 4.88, against 0.891 and 6.78 for FedAvg.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "The study is limited to specific cryptographic techniques and to the Glaucoma dataset.",
+    "kind": "limitation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Computation takes longer than in competing methods because of consensus and homomorphic encryption.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Applicability to other datasets and domains may be explored.",
+    "kind": "future work",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Integration of additional security measures may be explored.",
+    "kind": "future work",
+    "page": 2,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "iot",
+   "difference": "Reading 1 yes, reading 2 no.",
+   "decision": "Yes: the paper calls its nodes \"device node edges\" and speaks of client devices, although hospitals are the setting.",
+   "page": 6
+  },
+  {
+   "field": "methods: homomorphic encryption, concealed_from_combiner",
+   "difference": "Reading 1 and sheet yes, reading 2 no.",
+   "decision": "Yes: text says the server aggregates without decrypting and the provider has no plaintext access; Algorithm 3 does not say the server decrypts.",
+   "page": 6
+  },
+  {
+   "field": "methods: homomorphic encryption, key_holder",
+   "difference": "Reading 1 not stated, reading 2 the combining party.",
+   "decision": "Not stated: Algorithm 3 lists Dec(sk, c_agg) without naming who decrypts or holds sk.",
+   "page": 7
+  },
+  {
+   "field": "methods: rows",
+   "difference": "Sheet adds local raw data and encryption in transit.",
+   "decision": "Left out: keeping data local is no technique, and transport encryption is excluded.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits \"records the training\".",
+   "decision": "Kept: the ledger is said to store model updates and transactions.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists only keys and signatures, in two rows.",
+   "decision": "One row for keys and signatures; updates and aggregated gradients added, since the paper says they are written to the blockchain.",
+   "page": 10
+  },
+  {
+   "field": "checks: signature, update_stays_concealed",
+   "difference": "Reading 1 not explained, reading 2 yes.",
+   "decision": "Not explained: the paper does not say whether the signature covers the encrypted or the plaintext update.",
+   "page": 7
+  },
+  {
+   "field": "checks: global model comparison, kind",
+   "difference": "Reading 1 and sheet correct aggregation, reading 2 quality or poisoning.",
+   "decision": "Correct aggregation: nodes examine the returned global model for correctness and tampering, not an individual update.",
+   "page": 7
+  },
+  {
+   "field": "checks: consensus process",
+   "difference": "Sheet adds a quality check by the consensus process.",
+   "decision": "Left out: one general sentence on acquired data describes no step that examines an update.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 records execution time as latency and aggregation time as computation.",
+   "decision": "Execution time of the operations is computation time; blockchain latency appears separately in Fig. 10, without values in the text.",
+   "page": 10
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 uses abstract figures (4.05; FedAvg 0.905, 5.27), reading 2 Table 3.",
+   "decision": "Table 3 used: 4.05 is the moderate glaucoma value; severe is 4.88, with FedAvg at 0.891 and 6.78.",
+   "page": 10
+  },
+  {
+   "field": "limits: honest majority",
+   "difference": "Sheet lists the honest majority as a limitation.",
+   "decision": "Left out: the authors state it as a threat model assumption, not as a limitation.",
+   "page": 6
+  }
+ ]
+}

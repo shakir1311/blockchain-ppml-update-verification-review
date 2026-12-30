@@ -1,0 +1,525 @@
+{
+ "id": "N021",
+ "kind": "design",
+ "title": "SEPP-FLBC: A Secure and Efficient Privacy Protection Scheme Using Federate Learning and Blockchain for Edge-End-Cloud Devices",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "edge-end-cloud devices (Industry 4.0, IoT)",
+  "learning arrangement": "decentralised: elected committee nodes replace the central server",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "CPoW (Proof of Work with committee mechanism)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on devices. Model updates get differential-privacy noise, but the paper conflicts on who adds it: mainly the aggregating committee (so it sees clean updates), elsewhere each client. No encryption hides updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "inference attackers; the committee itself sees updates before noise in the main workflow (another passage says clients add the noise)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other devices and the committee (only model updates are shared, not raw data)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Committee-based blockchain replaces the server: validates updates, triggers aggregation by smart contract, stores the global model and cached answer records, and supports rewards. Figure 1 also shows local weights in the block's Merkle tree.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "cached answer records for data-sharing requests",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local model weights (w1, w2, w3) alongside global weights in the block's Merkle tree",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The elected committee must be trusted: it verifies signatures, sees updates, adds the noise and aggregates. The security analysis bounds the chance that malicious nodes reach a one-third share of the committee.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "committee nodes (malicious share must stay below the capture threshold, η = 1/3 in the analysis)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Committee nodes verify signatures and trim gradients before adding noise, apparently seeing updates in full. A cosine-similarity score against the global gradient rates each update for incentives; the paper does not clearly say who computes it.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client's RSA signature over SHA3-256 hash of gradient, timestamp and random number",
+      "who checks": "committee nodes",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity/distance between local and global gradient, giving a score used for honesty value",
+      "who checks": "not stated",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient trimming of verified local updates before noise is added",
+      "who checks": "committee nodes",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to inference, Sybil, backdoor, replay and free-riding attacks and malicious nodes. Gradient inversion, model inversion, membership inference, Sybil, backdoor and collusion are reported as tested; replay and free riding are not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious nodes among clients and committee candidates (including Sybil and colluding nodes)",
+      "behaviour": "malicious",
+      "how many": "10% to 30% in tests; analysis example M/N = 0.3",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attackers targeting data exchanged between devices",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion attacks (Fig. 6: Gradient Reversal Attack)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "global accuracy 92.3% under non-IID, versus about 90.3% and 87.1% for [25] and [26]",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success about 82% without DP; 27%, 19%, 16% at ε = 0.1, 1, 5 (MNIST)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "MI-Adv (membership inference advantage)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "MI-Adv 0.085 at ε=10, 0.03 at ε=1, 0.004 at ε=0.1",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% of 500 candidate nodes",
+      "result": "4% Sybil nodes in committee (8% in [25]); accuracy about 4% above unprotected baseline",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated in text; Fig. 6 varies malicious nodes 0–20%",
+      "result": "accuracy drop about 2% (5–7% in [25], [26]); Fig. 6 attack success about 28% at 20% malicious nodes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 15%, 20%, 25%, 30% (C = 50)",
+      "result": "committee malicious share about 3.2% to 9.9%; accuracy loss ≤2.9%",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "nodes always using the model without submitting updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run in Python on one PC (i5-12400F, RTX 4070) with EMNIST, MNIST and FMNIST, up to 200 clients. Reported latency 95 ms (C=20) and 140 ms (C=50), with throughput 180 and 155 tx/s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one PC: Intel i5-12400F, RTX 4070, Python 3.11.9",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "N = 100, 150, 200 (default 100); Sybil test with 500 candidate nodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "committee 5%–30% of clients; committee size C = 20 and 50 in latency test",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "EMNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FMNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scaffold",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "traditional FL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "linear-chain BFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LiteChain",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TGFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAnil [25]",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FEDANIL+ [26]",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "latency per round, C = 20",
+      "value": "95 ms (FL 45, BFL 130, LiteChain 110, TGFL 105)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "latency per round, C = 50",
+      "value": "140 ms (FL 52, BFL 220, LiteChain 160, TGFL 180)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "throughput, C = 20",
+      "value": "180 tx/s",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "throughput, C = 50",
+      "value": "155 tx/s",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "latency reduction at C = 50, RTT = 200 ms",
+      "value": "about 27% vs LiteChain, 19% vs TGFL, 38% vs BFL",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "convergence time at 15% committee ratio",
+      "value": "75 s in text (85 s for [25]); Fig. 6 plots about 102 s (about 120 s)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "rounds to converge at ε = 0.1",
+      "value": "80 rounds",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose further optimisation, practical deployment and better aggregation, and note their incentive example has negative net benefit. The paper also shows noise added only by the committee in the main workflow and single-PC evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "In the main workflow the committee receives updates before noise is added",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Further optimise and apply the framework to more practical settings",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments run on a single desktop PC, not edge devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore better aggregation methods",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Worked cost-benefit example of the incentive mechanism gives a negative net benefit",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Committee proportion below 5% is inadequate and above 25% degrades performance",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Figure 6 shows backdoor attack success still rising with malicious share, to about 28% at 20%",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  }
+ }
+}

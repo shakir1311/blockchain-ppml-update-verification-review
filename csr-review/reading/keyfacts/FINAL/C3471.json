@@ -1,0 +1,244 @@
+{
+ "id": "C3471",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "multiple endorsement nodes chosen by the participants; Step 6 also describes each node aggregating by itself",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "Multi-input functional encryption for inner products, based on the DDH assumption",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "Certificate Authority (CA) generates the master private key and distributes keys; nodes receive a function decryption key that opens only the weighted average model",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "prototype system evaluated on one computer; no blockchain platform is named",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of work (POW)",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "local models encrypted with functional encryption",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "aggregated global model of each iteration in its own block; the initial model in the genesis block",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "aggregation conditions in the smart contract; role tag (local or global model) and iteration number in the block header",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "The node verifies the local model received from its associated device before writing it into the candidate block; the test is not described.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "The ordering node judges whether the encrypted local model meets the smart contract's requirements for collaborative training; the requirements are not detailed.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Multiple endorsement nodes aggregate the model and vote on the result, which is accepted once consensus is reached.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 7,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 3 min at most for encryption and decryption; with 20 clients and 1,663,370 parameters 24.757 average encryption and 67.811 decryption (no unit in table); training and aggregation time: figure only",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants store local models encrypted with multi-input functional encryption on a consortium blockchain; chosen endorsement nodes aggregate and vote on the result, and the decryption key opens only the weighted average, not single models.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST with 100 users, collaborative training reached 98.45% accuracy on IID and 95.71% on non-IID data, against 98.98% and 99.05% for a CNN baseline without collaborative training.",
+   "page": 6,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Encrypting the uploaded models removes public supervision of user data, so behaviour is audited through the ledger instead.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Blocks can be tampered with if malicious endorsement nodes exceed the consensus limit, for example half under voting.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The time nodes need to send and download models was not measured.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Because satellites have limited computing resources, satellites and base stations are treated only as network forwarding.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "checks",
+   "difference": "Ordering-node check: reading 1 says concealment not explained, reading 2 says yes.",
+   "decision": "Yes: the model is encrypted first and then handed to the ordering node for judgment.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Both readings and the sheet list the audit by simulated aggregation as a check.",
+   "decision": "Removed: members \"can join\" the audit afterwards; it is optional, not a step that every update undergoes.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds managing identity or access; the readings do not.",
+   "decision": "Left out: participants merely register on the chain, while the separate CA generates and distributes the keys.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only the sheet lists the role tag and iteration number in the block header.",
+   "decision": "Supported by the block description; merged into the single \"other\" row.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 and the sheet include training and aggregation time; reading 2 omits it.",
+   "decision": "Included as figure only within computation time, since Fig. 9 reports these times.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 and the sheet list satellites as forwarding only; reading 1 omits it.",
+   "decision": "Kept: the authors restrict satellites' role explicitly because of their limited computing resources.",
+   "page": 3
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet adds untested attacks, the CA's power and non-IID accuracy.",
+   "decision": "Left out: the authors do not state these as limitations; they are the sheet's own inferences.",
+   "page": 7
+  }
+ ]
+}

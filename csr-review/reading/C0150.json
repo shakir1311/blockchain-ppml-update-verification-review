@@ -1,0 +1,495 @@
+{
+ "id": "C0150",
+ "kind": "design",
+ "title": "Intelligent graph-blockchain healthcare storage with AI-Driven anomaly detection and distributed threshold security",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "healthcare data storage (HIPAA, hospital network; mentions medical IoT)",
+  "learning arrangement": "decentralised (federated learning updates mentioned; validators and storage nodes)",
+  "ledger type": "permissioned blockchain with graph metadata in blocks",
+  "platform": "Hyperledger Fabric 2.4, Web3.py, Solidity",
+  "consensus": "modified pBFT (2n/3+1 validators), dynamic threshold"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Data are AES-256 encrypted and split by Shamir threshold sharing; gradient updates get differential-privacy noise before aggregation. Homomorphic encryption and SMPC are listed but not detailed. The paper does not say who holds keys for updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregator and other parties in federated learning",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "individual storage nodes (fewer than t nodes)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "storage nodes",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain stores blocks with hashes, transactions, graph metadata and AI anomaly scores, and runs smart contracts for hash checks, share validation, consensus and audit logs. Encrypted shares and commitments sit at nodes. Patient-linked audit logs are personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "graph metadata and AI anomaly scores in blocks",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "audit log (user, timestamp, operation, AI confidence)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted shares and commitments (at nodes)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on fewer than one third of validators being faulty, and on fewer than t share-holding nodes being compromised. The AI detection engine and RBAC credentials are also relied on. The paper does not claim that no party needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validator majority (at least 2f+1 honest)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "share-holding nodes (fewer than t colluding)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "AI anomaly detection engine and RBAC credential checks",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check transactions, signatures and ZK proofs by pBFT vote. A GNN/CNN-LSTM ensemble scores anomalies. Share commitments and hashes are checked on reconstruction. What the checkers see of any update is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "transaction validity by validator vote",
+      "who checks": "validators (pBFT)",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "share commitments and hash",
+      "who checks": "requester/reconstruction routine",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "anomalies in access and data",
+      "who checks": "AI anomaly detection ensemble",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "zero-knowledge proof per privacy-sensitive field",
+      "who checks": "validators",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist 15 attack types, including poisoning, inference, Sybil and Byzantine nodes, and tolerates 33.3% malicious validators. Detection rates were tested on simulated and GAN-synthesised attacks; most claims have no attacker share stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine validators",
+      "behaviour": "malicious",
+      "how many": "up to 33.3% (f < n/3)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "insiders and external intruders",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98.91% detection, 99.45% mitigation",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "95.67% detection",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "97.34% detection",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor insertion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.12% detection",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.89% detection",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Byzantine node compromise",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.67% detection",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DDoS",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "above 96% detection",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Emergency mode exploitation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated 100–500 node (up to 2000) network on one Xeon/V100 server with a 20,000-record dataset, plus a six-month pilot at 347 nodes. Reported 847–981 ms response, 1.34–1.89 s consensus, over 1000 TPS.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one server: Xeon E5-2680 v4, Tesla V100, 128 GB RAM",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100-500 simulated (50-2000 in scalability); 347 in the pilot",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "20,000 records, 27 anonymized synthesized attributes (GNIDSR)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Nagarjun & Rajkumar, Raza et al., Zheng et al., Guo et al., Yao et al., Tian et al., Wang et al., Hu et al., Miao et al.",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/Arfat673/Intelligent-Graph-Blockchain-Healthcare-Storage-.git",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "response time (500 nodes)",
+      "value": "981 ms",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "consensus latency (500 nodes)",
+      "value": "1.89 s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "throughput (500 nodes)",
+      "value": "1,089 TPS",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "network bandwidth (500 nodes)",
+      "value": "347.2 Mbps",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication of integrated framework (500 nodes)",
+      "value": "1.4 MB",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "memory of integrated framework (500 nodes)",
+      "value": "634 MB",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "energy",
+      "value": "145 J/transaction",
+      "measured on": "not stated",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "secret sharing execution time (500 nodes)",
+      "value": "0.89 s",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note the design suits only structured data, needs at least 50 nodes, and has limited emergency and large-scale validation. Future work covers post-quantum cryptography, federated-learning compression, lightweight edge variants, homomorphic encryption and explainable AI. FL and HE costs are unmeasured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "needs 50 nodes and 78 MB; hard for small providers and edge settings",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "structured data only; no unstructured notes or real-time IoT device streaming",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "federated learning and homomorphic encryption costs not quantified",
+      "who says so": "the authors: future work",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "emergency threshold changes tested only in controlled emergencies",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "national-scale networks may add consensus latency and storage bottlenecks",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "post-quantum cryptography proposed",
+      "who says so": "the authors: future work",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "reduce federated learning communication by gradient compression",
+      "who says so": "the authors: future work",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "limited explainability of alerts",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

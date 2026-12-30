@@ -1,0 +1,318 @@
+{
+ "id": "5300",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BPFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Aggregate Contract, called by the Model Aggregation node (MA node) Mk, a super node of the consortium blockchain",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "Certification Authority (CA) stores the key pairs of the Virtual Verification (VV) nodes; the contract obtains the private key from it and decrypts distances and the aggregate",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "v1.0, one channel, simulated on a single computer; smart contracts written in Go v1.10.3",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Practical Byzantine Fault Tolerance (PBFT)",
+   "page": 3,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global model GMt of each round and initial model GM0 in the genesis block; in the last block the ciphertext of the global model",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Merkle-tree hashes of the encrypted updates of the retained FL nodes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of GMt, or of its ciphertext in the last block",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public key of the VV node selected for the next round",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Federated learning proposal in the genesis block: serial number, convergence conditions, size threshold, initial model, VV public key",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Improved Multi-Krum: Verification Contract, invoked by FL nodes, sums Euclidean distances computed from encrypted updates; its Filter function, called by the MA node, rejects the farthest share",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "MA node compares each FL node's reputation, derived from earlier filtering results, with the threshold before admitting it to training",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "FL nodes validate the identity of the FL nodes whose signed encrypted updates they receive",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "MA node verifies the identity of each FL node that sent a signed distance sum with its encrypted update, before filtering",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label flipping attack",
+    "attackers": "1 or 2 of 10 clients (MNIST, BelgiumTS); 5 or 10 malicious clients (EMNIST, 500 clients, 20% selected per round)",
+    "result": "Read from Fig. 4: MNIST with 2 attackers about 93% for BPFL against about 86% (original FL) and 85% (Madi); EMNIST with 10 attackers about 92% against 84%",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 500,
+   "page": 7,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "BelgiumTS (Belgian Traffic Signs)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "EMNIST",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "About 1.3 s for the VV node contract in Fabric; verification contract about 50 ms at 100 FL nodes, against about 3,750 ms centralized (read from Fig. 5c)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicle clients encrypt model updates with Paillier; smart contracts on a consortium blockchain compute distances between encrypted updates, reject the farthest ones in a distributed Multi-Krum variant and aggregate the rest, while reputation determines rewards.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With two of ten clients flipping labels on MNIST, BPFL reached about 93% accuracy after 100 iterations, against about 86% for original federated learning and 85% for Madi's encrypted scheme (read from the figure).",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "A high screening rate removes some honest clients' updates, which weakens the advantage of the design.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "A very low screening rate lets some malicious clients pass and harms model training.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Design an asynchronous federated learning model that deals with potential stragglers.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Design a flexible adaptive client selection strategy for communication overhead and delay caused by vehicle dynamics.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server.",
+   "decision": "MA nodes are consortium blockchain nodes running PBFT, and aggregation runs in a contract; no separate central server exists.",
+   "page": 3
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: elected node or committee; reading 2: other (MA node).",
+   "decision": "Federated averaging and final decryption run inside the Aggregate Contract (Algorithm 3); the MA node only supplies inputs. A contract computes it.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet adds local data keeping and channel isolation as hiding methods.",
+   "decision": "Neither is a technique in the list that conceals updates or data cryptographically; only Paillier gets a row.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits identity or access and replacing the server.",
+   "decision": "The paper credits the permissioned chain with screening adversaries and uses it as the distributed architecture of FL without a server.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 records encrypted updates; reading 1 adds model hash, key and proposal.",
+   "decision": "The ciphertext in the last block is the global model, not an update; hashes, VV key and proposal are stated as on the block.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Origin check: reading 1 names the MA node, reading 2 the participants.",
+   "decision": "Both steps are described: FL nodes validate broadcast senders, then the MA node verifies identities before filtering. Two rows.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "No reading records the reputation check.",
+   "decision": "Admission requires reputation above a threshold, and reputation is updated from filtering results of the updates, so it qualifies.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet: verifier partly sees the update; readings: concealed.",
+   "decision": "Nodes handle ciphertexts; the contract decrypts only differences between updates, never a single update.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 gives no numbers; reading 1 gives 85% for both baselines.",
+   "decision": "Fig. 4(a) shows about 93% for BPFL, 86% for original FL and 85% for Madi with two attackers.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "Readings give no verification contract value; sheet reads about 50 ms.",
+   "decision": "Fig. 5(c) confirms about 50 ms distributed against about 3,750 ms centralized at 100 nodes.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 files future work under realistic testing and small devices.",
+   "decision": "The authors name stragglers, communication overhead and delay, which concern speed or scale.",
+   "page": 9
+  }
+ ]
+}

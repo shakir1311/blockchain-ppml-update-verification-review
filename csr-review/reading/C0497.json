@@ -1,0 +1,610 @@
+{
+ "id": "C0497",
+ "kind": "design",
+ "title": "DP-Shapley: Deterministic, Gas-Bounded Shapley Settlement for on-Chain Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "blockchain-assisted federated learning with on-chain reward settlement; no IoT or application domain stated",
+  "learning arrangement": "central TEE-backed aggregator coordinated by a smart contract (the authors call it decentralized)",
+  "ledger type": "public blockchain",
+  "platform": "Ethereum (gas limit and EVM addresses used in the evaluation)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "A TEE hides individual updates from the cloud host and outsiders; only the enclave reads them. Evaluators cannot link artifacts to trainers until reveal. Differential privacy on released artifacts is assumed, not evaluated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "cloud host, external observers and other unauthorized parties",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the TEE enclave (it decrypts the updates)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "parties outside the secure channel between trainer and TEE",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the trainer and the TEE (shared secret, e.g. Diffie–Hellman)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the public chain (salted hash commitment)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "evaluators, until the reveal phase",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the TEE (holds the round nonce and salts until reveal)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "other",
+      "from whom": "evaluators observing related coalition artifacts (assumed, not evaluated)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The smart contract records commitments and scores, enforces round deadlines, verifies reveals, computes Shapley contributions and settles rewards. On-chain are commitments, artifact hashes, utility scores, revealed openings and reward allocations, not the updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "commitment to the secret round nonce",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trainer submission commitments (hash over round, trainer address, update hash, salt)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hidden-index commitments per trainer",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "coalition-artifact commitments",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "evaluator utility scores with round, commitment and artifact hash",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "revealed round nonce and trainer-specific salts (link trainers to hidden indices)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "final reward allocations",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model reference and round deadlines",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The TEE must be trusted for confidentiality and integrity of aggregation, the blockchain for consensus and immutable state, and the evaluators to follow the testing procedure.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "TEE-backed aggregator (enclave, assuming successful remote attestation)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain consensus (validators)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "authorized evaluators",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The enclave checks each update against its on-chain commitment; the contract verifies later reveals by hash; evaluators score coalition aggregates for utility. No poisoning check is included.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "update and salt match the trainer's on-chain submission commitment",
+      "who checks": "TEE aggregator",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "utility of aggregated coalition artifacts, used for contribution scores rather than filtering",
+      "who checks": "authorized evaluators",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "each score is attached to the exact coalition artifact committed before evaluation",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "revealed hidden index of every accepted trainer matches its commitment",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "that aggregation will run in a genuine trusted enclave (remote attestation)",
+      "who checks": "each trainer",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "utility submissions belong to the admissible deterministic coalition pairs",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to protect updates from the host, reduce evaluator attribution bias and prevent commitment manipulation. Poisoning, trainer collusion, TEE side channels and denial of service are excluded. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "trainers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregator host environment (operating system, cloud provider)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "evaluators (follow procedure; identities and differencing are guarded against)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "information leakage (host inspecting updates)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modify or interfere with submitted updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "attribution bias",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "TEE adapting the trainer-to-index mapping or swapping artifacts",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "differencing attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning, model poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion among trainers",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "side-channel and speculative-execution attacks on the TEE",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "denial-of-service attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay across rounds",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on MNIST with 2–20 trainers compare five Shapley samplers with the exact baseline. Overhead is given as coalition-evaluation budgets within a 60 million gas limit; latency, communication and storage are not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (one-round coalition evaluation; execution profiled under Ethereum's 60 million gas limit; equipment not stated)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 to 20 trainers",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "one (pretrain-once protocol)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60,000 training, 10,000 test images)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "exact Shapley baseline",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SR (stratified with replacement)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MC (uniform random with replacement)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "DT (Feistel permutation without replacement)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "A (antithetic pairing)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "gas limit used to set evaluation budgets",
+      "value": "60 million gas",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "largest trainer count with exact enumeration within gas limit",
+      "value": "n ≤ 9 trainers (up to 512 coalitions)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "S (stratified, no replacement) evaluation budget within gas limit",
+      "value": "666 coalitions at n=10; 288 at n=20",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "SR evaluation budget within gas limit",
+      "value": "1005 coalitions at n=10; 597 at n=20",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "MC evaluation budget within gas limit",
+      "value": "1024 coalitions at n=10; 3950 at n=20",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "DT evaluation budget within gas limit",
+      "value": "1024 coalitions at n=10; 2969 at n=20",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "A evaluation budget within gas limit",
+      "value": "1024 coalitions at n=10; 2412 at n=20",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Poisoning, trainer collusion, denial of service and TEE hardware attacks are excluded, and artifact privacy is only assumed. Authors propose larger deployments, formal release privacy and stronger defences.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Data and model poisoning, trainer collusion and network denial of service are excluded.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Hardware-level attacks on the TEE, such as side channels, are not addressed.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "No formal differential privacy for evaluator-facing artifacts is evaluated; it is only assumed.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Study stronger defences against adversarial trainers and TEE side leakage, and formalize artifact release privacy.",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Validate larger-scale deployments.",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Utilities come from a single-round protocol on MNIST with equal-sized random shards.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

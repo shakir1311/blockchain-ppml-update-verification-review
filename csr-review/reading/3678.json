@@ -1,0 +1,475 @@
+{
+ "id": "3678",
+ "kind": "design",
+ "title": "SBFL-GAN: secure blockchain empowered federated learning and GAN model for providing preserving of IoMT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things (healthcare); anomaly and attack detection",
+  "learning arrangement": "central server aggregation (Algorithm 1), though the paper also describes it as decentralised",
+  "ledger type": "not stated",
+  "platform": "Ethereum",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are Paillier-encrypted, but Algorithm 1 has the central server decrypt with the private key. Raw data stay on devices, although detected anomaly data are logged on-chain. Device IDs are hidden on-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "not stated (encrypted before transmission to the server and blockchain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "central server (Algorithm 1 decrypts there with the private key)",
+      "page": 15,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants and the server (data kept on the device; anomaly data are still logged on-chain)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "not stated (device ID hidden in blockchain transactions)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain logs encrypted updates, metadata and anomalies; smart contracts check updates and trigger aggregation. Stored items include device IDs, timestamps, hashes, anomaly data and scores, and, by one passage, sensor data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted model updates",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device ID (hidden)",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update time and update hash",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Sensor data log",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Detected anomaly data, timestamp and anomaly score",
+      "personal data": "yes",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Version history of global models",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "GAN model changes and retraining events",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Although the paper claims no central authority is needed, its central server aggregates and holds decryption capability. A collector relays updates, and each device runs its own GAN filtering.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server (aggregator)",
+      "for what": "both",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Collector that interacts with the blockchain",
+      "for what": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "IoMT devices (each filtering its own training samples)",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check encrypted updates for format, timing and unspecified correctness. Each device's GAN discriminator filters poisoned samples locally. The blockchain lets alterations of updates be verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Format, timing and (unspecified) correctness of each encrypted update",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Poisoned or adversarial training samples (data, not the update)",
+      "who checks": "GAN discriminator on each local device",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Whether model updates were altered",
+      "who checks": "not stated (via the blockchain)",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter poisoning, positioning, tampering, adversarial and privacy threats. Poisoning and network intrusions are reported as evaluated, but no attacker share is given; model inversion and membership inference were not examined.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Adversaries manipulating location or sensor data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Poisoning attackers in federated learning",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Table 3: accuracy 98.3% vs 97.6% for FedG2L; poisoning share for these figures not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "positioning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "cyber-attacks (UNSW-NB15: DoS, Exploits, Worms, Backdoors)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "UNSW-NB15: 928 anomalies detected, 22,189 labelled normal, 25 false positives",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy threats in model updates",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion and membership inference attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in Python/PyTorch on one laptop with 10 clients, using HealthIoT and UNSW-NB15, against six frameworks and baseline FL. No time, communication, storage, energy or gas overhead is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Experiments on one laptop (2.6 GHz Intel i5-4300M, 8 GB RAM), Python 3.7 and PyTorch",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "total not stated; global aggregation every 50 communication rounds",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HealthIoT (also described as mHealth)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UNSW-NB15",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedG2L",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FusionFedBlock",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FRESH",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain-enabled",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RTS-DELM",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hybrid deep learning",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline federated learning",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors admit ignoring device power and resource limits, assuming dataset homogeneity, and not testing inference attacks. They propose class balancing and further AI techniques. A server decrypts, anomaly data go on-chain, and overheads are unreported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Power and resource limitations of IoT devices are not considered",
+      "who says so": "the authors: a limitation",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Defence against model inversion and membership inference remains to be analysed and tested",
+      "who says so": "the authors: future work",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A central server aggregates and decrypts with the private key",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Marginally lower accuracy in global aggregation for lack of a benign reference gradient",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Detected anomaly data themselves are logged on the blockchain",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation ran on a single laptop",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Assumes homogeneity between datasets",
+      "who says so": "the authors: a limitation",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

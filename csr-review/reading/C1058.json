@@ -1,0 +1,337 @@
+{
+ "id": "C1058",
+ "kind": "design",
+ "title": "Remote medical system driven by medical big models: Dynamic defense model for network security threats",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Remote medical systems / medical IoT (telemedicine, regional medical alliance, 5G ambulances)",
+  "learning arrangement": "central RL defense module with distributed shard storage of model parameters; not federated in own design",
+  "ledger type": "permissioned (Hyperledger Fabric)",
+  "platform": "Hyperledger Fabric 2.4, NS-3, PyTorch 1.12, FPGA Xilinx XC7K325T",
+  "consensus": "improved PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model parameters are split by an improved Shamir threshold scheme across nodes (n=7,k=3), and gradient noise (DP, ε=0.5) is added. No combining party for updates is described; keys are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "global model",
+      "from whom": "attackers who breach fewer than k nodes",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "membership inference attackers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain verifies consistency of defense strategies via PBFT consensus. The paper names no on-chain data beyond strategies and blocks; the personal-data status is unclear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Defense strategies proposed by nodes (blocks)",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not explicitly stated. The design implicitly relies on a threshold of shard nodes and PBFT consensus nodes staying honest, and on FPGA hardware.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Shard-holding nodes (fewer than k compromised)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PBFT consensus nodes (up to f faulty)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain nodes validate defense strategies submitted by nodes through PBFT. The paper does not describe checking of model updates or what the checkers can see.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "consistency of defense strategies submitted by nodes",
+      "who checks": "PBFT consensus nodes",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to membership inference, adversarial examples, parameter leakage and 18 medical cyberattacks. Tested in simulation, with detection rates of 98.5–99.9%. Physical tampering and quantum attacks are excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "external network attackers (18 medical attack types)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "member inference attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate reduced from 34.2% to 3.8%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial example attacks (PGD)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "CIFAR-10 adversarial accuracy 62.4% to 83.7%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DDoS attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "blocking rate 68.5% to 99.3%",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Video streaming deep learning poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5 occurrences",
+      "result": "detection rate 99.8%, block latency 120",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Drug traceability chain tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Drug traceability chain contamination detection 99.4%",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failures",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated medical environment in NS-3 with Hyperledger Fabric, plus two case studies. Blockchain verification latency was 2.34 ms at 50 nodes. Measurements came from a server and simulation, not from small devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulated environment on a 32-core Xeon server with FPGA, V100 GPU, NS-3",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "150 monitors, 80 ultrasound, 30 surgical robots (simulated)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "50 to 800 nodes tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10,000 RL episodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic IoMT Security Dataset",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Cisco ASA, static defense, FedAvg, homomorphic encryption",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/WangMCoder2/ZhenfengWengdata/tree/main",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain verification latency at 50 nodes (ms)",
+      "value": "2.34 ms",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain consensus throughput",
+      "value": "4.2 to 18.7 TPS",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "CPU peak utilization",
+      "value": "92% to 48%",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption throughput (Mbps)",
+      "value": "120 to 450 Mbps",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "RL training time",
+      "value": "72 hours",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limited generalisation, mixed simulation and deployment evidence, dependence on FPGA hardware, and consensus scaling beyond the tested range. Future work covers multi-site validation, lightweight deployment and wider threat modelling.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain verification needs hierarchical optimisation at larger node counts",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Results mix simulation and deployment observations",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Depends on FPGA and edge resources, hard for constrained devices",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No physical, quantum or nation-state attacks",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Broader validation, lightweight deployment, and expanded threat modelling",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

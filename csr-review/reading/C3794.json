@@ -1,0 +1,230 @@
+{
+ "id": "C3794",
+ "kind": "design",
+ "title": "A Weighted Asynchronous Federated Learning Scheme to Combat Model Poisoning Attacks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "asynchronous federated learning across heterogeneous devices, with large-scale IoT networks mentioned; no specific application",
+  "learning arrangement": "central server (asynchronous); Figure 1 also shows redundant auditors",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are additively homomorphically encrypted so the server can aggregate ciphertext without reading them. The paper does not say who holds the decryption key, or how detection works on encrypted updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The design uses no blockchain or smart contracts, so nothing is stored on-chain. Storing some data and gradient commitments on a blockchain is only suggested as future work.",
+   "tables": {
+    "Its jobs": [],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "The central server must be trusted to detect, weight and aggregate correctly. Who holds the decryption key is not stated. Figure 1 shows redundant auditors, but the text never describes their role.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central server",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The server scores each update by norm, cosine and Mahalanobis statistics against a historical baseline and flags suspicious clients. Whether it sees plaintext updates is not stated, despite the homomorphic encryption.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "norm deviation, cosine distance and Mahalanobis distance of each update from a trusted historical window, against an adaptive threshold",
+      "who checks": "central server",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist model poisoning by malicious (Byzantine) clients and to protect gradient privacy through encryption. No attack is tested experimentally; support is theoretical analysis only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "clients (malicious nodes, Byzantine clients)",
+      "behaviour": "malicious",
+      "how many": "at most q (no value given)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "server (gradients are kept encrypted from it)",
+      "behaviour": "not stated",
+      "how many": "one central server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning / poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy of user data / model gradient privacy",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "No experiment or simulation is reported; evaluation is theoretical analysis only. No overhead is measured; only asymptotic notes such as O(d) detection cost per update are given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "no experiment (theoretical analysis only)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "No experiments support the claims, and detection on encrypted updates and key custody are unexplained. The authors propose other secure aggregation methods and storing data and gradient commitments on a blockchain with smart contracts.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "No experiment or simulation; effectiveness rests on theoretical analysis.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Detection computes statistics directly on each update, with no explanation of how this works when updates are homomorphically encrypted.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Detection assumes a trusted historical window of updates.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The robustness bound assumes at most q Byzantine clients, bounded variance of benign updates and a Lipschitz loss gradient.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Integrate other secure aggregation methods to reduce computation cost while protecting privacy.",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Consider storing some data, including gradients as commitments, on a blockchain with smart contracts to save storage and overhead.",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

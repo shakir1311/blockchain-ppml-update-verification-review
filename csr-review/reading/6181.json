@@ -1,0 +1,469 @@
+{
+ "id": "6181",
+ "kind": "design",
+ "title": "Privacy-Preserving Federated Learning of Remote Sensing Image Classification With Dishonest Majority",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "remote sensing image classification for smart cities (satellites and edge servers)",
+  "learning arrangement": "hierarchical/decentralised: satellite clusters each served by an edge server; edge servers replace the central server over a blockchain",
+  "ledger type": "private blockchain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local and global models are CKKS-encrypted against edge servers; satellites hold the keys, though one passage says edge servers also receive them. Accuracy and loss are folded into a trust score. Some validation images are shared unencrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "honest-but-curious edge servers and unauthorised or untrusted devices reading the chain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "satellites (each gets the keypair from the trusted authority); p5 also says the authority distributes keys to edge servers",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "edge servers and unauthorised or untrusted devices",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "satellites, which decrypt the global model; p5 also says keys are distributed to edge servers",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "honest-but-curious edge servers (local accuracy and loss, merged into one trust score)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stands in for the central server and records proofs of accuracy, validation data, the TEE program and encrypted models for public validation. Edge servers act as miners and perform the aggregation.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Proofs of accuracy (PoA): trust score, round counter and TEE signature",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted local model parameters",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed auxiliary validation images selected by satellites",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "TEE program and its signed installation token",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted initial global model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted aggregated global model of each round",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A fully trusted key authority; edge servers assumed to follow the protocol honestly though curious; and the TEE platform (Intel SGX), trusted for the integrity of the accuracy proof, not for confidentiality.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority / key center",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge servers",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "TEE hardware and its provider (Intel SGX, attestation key)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each satellite's TEE scores its plaintext model on validation data (accuracy and loss). Edge servers verify the TEE signature and weight encrypted models by that score without reading them. Aggregation results are published for checking.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy and loss of the local model on validation data, giving a trust score that weights aggregation",
+      "who checks": "program inside the TEE on each satellite",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "TEE signature over inputs, outputs and round counter, showing the output came from the installed program",
+      "who checks": "edge server",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation result published to the blockchain for verification; the verification procedure is not detailed",
+      "who checks": "edge servers (as shown in Fig. 2)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning by any share of malicious satellites and privacy against curious edge servers. Only label flipping and arbitrary-model poisoning are tested, at 20–80% attackers; other protections are argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious satellite clients",
+      "behaviour": "malicious",
+      "how many": "arbitrary proportion (no limit)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge servers",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted attack (label-flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 40%, 60%, 80%",
+      "result": "F-score 0.922, 0.902, 0.870, 0.810 (Table II); loss and accuracy curves roughly match the benign-only FedAvg baseline",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted attack (arbitrary local models)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 40%, 60%, 80%",
+      "result": "F-score 0.920, 0.896, 0.873, 0.815 (Table III)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "client making up the evaluation result",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "honest-but-curious servers inferring local data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server's potential for malicious conduct",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "dishonest clients denying their activities",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "side-channel attacks on the TEE",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one high-performance server with EuroSAT, 20 clients and 40 rounds, against benign-only FedAvg under targeted and untargeted poisoning. Operation times and CKKS versus Paillier costs were measured; blockchain gas and time were not.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: Ubuntu 20.04, Intel Xeon Gold 6226R 3.90 GHz, 256 GB RAM; private blockchain",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20, all selected each iteration",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "40",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "EuroSAT (27 000 Sentinel-2 images, 10 classes)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg (benign-only baseline, and as the undefended method under attack)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier (against CKKS, for encryption time and memory)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Aggregation time",
+      "value": "22.578 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Local model training time per epoch",
+      "value": "7.346 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Homomorphic algorithm time",
+      "value": "1.261 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Model evaluation (PoA) time",
+      "value": "1.253 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "CKKS encrypt and decrypt, 1000-float vector: memory",
+      "value": "about 600 MB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CKKS encrypt and decrypt, 1000-float vector: time",
+      "value": "less than 2 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors leave blockchain time and gas to future work, assume a trusted key centre and set aside TEE side channels. The paper also shows server-only testing, only poisoning tested, shared validation images and unclear key distribution.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain upload time and gas consumption were not evaluated; left for future exploration",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes a fully trusted key center and honest-but-curious edge servers",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "TEE side-channel attacks are set aside; only the enclave's integrity is relied on, not its confidentiality",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Key distribution is inconsistent: one passage gives the private and public keys to the edge servers that aggregate",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Poisoning defence needs some of the satellites' own images, sent to edge servers and stored on the blockchain",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Each client must also evaluate its model on auxiliary data, which the authors call significantly resource-intensive",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Only poisoning attacks are tested (label flipping and arbitrary model uploads); privacy protection is argued, not tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

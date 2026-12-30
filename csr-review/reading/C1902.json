@@ -1,0 +1,450 @@
+{
+ "id": "C1902",
+ "kind": "design",
+ "title": "Federated Learning Meets Data Engineering: Building Trustworthy AI with Decentralized Data Pipelines",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Sensitive cross-organisation domains: healthcare, finance, industrial IoT, smart cities",
+  "learning arrangement": "central aggregation server with distributed clients",
+  "ledger type": "lightweight blockchain maintained across trusted clients",
+  "platform": "Hyperledger Fabric (lightweight simulator setup)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on clients. Local differential privacy adds noise; updates are encrypted and combined by secure aggregation (SMPC, 3-party secret sharing) so the server learns no individual update. Key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "not stated (leakage and reconstruction of individual records)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "recipients of the transmitted update",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "aggregation server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "unauthorised parties",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A lightweight blockchain serves as an audit log. It records hashes of data, preprocessing and model updates, model version changes, aggregation proofs and possibly client records, for tamper-evident later verification.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes of validated data, preprocessing metadata and data modifications",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of local model updates (weights or gradients)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model version changes",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation proofs and Merkle tree roots of transformations and updates",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client records",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on an aggregation server, a central synchronisation and orchestration component, and trusted clients maintaining the blockchain. Trust in the secret-sharing parties is not spelled out.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Secure Aggregation Server",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted clients maintaining the blockchain",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central synchronisation / orchestration component",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Three secret-sharing parties",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Clients validate their own data; the system checks updates for poisoning and abnormal behaviour; hashes and aggregation proofs are logged for later audit. Methods, verifiers and what they can see are largely unspecified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Updated model, for data poisoning, malicious acts and consistency issues",
+      "who checks": "the system (orchestration); exact party not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Client status: lost clients, delayed or abnormal responses, to exclude defective contributions",
+      "who checks": "the system (orchestration and monitoring)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Model update hashes logged for tamper-resistant tracking",
+      "who checks": "not stated (retrospective audit)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation proofs recorded on the blockchain; proof method not stated",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Client data before training: schema, missing values, normalisation, anomalies",
+      "who checks": "the client-side pipeline",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter privacy leakage, poisoning, data breaches and tampering through noise, secure aggregation, validation and blockchain logging. No attack is carried out in the experiments; no formal adversary model is given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregation server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning / model poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "leakage; reconstruction of individual records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (tamper-evidence of audit records)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampering events and inconsistent data values",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unapproved modifications or data breaches",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on non-IID MNIST and CIFAR-10 with 50 clients (20 per round) against FedAvg and FedDP. Communication was 29 MB per round versus 25 and 28 MB; no time, energy or gas costs.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; blockchain simulator as lightweight Hyperledger Fabric setup; hardware not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 (20 selected per round)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60,000 training, 10,000 testing), non-IID",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (50,000 training, 10,000 testing), non-IID",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FedAvg",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg with Differential Privacy (FedDP)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication overhead per round, proposed framework",
+      "value": "29 MB",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead per round, FedAvg baseline",
+      "value": "25 MB",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead per round, FedDP baseline",
+      "value": "28 MB",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note blockchain scalability and dataset-dependent privacy tuning, and propose DAG ledgers, adaptive noise, incentives, reputation and LLM support. The paper tests no attacks and reports only communication cost.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Lightweight blockchain scales poorly with frequent audit logging and more clients; DAG-based or lightweight ledgers proposed",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy versus performance tuning of differential privacy depends on the dataset; adaptive noise proposed",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Add client incentives and reputation to encourage honesty and prevent malicious actions",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation uses only MNIST and CIFAR-10 benchmarks with simulated non-IID clients; no attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Only communication overhead is measured as cost; no client computation, time or energy figures",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The blockchain is assumed to be maintained by trusted clients",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to federated LLMs and multi-task learning over heterogeneous data",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

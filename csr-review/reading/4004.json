@@ -1,0 +1,552 @@
+{
+ "id": "4004",
+ "kind": "design",
+ "title": "Decentralized Federated Learning for IoT Malware Detection at the Multi-Access Edge: A Two-Tier, Privacy-Preserving Design",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT malware (botnet) detection at 5G/6G multi-access edge computing",
+  "learning arrangement": "decentralised, two-tier: PES nodes train, a peer-to-peer SES overlay aggregates",
+  "ledger type": "append-only ledger with PKI-admitted SES nodes (private Algorand Sandbox in tests); separate permissioned ledger for runtime alerts",
+  "platform": "Algorand Sandbox for training rounds; permissioned Ethereum for runtime alerts",
+  "consensus": "Algorand-style BA⋆ committee with VRF sortition (2f+1 of 3f+1 votes)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are CKKS-encrypted against the aggregating SES nodes; PES domains hold the secret key. Raw traffic stays local. The prototype encrypts only the final layer. Aggregate differential-privacy noise is optional.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "SES nodes (aggregators and validators); prototype encrypts only the final fully connected layer",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "PES nodes (secret key stays in PES administrative domains)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "SES nodes",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "PES nodes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "SES nodes and other domains (data never leaves the PES)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "global model",
+      "from whom": "recipients of the decrypted global model (optional, against inference)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "readers of runtime alerts on the permissioned Ethereum ledger",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A committee ledger records update digests, URIs, signed metadata and the global-model hash for auditable finality, replacing the central aggregator. A separate permissioned Ethereum ledger logs runtime malware alerts. Ciphertexts stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Per-update ciphertext digests and URIs",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-update transaction metadata: round, PES id, parameter id, sample count, size, ECDSA signature",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation transaction: global-model hash, URI, parameter id, leader signature",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block header (round, previous hash, transaction digest, timestamp) and quorum certificate",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global detection threshold",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Runtime alert records on Ethereum (hash, timestamp, policy tag; devices referenced pseudonymously)",
+      "personal data": "yes",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "PES nodes are assumed honest-but-curious and hold the decryption key; a Coordinator PES generates keys; at most f of 3f+1 SES validators may be Byzantine; SES admission relies on PKI.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PES nodes (honest-but-curious; hold decryption material)",
+      "for what": "both",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Coordinator PES (generates CKKS keys, collects public keys, sets up genesis ledger)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "SES validator committee (more than two thirds honest)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PKI used to admit SES nodes",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "SES nodes check signatures and ciphertext hashes, and committee validators recompute the aggregate hash, all without decrypting. Poisoning checks on the aggregate are only design options.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA signature over update metadata and ciphertext SHA-256 hash",
+      "who checks": "SES nodes (and committee validators for metadata and signatures)",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Hash of the encrypted global model recomputed from cached ciphertexts",
+      "who checks": "SES validation committee",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Optional: robust aggregation or L2-norm gate on the aggregate against a rolling reference",
+      "who checks": "SES committee (design option)",
+      "sees the update": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims update confidentiality, tamper detection, Byzantine and Sybil resilience; poisoning defences are only options and global-model inference remains. No attack was carried out experimentally against the design.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "PES nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "SES validators",
+      "behaviour": "malicious",
+      "how many": "at most f of 3f+1 validators",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversarial PES attempting model poisoning",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion, membership inference on shared updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership/property inference on the global model",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (sign-flip)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "alter model updates or ledger history; tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Byzantine SES (dropping, delaying, equivocating, forging)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil (committee capture)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Google Cloud VM with N-BaIoT: 8 clients, 30 rounds, a 3-validator Algorand Sandbox. Homomorphic aggregation takes 6.58 s, consensus 6.9 ms, uploads 305.7 MB to 1.06 GB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one Google Compute Engine VM, 24 vCPUs, 192 GB RAM, Ubuntu 24.04",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "8 PES clients per federation (one device held out)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3 validators (f = 0) in a private Algorand Sandbox; 8 SES as external clients",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 global rounds, 120 local epochs, repeated five times",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "N-BaIoT (nine IoT devices, Mirai and BASHLITE)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Classical FL-IMD (centralized, no privacy)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Rey et al. [14]",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Asiri et al. [18] (RPFL)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Upload size per client per round",
+      "value": "305.7 MB (lighter key), 1.06 GB (heavy key); plaintext 28 kB",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SES homomorphic aggregation time (K = 8)",
+      "value": "6.58 s (89.8% of SES round time)",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PES local training time",
+      "value": "about 7.17 s",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CKKS encryption time, lighter key",
+      "value": "3.14 s",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CKKS encryption and decryption time, heavy key",
+      "value": "5.82 s encryption, 0.21 s decryption",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PES total security overhead per round (lighter key)",
+      "value": "about 3.98 s (hash and signing 0.744 s)",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SES signature and hash verification time",
+      "value": "0.74 s",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus finality latency",
+      "value": "6.9 ms",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Only the final layer is encrypted, ciphertexts are very large, poisoning is undefended, and testing uses one dataset on one VM. Authors propose compression, hierarchical overlays, zero-knowledge proofs, bootstrapping and a physical testbed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Only the final fully connected layer is encrypted because of library limits.",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Defences against model poisoning in the encrypted domain, and zero-knowledge proofs, remain to be developed.",
+      "who says so": "the authors: future work",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Very large ciphertexts may need dedicated network resources.",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Validation on a physical MEC testbed and other tasks is still needed.",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The consensus harness has no fault tolerance and models neither churn nor adversaries.",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The global model remains open to membership and property inference.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "On-chain storage grows linearly with rounds; retention windows and checkpoints are suggested to bound it.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The experiments use one data set (N-BaIoT) and a shallow autoencoder.",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "id": "C2318",
+ "kind": "design",
+ "title": "BFL-SA: Blockchain-based federated learning via enhanced secure aggregation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised: blockchain consensus nodes aggregate; a task publisher supplies the initial model",
+  "ledger type": "not stated",
+  "platform": "Tendermint (used in preliminary load tests)",
+  "consensus": "Byzantine fault-tolerant (BFT) consensus"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients are hidden from consensus nodes by pairwise and individual masks. The masks are threshold-encrypted; consensus nodes jointly decrypt them to unmask the aggregate. The task publisher's identity is hidden from training nodes.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "consensus nodes, which aggregate",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "training nodes create the masks; consensus nodes jointly can recover them by threshold decryption",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties lacking enough decryption shares (threshold encryption of the masks)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "consensus nodes jointly (threshold of key shares)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "training nodes (identity of the task publisher)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Consensus nodes replace the server: they aggregate, record models, register and select training nodes, and pay commissions. The chain holds models, key transcripts, seeds, node identifiers and arrival tags; masked gradients are sent to it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Global model of each round",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "PVSS transcript (public key material)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Random seed for the epoch",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training node ID bound to public key or hardware address",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Online/offline tags of training nodes",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node ID, masked gradient, encrypted masks and timestamp (sent to the blockchain)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The consensus nodes must be mostly honest: at most f malicious among m ≥ 3f+1, for both gradient privacy (threshold decryption) and correct, consistent aggregation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus node majority (at most f malicious, m ≥ 3f+1)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of update quality or training. Consensus nodes check threshold-ciphertext and decryption-share validity and agree on the model by BFT; timestamps guard against replay. None reads an individual unmasked gradient.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Validity of the threshold ciphertext of the masks",
+      "who checks": "consensus nodes (as decryptors)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Validity of each decryption share used to recover masks",
+      "who checks": "consensus nodes (as decryptors)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Agreement on the aggregated model before it is recorded",
+      "who checks": "consensus nodes by BFT consensus",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Timestamp on uploaded gradients, against replay",
+      "who checks": "blockchain",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: collusion, targeted poisoning, Sybil, replay, gradient inversion, malicious server and model tampering. None is tested experimentally; only security arguments are given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Consensus nodes",
+      "behaviour": "malicious",
+      "how many": "at most f, with m ≥ 3f+1",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Training nodes",
+      "behaviour": "malicious",
+      "how many": "a fraction α (value not stated)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "denial-of-service attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Virtual-machine simulation with 500 training nodes (100 per round) and 16 consensus nodes on MNIST and CIFAR100, against Flamingo and plain FL. Secure aggregation computation takes 102.05 ms; long runs are slower than Flamingo.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on multiple virtual machines with very low latency; formal tests set 10 Mbps bandwidth and 10 ms delay; hardware not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "500 training nodes, 100 per round, neighbourhoods of 10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "16 consensus nodes (load test tried 4 to 32)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 (from the figure axes)",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR100",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Flamingo",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline: conventional federated learning without blockchain or security mechanisms",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Secure aggregation computation time (consensus nodes)",
+      "value": "102.05 ms",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Threshold decryption time within secure aggregation",
+      "value": "81.64 ms (80%)",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Secure aggregation communication time",
+      "value": "27.25 ms",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Initialisation time (consensus nodes)",
+      "value": "8.71 ms computation, 25.81 ms communication",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total runtime over 200 rounds versus Flamingo",
+      "value": "about 67 min versus about 65 min (read from plot)",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Additional delay versus Flamingo",
+      "value": "no more than 5%–10%",
+      "measured on": "emulation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain throughput at 16 consensus nodes",
+      "value": "13 535.44 Txs/s; 1 512 563.25 Bytes/s",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication complexity of consensus nodes over T rounds",
+      "value": "O(T(m² + |Nr|(A log A + d)))",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Longer runs are slower than Flamingo and blockchain scalability is limited. No update quality check, no attack experiments, and testing only on low-latency virtual machines. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Training phase is slower, so over many rounds BFL-SA takes more total time than Flamingo",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Performance may fall as consensus nodes increase because blockchain scalability is constrained",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoning defence rests on hiding the task publisher and covers targeted attacks only; no check of update content is described",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack resistance is argued by analysis only; no attack is run experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Security assumes at most f malicious consensus nodes out of at least 3f+1",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Consensus nodes are simulated on virtual machines with very low latency",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Overdue gradient aggregation handles only gradients that are one round late",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "A client cannot take part in later rounds after completing one, to limit blockchain load",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

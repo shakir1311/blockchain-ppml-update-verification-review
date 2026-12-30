@@ -1,0 +1,502 @@
+{
+ "id": "5962",
+ "kind": "design",
+ "title": "Research on smart city data encryption and communication efficiency improvement under federated learning framework",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "smart city",
+  "learning arrangement": "hierarchical (clients, edge servers, cloud server; asynchronous between edge and cloud), with a separate blockchain-based decentralised aggregation variant",
+  "ledger type": "consortium (called federation chain or alliance chain)",
+  "platform": "not stated",
+  "consensus": "not named; computing nodes win new blocks through election"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Function encryption hides each user's model parameters from the server and from blockchain nodes; Gaussian noise adds differential privacy. A key management party holds the master key in FE-BDP; in FE-LDP each user holds their own secret key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the server and other subscribers (FE-BDP, function encryption)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the key management party generates and manages the keys, including the master secret key; the server receives a functional decryption key",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the server, the key manager and other agents (FE-LDP, decentralised function encryption)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each subscriber generates its own secret key; the server combines partial decryption keys into a functional key for the aggregate",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the blockchain participants (FE-BC, function encryption with blockchain)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "subscribers encrypt with personal keys; who holds the decryption keys is not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium chain replaces the single server: its nodes verify and record encrypted local models, a smart contract sets conditions, and endorsement nodes aggregate them. The initial model, encrypted local models and uploaded training data are written to blocks.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "initial model trained on a public dataset, in the genesis block",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trained and encrypted local models",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "training data uploaded by local equipment, written to the candidate block",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ciphertext of subscribers' data, sent to the chain for sharing",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "In FE-BDP the key management party must be trusted for privacy and must not collude with the server. FE-LDP is said to remove this reliance. Trust in the blockchain's endorsement nodes is not discussed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "key management party (FE-BDP variant)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "server, assumed not to collude with the key manager (FE-BDP variant)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Verification is only sketched. The server selects users by the model accuracy they submit, computing nodes verify uploads before writing blocks, and a smart contract sets unspecified conditions. Whether any checker sees the updates is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of the local model, submitted by the subscriber as a bid; a public test data set is sent to subscribers",
+      "who checks": "the server",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "uploaded training data before it enters the candidate block; the criterion is not stated",
+      "who checks": "the computing node",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "whether the candidate block is recognised; the criterion is not stated",
+      "who checks": "the other computing nodes",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "whether the local model block meets the smart contract's conditions, which are not specified",
+      "who checks": "the smart contract",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to counter weight disclosure and other privacy attacks, collusion between key manager and server, server attacks, weight tampering and single points of failure. No attack is carried out experimentally; only accuracy, loss and time are measured.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "internal communication participants",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "key manager and server acting together",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious intruders",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "key manager and server, colluding to steal subscribers' private information",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "key manager and server conspiring; participation in collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "weight leak or disclosure; inversion and reconstruction attacks are named as the threats",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampering with the aggregation weight to steal subscribers' information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "server attack (an attack on the aggregation server)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "intrusion attack caused by a single point of server failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Encryption was tested on a server with MNIST and 200 to 1,600 users: aggregation took under 1.0 s and training over 1.0 s. The communication framework, tested at four city sites, cost 1,315 to 1,342 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server (encryption tests): Linux CentOS 7, Hygon C86 processor, TensorFlow",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "communication tests: Windows 10 computer with Intel Core i5-6200 CPU at 2.4 GHz, and ECS with CentOS 7.3",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "where",
+      "value": "application test of the communication framework at a city mall, parking lot, university and hospital; devices not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "200, 800 and 1,600 users (encryption tests); not stated for the communication tests",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "total not stated; in the convergence test the heterogeneous baseline reaches its minimum after 500 iterations",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (written MINST) for the encryption tests",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "function encryption without differential privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "classic FL-DP",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-LQ (location-based service query with differential privacy)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "heterogeneous framework (convergence)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "edge framework (convergence)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "decentralized framework (communication)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "asynchronous gradient descent framework (communication)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "aggregation time of FE-BC",
+      "value": "below 1.0 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time of FE-BC",
+      "value": "more than 1.0 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication cost (time) of the edge-asynchronous framework",
+      "value": "1342.07 s (market), 1315.29 s (parking lot), 1318.66 s (university), 1331.11 s (hospital)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication cost (time) of the decentralized framework, for comparison",
+      "value": "1823.24 s, 1803.42 s, 1816.79 s, 1827.51 s (same sites)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication cost (time) of the asynchronous gradient descent framework, for comparison",
+      "value": "1713.05 s, 1692.37 s, 1701.38 s, 1710.25 s (same sites)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit that city data growing over time was not considered and propose a continuously updated encryption and communication technique. The paper also shows no attack tests, accuracy falling with more users, and reliance on MNIST for the encryption tests.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "City data that grows with time was not considered",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "A constantly updated encryption and communication technique that follows changes in the size of city data",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Protection against collusion is judged by the loss value, not by carrying out an attack",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "In FE-BDP one key management party generates and manages all keys",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Accuracy falls as the number of users grows",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The encryption models for smart city data are tested only on MNIST",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "The encryption and aggregation tests are described on a server only",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

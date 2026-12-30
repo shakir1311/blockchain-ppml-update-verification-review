@@ -1,0 +1,504 @@
+{
+ "id": "C3648",
+ "kind": "design",
+ "title": "ST-BFL: A Structured Transparency Empowered Cross-Silo Federated Learning on the Blockchain Framework",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-silo federated learning among organisations (no specific IoT domain stated for the design)",
+  "learning arrangement": "central server: an off-chain FL-aggregator selected per global epoch, checked by FL-verifiers",
+  "ledger type": "Ethereum blockchain network; local private chain (Ganache) in the simulation",
+  "platform": "Ethereum (Solidity, Truffle, Ganache, Remix) with IPFS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local and global models are CKKS homomorphically encrypted, so aggregators and verifiers cannot read them. The task publisher holds the secret key; the contract restricts access to local-model hashes. The paper also says other trainers can decrypt.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "outsiders, FL-aggregators, FL-verifiers and other trainers (claimed)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "FL-task publisher (the paper also says other FL-trainers can decrypt local models)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "outsiders, FL-aggregators and FL-verifiers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "FL-task publisher (page 15 says FL-trainers can decrypt)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other FL-trainers and the task publisher (smart-contract access control on the IPFS hash of each encrypted local model)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum smart contract per task orchestrates training, logs IPFS hashes and metadata, controls who gets which hash, and collects verifier votes to confirm the global model. Models themselves are stored on IPFS, not on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hashes of the aggregation scheme, model architecture and initial global weights",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hashes of the homomorphic public and private contexts",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hashes and metadata of encrypted local models",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hashes of encrypted and decrypted global models",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Ethereum addresses and metadata of task publisher, trainers, selected aggregator and verifiers",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verifiers' votes on the aggregated model",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Test accuracy of the decrypted global model",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is needed in the market service manager, a majority of verifiers who do not collude with the aggregator, aggregators and verifiers not leaking models, honest trainers, and the key-holding task publisher.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "ST-BFL market service manager",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of FL-verifiers",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "FL-verifiers not colluding with the FL-aggregator",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "FL-aggregators and FL-verifiers",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "FL-trainers",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "FL-task publisher and other trainers able to decrypt",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Selected FL-verifiers re-aggregate the encrypted models and compare IPFS hashes, without reading the updates. Update quality is not checked by default; an optional encrypted evaluation relying on the task publisher is suggested.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Verifiers recompute the encrypted global model and compare its IPFS hash with the aggregator's; a two-thirds vote validates it",
+      "who checks": "randomly selected FL-verifiers, votes collected by the smart contract",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Optional, only if necessary: accuracy of each encrypted local model on a shuffled test set; not evaluated",
+      "who checks": "FL-aggregators and FL-verifiers predict under encryption; task publisher decrypts and computes accuracy",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist inference attacks, wrong aggregation, single-point failure and unauthorised model access. Only the aggregation attack is tested. Poisoning by trainers and verifier-aggregator collusion are assumed away.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "FL-aggregator (may aggregate incorrectly)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "FL-verifiers",
+      "behaviour": "not stated",
+      "how many": "a minority; majority assumed honest",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Outsiders, FL-aggregators, FL-verifiers and other trainers (as readers of local models)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "FL-task publisher (as reader of local models)",
+      "behaviour": "follows the rules but curious",
+      "how many": "one per task",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "FL-verifiers (may verify or vote incorrectly)",
+      "behaviour": "malicious",
+      "how many": "a minority (majority assumed honest)",
+      "page": 7,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "aggregation attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "the FL-aggregator in 3 epochs (MNIST) and 4 epochs (Fashion-MNIST), N = 10 trainers",
+      "result": "ST-BFL stays about 0.96 (MNIST) and 0.88 (Fashion-MNIST); traditional FL falls to about 0.13 and 0.15 (read from Figs. 4, 5)",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access to local and global models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collude",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Intel i3 machine with local Ganache and IPFS, using MNIST and Fashion-MNIST with 3 to 10 trainers. Encryption greatly raises model size and aggregation time while accuracy is unchanged. Gas was not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on Ubuntu 20.04, Intel i3 3.90 GHz, 16 GB RAM; local Ganache Ethereum chain and local IPFS client",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 trainers; 3 to 10 for aggregation time; 10 for the attack test",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "35 global epochs in the attack plots; accuracy tables list epochs up to 8",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "traditional FL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "unencrypted-lazy aggregation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "unencrypted-aggressive aggregation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encrypted local model size, MNIST (N=3)",
+      "value": "111.46 MB vs 1.79 MB unencrypted",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Encrypted local model size, Fashion-MNIST (N=3)",
+      "value": "196.75 MB vs 0.56 MB unencrypted",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Aggregated encrypted global model size (N=3)",
+      "value": "84.89 MB (MNIST); 149.84 MB (Fashion-MNIST)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Aggregation time per epoch, MNIST, encrypted-aggressive (N=3)",
+      "value": "3.722 s vs 0.030 s unencrypted",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Aggregation time per epoch, Fashion-MNIST, encrypted-aggressive (N=3)",
+      "value": "7.598 s vs 0.015 s unencrypted",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Aggregation time per epoch, Fashion-MNIST, encrypted-lazy (N=10)",
+      "value": "about 58 s (about 14 s encrypted-aggressive)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Updates are not checked for poisoning, a single secret key can decrypt models, several parties are trusted, and costs rise. The authors propose multi-key encryption, private input verification and a cross-device version with rewards.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Encrypted local models are hard to check for poisoning; trainers are assumed honest. Input verification with privacy is future work.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Single-key encryption lets the task publisher or other trainers decrypt local models; MKHE is proposed once feasible libraries exist.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes an honest majority of verifiers, no collusion with the aggregator and a reliable market manager.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Computation and communication costs are higher than in traditional FL.",
+      "who says so": "the authors: a limitation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "IPFS files are publicly reachable by identifier, and the proposed public-key encryption of sensitive files is skipped.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to cross-device FL with a reward mechanism that keeps input privacy.",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only the aggregation attack is tested experimentally.",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

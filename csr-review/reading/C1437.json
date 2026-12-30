@@ -1,0 +1,378 @@
+{
+ "id": "C1437",
+ "kind": "design",
+ "title": "A hierarchical blockchain-enabled distributed federated learning system with model contribution based rewarding",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "generic DFL / Web3 (not IoT-specific)",
+  "learning arrangement": "decentralised (hierarchical two-layer blockchain; validators aggregate with FedAvg)",
+  "ledger type": "hierarchical: public blockchain (rewards) plus consortium blockchain (model validation/aggregation)",
+  "platform": "not stated (IPFS for off-chain model storage; simulation in Python 3.7, TensorFlow 1.x)",
+  "consensus": "PoETA (Proof of Elapsed Time and Accuracy) with DRTM reputation-based verification"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Committers add epsilon-DP noise during training to protect local data; asymmetric encryption is used for communications and identities. Validators who aggregate see the noisy models in the clear, so hiding from them is only partial.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "anyone inferring the training set from the model, including validators",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "identity",
+      "from whom": "other nodes on the public chain",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "outside parties on the communication channel",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium chain validates, aggregates and stores the model address and records transactions. The public chain with smart contracts pays rewards. Only model addresses, signatures and keys are on-chain, while model parameters are off-chain on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "address (index) of the off-chain model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "transaction data: transaction Id, requester public key, digital signature",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "block header metadata: timestamp, previous block hash, global model address",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "validator and committer public keys with reputation scores (kept in validator tables)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design needs an honest majority of validators (fewer than 50% compromised) and trusted sponsors, who choose the initial validators and model and ratify validator registration. No claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of validators (fewer than 50% compromised)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "sponsors (select genesis validators and model; ratify validator registration)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validators performing aggregation (see unencrypted models)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators verify transactions and blocks, sampled by reputation (DRTM), and confirm model accuracy. Signatures and IPFS addresses check integrity and origin. Validators read the full model, so they see updates fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "transactions (local models) and blocks, sampled by committer reputation",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "model accuracy used in block score",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature on each transaction and block; IPFS address changes if parameters are tampered with",
+      "who checks": "validators / IPFS addressing",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Adversaries may be validators or committers who discard or fake transactions and blocks and try to infer training data. DoS, tampering and privacy are argued. Only false transactions or blocks slipping past DRTM verification were simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "validators (consortium layer) and committers (public layer)",
+      "behaviour": "malicious",
+      "how many": "fewer than 50% of validators",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "fake transactions or blocks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attack success near zero when over 70% of blocks verified; 70-80% when 20-30% verified",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial-of-Service (DoS)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modifying model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linking attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Numerical simulation with 150 committers and 30 validators on MNIST and Fashion-MNIST. HBDFL reached 0.9073 versus 0.923 centralised; DRTM raised throughput by about 20%. No devices were used, and energy and gas were not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "numerical simulation (Python 3.7, TensorFlow 1.x); no hardware stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "150 committers",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "30 validators",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "standard PoET",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized Training (CT)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "W/O DRTM, T-DRTM, B-DRTM",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "throughput gain of DRTM over no DRTM",
+      "value": "about 0.85 TPS higher (nearly 20%)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "final accuracy on MNIST, HBDFL-ADTM versus centralised",
+      "value": "0.9073 vs 0.923",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors plan to prove security mathematically, handle broader scenarios and study other aggregation and local training algorithms. Lowering verification weakens security, and tests are simulations of accuracy and throughput with no device costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "security is not mathematically proven; future proof planned",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "less verification raises attack success, a throughput-security trade-off",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "more complex scenarios and other aggregation and local training algorithms",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "identity of validators must be known to sponsors, limiting privacy in the consortium layer",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "id": "3781",
+ "kind": "design",
+ "title": "A Privacy-Preserving Scheme Based on Attribute and Homomorphic Encryption for Trustworthy Multi-Agent Data Management in Intelligence Edge Networking",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "multi-agent edge intelligence / digital twins, industrial IoT, 6G",
+  "learning arrangement": "not stated (no model training; data sharing among agents)",
+  "ledger type": "public blockchain (Ethereum-based) in text; Hyperledger Fabric 2.5 in experiments",
+  "platform": "Hyperledger Fabric 2.5 (Go smart contracts), IPFS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Data are AES-encrypted and the key is protected by CP-ABE with proxy re-encryption. Paillier hides balances and amounts from the chain. Not federated updates. The KMC holds the master keys and can decrypt.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "blockchain observers, IPFS, proxy server, unauthorised requesters",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "data owner holds the symmetric key; KMC issues keys",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "proxy server and requesters who fail the access policy",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "KMC holds master key MSK; data owner holds SKowner",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "public blockchain observers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "KMC holds the Paillier private key sk",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores IPFS hash addresses, an access whitelist and encrypted transaction data, and runs smart contracts for authorisation. It gives integrity and audit. Whitelist entries include IP and MAC addresses.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hash address of the ciphertext",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access whitelist entries (user info, IP and MAC addresses, authorisation time, hash)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Paillier-encrypted transaction data",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The KMC must be fully trusted for both privacy and correctness. Data owners are trusted to encrypt and upload correctly. The blockchain and IPFS are assumed tamper-proof.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key management center (KMC)",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Data owners",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain ledger and IPFS",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No quality or poisoning check of updates. Integrity is checked by data owners (D'k compare), IPFS hash match, and the KMC verifies Paillier transactions by decrypting with its key, so it sees the values.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ciphertext tampering via D'k versus Dk",
+      "who checks": "data owner",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of ciphertext on IPFS",
+      "who checks": "retrieving agent",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Paillier transaction verification equations",
+      "who checks": "KMC",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Honest-but-curious proxy and data owners, and malicious colluding requesters are assumed. Claimed: collusion resistance, policy tampering, replay, and poisoning (partly, only auditable). Only performance is tested. No attack is experimentally tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Proxy server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Data requesters (may collude with each other or proxy)",
+      "behaviour": "malicious",
+      "how many": "up to a threshold number, below the access policy threshold",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Data owners",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks (DR-DR, DR-Proxyserver)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Autonomous Policy Tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping / proxy inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one laptop-class machine (i5-12500H, 16 GB), with Hyperledger Fabric 2.5. It covers cryptographic timings, a whitelist comparison (124.3 to 39.2 ms), and scalability to 500 agents. No attack experiments.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Intel Core i5-12500H 2.50 GHz, 16 GB RAM, Ubuntu 22.04, single machine",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 DR agents (whitelist test); up to 500 agents (scalability)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1000 trials",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CP-ABE proxy re-encryption schemes [23], [25]; baseline without whitelist",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "average authentication latency per request, with whitelist",
+      "value": "39.2 ms (124.3 ms without)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput with whitelist",
+      "value": "109 req/s (52 without)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "chaincode instantiation time",
+      "value": "15.12 to 23.47 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "KeyGen time at N=500",
+      "value": "856.2 ms",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "pairing operation time",
+      "value": "2.132 ms",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors name quantum vulnerability and additive-only Paillier as remaining limits. The evidence also shows a fully trusted KMC, no attack tests, and tests on a single PC.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Number-theoretic primitives are vulnerable to quantum attack; post-quantum update needed",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Partial homomorphic encryption supports only additions, limiting complex collaborative computation",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "KMC fully trusted; its compromise breaks all guarantees",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Malicious updates from authorised agents cannot be prevented, only audited",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All tests on a single PC, no edge devices and no attack experiments",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

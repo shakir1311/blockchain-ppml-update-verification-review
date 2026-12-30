@@ -1,0 +1,337 @@
+{
+ "id": "3086",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PureFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 15,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "global aggregator, after partial aggregation by fog nodes",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS with dynamic precision scaling",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "each vehicle receives the secret key; a designated fog node (federated key manager) generates the key pair",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "other named platform",
+   "detail": "PureChain, a custom permissioned network with Solidity contracts accessed through web3.py; three signers and one redundant signer",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of authority and association (PoA2)",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS content identifier (CID) of the encrypted aggregated global model, per round",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hashes (CIDs) of encrypted model updates that are stored on IPFS",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Trust score of each vehicle per round, also described as encrypted trust logs",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Participant address under which each trust score is logged",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Homomorphic cosine similarity between each encrypted update and the encrypted mean of all updates gives a trust score that weights the update",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "The current similarity score is combined with the client's previous trust score to penalise inconsistent clients",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Each vehicle runs intrusion detection on its local data and discards its own update if an attack is detected",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hashes (CIDs) of encrypted updates on the blockchain make log entries tamper-evident and verifiable by authorised participants",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "Sybil attack",
+    "attackers": "10%, 30% and 50% of 60 clients",
+    "result": "At 50% attackers and α = 0.2: main-task accuracy (cosine similarity) 0.960, attack success rate 0.25",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Random noise attack",
+    "attackers": "10%, 30% and 50% of 60 clients",
+    "result": "At 50% attackers and α = 0.2: main-task accuracy (cosine similarity) 0.987, attack success rate 0.020",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Label flip attack",
+    "attackers": "10%, 30% and 50% of 60 clients; 30% in the end-to-end test",
+    "result": "About 98% accuracy at 30% over 20 rounds; at 50% and α = 0.2, main-task accuracy (cosine similarity) 0.950, attack success rate 0.25",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Scaled attack",
+    "attackers": "10%, 30% and 50% of 60 clients",
+    "result": "At 50% attackers and α = 0.2: main-task accuracy (cosine similarity) 0.965, attack success rate 0.65",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "Backdoor attack",
+    "attackers": "10%, 30% and 50% of 60 clients",
+    "result": "At 50% attackers and α = 0.2: main-task accuracy (cosine similarity) 0.988, attack success rate 0.032, consensus integrity 0.765",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 60,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CICIoV2024",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "5G-NIDD",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Scaled CKKS on CICIoV2024 at n = 32768: encryption 62.391 s, decryption 13.525 s; at n = 8192: 0.783 s and 0.427 s",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Under 2 s for blockchain logging with 10 to 60 clients (1.79 s in the comparison table)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "1.07 tx/s at 10 clients to 5.46 tx/s at 60 clients",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles encrypt model updates with precision-scaled CKKS; fog nodes weight them by homomorphic cosine-similarity trust scores, a global aggregator combines the ciphertexts, and a permissioned blockchain logs trust scores and IPFS addresses.",
+   "page": 7,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Under 30% label flipping, PureFL reached about 98% accuracy, above FedAvg, Multi-Krum and PBFL; blockchain latency stayed under 2 s, against at least 3.11 s for Hyperledger Fabric and 9.99 s for Ethereum Sepolia.",
+   "page": 15,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "A fully realised PoA2-based incentive mechanism for reliable client participation is still to be explored.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Encrypted trust computation relies on polynomial approximations, which introduce approximation errors.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Computation overhead grows with the polynomial modulus degree, a trade-off between security and performance.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "With large α, trust adapts slowly to newly malicious clients, limiting how far attacker trust falls in one round.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Some attack classes are confused because of overlapping features; refined feature engineering or training could help.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Readings say hierarchical; the conclusion claims no reliance on a central server.",
+   "decision": "Section III-F and Fig. 2 show fog partial aggregation, then a global cloud aggregator; hierarchical with a central combiner stands.",
+   "page": 7
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet lists separate rows for global model, trust scores and raw data.",
+   "decision": "One CKKS scheme gives one row; keeping data local is not a concealing technique.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds identity or access management; both readings omit it.",
+   "decision": "Included: the contract in Algorithm 3 (picture) begins with 'Authorize FL participants p'.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits hashes of updates and participant identifiers.",
+   "decision": "Included: page 14 records update hashes on chain, page 15 their CIDs; Algorithm 3 indexes trust scores by participant address.",
+   "page": 14
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 separates the memory-based trust score; reading 2 merges it.",
+   "decision": "Separate row: the paper describes it as its own step, using past scores.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Local anomaly detection: 'other' (reading 1) or accuracy on test data (reading 2).",
+   "decision": "Other: an LSTM detects intrusions in local data; no accuracy or loss of the update is tested.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Integrity through recorded CIDs: in reading 1 and sheet, absent in reading 2.",
+   "decision": "Included: log entries are stated to be tamper-evident, linked to client identity and verifiable by authorised participants.",
+   "page": 15
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges Sybil, noise, label flip and scaled attacks as poisoning.",
+   "decision": "Five rows: each attack is simulated separately in Table VII; Sybil belongs to fake or malicious participants.",
+   "page": 13
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 gives 0.3 s per round as computation time; reading 1 gives CKKS times.",
+   "decision": "CKKS times from Table V are the main value; 0.3 s is training time on 5G-NIDD only.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists only future work; reading 1 lists four further limitations.",
+   "decision": "Kept: the authors themselves state approximation error, overhead growth, slow trust adaptation and overlapping features.",
+   "page": 13
+  }
+ ]
+}

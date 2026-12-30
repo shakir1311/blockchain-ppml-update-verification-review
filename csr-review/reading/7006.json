@@ -1,0 +1,374 @@
+{
+ "id": "7006",
+ "kind": "design",
+ "title": "Decentralized privacy using blockchain-enabled federated learning in fog computing",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "fog computing / IoT end devices (general)",
+  "learning arrangement": "decentralised: miners replace the central server; fog servers and DHT store data",
+  "ledger type": "not stated (miners, PoW; public-style)",
+  "platform": "not stated (simulation on a single workstation)",
+  "consensus": "Proof of Work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design gives little concealment of updates from miners: miners read local updates to verify and store them in blocks. Data held off-chain in the DHT are said to be encrypted with keys other nodes lack. No DP, HE or SMPC is applied.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "DHT nodes controlled by an adversary",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "owner end device and guests (hybrid identity)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain stores a pointer to the global updates and records local updates in blocks verified by miners. It also handles access control, identity, and rewards. The data themselves sit off-chain in a DHT.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates (weights, gradients) and local computation time in block body",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "pointer to global updates (256-bit address) and metadata",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "public keys / hybrid identity and access policies",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design assumes a tamper-proof chain, which needs a large enough honest network, and end devices that keep their keys safe. Computation time is assumed reliable via Intel SGX. It does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "blockchain network (honest majority, large enough)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "end devices securing their own keys (possibly using fog server services)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "SGX-based proof of elapsed time for computation time",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Miners verify local updates by checking that computation time fits the claimed sample size, and they see the updates in full. Signatures and permission checks verify the origin of data.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "local computation time proportional to claimed sample size",
+      "who checks": "miners",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signatures and permission verification before data access",
+      "who checks": "nodes executing the protocols",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, model substitution, malicious sample-size cheating, single point failure and adversaries who tamper with the ledger or DHT. Only poisoning resistance (adversary hash rate) and miner malfunction noise are simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious end devices (fake sample sizes, poisoning)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversary controlling network nodes / hash rate",
+      "behaviour": "malicious",
+      "how many": "less than 50% of the network",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "varying adversary hash rate",
+      "result": "attack succeeds only above a hash-rate threshold; about 10^13+ needed at 30 blocks",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "model substitution",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "deceiving miners about sample size",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering the data stored in a blockchain network",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malfunction of the miners",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "Gaussian noise added to aggregated updates of each miner with probability 0.5",
+      "result": "latency can drop with more miners under malfunction; distortion eliminated by other miners",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on a single workstation with 3 fog servers and 50 end devices on CIFAR-10 and Fashion-MNIST, compared with classic federated learning and blockchain. Latency, ToA and accuracy are reported. No real devices and no code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulated fog network (LTE urban microcell) on a single workstation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 end devices",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "NM = 5, 10 (and 20) miners",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "original federated learning without deadline (accuracy 0.80 CIFAR-10, 0.92 Fashion-MNIST); classic blockchain and federated learning for poisoning",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "gap between analytical optimal block generation latency and simulated minimum",
+      "value": "up to 2.0%",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "model update size",
+      "value": "14.4 and 18.3 Mb",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "single local update time on one GPU",
+      "value": "4 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Latency grows with model size, so compression is future work. Authors also plan to optimise the privacy-efficiency trade-off and to use game theory and Markov decision processes. Testing is simulated only, and few attacks are tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "latency increases with local model size; model compression planned",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "optimise privacy-efficiency trade-off and generalise scenarios; game theory and MDP for costs",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "assumes tamper-proof blockchain needing large network and securely held keys",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "evaluated only in simulation on one workstation with stable network assumed",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "authors take less consideration of adversaries modifying protocols or stealing personal information",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

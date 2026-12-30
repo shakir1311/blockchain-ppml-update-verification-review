@@ -1,0 +1,652 @@
+{
+ "id": "C0922",
+ "kind": "design",
+ "title": "Privacy-Enhanced Federated Learning With Dynamic Reputation Consensus for Smart Grids",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "smart grid (cross-region collaboration, load forecasting)",
+  "learning arrangement": "hierarchical three-layer: local terminals, blockchain layer with elected leader aggregating, cloud server decrypting",
+  "ledger type": "permissioned (Hyperledger Fabric)",
+  "platform": "Hyperledger Fabric v2.3.3",
+  "consensus": "dynamic reputation consensus: top-20% reputation validators and reputation-weighted random leader election"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates are masked then Paillier-encrypted, so the leader cannot read them. The cloud server holds the private key but decrypts only the aggregate. Masks still protect updates if the key leaks. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "leader that aggregates, validators and others without the private key",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "cloud server (private key generated and provisioned by the KGC)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "anyone who obtains the Paillier private key without the participant-period mask or enough shares",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the participant (mask issued by the KGC); t colluding share holders can reconstruct it",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "fewer than t share holders (recovery shares of the period masks)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "any t of the k share holders (t = 10, k = 20 in the tests)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties (data are kept local in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Fabric smart contracts manage reputation, validator selection, leader election, rewards and slashing. The ledger stores provenance hashes and protected update ciphertexts, which are later compared in random challenges.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "provenance hashes",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encoded, masked and Paillier-encrypted local model updates",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participants' reported ED/CS scores (recorded reports)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation values handled by smart contracts",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A key generation centre at initialisation, an honest-but-curious cloud server and Fabric peers/orderers, an honest majority of validators in challenges, and fewer than t colluding share holders must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "key generation center (KGC)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cloud server (holds the private key and aggregate-mask material)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric peers and orderers",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "strict majority of the remaining fixed validator set",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Shamir share holders (fewer than t colluding)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Participants compute their own distance and similarity scores; validators update reputation from these without seeing updates. Random challenges disclose a model snapshot and mask to validators, who recompute scores and ciphertexts.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "self-reported Euclidean distance and cosine similarity against aggregate-model baselines, accumulated into reputation",
+      "who checks": "validators (scores computed by each participant)",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "sustained decline in a participant's reputation increments, leading to suspension from aggregation",
+      "who checks": "not stated (system eligibility review at each round end)",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "randomly challenged records: ED and CS recomputed from the disclosed snapshot and compared with the reports",
+      "who checks": "designated validators",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ciphertext groups rebuilt from the snapshot, mask and randomizers match the ledger record",
+      "who checks": "designated validators",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "aggregation-quality score, used to set the leader reward",
+      "who checks": "cloud server",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, free-riding, dropout, role capture and inversion after key exposure. Tests cover scaling, sign-flipping, Gaussian noise, label-flipping, mixed and delayed poisoning, and reconstruction attacks; free-riding and role capture are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine participants",
+      "behaviour": "malicious",
+      "how many": "fraction f ≤50%",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "cloud server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Fabric peers and orderers",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "validators and leaders selected from trainers",
+      "behaviour": "malicious",
+      "how many": "not stated (challenges assume an honest strict majority of remaining validators)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attacker with the exposed private key, possibly helped by share holders",
+      "behaviour": "not stated",
+      "how many": "fewer than t colluding share holders",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "holders of Shamir shares colluding with an attacker who has the Paillier private key",
+      "behaviour": "malicious",
+      "how many": "fewer than t (t = 10 of 20 in the experiments)",
+      "page": 3,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "scaling",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 clients (FashionMNIST)",
+      "result": "PFL-DRC accuracy 83.23 ± 0.53%; audit F1 0.950",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% (FashionMNIST); 6 of 20 clients (London)",
+      "result": "FashionMNIST accuracy 82.47 ± 1.02%; London RMSE 0.979, MAPE 11.76%",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gaussian noise",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 clients",
+      "result": "accuracy 81.83 ± 1.12%; audit F1 0.933",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 clients",
+      "result": "accuracy 82.14 ± 0.94%; attack success rate 4.82 ± 1.12%",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "mixed Byzantine poisoning (random switching among four attacks)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50%",
+      "result": "final accuracy 82.85%, 80.59%, 75.93%",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "delayed strategic sign-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% from round 1, 30% from round 50",
+      "result": "switchers excluded from round 59; accuracy gap peaks at 8.50 points; relative reputation 0.80 to 0.12",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion under private-key exposure",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one attacker with the private key, without round mask or shares",
+      "result": "PFL-DRC reconstruction distorted; Euclidean distance 36.9140 at iteration 150",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction from within-upload intergroup differences",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "one attacker knowing public model, architecture, training rule and labels",
+      "result": "SSIM versus public reference: +12.21% (4 images), −2.33% (16 images)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "cross-round difference recovery under mask reuse",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one attacker with Paillier key and consecutive uploads",
+      "result": "per-round refresh: 0% exposure, error 5.09; fixed mask: 100% exposure, zero error",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "governance-role capture",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "share holders colluding with the attacker",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "joint falsification of model snapshot, mask and ED/CS reports",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype with simulated clients and Raspberry Pi ledger nodes, 20 clients, five data sets and several baselines. PFL-DRC sends 7.96 MiB per client per round; encryption takes 94.88 s; Fabric commit 2.36 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "prototype: Ryzen 7 5700X workstation (cloud, aggregation), simulated clients on GTX 1080/i5-11500, Raspberry Pi 4 emulating ledger peers and gateways",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (image classification), 100 (load forecasting), 200 (mixed and delayed poisoning)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FashionMNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "EMNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UCI-IHEPC",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "London Smart Meters",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized learning",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier-FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BatchCrypt",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ABHE-FL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PFLS",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "model-update payload per client per round (LeNet-5)",
+      "value": "7.96 MiB",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "payload of parameterwise Paillier-FedAvg (baseline)",
+      "value": "812.19 MiB (plaintext 3.17 MiB)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "client-side Paillier encryption time",
+      "value": "94.88 s per client per round",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "leader-side homomorphic aggregation time",
+      "value": "2.64 s per round",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "cloud-side Paillier decryption time",
+      "value": "26.40 s per round",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Fabric submission-to-commit latency",
+      "value": "2.36 s",
+      "measured on": "emulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Challenge masks are unauthenticated, within-round differences stay visible, and validators see disclosed snapshots. Future work: per-group seed-derived masks, authenticated binding, less disclosure, larger models, coordinated adversaries and wide-area scaling.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Challenge masks are not authenticated, so snapshot, mask and reports can be jointly falsified; authenticated binding is future work.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "With an exposed key, differences between parameters within an upload remain observable despite masking.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Challenges disclose a model snapshot to validators, who may infer information about training data.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes the KGC does not collude.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Broader coordinated-adversary and dropout settings are left for future work.",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Larger model encryption and scalable wide-area governance are future work.",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Study masks derived from a seed for each participant, round and ciphertext group, with a security analysis.",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

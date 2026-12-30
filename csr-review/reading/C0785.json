@@ -1,0 +1,446 @@
+{
+ "id": "C0785",
+ "kind": "design",
+ "title": "Privacy-Preserving Federated AI on Blockchain for Secure and Compliant Banking Data Management",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "banking: multi-bank customer data management and fraud detection",
+  "learning arrangement": "federated learning with a central secure aggregator (TEE) and blockchain coordination",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "Hyperledger Fabric 2.5",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Banks keep raw data local and functionally encrypt gradients with an aggregation public key; ciphertexts are summed and the sum decrypted. An SGX enclave aggregates; mutual TLS protects transport. Who holds the decryption key is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated (functional encryption of gradients under an aggregation public key; claimed untraceable to individual clients)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties in the federation (raw data are not shared)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "not stated (gRPC communication with mutual TLS)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain selects clients, coordinates rounds, verifies zero-knowledge proofs and keeps audit logs. Banks submit encrypted gradients and proofs to it; hashes of the aggregate and global model, and selected clients, are recorded.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted gradients c_i (submitted to the blockchain)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proofs π_i (submitted to the blockchain)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the aggregated ciphertext",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the new global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Set of selected bank clients and τ (not defined) in the model update record",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on an SGX secure aggregator, the holder of the aggregation decryption key (not named), and the consortium's blockchain peers and orderer.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Secure aggregator in an Intel SGX trusted execution environment",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "Holder of the aggregation secret key sk_agg (not named)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Permissioned blockchain peers (consortium)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "Cloud federation server (blockchain orderer and global model repository)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Zero-knowledge proofs submitted with each encrypted gradient are verified on-chain before aggregation; any failure aborts the round. The verifier works on proofs, not plaintext gradients. No poisoning or quality check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Zero-knowledge proof of integrity that the encrypted gradient is valid with respect to the bank's data; any failed proof aborts the round",
+      "who checks": "Blockchain (on-chain verification)",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "No explicit adversary model. It claims privacy against leakage, tamper-proof audit records and adversarial robustness, but no experiment describes an attack or reports an attack result; model poisoning is only mentioned as a challenge.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leaks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial perturbations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on an emulated multi-bank testbed with five bank servers, synthetic and public data, against several baselines. Reported: 96.8% fraud accuracy, 120 ms latency, 1,450 TPS, 28 ms security overhead.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation/emulation on a hybrid cloud-blockchain testbed: Dell R750 bank nodes (T4 GPU), HPE peer node, Intel SGX aggregator, AMD audit and cloud servers (A100), Cisco switch, NS3/OMNeT++",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 bank nodes",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Total not stated; 850 rounds to reach 90% FDA",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic BankSim and SynthFin data (about 500,000 simulated customers, 5 banks)",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "IEEE-CIS Fraud Detection, Bank Marketing (UCI), Lending Club Loan Data",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Cloud-based (cloud-only) DNN",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bank-only local AI",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Classical rule-based system",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hybrid CNN-LSTM",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "GNN baseline",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL without ZKP",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Mean latency",
+      "value": "120 ms (cloud-only 480, bank-only 95, rule-based 50)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Added latency from security",
+      "value": "28 ms on average",
+      "measured on": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "System throughput",
+      "value": "1,450 TPS (cloud-only 320, rule-based 2,100)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Rounds to 90% fraud detection accuracy",
+      "value": "850 rounds (cloud 1,400; local 1,100)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Power draw of bank nodes",
+      "value": "450 W per node, run for 14 days",
+      "measured on": "server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Bank node CPU, GPU and memory use in a training round",
+      "value": "Read from plot: GPU peaks about 85%, CPU peaks about 90%, memory about 40% to 80% over 180 s",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note validation in global production networks is still needed and utility is reduced. They propose asynchronous federation, quantum-resistant cryptography, blockchain-verifiable XAI and less encryption. Attack results and trust assumptions are missing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Still to be validated in global, multi-jurisdictional production networks; tests used a simulated multi-bank setting",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Robustness to adversarial perturbations is listed as measured, but no attack or robustness result is reported",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Privacy from functional encryption with zero-knowledge proofs comes at the cost of reduced analytical utility",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Encrypt less in future to enhance adversarial robustness; quantum-resistant cryptography is also proposed",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Asynchronous federated learning for dynamic consortia; also blockchain-verifiable XAI and handling multi-bank production heterogeneity",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregation relies on a TEE-based secure aggregator",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Demonstrated only on enterprise-grade GPU server hardware",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

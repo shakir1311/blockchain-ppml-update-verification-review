@@ -1,0 +1,234 @@
+{
+ "id": "C1601",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "other",
+   "detail": "designated FL nodes within the FL network",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "secure multi-party computation (no protocol named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "not stated",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "encrypted model updates (no scheme named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "not stated",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Version and number of nodes not given; one computer with Ubuntu 22.04 LTS",
+   "page": 4,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of Authority (PoA)",
+   "page": 4,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "All model updates are recorded; said to be stored in encrypted or aggregated forms, scheme not named",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Global model, to which the aggregated update is applied each round",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Log of all interactions and transactions",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "FL nodes verify the ring signature on each model update to confirm that a legitimate learner generated it, without learning which one",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MAESTRO",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "name": "NSynth",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "At ring size 225, about 2,480 ms to sign and 325 ms to verify a ring signature (read from Fig. 3)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "Ring signature of about 9 KB at ring size 225 (read from Fig. 3); over 80% smaller than OTT and RCT",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Learners train music models locally and send encrypted, ring-signed updates through a randomly chosen leading learner; FL nodes verify the signatures, aggregate by secure multi-party computation and update the global model on a blockchain.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "After 50 rounds, test accuracy reached 0.86 on MAESTRO, about 0.10 above a swarm learning baseline, and 0.73 on NSynth, also above the baseline.",
+   "page": 4,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Ring signature operations cause most computation time and storage overhead and are the main performance bottleneck.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Aggregation accuracy is to be improved.",
+    "kind": "future work",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Advanced blockchain features are to be used to enhance system performance.",
+    "kind": "future work",
+    "page": 4,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: IoT in general; reading 2: no particular domain.",
+   "decision": "The paper names a place of use, music education, which has no category; IoT in general requires that none is named.",
+   "page": 1
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 and the sheet list an audit of the aggregation; reading 1 does not.",
+   "decision": "Left out: the paper says only that the process can be audited by any participant; no audit step is part of the design.",
+   "page": 2
+  },
+  {
+   "field": "costs",
+   "difference": "Readings give relative savings; the sheet gives values read from Fig. 3.",
+   "decision": "Figure values used. Fig. 3a shows signing slower than OTT, contradicting the text's 30% reduction, so that claim is omitted.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only the sheet lists a log of interactions and transactions.",
+   "decision": "Included as other: the paper says the blockchain logs all interactions and records transactions.",
+   "page": 2
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists the trusted certificate authority as a limitation; the readings do not.",
+   "decision": "Left out: the authors state it as a security assumption, not as a limitation.",
+   "page": 2
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists ring signatures and the random leading learner as hiding methods; the readings do not.",
+   "decision": "Left out: they hide the sender's identity, not the content of updates or training data.",
+   "page": 3
+  }
+ ]
+}

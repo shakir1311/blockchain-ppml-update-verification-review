@@ -1,0 +1,415 @@
+{
+ "id": "C0029",
+ "kind": "design",
+ "title": "Efficient design of blockchain-based electronic health record systems with federated learning, off-chain storage, and zk-rollup parallelism for minimizing transaction costs",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare EHR management across hospitals",
+  "learning arrangement": "federated averaging by a central or decentralized aggregator; hospitals as FL clients",
+  "ledger type": "Ethereum Layer-1 with zk-rollup Layer-2 (modelled, public)",
+  "platform": "Ethereum-compatible, simulated in Python; IPFS off-chain storage",
+  "consensus": "Proof-of-Stake (Ethereum L1)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw EHRs stay at hospitals and only updates are shared. The paper says updates are encrypted and sent to a secure aggregation module. Secure aggregation and differential privacy are only optional or future additions. Key holder not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "federated coordinator",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "coordinator or observers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "Layer-1 verifier",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain anchors hashes of records and model updates, consent tokens and access control, and holds rollup proofs and state roots. Full records and encrypted artifacts stay off-chain in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hashes of EHR records (content hash anchors)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "patient consent tokens and access control lists",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hashes of model updates and training metadata",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "rollup state root and zk proof",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on standard cryptographic assumptions and an aggregator or coordinator for the FL global model. Governance modules manage verifier keys and provers. Honest-but-curious behaviour is assumed for FL privacy. No claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "federated aggregator or coordinator (central or decentralized)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "hash functions and zero-knowledge proof system (cryptographic assumptions)",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "on-chain governance for verifier keys and allowed provers",
+      "for what": "correctness",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "off-chain storage (IPFS or secure cloud) and consent management",
+      "for what": "privacy",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Verification is of rollup batches: a prover pool generates zk proofs and the L1 contract verifies them. Hash anchors check data integrity. Hashed updates are anchored, so the verifier does not see the updates. No check of update quality.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "validity of batched transactions via zk proofs",
+      "who checks": "Layer-1 smart contract (verifier)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of off-chain EHR record versus anchored hash",
+      "who checks": "blockchain anchoring comparison",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "merging and validating sub-batch proofs",
+      "who checks": "zk-aggregator",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Threat model names semi-honest and malicious adversaries. Table 3 claims mitigation of tampering, leakage, replay, unauthorized access and invalid transactions by argument only. No attack was run experimentally, and no attacker share is given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "semi-honest (honest-but-curious) adversary",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious adversary (tampering with off-chain data, incorrect updates, unauthorized access)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Unauthorized Access / Invalid Transactions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on an Intel i3 laptop with 50,000 synthetic EHR records. The blockchain and proofs are modelled analytically, not deployed. Per-record cost falls from $0.00202 at batch 100 to $0.000024 at batch 50,000. Latency is not reported with numbers.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Python simulation, Intel i3, 8 GB RAM; blockchain modelled analytically, no deployment",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "50,000 synthetic EHR-like records",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Layer-1 per-record write baseline ($20)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ma et al. 2024, Firdaus et al. 2025, Zhang et al. 2024 (reported results, not same setting)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/abhi210284/abhinavraghavg-FZRP-heakthcare-Prototype",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "per-record cost, batch 100",
+      "value": "0.00202 USD",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "per-record cost, batch 1,000",
+      "value": "0.00022 USD",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "per-record cost, batch 50,000",
+      "value": "0.000024 USD (99.99988% reduction vs L1)",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Evaluation is simulated with synthetic data and assumed cost parameters. Secure aggregation, differential privacy and formal proofs are not yet done. The authors plan a 3–5 hospital testnet prototype, real data and energy analysis.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "analytical models and simulation, no real blockchain deployment",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "synthetic dataset",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "secure aggregation and differential privacy not yet integrated or evaluated",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no formal security proof, no deployment-based security validation",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "working prototype on testnet to measure proof time, latency and gas",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "energy and carbon of prover hardware not assessed",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "immutability complicates deletion and consent withdrawal",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "id": "C3676",
+ "kind": "design",
+ "title": "SecCL: Securing Collaborative Learning Systems via Trusted Bulletin Boards",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "generic collaborative learning on sensitive data (medical, financial); not IoT-specific",
+  "learning arrangement": "central parameter server with participants, audited via blockchain",
+  "ledger type": "permissioned suggested for deployment; prototype on Ethereum geth test network",
+  "platform": "Ethereum geth, Solidity smart contract (CSC)",
+  "consensus": "not stated for prototype; multi-winner election (Borda scoring) among participants in smart contract; permissioned chain would use traditional consensus"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design conceals nothing. Parameter changes go to the server in the clear, and only message hashes go on-chain. Homomorphic encryption and secure aggregation appear only as related work.",
+   "tables": {
+    "Hidden": []
+   }
+  },
+  "r2": {
+   "answer": "The blockchain acts as a trusted bulletin board that records message hashes. Its consensus smart contract stores evaluation values and selects candidates. Only hashes and evaluation scores are on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of each uploaded message (parameter changes and evaluations)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "evaluation values from participants",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design claims neither server nor participants need to be trusted. It still relies on the blockchain's integrity and on benign participants forming a majority, because the attacker share must stay below a threshold.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "honest majority of participants (attackers below a threshold ratio)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain / TBB and smart contract",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Other participants check each upload against their own private validation sets and score it with F-score, and the smart contract picks candidates. Participants also check message hashes on the chain. Checkers see the parameter changes in full.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "uploaded parameter changes evaluated by F-score on private validation data",
+      "who checks": "all other participants; CSC selects candidates",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "downloaded message hash compared with the hash recorded on the chain via Tx-ID",
+      "who checks": "participants",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist malicious participants, colluding participants and a curious server that tampers with parameters. Only collusive label-flipping was tested, with 20 participants: the model was unaffected below 25% attackers and accuracy dropped sharply at 25% or more.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious participants (active, colluding)",
+      "behaviour": "malicious",
+      "how many": "threshold ratio; tested fractions e of 20 participants",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "parameter server (curious, may modify or drop parameters)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning / feeding fake labels",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "fraction e of 20 participants, colluding, from round 5",
+      "result": "unaffected when e < 0.25; accuracy drops sharply when e >= 0.25",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server tampering with uploaded parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of malicious participants",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "colluding fraction e of 20 participants",
+      "result": "resisted below e = 0.25",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype on one Ubuntu machine with an Ethereum geth network and a simulated server trained a CNN on MNIST with 20 or 30 participants. It measured accuracy only. No gas, latency or communication costs were reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single machine, Ubuntu 16.04, Intel i7-7700 3.60 GHz, 16 GB; Ethereum geth network, simulated server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 and 30 participants",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated (about 10 rounds mentioned)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, CNN",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralised training on the entire dataset (baseline accuracy 0.9908)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "block confirmation delay",
+      "value": "several seconds",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note that training itself is not verified. They also flag smart-contract bugs, the need for unified data standards, and the upload overhead. They plan to move from geth to a permissioned chain. Only label-flipping was tested, and selecting more candidates trades security for speed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "no proof that parameters come from real local training",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "uploading parameters may cost more than collecting data; geth prototype only",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only a label-flipping collusion attack was tested; the server attack was untested",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "selecting more candidates speeds training but raises vulnerability to collusion",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "bugs in smart contracts can affect results",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "parameters are shared in the clear with the server and the other participants, who evaluate them; the paper gives no protection of update content",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,550 @@
+{
+ "id": "C0619",
+ "kind": "design",
+ "title": "Blockchain-enabled heterogeneous communication protocol with identifiable abort in federated learning for artificial intelligence of things",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Artificial Intelligence of Things (AIoT), with devices from both PKI and certificateless cryptosystems",
+  "learning arrangement": "decentralised federated learning with aggregation by smart contract; a cloud server supports key agreement and supplies the global model",
+  "ledger type": "permissioned or permissionless, both supported",
+  "platform": "not stated",
+  "consensus": "not stated for the design; Byzantine Fault Tolerance is mentioned as an example for permissioned chains"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates may optionally be encrypted under a group public key, hiding them from the cloud server and outsiders. Each group member holds its own decryption key. How the smart contract aggregates encrypted updates is not explained; training noise is optional.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the semi-honest cloud server and anyone outside the group",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "every group member, each with its own group private key",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "anyone without a group decryption key",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "every group member, each with its own group private key",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "parties attempting reverse inference from gradient updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "parties trying to correlate transactions with real-world identities",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records key agreement and model updates, checks transactions, aggregates updates by smart contract, distributes the global model and pays token rewards. It stores key shares, updates (optionally encrypted), global models, participant accounts and reward records.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates, optionally encrypted under the group key",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model parameters",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "key shares of the group key agreement",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participants' blockchain accounts and their participation actions",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reward records",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The certificate authority, key generation centre and cloud server must behave semi-honestly, following the protocol even if curious. At least half of the participants must also be honest; otherwise they could force the protocol to abort.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Certificate Authority (CA)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Key Generation Center (KGC)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud Server (CS)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "at least half of the participants",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract confirms the legitimacy of update transactions, without saying how or whether it reads them. Robust aggregation rules such as Krum are only optional. The detailed signature checks cover key shares, not model updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "legality and legitimacy of the transactions carrying model updates; the criteria are not given",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "malicious data in updates, through optional robust aggregation (Krum, Bulyan, Trimmed Mean)",
+      "who checks": "smart contract that performs the aggregation",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "signatures on key-agreement messages (key shares, not model updates)",
+      "who checks": "receiving participants",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "published key shares, to find the source of malicious data after decryption fails",
+      "who checks": "cloud server",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist forged identities, invalid messages, malicious aborts, tampering, inference, poisoning and a curious server, with up to half the participants corrupt. No attack is tested experimentally; chosen-plaintext security is only proved formally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participants",
+      "behaviour": "malicious",
+      "how many": "up to half",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Certificate Authority",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Key Generation Center",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Cloud Server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "identity forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sending invalid messages or incorrect key shares",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "malicious termination or non-cooperation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "semi-honest server recovering session keys or plaintext",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference and reverse inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "chosen plaintext attack (IND-CPA)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "service outages at the centralized CA, KGC and CS",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulations on one AMD Ryzen computer measured cryptographic time for up to 200 participants and learning accuracy on MNIST and CIFAR-10. Key agreement took about 173 ms at 200 participants; encryption about 2.5 ms. No blockchain cost was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one computer: AMD Ryzen 7 8845HS, 3.80 GHz, 16 GB RAM, Linux, PyTorch, Keras, PBC library",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 to 200 participants in the cryptographic tests; number of federated learning clients not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 training rounds, with 11 local epochs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AB-AGKA [9]",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "DAAGKAwSNP [13]",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "IBDConBE [27]",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "DHFL [39]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FBI [40]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "key agreement time per participant (Agreement algorithm)",
+      "value": "about 20 ms with 20 participants, about 90 ms with 100, about 173 ms with 200 (read from the graph)",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "group key generation time per participant (EncKeyGen and DecKeyGen)",
+      "value": "approximately 1 ms with 200 participants",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption time",
+      "value": "around 2.5 ms, constant in the number of participants",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "decryption time",
+      "value": "close to 1.5 ms, constant in the number of participants",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit reliance on centralised authorities and a server, an honest-half requirement and blockchain latency. They suggest threshold cryptography and decentralised identity, and plan stronger security and efficiency. No attack or blockchain cost was tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The design relies on a centralised CA, KGC and cloud server, whose outage could disrupt group formation or enrolment; threshold cryptography and decentralised identity are suggested as solutions.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security fails if more than half of the participants are malicious.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain latency and scalability may limit use in latency-sensitive federated learning.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Strengthen the protocol's security and boost its efficiency.",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Encryption of the model updates is optional.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs were measured only on one desktop-class computer, not on IoT devices.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Learning was tested only with approximately IID data across clients.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

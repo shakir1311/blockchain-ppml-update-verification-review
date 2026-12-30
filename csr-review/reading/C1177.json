@@ -1,0 +1,600 @@
+{
+ "id": "C1177",
+ "kind": "design",
+ "title": "Federated learning with bilateral defense via blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated (general federated learning; image classification benchmarks)",
+  "learning arrangement": "central server (two servers: Analyzer aggregates, Verifier assists)",
+  "ledger type": "private",
+  "platform": "Ethereum",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients are CKKS-encrypted against the Analyzer, but the Verifier holds the decryption key and sees shuffled, lightly noised gradients. The global model is encrypted under the clients' key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Analyzer (aggregating server); not the Verifier, which decrypts and clusters the gradients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Verifier (holds sk_s); Key Generation Center generates the keys",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "Verifier (and other recipients of the decrypted gradients)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "Verifier (Analyzer shuffles the order of the encrypted gradients)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Analyzer (performs the shuffle)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "Analyzer and blockchain readers without the clients' key",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Clients (sk_c); Key Generation Center generates the keys",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "other",
+      "from whom": "Verifier: gradients and similarity scores are multiplied by random blinding values before it decrypts them",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Analyzer (chose the random values)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records and relays server-to-server exchanges, holds encrypted gradients, scores and global models, supports recovery, and uses a smart contract for deposits, rewards and penalties.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Shuffled client gradients encrypted under pk_s",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Results of Algorithm 5 (normalised-gradient index set, cluster gradients)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Blinded encrypted gradients and similarity scores (under pk_s)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Blinded gradients and scores re-encrypted under pk_c",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Sum of similarity weights",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted global model",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Collateral deposits of servers and clients in the smart contract",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted Key Generation Center; two non-colluding, honest-but-curious servers (Analyzer also keeping a clean root dataset); and at most 50% malicious clients.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Generation Center",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Analyzer and Verifier (follow the protocol and do not collude)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Analyzer as keeper of the clean root dataset",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Client majority (malicious share at most 50%)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The Verifier checks that gradients are normalised, holding the decryption key to noisy gradients. The Analyzer, with the Verifier, scores encrypted gradients by cosine similarity to a root-data gradient. No explicit aggregation check.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether each gradient has unit length (was normalised)",
+      "who checks": "Verifier",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity of each gradient (and cluster gradient) to the root-dataset gradient, used as its aggregation weight",
+      "who checks": "Analyzer, computing on ciphertexts, with the Verifier",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It assumes curious servers and up to 50% malicious clients. Poisoning and backdoor attacks are tested; server inference, collusion, dishonest aggregation and selfish behaviour are claimed but not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Analyzer and Verifier (servers)",
+      "behaviour": "follows the rules but curious",
+      "how many": "both servers, non-colluding",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "at most 50%",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "local model poisoning attack (LMPA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50%",
+      "result": "TAR at 50%, read from figures, approx.: MNIST 78 IID/67 non-IID; FMNIST 66/65; CIFAR-10 61/60",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Optimized and adaptive attack (OpAA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50%",
+      "result": "FMNIST at 50%: TAR 67.84% IID, 49.86% non-IID (β_D=0.1)",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Scale attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "50%",
+      "result": "ASR IID: 2.62% MNIST, 3.53% FMNIST, 11.13% CIFAR-10; non-IID: 8.30%, 7.84%, 14.42%",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Distributed Backdoor Attack (DBA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "50%",
+      "result": "ASR IID: 9.39% MNIST, 8.64% FMNIST, 8.78% CIFAR-10; non-IID: 12.17%, 12.63%, 14.25%",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label-flip attack (LFlip)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "50%",
+      "result": "ASR IID: 9.95% MNIST, 9.23% FMNIST, 9.53% CIFAR-10; non-IID: 12.83%, 15.12%, 12.21%",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks (by servers and malicious clients)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "targeted collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious server aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "selfish behavior by clients and servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments with a private Ethereum chain on one i9 CPU, using MNIST, FMNIST and CIFAR-10, against several baselines. Measured accuracy, attack success, encryption time and gas; complexity analysed theoretically.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Private Ethereum blockchain (Solidity, Truffle) on one Intel Core i9-13900K CPU; CKKS via TenSEAL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 by default, 80% selected per iteration; total varied in some experiments",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FMNIST",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLAME",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PrivateFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTrust",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "APFed",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDP",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BatchCrypt",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PaillierFL",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time per participant per iteration",
+      "value": "3.45 s (PaillierFL 87.49 s, BatchCrypt 8.74 s)",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption time per participant per iteration",
+      "value": "2.69 s (PaillierFL 67.05 s, BatchCrypt 6.46 s)",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Gas per iteration, CNN1, 100 clients",
+      "value": "300 billion gas",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas per iteration, CNN2, 100 clients",
+      "value": "532 billion gas",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total training gas, CNN1, 100 clients",
+      "value": "240.1 hundred-billion gas",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total training gas, CNN2, 100 clients",
+      "value": "478.9 hundred-billion gas",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Client computational complexity (analytical)",
+      "value": "O(d + d λc log λc)",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication complexity (analytical)",
+      "value": "Servers O(dk), clients O(d), same as baselines",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors assume non-colluding servers and at most half malicious clients, admit weaker noise-based privacy, and propose better scalability, lighter cryptography, blockchain-based client selection and decentralised FL.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Relies on two servers that are honest-but-curious and do not collude",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "WeakenedLDP gives weaker privacy guarantees than traditional differential privacy",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Investigate lighter cryptography to replace or supplement CKKS",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reduce communication overhead through resource allocation based on network conditions and client demands",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Assumes no more than 50% of clients are malicious",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Adapt to decentralised FL with leader nodes in a peer-to-peer setup",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Gas use is very high (hundreds of billions per iteration) and grows with clients and model",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

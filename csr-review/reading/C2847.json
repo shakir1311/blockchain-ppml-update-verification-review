@@ -1,0 +1,537 @@
+{
+ "id": "C2847",
+ "kind": "design",
+ "title": "End-to-End Verifiable Decentralized Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT with certified sensor devices; motivating case is smart healthcare",
+  "learning arrangement": "decentralised (aggregation by smart contract, no central aggregator)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (virtual chain with Truffle and Ganache)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs hide learning data and device certificates from the blockchain; a commitment stands in for the device public key. Local model updates reach the aggregation contract unprotected.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "blockchain network (parties other than the associated worker)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "blockchain network and external attackers (device certificate and public key)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "blockchain network (device public key replaced by a committed device handle)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts register devices, verify zero-knowledge proofs and aggregate local models, replacing a central aggregator. On-chain items include device handles, keys, proofs, local updates and global parameters.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Device handles (commitments to device public keys) with identifiers",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local model updates (submitted in transactions)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model parameters (weight vector and bias matrix)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proofs (submitted in transactions)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "PKI root public key",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification keys",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The certificate authority, the certified sensor devices that sign the data, and the task initiator running the zkSNARK setup must be trusted. Workers are distrusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Certificate authority",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Certified sensor devices (data sources)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task initiator (zkSNARK trusted setup)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verifier smart contract checks zero-knowledge proofs of local training, data signature and registered device, seeing the local model but not the data. Blockchain nodes verify aggregation through consensus.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Proof that the local model was computed from the learning data and global model",
+      "who checks": "Verifier contract",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Authenticity of the training data: device signature over its commitment, verified inside the proof",
+      "who checks": "Verifier contract, via the worker's zero-knowledge proof",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "The proof used a public key whose device handle is registered",
+      "who checks": "Verifier contract with registration contract",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation of local models into the global model, run as a smart contract",
+      "who checks": "Participating blockchain nodes through consensus",
+      "sees the update": "fully",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Replayed updates, using device-signed batch counters (raised in the discussion)",
+      "who checks": "Checked during proving and on-chain verification",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: aggregation attacks, model and data poisoning, Sybil, replay and disclosure of data or keys. Setup, certificate authority and man-in-the-middle risks remain. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Workers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Task initiator",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Certificate authority",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External attackers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "aggregation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "key search attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "fake proofs from a retained structured reference string",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A proof-of-concept on one machine with one worker and virtual Ethereum, compared with a reference system. Authenticity proofs add modest proving time and gas; proving keys reach gigabytes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: proof-of-concept on a single machine with a virtual Ethereum blockchain (Truffle, Ganache); CA and devices as web servers; hardware not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1 worker",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Learning repeated 300 times for each batch size (10, 20, 30, 40)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UCI Daily and Sports Activities wearable sensor data (8 subjects), condensed to 9 features and 6 classes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Reference implementation of Heiss et al. [10], without authenticity proofs (Table I labels it [12])",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/eechn/End-to-End-Verifiable-Decentralized-Federated-Learning",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total execution time, learning workflow (batch 10 to 40)",
+      "value": "45.032 to 159.01 s (reference 38.780 to 149.029 s)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof generation time, learning (batch 10 to 40)",
+      "value": "31.362 to 117.69 s (reference 28.484 to 113.769 s)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total execution time, registration (one-time)",
+      "value": "11.215 s",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification gas, learning (batch 10 to 40)",
+      "value": "2,597,842 to 2,687,877 gas (reference 2,303,386 to 2,363,812 gas)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification gas, registration",
+      "value": "559376 gas",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving key size, learning (batch 10 to 40)",
+      "value": "1.032 to 4.028 GB",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Setup time, learning (batch 10 to 40)",
+      "value": "47.336 to 174.361 s",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof size",
+      "value": "16241 bytes learning (reference 14317); 2699 bytes registration",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Trust in the certificate authority and setup, heavy proving and blockchain overheads, and large proving files remain. Authors propose decentralised PKI, recursive proofs and outsourcing global tasks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The certificate authority is trusted and could mount Sybil attacks or refuse certificates; a decentralised PKI is possible future work (setup trust could be removed with sMPC).",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "zkSNARK proving and blockchain aggregation cause severe computational overheads that may hinder practical deployment.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Improve performance with recursive proof systems for memory-constrained machines, and outsource global FL tasks off-chain.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Proving keys and constraint systems are too large for the chain; the authors propose distributing them through IPFS.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only one worker on one machine was measured; accuracy peaked at 0.62.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Local model updates are submitted unprotected in blockchain transactions.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The reported experiments cover the registration and learning workflows' performance; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "ZoKrates supports only positive integer arithmetic, while learning data often holds negative and floating-point values.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

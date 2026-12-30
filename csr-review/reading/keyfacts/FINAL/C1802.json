@@ -1,0 +1,247 @@
+{
+ "id": "C1802",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BFLCED",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central server (drawn as the cloud in Fig. 2)",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "multi-party computation (MPC), protocol not named",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "public-key encryption of each update with the device's public key; cipher not named",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each CED generates its own public-private key pair; who applies the private key to decrypt the aggregate is not explained",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Remix 0.53.0, Solidity compiler 0.8.25; EVM versions Mainnet fork, London, Cancun and Berlin",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Model updates recorded as transactions; devices encrypt updates before sending, but the form on the chain is not specified",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Identities of the devices and key exchanges; public keys may be stored on the blockchain",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Verification events",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "A smart contract verifies the sender's LECDSA signature on a transmitted message against its public key",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Devices verify the authenticity and integrity of received data, with updates signed by the sender",
+    "who": "the participants",
+    "update_stays_concealed": "not explained",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "gas or fees",
+    "value": "Average transaction cost about 52,000 to 57,000 Wei for 100 to 1000 transactions (read from Fig. 3(c))",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Average execution time about 1.21 to 1.27 s for 100 to 1000 transactions (read from Fig. 3(d))",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Consumer devices encrypt and sign local model updates, a central server aggregates them with multi-party computation, and smart contracts verify device identities and signatures while a blockchain records keys, updates and verification events.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "From 100 to 1000 transactions, total costs rose proportionally while average transaction cost stayed at about 52,000 to 57,000 Wei; four EVM versions were compared, but no other scheme was measured.",
+   "page": 6,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Energy consumption concerns remain to be addressed.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Integrate homomorphic encryption to increase privacy and security.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Encrypting each local update adds delay and can slow convergence.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Encrypted updates are larger than plaintext, raising transmission time and communication latency.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Secure aggregation with MPC adds computational steps that can extend aggregation time.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: IoT in general; reading 2: no particular domain.",
+   "decision": "IoT in general: the design targets interconnected consumer devices such as smartphones and smart home devices; healthcare is only an example application.",
+   "page": 1
+  },
+  {
+   "field": "methods: concealed_from_combiner",
+   "difference": "Reading 1: yes; reading 2: not stated; sheet: partly for encryption.",
+   "decision": "Yes: the server is said to process encrypted data without access to raw inputs; only the aggregate is decrypted.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording the training and checking the updates.",
+   "decision": "Both kept: the ledger records model updates, and contracts verify data integrity, which counts as checking updates.",
+   "page": 3
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists only identifiers; reading 1 and sheet add model updates.",
+   "decision": "Page 3 says model updates and verification events are recorded; updates are encrypted before sending, though their on-chain form is unspecified.",
+   "page": 3
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 omits verification by the devices.",
+   "decision": "Kept: page 3 separately states that CEDs verify received data so that only valid updates contribute.",
+   "page": 3
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives values; reading 2 says figure only.",
+   "decision": "Values are legible on the axes of Fig. 3(c) and 3(d), so approximate readings are recorded.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits the overhead of encryption and MPC.",
+   "decision": "Kept: the authors state these delays and larger updates as drawbacks of their own design.",
+   "page": 5
+  }
+ ]
+}

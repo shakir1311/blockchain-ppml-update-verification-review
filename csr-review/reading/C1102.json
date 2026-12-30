@@ -1,0 +1,521 @@
+{
+ "id": "C1102",
+ "kind": "design",
+ "title": "LiFeChain: Lightweight Blockchain for Secure and Efficient Federated Lifelong Learning in IoT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Resource-constrained IoT networks (federated lifelong learning)",
+  "learning arrangement": "Decentralised: IoT clients with a committee of authorised servers that validate and aggregate",
+  "ledger type": "Permissioned blockchain",
+  "platform": "Hyperledger Fabric 1.4.6",
+  "consensus": "Proof of model correlation (PoMC), Byzantine fault-tolerant committee voting"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Only hashes of models go on-chain, and zero-knowledge proofs let clients verify aggregation without seeing others' models. Committee servers receive and compare client models directly; no encryption hides updates from them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the ledger (only SHA-256 hashes of local and global models are recorded on-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "the client that arbitrates the aggregation (other clients' models)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger records training through client and server blocks, supports PoMC filtering and aggregation consensus, and knowledge retrieval. On-chain: model hashes, knowledge retrieval vectors, IDs, task/round indices, Merkle roots and participants.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of each client's local model",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Knowledge retrieval vector (KRV) of each client's extracted knowledge",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client transaction ID, task and round indices",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Server transaction ID and Merkle tree root of the selected models",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Selected participants of each aggregated model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the global model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Genesis block with system and network configuration",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block header fields (version, previous block hash, timestamp)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted authority sets up the permissioned network and keys. Committee servers must reach a vote above ⌈2s/3⌉ for correct aggregation, with client-run Seg-ZA as a further check.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (initialises the network, registers clients, assigns keys)",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Committee server majority (validators and aggregators)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The primary server scores each client model by similarity and filters outliers, replica servers validate blocks, clients can verify aggregation with zero-knowledge proofs, and hashes help detect replayed models.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Model correlation score (ReLU-clipped cosine similarity); only the top-na models are aggregated",
+      "who checks": "Primary committee server (PoMC)",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Correctness and validity of the proposed client and server blocks",
+      "who checks": "Replica committee servers",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Zero-knowledge proofs over slices of the aggregated model (Seg-ZA), initiated by a client",
+      "who checks": "Client, using the verification key",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "SHA-256 fingerprint with timestamp to detect replayed models and knowledge",
+      "who checks": "LiFeChain (specific party not stated)",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover data poisoning, model poisoning, replay and server collusion. Only label-flipping (4 of 20 clients) and model-scaling (1 malicious server) attacks are tested; replay and collusion are only analysed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "IoT clients",
+      "behaviour": "malicious",
+      "how many": "a subset, not colluding; 4 of 20 in the tests",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Committee servers (compromised, possibly colluding)",
+      "behaviour": "malicious",
+      "how many": "not stated (one or multiple); PoMC said to tolerate ⌈2s/3⌉ faulty nodes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "client-side data poisoning (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "4 of 20 clients (20%)",
+      "result": "Highest accuracy among compared methods; with FedWeIT on CIFAR-100 only 0.0415 (2 classes) and 0.0188 (4 classes) below no-attack",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "server-side model poisoning (model scaling)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 malicious server (default 6 committee servers)",
+      "result": "CIFAR-100, 4 classes: accuracy +0.1622 over FedKNOW and +0.1303 over FedWeIT under attack",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion or other inference attacks (enabled by replay)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attack (malicious servers)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "stealing a benign server's proof file to evade detection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in Docker containers on one GPU server with FedKNOW and FedWeIT on CIFAR-100 and TinyImageNet. LiFeChain had the lowest latency and, over longer task sequences, the lowest on-chain storage.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: Docker containers on one server (four RTX 3090 GPUs, AMD EPYC 7313P, 251 GB RAM); Hyperledger Fabric 1.4.6",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 by default; 20 to 100 in latency evaluation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "6 committee servers by default; up to 30 per text (Fig. 6 axis shows 36)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 global aggregation rounds per task",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TinyImageNet",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLC-M (basic FLchain storing complete models)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLC-ST (FLchain storing a similarity table)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BEFL (lightweight blockchain-empowered federated learning)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedKNOW and FedWeIT without LiFeChain (accuracy under attack)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Extra latency of one Seg-ZA round per task, FedKNOW, 20 clients",
+      "value": "41.1 s",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Extra latency of one Seg-ZA round per task, FedKNOW, 100 clients",
+      "value": "7.26 s",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain storage, LiFeChain-FedKNOW, 10 tasks",
+      "value": "2.338 MB",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage, LiFeChain-FedWeIT, 10 tasks",
+      "value": "2.339 MB",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage, LiFeChain-FedKNOW, 500 tasks (extrapolated by linear regression)",
+      "value": "113.577 MB",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage, full-model baseline FLC-M-FedKNOW, 10 tasks",
+      "value": "132.27 GB",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage saving against BEFL at 10th task (FedKNOW, FedWeIT)",
+      "value": "0.61 MB and 3.52 MB",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication to broadcast a client block (analytical)",
+      "value": "c′Πb−(c + s −1) bits",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note that blockchain endorsement is not fully secure in small networks and memory limited test size. Evidence shows single-server simulation, extrapolated storage, untested replay and collusion, and unprotected updates at servers. No future work stated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Committee endorsement is not fully secure, especially in small networks; an adversary can control aggregation by attacking enough nodes",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The committee's primary server processes each client model directly to score it",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Multi-device training is simulated on a single server; no real IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only two poisoning attacks; replay and collusion are analysed but not tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Limited GPU memory restricted the default network to 20 clients and 6 committee servers",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Storage beyond the 10th task is not measured but extrapolated by linear regression",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Seg-ZA converts floating-point values to integers, so proofs allow a rounding tolerance",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured on a GPU server, not on resource-constrained IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

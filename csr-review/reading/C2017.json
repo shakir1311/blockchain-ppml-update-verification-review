@@ -1,0 +1,285 @@
+{
+ "id": "C2017",
+ "kind": "design",
+ "title": "Iterative case study analysis of QoS-driven, trust-aware, and semantic blockchain optimization for healthcare networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "healthcare blockchain network (hospitals, clinics, ambulance edge nodes; MIMIC-III)",
+  "learning arrangement": "decentralised cross-hospital federated learning with on-chain aggregation",
+  "ledger type": "not stated",
+  "platform": "not stated (Kubernetes containerized testbed, 60 nodes)",
+  "consensus": "trust-weighted PoS/PoT (stake x LSTM trust score x activity)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local gradients are encrypted and hashed with a zk-proof before going on-chain. The paper does not say who holds the decryption key or whether the aggregator can read updates. Differential privacy budget is mentioned only as an evaluation target.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated (other parties/ledger)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records zk-proof-based aggregation of federated updates and provides auditability, trust-weighted consensus and prioritised transactions. Stored on-chain: a Merkle root of hashed encrypted updates and zk-proofs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Merkle root of hashes of encrypted gradients with zk-proofs",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zk-proofs and encrypted-weight root hashes",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is not claimed to be removed. Not stated explicitly; the design relies on LSTM trust scoring of nodes and elected validator/auditor roles, with trust weighting consensus, so the trust-score model and validators must behave.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validator/auditor nodes weighted by trust scores",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Updates are checked through zk-proofs certifying training validity, verified before aggregation into the global model. The paper does not say who verifies or what they see; updates are encrypted.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "zk-proof certifying training validity of each encrypted update",
+      "who checks": "not stated (blockchain aggregation / federated layer)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of encrypted gradient committed in Merkle tree",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Sybil and long-range attacks and malicious nodes via trust weighting, and data exfiltration. Testing is limited to a 0.2% malicious event rate and trust misclassification; no poisoning or federated attack is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious or unreliable nodes",
+      "behaviour": "malicious",
+      "how many": "0.2% faulty malicious event report",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Sybil and long-range attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious nodes",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0.2% malicious events",
+      "result": "Trust misclassification 5.8% vs 9.4-17.3% baselines",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data exfiltration",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Data exfiltration risk score 0.00 vs 0.08-0.28",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Containerised Kubernetes testbed of 60 heterogeneous nodes with MIMIC-III-based synthetic workloads, 12 virtual hospitals, compared with three methods. Latency fell to 8.7 ms for emergency alerts; federated cross-site transfer 48.2 MB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Kubernetes cluster, containerized microservices, 60 heterogeneous nodes (emulation)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "12 hospital nodes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "60",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method [3], Method [8], Method [25]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Emergency alert transaction latency",
+      "value": "8.7 ms",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Cross-site data transfer",
+      "value": "48.2 MB",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Energy per 1000 transactions",
+      "value": "69.5 W overall avg",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose reinforcement learning, gradient masking and encrypted computation for federated layers, ontologies, and multi-chain frameworks. Evidence shows no attack tests on federated learning and no real-device costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Future federated layers may add gradient masking and encrypted computation",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reinforcement learning for sharding, consensus and role scheduling",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Hierarchical multi-chain framework",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation uses synthetic and simulated data and a testbed",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

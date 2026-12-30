@@ -1,0 +1,229 @@
+{
+ "id": "C0995",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "the server (Aggregator Layer)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Homomorphic Encryption (HE), scheme not named",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "The paper does not say who holds the decryption key; it says only that the aggregated global model is decrypted.",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Python emulation of Ethereum with simulated Proof-of-Work mining; Web3.py, py-solc and Solidity contracts named; no version or test network given",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Work (PoW)",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Homomorphically encrypted local model embedded in a transaction",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "SHA-256 hashes of the latest model updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated global model appended as a new block",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Node identifier in the transaction metadata",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Block metadata such as timestamp and block size",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The submitted SHA-256 hash is compared with the hash computed from the received encrypted model; a mismatch rejects the transaction.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "other",
+    "named": "three key attack vectors against the blockchain layer, not named",
+    "attackers": "not stated",
+    "result": "Resilience scores approaching 90% across the three attack vectors; no further detail given",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "48.6225 ms",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "12,062 bytes/s",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals train X-ray classifiers locally, encrypt their models homomorphically for weighted averaging by a server, and submit encrypted models with SHA-256 hashes to a Proof-of-Work blockchain, where hash comparison detects tampering.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The abstract reports 94.93% test accuracy, 12,062 bytes/s throughput and 48.6225 ms latency on a radiology dataset, without a measured comparison; the conclusion gives 92.06% accuracy instead.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Ethereum's Proof-of-Work consensus protocol is resource-intensive.",
+    "kind": "limitation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Extend the framework to multimodal learning over images, clinical records and genomic data.",
+    "kind": "future work",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incorporate advanced transfer learning techniques for heterogeneous datasets to support more comprehensive disease diagnostics.",
+    "kind": "future work",
+    "page": 7,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "roles",
+   "difference": "The sheet adds a job \"other\" (trusted intermediary); both readings omit it.",
+   "decision": "Omitted: a general description of the layer, matching none of the defined roles.",
+   "page": 4
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds block validity and evaluation of the global model; both readings list only the hash comparison.",
+   "decision": "Only the hash check kept: block validity is excluded by definition, and the validation test measures performance, not correct aggregation.",
+   "page": 6
+  },
+  {
+   "field": "checks.who",
+   "difference": "The sheet says the checking party is not named; the readings say blockchain nodes or smart contract.",
+   "decision": "Blockchain nodes or smart contract: page 5 says smart contracts define the logic for verifying local model updates.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "The sheet also lists tampering and data breaches as claimed; the readings list only the three unnamed vectors.",
+   "decision": "Only the unnamed vectors are reported as evaluated; tampering and breaches are argued, not tested.",
+   "page": 1
+  },
+  {
+   "field": "data_sets",
+   "difference": "The sheet describes a radiology dataset of 120,720 cases; the readings give an empty list.",
+   "decision": "Empty list: the paper never names the dataset.",
+   "page": 2
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet adds limitations drawn from the evidence; the readings list only those of the authors.",
+   "decision": "Only limitations and future work stated by the authors are kept.",
+   "page": 6
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "id": "C2050",
+ "kind": "design",
+ "title": "Decentralized Trust for Space AI: Blockchain-Based Federated Learning Across Multi-Vendor LEO Satellite Networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "LEO satellite networks, multi-vendor space AI (Earth observation)",
+  "learning arrangement": "hierarchical (satellites to HAPs as parameter servers, cross-HAP fusion)",
+  "ledger type": "permissioned blockchain",
+  "platform": "Custom Flask-based Python prototype with RSA signatures; OrbitLedger smart contract",
+  "consensus": "Proof of Authority among HAP validators with quorum signatures (PBFT-like threshold)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Satellites encrypt model updates (e.g. functional encryption, HE or MPC) before sending to HAPs; HAPs decrypt via threshold shares or MPC. Key holder is not clearly stated. Full encrypted models are kept off-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers and other vendors; HAPs unless decryption is shared",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "individual HAPs",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "collaborating HAPs hold threshold decryption shares",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records provenance of updates and aggregates as hashes, signatures and metadata, holds public keys, and finalises blocks via HAP PoA consensus. Full encrypted models stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Digests of encrypted updates, signatures and metadata (data size, timestamp, vendor identifier)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public keys of vendors, satellites and HAP validators",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregate digests, contributor lists and storage location of off-chain model",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "HAP validators are treated as semi-trusted authorities; fewer than one third may be faulty. Threshold cryptography needs honest thresholds. Vendors authenticate HAPs by certificates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "HAP validators (PoA authorities), fewer than one third faulty",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Vendor certificates authenticating HAPs",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Threshold of collaborating HAPs for decryption (t-of-n)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "HAPs validate updates and record digests; validators co-sign blocks; reputation and age weights discount low-quality updates; auditors verify provenance from event logs. HAPs may decrypt updates for aggregation.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signed ciphertext digest and metadata before commit",
+      "who checks": "receiving HAP, then quorum of HAP validators",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "reputation- and age-aware weighting of satellite updates",
+      "who checks": "HAP aggregator",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "provenance traced from global model token to vendor updates",
+      "who checks": "auditors",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Threat model covers colluding vendors, compromised HAPs, MitM, eavesdroppers and off-chain storage attackers. Mitigations are claimed but none is attacked in experiments; only latency and convergence are tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Colluding vendor or compromised HAP/satellite",
+      "behaviour": "both",
+      "how many": "fH < H/3 HAPs; fV and fK not given",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Active network attacker (MitM) and eavesdroppers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Off-chain storage adversary",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "Colluding vendor / compromised infrastructure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "retroactive modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "fraudulent or malicious model contributions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping / confidential update exfiltration",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation of 3 vendors with 21 satellites each, using MNIST, EuroSat and UC Merced, plus a Flask PoA prototype over 1,000 blocks. Block finality was 0.16–0.35 s. Convergence was compared with single-vendor; no attacks were tested.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation (skyfield orbits) with a Flask-based PoA ledger prototype; hardware not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "63 satellites (3 vendors x 21)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 HAP validators in the committee",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "EuroSat",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UC Merced",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Single-vendor FSL and multi-vendor without blockchain; blockchain FL baselines [44], [45] discussed only",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (GitHub link mentioned without URL)",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Block finalization latency, 1-of-5 quorum",
+      "value": "0.16 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Block finalization latency, 3-of-5 and 5-of-5",
+      "value": "0.26 s and 0.35 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ledger throughput",
+      "value": "above 200 tx/s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Convergence time saving vs single vendor",
+      "value": "up to 30 hours",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors give no explicit limitations or future work. The paper shows security is claimed but not attack-tested, the testbed is simulated, encryption cost is not measured, and only a simplified constellation is used.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only latency and convergence; no attack is simulated",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation settings are simplified and do not reflect real vendors",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The encryption scheme is left open (HE, FE or MPC) and its overhead is not evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "HAPs are semi-trusted validators and fewer than one third may be faulty",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

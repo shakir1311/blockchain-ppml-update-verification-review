@@ -1,0 +1,240 @@
+{
+ "id": "C0619",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BEHCPwIA",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "HAGKAwIA (heterogeneous asymmetric group key agreement with identifiable abort), pairing-based group encryption; optional for the participant",
+    "conceals": "updates",
+    "concealed_from_combiner": "not stated",
+    "key_holder": "the participants share one key",
+    "key_detail": "each member can decrypt alone with its respective group private key, matching one group public key",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "both",
+   "page": 6,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "transaction containing the model update encrypted with the group public key (encryption is optional)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global model parameters",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "key shares and records of the group key agreement",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "reward records",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 200,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "EncKeyGen and DecKeyGen about 1 ms with 200 participants; Encryption about 2.5 ms; Decryption about 1.5 ms; Agreement figure only",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Devices from PKI and certificateless systems agree on group keys in one round, optionally encrypt model updates for smart-contract aggregation, and identify participants who drop out or send invalid key shares through signature checks.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Group key generation takes about 1 ms with 200 participants, encryption about 2.5 ms and decryption about 1.5 ms, similar to three compared key agreement schemes; test accuracy is usually higher than that of FBI.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "who must be trusted",
+    "what": "Reliance on a centralized CA, KGC and cloud server brings availability risks and can limit scalability.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Attacks on the availability of the central entities are outside the threat model.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Security fails when more than half of the participants are malicious, as they could force an abort.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Blockchain latency and scalability affect whether deployment is viable in latency-sensitive federated learning.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Strengthen the security of the protocol and raise its efficiency.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Both readings and the sheet list differential privacy.",
+   "decision": "Removed: noise is only an example option (pages 6, 7), and page 9 says the approach avoids the detrimental effects of noise.",
+   "page": 9
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Both readings: each participant holds its own share or key.",
+   "decision": "Every member decrypts alone with its group private key, without threshold cooperation; by the clarification this is \"the participants share one key\".",
+   "page": 5
+  },
+  {
+   "field": "methods (global model)",
+   "difference": "The sheet has a separate row for encryption of the global model.",
+   "decision": "Same group encryption scheme; one scheme is not split into several rows.",
+   "page": 7
+  },
+  {
+   "field": "checks (robust aggregation)",
+   "difference": "Both readings and the sheet list Krum, Bulyan and Trimmed Mean as a check.",
+   "decision": "Removed: these \"can be used\" as examples only; not a step that every update undergoes.",
+   "page": 7
+  },
+  {
+   "field": "checks (transactions and key shares)",
+   "difference": "The sheet lists contract confirmation of transactions and signature checks on key shares; the readings do not.",
+   "decision": "Left out: general transaction validity gets no row, and the signatures cover key-agreement messages, not updates.",
+   "page": 7
+  },
+  {
+   "field": "on_chain (key shares)",
+   "difference": "Reading 1 lists key shares as keys; reading 2 lists agreement records as \"other\".",
+   "decision": "Participants monitor the blockchain until all shares are posted, so key material is on-chain; both merged in one row.",
+   "page": 7
+  },
+  {
+   "field": "limits (availability attacks)",
+   "difference": "Only reading 2 lists availability attacks outside the threat model.",
+   "decision": "Kept: the authors state this explicitly.",
+   "page": 4
+  },
+  {
+   "field": "limits (malicious majority)",
+   "difference": "Reading 1 and the sheet: attacks covered; reading 2: who must be trusted.",
+   "decision": "The statement concerns the required honest share of participants, so \"who must be trusted\".",
+   "page": 6
+  }
+ ]
+}

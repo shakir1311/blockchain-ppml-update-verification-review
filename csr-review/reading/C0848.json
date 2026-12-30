@@ -1,0 +1,533 @@
+{
+ "id": "C0848",
+ "kind": "design",
+ "title": "Clustered Federated Learning for Healthcare Analytics: A Dual Blockchain-Functional Encryption Method for Fortified Aggregation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare analytics (heart attack prediction; wearables and remote monitoring as motivation)",
+  "learning arrangement": "Hierarchical/clustered: providers grouped by model type, per-cluster authority nodes aggregate, ensemble across clusters",
+  "ledger type": "Permissioned blockchain",
+  "platform": "Hyperledger Besu (Ethereum-compatible), Solidity smart contracts",
+  "consensus": "QBFT (proof of authority)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted with inner-product functional encryption, so authority nodes and eavesdroppers cannot read individual updates; each provider keeps its own secret key. Aggregates travel encrypted, but the aggregation key can open them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "Authority node (aggregator), other participants and eavesdroppers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Each provider (HCP), with its own secret key s_i",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "other",
+      "from whom": "Colluding parties (masking of providers' secret keys during AV-net key set-up)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Each provider (private number x_i)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "Parties without the aggregation key, such as eavesdroppers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Holders of the aggregation key AK_AS: all providers in the cluster; the authority nodes compute it",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain records rounds for audit, keeps each cluster's allow-list, and rotates authority nodes by smart contract. It holds addresses, authority choices, aggregates, metrics and models; whether encrypted updates themselves are stored is unclear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Allow-list of provider (HCP) addresses per cluster",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Authority node elections and current authority",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-round aggregate content",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round metrics (integerized accuracy/utility)",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Provenance of encrypted updates",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Converged global model of each cluster",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No key distribution centre is needed. Still trusted: authority nodes to follow the protocol, at least two honest providers per cluster for privacy, over two-thirds of validators, and honest clusters holding most voting weight.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Authority nodes (aggregators)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "At least two providers (HCPs) in each cluster",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain validators (more than two-thirds)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clusters holding the majority of voting weight",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Authority nodes only check each update's origin against the on-chain allow-list, without reading it. No check of update quality, training or aggregation is described. A test-time feature-squeezing check flags adversarial inputs.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Provenance of each encrypted update against the on-chain allow-list",
+      "who checks": "Designated cluster authority node",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Whether a test input is adversarial, by comparing predictions on original and squeezed inputs",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover eavesdropping, reconstruction, inference, inversion, poisoning, evasion, collusion and disruption. Only DeepFool evasion by 20% or 40% compromised providers was run against the framework, cutting average attack success to about 14%.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External adversary intercepting provider-to-authority communication",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Internal parties: providers and authority nodes, possibly colluding",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to |N| − 2 colluders per cluster",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised providers (HCPs)",
+      "behaviour": "malicious",
+      "how many": "some; 20% and 40% in the experiments",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine blockchain validators",
+      "behaviour": "malicious",
+      "how many": "fewer than one-third of v validators",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised clusters",
+      "behaviour": "malicious",
+      "how many": "total voting weight below that of honest clusters",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External adversary (eavesdropper) intercepting communication between HCPs and ANs",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "DeepFool (adversarial examples / evasion)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% and 40% compromised HCPs",
+      "result": "Average ASR 13.67% vs 72% classical (20%); 13.95% vs 76% (40%)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "FGSM, BIM, Newton Fool (tested only on the baseline CNN)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping, data reconstruction, membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of AN with compromised HCPs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "disrupting aggregation by colluding ANs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "not stated (tamper-evident logging)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Prototype run on a GTX 1650 workstation and a university HPC cluster with a local four-validator Besu chain, on BRFSS heart-attack data. Encryption, aggregation, communication and latency were reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Ubuntu 24.04 workstation with NVIDIA GTX 1650, plus Augusta University Linux HPC cluster; local Besu network via Docker",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 15, 20, 25 and 30 HCPs (timing results go up to 80)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 validators",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BRFSS heart-attack dataset (about 435,000 samples after resampling)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Classical FL framework (FedAvg) with CNN",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Homomorphic encryption (HE)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFL-26, CFL-HstCon and CFL (latency values digitized from other work)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, CNN (21,854 parameters)",
+      "value": "about 6.93 s (HE: about 24.79 s)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Aggregation time, classical FL with CNN",
+      "value": "1.83 s (10 HCPs) to 14.45 s (80 HCPs)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Aggregation time, two clusters, 80 HCPs",
+      "value": "14.21 s (HE: 31.58 s)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Aggregation time, three clusters, 80 HCPs",
+      "value": "14.11 s (HE: 28.17 s)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication per round, CNN, 10 HCPs",
+      "value": "12.238 MB (HE: 111.892 MB)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Latency to create global model, excluding training",
+      "value": "216 s (BFL-26 200 s, CFL-HstCon 140 s, CFL 60 s)",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training cost reduction when new HCPs join",
+      "value": "16.67% falling to 10%",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note added computation, reliance on strong validators and connectivity, possible disruption by colluding authority nodes and latency at scale; they propose smart-grid deployment. Only DeepFool was run against the framework.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only the DeepFool attack is run against the proposed framework; privacy, poisoning and collusion claims are argued, not tested",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Colluding authority nodes could disrupt aggregation in their cluster",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Encryption adds computation compared with plaintext FL",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Relies on well-provisioned validators, reliable connectivity and careful tuning of block period and validator-set size",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain validation and consensus may add latency with tens of thousands of providers",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Deploy and study the framework in other privacy-critical IoT domains, especially smart grids",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Large-scale real-world deployment calls for a more organised model-management layer",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Latency of compared systems is taken from other work on a different workload and consensus",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

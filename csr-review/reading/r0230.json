@@ -1,0 +1,479 @@
+{
+ "id": "r0230",
+ "kind": "design",
+ "title": "BFLP: An Adaptive Federated Learning Framework for Internet of Vehicles",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles",
+  "learning arrangement": "hierarchical (vehicles, base station/RSU aggregation, blockchain servers build the global model); horizontal, vertical and transfer learning",
+  "ledger type": "licensed (permissioned) blockchain",
+  "platform": "FISCO BCOS (with FATE and Caliper)",
+  "consensus": "consensus mechanism based on the federated learning pool; protocol not named"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local. Vehicle updates are CPC-encrypted, but the base station shares the key and decrypts. Some transfer-learning parameters use fully homomorphic encryption, yet the RSU server decrypts. The stored global model is encrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "Others on the vehicle-to-base-station channel (CPC lightweight cipher)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Base station and the vehicle node (shared key Kenc)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Other parties in federated transfer learning between vehicles (V), transportation department (T) and RSU server",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Holders of the private keys (V, T; Algorithm 4 also has Server-RSU decrypt locally)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "Other participants and servers (data are kept locally in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "Those without authorisation to the distributed file system",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A licensed blockchain underlies the framework: its servers build the global model, smart contracts control access, consensus verifies model quality, and records are kept. Retrieval information, data summaries and uploaded parameters are described as on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Uploaded model parameters / gradients",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data retrieval information",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Summary information for each group of data",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access control smart contracts",
+      "personal data": "no",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The base station (holds the decryption key), RSU servers, blockchain servers and an administrator must be trusted. The paper says centralised trust entities are no longer needed for data sharing.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Base station",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Roadside unit (RSU) servers",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain servers that build the global model",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Administrator",
+      "for what": "both",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A consensus mechanism based on the learning pool is said to verify model quality, with no method or visibility given. The base station receives ciphertext with an authentication message and decrypts it.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Quality of data models learned by data providers; only qualified data sets and models are kept",
+      "who checks": "Consensus mechanism based on the federated learning pool",
+      "sees the update": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Authentication message sent with the node's ciphertext (verification step not detailed)",
+      "who checks": "Base station",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against inference, interception, tampering, illegal access, key recovery and poor-quality contributions. No attack is carried out experimentally; security is only argued.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Dishonest data providers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Outsiders intercepting messages (malicious users)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Parties able to read gradients and infer user data",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse engineering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "interception of messages",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modify data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sharing invalid data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "illegal users making data and files leak",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "attacker figuring out Kenc",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation (TOSSIM, Spark, Caliper) measured CPC encryption time and storage against TEA, XTEA and AES, FLP accuracy and time against traditional distributed logistic regression, and blockchain throughput and latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: TOSSIM and a Spark-simulated IoV; 5 cluster servers, AMD Ryzen 5900x, RTX 2080Ti, 16G, Ubuntu 18.04; Caliper for blockchain",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IoV data sets of several sizes (10,000 to 10,000,000) for road-condition prediction and obstacle avoidance",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Vehicle sensor data plaintexts of 500 to 4000 bytes for encryption timing",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEA, XTEA and AES encryption algorithms",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional distributed machine learning based on logistic regression",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "CPC encryption time, 500 to 4000 bytes",
+      "value": "about 10 ms to 18 ms (read from Figure 8); lowest of the four",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "CPC storage (memory space)",
+      "value": "about 13,000 bytes vs about 19,000 to 23,000 bytes for TEA, XTEA, AES (read from Figure 9)",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Average computation time, traffic prediction",
+      "value": "1276.54 ms (FLP) vs 1491.23 ms (traditional)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Average computation time, obstacle avoidance",
+      "value": "947.62 ms (FLP) vs 1173.49 ms (traditional)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Blockchain peak throughput (at 5000 transactions)",
+      "value": "296.4 TPS",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain average latency (at 5000 transactions)",
+      "value": "215.4 ms",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose better efficiency and accuracy of the learning pool, lower CPC energy and storage cost, and a more stable blockchain. Testing is simulated, attacks are untested, and the base station decrypts updates.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "CPC cost rises with data volume; reduce its energy and storage cost",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Improve computational efficiency and accuracy of the federated learning pool and adapt to more scenarios",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve blockchain stability",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The base station shares the key and decrypts the vehicles' data",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "In the C2A model no encryption step is given for the returned gradient",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security against attacks is analysed only, with no attack run in the experiments",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is in a simulated environment, not on vehicles",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

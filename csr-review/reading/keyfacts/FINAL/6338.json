@@ -1,0 +1,235 @@
+{
+ "id": "6338",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Aggregator, one of the two roles into which the server is divided",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Homomorphic proxy re-encryption (HPRE)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "The server, which uses its secret key to decrypt the aggregated ciphertexts and is assumed not to collude with the aggregator",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Network built with the Ethereum geth client; Solidity contract pre-compiled with Remix IDE; version and test network not stated",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Aggregated ciphertext (AggregateTx) and the selected ciphertexts that answer a tracing challenge (ResponseTx)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Signature of each client's ciphertext (UpdateTx), set of selected clients (SetTx), identity of the punished client (PunishmentTx)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Client deposits (DepositTx), from which penalties are deducted",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Task contract with task description and system parameters (ContractTx); tracing challenge (TracingTx); proof of challenge-response (PunishmentTx)",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Server verifies with its MAC key and the homomorphic proxy re-authenticator that client ciphertexts are intact and come from real clients",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Cloud server verifies the aggregation results of the aggregator, based on the homomorphic proxy re-authenticator",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "recomputation or comparison of results",
+    "what": "Server looks for exceptions in the decrypted aggregate and compares aggregates over changing client subsets to trace a malicious client",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Aggregation for 100 clients 5.5 ms (without signature algorithm); training-phase cryptography per client 367 ms on Raspberry Pi, 17.78 ms on laptop",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "AggregateTx 1233720 gas (ten clients); UpdateTx 456367 gas; DepositTx 144529 gas; ResponseTx 5735890 gas; PunishmentTx 357626 gas",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients encrypt updates with homomorphic proxy re-encryption and sign the ciphertexts; an aggregator sums them, a separate server verifies integrity and decrypts the aggregate, and a blockchain contract supports tracing and deposit penalties for malicious clients.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Aggregating ciphertexts of 100 clients took 5.5 ms without signatures, against 8.50 ms for Bonawitz et al. and 5.6 ms for Awan et al.; with 50 clients, MNIST accuracy reached 98.58.",
+   "page": 6,
+   "quote": ""
+  },
+  "limits": []
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: central server or cloud; reading 2: other.",
+   "decision": "Central server: the paper says the server is divided into two roles, one of which is the aggregator.",
+   "page": 2
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 100; reading 2: 50.",
+   "decision": "100: the aggregation timing experiment uses up to 100 clients; 50 applies only to the learning simulation.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 and the sheet add identity or access management.",
+   "decision": "Left out: the aggregator registers and selects clients; the blockchain only records the published set.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 and the sheet list contract, challenge and proof items; reading 2 omits them.",
+   "decision": "Kept as one row \"other\": the paper says ContractTx, TracingTx and PunishmentTx are published on the blockchain.",
+   "page": 5
+  },
+  {
+   "field": "checks: correct aggregation",
+   "difference": "Reading 1 and the sheet record it; reading 2 omits it.",
+   "decision": "Kept: the paper states that the cloud server verifies the aggregation results.",
+   "page": 2
+  },
+  {
+   "field": "checks: tracing, update_stays_concealed",
+   "difference": "Reading 1: does not apply; reading 2: yes; sheet: partly.",
+   "decision": "Does not apply: the server examines decrypted aggregates over client subsets, not a protected form of single updates.",
+   "page": 5
+  },
+  {
+   "field": "checks: aggregator checks UpdateTx",
+   "difference": "Only the sheet records a check by the aggregator.",
+   "decision": "Left out: the paper says only that the transaction is checked, without stating that the signature is verified.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet adds encryption in transit of the global model.",
+   "decision": "Left out: a secure channel for the global model is transport protection and does not conceal updates or training data.",
+   "page": 4
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet lists communication complexity O(mn).",
+   "decision": "Left out: it is a formula, not a measurement.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists trust assumptions as author limitations; both readings list none.",
+   "decision": "Empty: the semi-honest server and secure blockchain are stated as assumptions, not as limitations or future work.",
+   "page": 5
+  }
+ ]
+}

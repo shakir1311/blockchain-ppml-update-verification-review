@@ -1,0 +1,330 @@
+{
+ "id": "C2318",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BFL-SA",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "consensus nodes",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "pairwise masks and individual masks (following Flamingo)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the combining party",
+    "key_detail": "consensus nodes, only jointly by threshold decryption; they recover the individual mask of online nodes or the pairwise masks of offline nodes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "threshold encryption of the masks (Ferveo), with keys from SCRAPE publicly verifiable secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the combining party",
+    "key_detail": "consensus nodes, which hold the key shares and decrypt jointly",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "other named platform",
+   "detail": "Tendermint with the tm-load-test tool; consensus nodes simulated on multiple virtual machines; version not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "BFT consensus",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "the model of each round after BFT agreement",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "masked gradient and threshold-encrypted masks, sent to the blockchain with round, node ID and timestamp",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "training node ID bound to its network public key or hardware address",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "commission paid to training nodes through a smart contract",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "PVSS transcript and random seed of the epoch; arrive, delay or quit tags of training nodes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Every consensus node computes the aggregation locally, then the nodes agree on the resulting model through the BFT protocol.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Pairing check that each decryption share used to recover the masks is valid, run within the threshold decryption.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Pairing check that the threshold ciphertext of the masks uploaded with the gradient is valid, run within the threshold decryption.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 500,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR100",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "102.05 ms for secure aggregation at the consensus nodes, of which 81.64 ms threshold decryption; 8.71 ms initialization; 10.66 ms node selection",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "communication time of consensus nodes 24.58 to 36.98 ms per step; 27.25 ms for secure aggregation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "13,535.44 transactions/s and 1,512,563.25 bytes/s with 16 consensus nodes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Blockchain consensus nodes replace the aggregation server: clients upload gradients under pairwise and individual masks, the nodes recover only the masks needed by threshold decryption, and they agree on the aggregated model through Byzantine fault-tolerant consensus.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The authors report an additional delay of no more than 5%–10% relative to Flamingo; initialization is faster, but training rounds take longer, so Flamingo needs less total time as rounds increase.",
+   "page": 2,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "System performance may fall as the number of consensus nodes grows, because blockchain scalability is constrained.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Training rounds take longer than in Flamingo, so total time exceeds Flamingo's as the number of rounds increases.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Consensus nodes in the load test were simulated on virtual machines with very low latency.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The overdue gradients module considers only gradients that are one round late.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "A client cannot join later rounds after completing one round, to limit the load on the blockchain.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: all blockchain nodes; reading 2: elected committee.",
+   "decision": "All consensus nodes compute the aggregation locally before BFT agreement; none is chosen for the round.",
+   "page": 7
+  },
+  {
+   "field": "methods: masking key_holder",
+   "difference": "Reading 1: the combining party; reading 2: nobody; sheet: consensus nodes jointly.",
+   "decision": "Consensus nodes receive both masks encrypted and recover them by threshold decryption, so jointly they could unmask an update.",
+   "page": 7
+  },
+  {
+   "field": "methods: threshold encryption and secret sharing",
+   "difference": "Reading 1 has separate rows for both; reading 2 one secret sharing row; sheet one encryption row.",
+   "decision": "One row: PVSS only generates the keys of the threshold encryption that protects the masks; gradients themselves are not secret-shared.",
+   "page": 7
+  },
+  {
+   "field": "methods: threshold encryption concealed_from_combiner",
+   "difference": "Sheet: no; both readings: yes.",
+   "decision": "Nodes decrypt only one of the two mask types per training node, so the individual gradient stays unreadable.",
+   "page": 8
+  },
+  {
+   "field": "methods: anonymity",
+   "difference": "Sheet lists hidden identity of the task publisher; readings do not.",
+   "decision": "Omitted: it conceals neither updates nor training data.",
+   "page": 8
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: BFT consensus; reading 2 adds SPURT.",
+   "decision": "SPURT is the random beacon protocol, not the consensus of the blockchain.",
+   "page": 4
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Absent from both readings and the sheet's jobs.",
+   "decision": "Added: consensus nodes act as decryptors, and threshold decryption includes verifying the uploaded mask ciphertexts.",
+   "page": 4
+  },
+  {
+   "field": "on_chain: identifiers and payment",
+   "difference": "Reading 1 lists both; reading 2 neither; sheet only the identifiers.",
+   "decision": "IDs are registered on the blockchain and the commission is paid by smart contract, so both are kept.",
+   "page": 7
+  },
+  {
+   "field": "checks: PVSS transcript",
+   "difference": "Reading 2 records it as correct aggregation by zero-knowledge proof.",
+   "decision": "Omitted: it verifies key material, not an update, its training or the aggregation, and no zero-knowledge proof is named.",
+   "page": 6
+  },
+  {
+   "field": "checks: ciphertext and decryption shares",
+   "difference": "Sheet lists both; reading 1 neither; reading 2 mentions shares, checked by participants.",
+   "decision": "Both belong to the TDecrypt function that consensus nodes run in every aggregation.",
+   "page": 4
+  },
+  {
+   "field": "checks: timestamp",
+   "difference": "Sheet lists timestamps as an integrity check; readings do not.",
+   "decision": "Omitted: timestamps are attached against replay for commissions; no verification step of the update is described.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 splits training and total time; only reading 2 and sheet list single-round participation; sheet adds inferred items.",
+   "decision": "Merged the time limits, kept restrictions stated by the authors, dropped the reviewer's inferences and the adversary assumption.",
+   "page": 9
+  }
+ ]
+}

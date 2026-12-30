@@ -1,0 +1,464 @@
+{
+ "id": "4210",
+ "kind": "design",
+ "title": "A blockchain-based federated learning framework against poisoning attacks in the internet of vehicles",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles",
+  "learning arrangement": "central server (federated learning with a blockchain)",
+  "ledger type": "public blockchain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Homomorphic encryption (BGV) hides local updates and the aggregate from the server, which averages ciphertexts; clients decrypt with a private key. Raw data stay on the vehicles.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the central server, which may try to infer information; interceptors in transit",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the clients (private key used in client-side decryption)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "the aggregating server (the aggregate stays encrypted until clients decrypt it)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the clients",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the server and others: data stay on local devices (federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A public blockchain records encrypted updates with hashes and signatures, stores the latest global model, and is said to detect tampering, reject malicious updates by consensus and decentralise aggregation.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted local model updates",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "cryptographic hash of the encrypted update",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "digital signature over the encrypted update",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "latest global model",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server is assumed to follow the protocol, though curious. Blockchain validators are assumed to be continuously available. Clients may be malicious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregation server",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain validators",
+      "for what": "correctness",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Updates are filtered by distance from the global model and norm-clipped, said to work on encrypted data; hashes and signatures check integrity and origin; consensus is said to reject malicious updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance of each update from the global model against threshold mean + k·std; outliers removed",
+      "who checks": "the server side (\"in the cloud\"), before aggregation",
+      "sees the update": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 norm of each remaining update; scaled down if above threshold C",
+      "who checks": "not stated (applied before aggregation)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash detects tampering; digital signature verifies origin and authenticity",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "malicious or manipulated updates identified and rejected",
+      "who checks": "blockchain consensus",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "authenticity of the stored global model through hash verification",
+      "who checks": "all participants",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims defence against label flipping, model poisoning, inference and tampering. Only label flipping and Gaussian-noise model poisoning are simulated, with 10–40% malicious clients.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "some clients (vehicles)",
+      "behaviour": "malicious",
+      "how many": "no assumed bound stated; 10%, 20%, 30% and 40% simulated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "central server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one central server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping (data poisoning)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10–40% of clients; comparison at 40%",
+      "result": "At 40%: ASR 0.39% MNIST, 9.23% CIFAR-10; All-Acc 98.10% and 76.15%",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (Gaussian noise added to updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10–40% of clients",
+      "result": "not stated separately for this attack",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with the data or model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in PyTorch on one computer with MNIST and CIFAR-10 against existing defences. Reports accuracy, attack success, computation time and communication for 20–50 clients; blockchain nodes are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one system: AMD Ryzen 7 5700U, NVIDIA RTX 3080, 16 GB RAM, Windows 10, PyTorch",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 peers per iteration; 20, 30, 40 and 50 in the cost analysis",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 communication rounds (Fig. 5); up to 300 training epochs (Table 4)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLAME",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "BRFA (also written BREA)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "MKrum",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "EPPRFL",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "LFighter",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPFL",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "ShieldFL",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "RobustPFL",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TDF-PAD",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "computational time, 20 clients",
+      "value": "28 s (MNIST), 36 s (CIFAR-10)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "computational time, 50 clients",
+      "value": "68 s (MNIST), 78 s (CIFAR-10)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication overhead, 20 and 50 clients",
+      "value": "MNIST 196 to 398 MB; CIFAR-10 250 to 447 MB",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note heavy encryption overhead and latency, manual thresholds, reliance on available validators and limited scalability; they propose lighter encryption, resource-aware consensus and adaptive defences.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "HE imposes significant computation overhead and latency in verification, which could hinder real-time vehicular use",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Filtering and clipping thresholds are set manually and may not generalise across attacks and network conditions",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Blockchain operations assume validators are always available, which may not hold in mobile vehicular networks",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Effective in small to medium deployments; larger ones need scalable consensus and parallel computation",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Future: lightweight, communication-efficient HE, resource-aware consensus and adaptive defences with client behaviour analysis",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only two poisoning attack types are simulated; no privacy or tampering attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

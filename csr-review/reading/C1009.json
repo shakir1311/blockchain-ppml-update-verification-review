@@ -1,0 +1,527 @@
+{
+ "id": "C1009",
+ "kind": "design",
+ "title": "Byzantine-resistant model verification for decentralized federated learning in intelligent transportation systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "intelligent transportation systems",
+  "learning arrangement": "decentralised (on-chain aggregation with elected validators)",
+  "ledger type": "private (Ethereum private chain; multiple chains mentioned)",
+  "platform": "Ethereum, Solidity smart contracts",
+  "consensus": "blockchain-enhanced Proof-of-Stake with consistent hashing to elect validators"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local; zero-knowledge proofs verify training without revealing them; proofs and commitments are hashed to save storage. Model updates go to the blockchain and validator unprotected. No key holder is stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "validators (verifiers) checking the training",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants (data are not shared; only model updates are sent)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "not stated; commitment and proof are hashed before upload, to reduce storage",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain receives model updates and proof hashes, elects validators, runs verification through smart contracts, aggregates the global model, keeps reputation, handles deposits and rewards, registers and blacklists trainers, and stores the global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates (parameters)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hashes of the commitment and of the zero-knowledge proof",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "original zero-knowledge proof of a suspected lazy trainer",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "validation results",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trainer reputation values",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trainer registrations and deposits",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "task initiator's reward tokens",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "final global model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The elected validator must be trusted to judge updates and proofs correctly, and its own model serves as a benchmark. The blockchain and smart contracts are relied on for tamper-proof enforcement. Trust for privacy is not stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "elected validator (a high-contribution trainer)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain network running the smart contracts",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "An elected validator checks each update, which it sees in full: similarity to earlier updates, a zero-knowledge proof for suspects, marginal accuracy, and cosine similarity to its own model. Aggregation correctness has no described check.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "marginal accuracy contribution of the update to the global model",
+      "who checks": "validator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity between the trainer's and the validator's model parameters",
+      "who checks": "validator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "laziness screen: similarity of the update to other trainers' previous-round updates against a threshold",
+      "who checks": "validator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "zero-knowledge proof that parameters came from training on local data, requested for suspected lazy trainers",
+      "who checks": "validator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "the original proof sent later against the hash stored on the blockchain",
+      "who checks": "validator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter poisoning and lazy free-riding by trainers. Label flipping, model tampering and free-riding are simulated with 2, 3 or 5 of 10 clients. Attacks on validator election and record tampering are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious local trainers (data or model poisoning)",
+      "behaviour": "malicious",
+      "how many": "not stated (tested with 2, 3 or 5 of 10)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "lazy local trainers",
+      "behaviour": "malicious",
+      "how many": "not stated (tested with 2, 3 or 5 of 10)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2, 3 or 5 of 10",
+      "result": "accuracy at 2/3/5: MNIST 0.973/0.969/0.966; Fashion-MNIST 0.875/0.873/0.868; CIFAR-10 0.677/0.661/0.659",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model tampering attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2, 3 or 5 of 10",
+      "result": "accuracy at 2/3/5: MNIST 0.971/0.966/0.951; Fashion-MNIST 0.859/0.849/0.851; CIFAR-10 0.532/0.529/0.524",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding attack (lazy trainers; 'hitchhiking attack' in Table 4)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2, 3 or 5 of 10",
+      "result": "accuracy at 2/3/5: MNIST 0.971/0.966/0.959; Fashion-MNIST 0.892/0.861/0.861; CIFAR-10 0.671/0.669/0.672",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "targeted attacks against validators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof reputation process",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "strategic manipulation (collusive attacks)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a Xeon server with RTX 4090 and an Ethereum private chain: 10 participants, 10 nodes, 100 rounds, three image datasets. At dimension 2^7, proofs take 24 ms, verification 5 ms, storage 0.03 KB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a server: Intel Xeon Gold 6430, RTX 4090 24GB, Ubuntu 20.04, Ethereum private chain",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed Mean",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Virgo (zero-knowledge proof)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "zkCNN (zero-knowledge proof)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "proof generation time (VPNNT, parameter dimension 2^7)",
+      "value": "24 ms (zkCNN about 95 ms)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof verification time (VPNNT, parameter dimension 2^7)",
+      "value": "5 ms (zkCNN about 22 ms; Virgo about 3.7 ms)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof storage (hashed proof)",
+      "value": "0.03 KB (Virgo about 160 KB; zkCNN about 8 KB)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note heavy proof computation, a reputation system open to collusion, and edge-device, scalability and latency challenges. They propose more efficient proofs, robust reputation and secure smart contracts. Updates remain exposed and testing is simulated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Proof computation is a major bottleneck for large models; explore zk-SNARKs, zk-STARKs or model compression",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Reputation mechanism is vulnerable to collusion and unfair scoring; more resilient algorithms needed",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Local models are uploaded to the blockchain with no described protection; only data and proofs are addressed",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes elected validators' models perform better and uses them as the benchmark",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Computational cost on edge devices remains a challenge to be optimised",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation simulates 10 participants on benchmark image sets, not transport data or devices",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain scalability and latency must be addressed for large, real-time deployment",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Smart contract security: explore formal verification and secure development to protect reputation management",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

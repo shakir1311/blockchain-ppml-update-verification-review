@@ -1,0 +1,527 @@
+{
+ "id": "C1505",
+ "kind": "design",
+ "title": "A hybrid blockchain and smart contract framework for resilient IoT security in smart homes",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Smart home IoT",
+  "learning arrangement": "central server (ML models on a trusted off-chain coordinator; no federated learning)",
+  "ledger type": "consortium (permissioned) blockchain",
+  "platform": "Ethereum, simulated with Ganache 2.7.1; Solidity 0.8.9 smart contracts",
+  "consensus": "lightweight PBFT-based (as designed; experiments use Ganache)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No model updates exist. Zero-knowledge proofs keep device private keys out of proofs, although the coordinator loads those keys. Session keys protect post-authentication communication; registration is claimed anonymous.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "Observers and verifiers of the group proof (device private keys)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "Devices; the coordinator or orchestrator also loads the private keys",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "Eavesdroppers and man-in-the-middle attackers (post-authentication communication)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "Coordinator (derives it) and group devices",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain registers devices and groups, enforces coarse access rules and revocation through smart contracts, and logs requests and results. It stores public keys, group membership, policies, revocations and group proofs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Device identities, device types and public keys",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Composition of device groups",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access policies: hash of user, group and action mapped to Boolean (with PolicySet events)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Revocation list of untrusted participants or compromised user accounts",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User requests with group ID and group proof σ_Gj",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Responses and success logs of completed requests",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The off-chain coordinator (called trusted, later semi-trusted) for policy, verification and keys; blockchain nodes to follow consensus; the home manager for administration; and at least one honest member per device group.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Off-chain coordinator",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "User's client application or local gateway orchestrating proof generation",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes (pre-authorised validators)",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Quorum of trusted devices (smart hubs, gateways) led by the coordinator",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Home manager (administrator)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "At least one uncompromised member of each device group",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No model updates, training or aggregation are verified: the design has none shared between parties. The coordinator verifies group zero-knowledge proofs that authorise user requests, not model updates.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to replay, man-in-the-middle, impersonation, forgery, collusion, insider, denial-of-service and coordinator compromise. Only insider or anomalous behaviour is tested, on synthetic events; the rest rest on arguments, BAN and AVISPA.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Outsiders: eavesdroppers, remote attackers, unauthorised users (Dolev–Yao)",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised or malicious devices within a registered group",
+      "behaviour": "malicious",
+      "how many": "up to n−1 of the n group members",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Dishonest users inside the perimeter",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Off-chain coordinator (semi-trusted)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "insider threats",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "100 simulated attack events among 1,100 test events",
+      "result": "Accuracy 98.1%, precision 100%, recall 79% at threshold 0.42",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle (MITM), replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation; forged group proof",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion among devices",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial-of-service (DoS), request-flooding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "passive attackers; eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "coordinator compromise",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampering with metadata (modification attacks)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one desktop PC with Ganache and synthetic data. Measured gas, proof generation and verification time, ML latency and accuracy, and about 3 s end-to-end latency for ten devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a desktop (Intel i7-7700, 32 GB RAM, Windows) with Ganache 2.7.1, Python 3.12, Solidity 0.8.9",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Up to 500 devices, at most 50 per group",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic cryptographic-selection data set, 10,000 samples (80/20 split)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic event logs: 2,100 training events and 1,100 test events",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SEAS and UGPA (proof verification time)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sultana et al. (2020), Sivaselvan et al. (2020), Hasan et al. (2023) (costs)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Rahman (2020) and Zaidi et al. (2021) (contract costs)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "End-to-end latency (10-device group)",
+      "value": "about 3,000 ms",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Group proof verification time, 500 devices",
+      "value": "190.4 ± 3.9 ms",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof generation time, 10 to 50 devices per group",
+      "value": "9.12 to 39.41 ms",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size per group (communication)",
+      "value": "128 bytes",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas: contract deployment",
+      "value": "2,675,956 gas",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: registerDevice",
+      "value": "142,069 gas",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: uploadRequest",
+      "value": "132,563 gas",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ML parameter prediction latency per request",
+      "value": "about 16 ms",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Tested only on a desktop with simulated data; energy, throughput and storage growth are unmeasured. The coordinator remains a risk. Future work: real IoT hardware, Hyperledger Fabric, TEE or cluster, post-quantum cryptography, reinforcement learning.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Only a desktop simulation; physical testbed with constrained devices is future work",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Single coordinator is a point of failure; replace with Byzantine-resilient cluster or run in a TEE",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Device private keys are loaded by the orchestrator to generate proofs, so they are not kept only on devices",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Energy use not measured; to be measured on IoT hardware such as ESP32",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Coordinator is single-threaded; throughput under concurrent load not yet stress-tested",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Anomaly detection results come from a simulated environment; performance on real zero-day threats is open",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Long-term on-chain storage growth not yet analysed",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Elliptic curve and Schnorr-like proofs may be vulnerable to quantum attacks; add post-quantum primitives",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

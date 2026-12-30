@@ -1,0 +1,237 @@
+{
+ "id": "C2132",
+ "kind": "design",
+ "title": "TASS: Threshold Adaptor Signature Scheme for Holographic IoT Consumer Devices in Blockchain Enabled Federated Learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "holographic IoT consumer devices, virtual medical assistants (healthcare)",
+  "learning arrangement": "decentralised blockchain-driven FL (base station aggregates; central server decrypts and integrates when conditions met)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The paper does not conceal model updates from the aggregator. Privacy rests on threshold key shares and ZK proofs so private keys stay undisclosed; Paillier is used only inside signing. Update encryption is mentioned loosely, not designed.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "other signing participants",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "each participant holds only a share; nobody holds the whole key",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts, co-controlled by signature nodes, run model aggregation and release a secret when a threshold signature is complete. The paper does not say what is stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "The paper does not give an explicit trust section. Shamir sharing is described with a trusted central authority, and the design needs a threshold of honest signers. The central server is trusted to decrypt and integrate updates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central server (decrypts and integrates model updates)",
+      "for what": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Verification is of signatures, not update content. The adaptor (Alice) verifies the pre-signature, and each participant verifies the final signature. Participants verify each other's ZK proofs and commitments in signing.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "pre-signature validity and ZK proof",
+      "who checks": "Alice (adaptor)",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "final signature",
+      "who checks": "each participant Pi",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Security is claimed by proof only: adapter-signature unforgeability and witness extractability under chosen-message attack. No attacks on FL are tested; the paper names single point of failure and key loss as motivation.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "PPT adversary A querying signing and pre-signing oracles",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "signature forgery (aEUF-CMA)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure and key loss",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on a single Tesla server in Rust, with no network, measuring key generation and signing time against participants and threshold, and comparing Verify/Adapt/Extract with two-party ECDSA and Schnorr adaptor signatures. No FL data set was used.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single-machine Tesla server, Intel Xeon Gold 6240R, 96 cores, 379GB, Rust, simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "two-party ECDSA and Schnorr adaptor signatures [37]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "n up to 1000 participants (signers)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "KGen time vs n (t=20)",
+      "value": "increases approximately linearly with n; no numbers in text",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "pMSign time vs t (n=1000)",
+      "value": "approximately linear for t=100 to 700, steeper to 1000",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan truly threshold adapter signatures and distributed signatures that withstand malicious aborts. The evidence shows tests only on a server without a network, with no FL training or small-device cost measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "malicious aborts not yet withstood",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "single machine, no network latency, no FL experiment",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "costs measured only on a 96-core server",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

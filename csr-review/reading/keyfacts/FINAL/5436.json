@@ -1,0 +1,307 @@
+{
+ "id": "5436",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "finance and commerce",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 19,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "the players of each bin (data owners and the data scientist), who jointly run the SMPC",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "SPDZ-based SMPC; malicious Shamir of MP-SPDZ by default (MASCOT, LowGear, Cramer et al. and SCALE-MAMBA malicious Shamir also tested)",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "input shares are distributed among the players of a bin; only the final shares are combined to reconstruct the output",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Solidity smart contract with an OpenZeppelin ERC-20 token; Docker testing framework with 5 users; network and version not stated",
+   "page": 23,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "IP address or hostname, certificate and common name of each player, and the CA certificate",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "reputation and stakes, token balances and campaign payment",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "MAC of the result file posted by every player; only in the semi-honest design, not implemented",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "IPFS hashes (paths) of the binary model circuit, schedule, preprocessing and information files",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "campaign parameters: dataset lengths, minimum overall dataset length, minimum reputation and campaign state",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "execution outcome (success or failure) reported by each player",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "hash, signature or commitment",
+    "what": "In malicious-secure protocols, message authentication codes are checked with every operation on the shared secrets while the model circuit is evaluated",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "In malicious-secure protocols, the SUCCESS or ABORT reports of the players in a bin are compared and the majority decides whether the execution succeeded",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "In semi-honest protocols, the MACs of the result file posted by all players are compared with the scientist's MAC (designed, not implemented)",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 50,
+   "page": 19,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Iris Flower Dataset",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "MP-SPDZ malicious Shamir with 50 parties: 129 s to compute a mean and 1,051 s to compute a standard deviation",
+    "page": 21,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/julenbernabe/SMPC-BCK",
+   "page": 28,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "An Ethereum contract coordinates campaigns in which grouped data owners and a data scientist train models on secret-shared data through multi-party computation; authentication codes check the computation, and reported outcomes decide payment and reputation.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With MP-SPDZ malicious Shamir, the mean took 0.6 s for 10 parties and 129 s for 50, the standard deviation 3.6 s and 1,051 s; it was the fastest of five compared protocols in most cases.",
+   "page": 21,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The data scientist and all data owners must be online simultaneously during the computation.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Grouping runs only in the scientist's client, so the scientist could deviate and learn inputs; mitigations are not implemented.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Grouping trades privacy for efficiency: in three-player bins the scientist can more easily reconstruct inputs from the result.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "SMPC is slow; dishonest-majority protocols against malicious adversaries scale poorly with parties and dataset length.",
+    "kind": "limitation",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Ethereum transactions may be too expensive for scientists; other public blockchains or layer 2 may be considered.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "A certificate authority trusted by all is assumed, but only a local one was deployed; future versions must address this.",
+    "kind": "future work",
+    "page": 24,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: finance and commerce; reading 2: no particular domain.",
+   "decision": "Title and abstract propose a marketplace where private data is traded for payment, and keywords name the data economy; this is commerce.",
+   "page": 1
+  },
+  {
+   "field": "iot",
+   "difference": "Reading 1: yes; reading 2: no.",
+   "decision": "Edge computing is a keyword, player containers imitate edge devices, and page 21 concludes that SMPC is feasible in edge computing.",
+   "page": 19
+  },
+  {
+   "field": "methods",
+   "difference": "Key holder: reading 1 each participant; reading 2 and sheet nobody.",
+   "decision": "Input shares are never joined; only final shares are combined into the output. By the clarification this is nobody.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet adds homomorphic encryption, TLS and pseudonyms.",
+   "decision": "Homomorphic encryption only generates triples in optional protocols; TLS is transport encryption; pseudonyms hide identity, not data. No rows.",
+   "page": 13
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 and sheet record training; reading 2 does not.",
+   "decision": "The contract registers campaigns and each player's execution result, and the abstract mentions auditing. Kept.",
+   "page": 15
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 lists replaces the server; reading 2 and sheet do not.",
+   "decision": "The contract orchestrates, but the paper never says it takes over a server's work; players compute the model. Left out.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 and sheet list checks the updates; reading 1 does not.",
+   "decision": "The contract compares only outcome reports or MACs of the final result, never an update. Left out.",
+   "page": 14
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 calls IPFS paths of execution files address of the global model; reading 1 other.",
+   "decision": "The files are the compiled circuit and schedule, not a trained model, so other.",
+   "page": 16
+  },
+  {
+   "field": "on_chain",
+   "difference": "Result MACs: reading 1 under other, sheet separate, reading 2 missing.",
+   "decision": "The MAC is a digest of the computed result file, so hash of the global model; semi-honest design only.",
+   "page": 13
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 lists only the result MAC; reading 1 and sheet also list computation MACs and majority reports.",
+   "decision": "All three steps are described for the design, and the first two belong to the default malicious setting.",
+   "page": 13
+  },
+  {
+   "field": "checks",
+   "difference": "Computation MACs: reading 1 correct training; sheet correct aggregation.",
+   "decision": "The MACs cover every operation of the circuit that trains the model, so correct training.",
+   "page": 13
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet adds triple sacrifice and certificate validity.",
+   "decision": "Triples are independent of inputs, and certificates serve connection log-in; neither examines an update, its training or the aggregation.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Readings and sheet choose different limitations.",
+   "decision": "Six author-stated ones kept, including the privacy trade-off from the sheet; many-bin load, missing registration test and semi-honest function omitted for the limit.",
+   "page": 11
+  }
+ ]
+}

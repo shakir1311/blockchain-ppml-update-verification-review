@@ -1,0 +1,272 @@
+{
+ "id": "C1357",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FLORA",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 10,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "FL orchestrator (FL server, FLORA aggregation server)",
+   "page": 10,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS (fully homomorphic encryption, Microsoft SEAL)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Clients hold a shared private key, generated and sent to them by a trusted secure server",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Local differential privacy (LDP) with Gaussian noise",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Noise is added by the client before encryption; no key is involved",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "Proxy re-encryption (NuCypher Umbral PRE)",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Each user keeps the private key on the device; after consent, a third party or the FLORA backend decrypts re-encrypted data with its own key",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "both",
+   "page": 13,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ethereum with IPFS, or a private EVM-based chain, for models; Polygon zkEVM zk-rollup for tokens and consent; no blockchain measurements reported",
+   "page": 13,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global models of the FL server in the Model Vault, in the variant for private EVM-based systems",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash for verification in the hybrid variant, with the model itself in off-chain storage such as IPFS",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "FLORA Token (FLT), a non-transferable ERC-20 token, burned upon use",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "zk-rollup proofs that validate token transactions",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Users' consent decisions, through ConInSe",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Impact of each user's contribution on model performance, by a reputation-based mechanism inspired by Shapley value approximations, used to set rewards",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 4,
+   "page": 19,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Own reproductive health questionnaire data (20 individuals), augmented with SMOTE to 130 records; no name given",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "0.14 s per epoch with FHE; 0.12 s with DP; 0.12 s for standard FL; 0.10 s centralized",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Linear increase per round from two to four devices; no number given",
+    "page": 19,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/FLORA-TRUSTCHAIN/FLORA_Ovulation_Tracker",
+   "page": 21,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "An ovulation-tracking app trains a shared model on users' devices, conceals updates with local noise and CKKS encryption for blind server aggregation, and uses blockchain for model records, consent and rewards based on scored contributions.",
+   "page": 10,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With four clients, federated learning reached 77% accuracy with FHE (0.14 s per epoch) and 74% with DP (0.12 s), against 78% for standard federated (0.12 s) and 81% for centralized learning (0.10 s).",
+   "page": 18,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Computational overhead of FHE and other cryptography remains a challenge and needs streamlining for large-scale applications.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The trusted secure server that generates the keys could be a single point of failure.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Varying device capabilities and network conditions sometimes affected consistency of local training; adaptive algorithms are needed.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The test data included artificially generated records because few real-world instances were available.",
+    "kind": "limitation",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Many users do not know terms such as federated learning or homomorphic encryption; simpler explanations are needed.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Integration with healthcare infrastructures such as electronic health records and clinical systems.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "roles",
+   "difference": "Reading 1 and the sheet list \"checks proofs\"; reading 2 omits it.",
+   "decision": "Included: zk-rollup proofs of token transactions are submitted to Ethereum and validate transactions on-chain.",
+   "page": 14
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 and the sheet add an on-chain hash check of stored models; reading 1 omits it.",
+   "decision": "Omitted: the hash concerns finished global models in storage, not a participant's update, its training or the aggregation.",
+   "page": 13
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists zero-knowledge proofs and encryption in transit; both readings omit them.",
+   "decision": "Omitted: the proofs cover token and consent transactions, and the secure channel carries the private key; neither conceals updates or training data.",
+   "page": 14
+  },
+  {
+   "field": "methods (differential privacy)",
+   "difference": "The sheet says \"partly\" hidden from the combiner; both readings say no.",
+   "decision": "No: noise alone does not conceal by definition; FHE provides the concealment.",
+   "page": 16
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists blockchain storage cost, accuracy loss from noise and absence of attack tests; the readings do not.",
+   "decision": "Omitted: storage cost is a general remark on public chains, accuracy loss is a result, and missing attack tests are not stated by authors.",
+   "page": 13
+  },
+  {
+   "field": "clients",
+   "difference": "Both readings give 4, quoted from page 18 or page 19.",
+   "decision": "4 confirmed on both pages; page 19 gives the scaling range from two to four.",
+   "page": 19
+  }
+ ]
+}

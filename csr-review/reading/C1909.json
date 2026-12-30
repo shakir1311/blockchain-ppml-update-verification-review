@@ -1,0 +1,565 @@
+{
+ "id": "C1909",
+ "kind": "design",
+ "title": "Privacy-Preserving Blockchain-enabled Vertical Federated Learning with Data Auditing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-institution vertical federated learning (healthcare and financial risk cited); not IoT-specific",
+  "learning arrangement": "decentralised vertical (split) federated learning; blockchain nodes aggregate in place of a central coordinator",
+  "ledger type": "permissioned (Hyperledger Fabric)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated (a single orderer node is used)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Labels, intermediate results, gradients and aggregation weights are CKKS-encrypted against blockchain nodes; data holders share the decryption key, needing at least t. Random masks hide weights from parties during re-encryption. Raw features stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain nodes (passive parties' intermediate results)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the data holders jointly (at least t participants, via secret shares)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "blockchain nodes (active party's labels)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the data holders jointly (at least t participants, via secret shares)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain nodes and parties other than the recipient (encrypted gradients)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the recipient passive party with its assistance partner set",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "blockchain nodes (top-model aggregation weights)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the data holders jointly (at least t participants)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any group of fewer than t participants (secret decryption keys are split into shares)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "at least t participants together",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "global model",
+      "from whom": "the parties that decrypt and re-encrypt the weights",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the blockchain nodes (they remove the random mask Vi)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain nodes replace the coordinator, aggregate encrypted intermediate results, audit contributions, return gradients and record training. On-chain: hashes and metadata, encrypted gradients, encrypted weights with history, and decryption partner sets.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Metadata and hashes of encrypted intermediate results (ciphertexts themselves may be stored off-chain)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted gradients of the intermediate results",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted aggregation weights and their history",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted labels and training parameters (sent to the blockchain; on-chain storage not made explicit)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Decryption partner sets of the parties (Ua,i, Ur,i)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Other training information and records (content not detailed)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Blockchain nodes and the active party must follow the protocol (honest-but-curious); nodes must not collude with more than t−1 participants; fewer than t participants may collude.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain nodes",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Active party (label holder)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (data holders): no t or more may collude",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes (not colluding with more than t−1 participants)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain nodes audit contributions by learning encrypted per-party weights, never seeing updates in plaintext. Hashes and weight history are recorded on-chain for integrity; who verifies them is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "each passive party's data contribution, via learned encrypted aggregation weights that down-weight low-quality data",
+      "who checks": "blockchain nodes",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity of transmitted encrypted intermediate results, through on-chain hashes and immutable records",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "computational integrity and traceability of the auditing, through encrypted weight history on-chain",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against feature inference, label exposure, collusion below t, tampering, single points of failure and low-quality submissions. Only low-quality data (Gaussian noise) is tested; label inference is out of scope.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Blockchain nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Active party",
+      "behaviour": "follows the rules but curious",
+      "how many": "one (the single active party)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Passive parties",
+      "behaviour": "malicious",
+      "how many": "at most t−1 colluding; number submitting low-quality data not stated in the model (1–3 of 6 in tests)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "free riding",
+      "named in the paper": "low-quality intermediate results from malicious passive parties",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1, 2 or 3 of 6 passive parties submitting Gaussian noise",
+      "result": "BVFed with 3 attackers: MNIST 89.94%, CIFAR-10 61.9%, Credit 82.32%, Breast Cancer 91.05% test accuracy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "feature inference / data feature reconstruction attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "blockchain nodes trying to obtain raw data labels",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "label inference attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of fewer than t participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one PC with PyTorch, Hyperledger Fabric and OpenFHE on four datasets against local training, SplitNN and BDVFL. Measured accuracy, training time, communication, ciphertext size, throughput and latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one PC (Intel i7-12700KF, 32 GB RAM, one NVIDIA RTX 3080); PyTorch, Hyperledger Fabric, OpenFHE",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "6 passive parties by default (varied 2–6 in cost tests), plus one active party",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5, 10, 15, 20, 25 peer nodes and one orderer node",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Breast Cancer",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SplitNN",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BDVFL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BVFed without data auditing (ablation)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier encryption (time and ciphertext size)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encrypted training time per epoch, 6 passive parties (read from Fig. 4a)",
+      "value": "about 185 s MNIST, 580 s CIFAR-10, 60 s Credit, under 10 s Breast Cancer",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication per passive party per epoch, 6 passive parties (read from Fig. 4b)",
+      "value": "about 810 MB MNIST, 1500 MB CIFAR-10, 180 MB Credit, under 20 MB Breast Cancer",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Aggregate computation time under encryption, MNIST (Fig. 5)",
+      "value": "59.3 s (2 parties) to 174.5 s (6 parties)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Passive party forward pass plus backward update, MNIST (Fig. 5)",
+      "value": "7.5 s (2 parties) to 12.2 s (6 parties)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Full iteration time with 6 passive parties, MNIST (Paillier encryption alone: 125.8 s)",
+      "value": "about 2 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ciphertext size of intermediate results per passive party",
+      "value": "about 1.5 MB (Paillier: 9.9 MB)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain upload throughput and latency, 5–25 peers (Fig. 6a)",
+      "value": "about 47 TPS; 170–180 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "On-chain query throughput and latency, 5–25 peers (Fig. 6b)",
+      "value": "about 80 TPS; 10 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Label inference attacks are out of scope, homomorphic aggregation is costly, and nodes are assumed honest-but-curious. Only Gaussian-noise attacks are tested, on one PC. Future work: reduce computation and communication overhead.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Label inference attacks are not addressed",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reduce computation and communication overhead to improve training efficiency",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Homomorphic encryption adds overhead, judged acceptable for non-real-time applications",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Blockchain nodes and active party are assumed to follow the protocol",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Robustness is tested only against Gaussian noise submissions; privacy attacks are not run",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Each node can aggregate on its own; no check of its computation by other nodes is described",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

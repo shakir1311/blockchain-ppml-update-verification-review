@@ -1,0 +1,581 @@
+{
+ "id": "C0159",
+ "kind": "design",
+ "title": "Blockchain-Based Quantum-Secure Federated Learning with Hybrid Qkd-Pqc Encryption and Multi-Party Secure Aggregation for Healthcare Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare: multi-hospital critical care and brain condition prediction (MIMIC-III/IV)",
+  "learning arrangement": "Central server, with a group of aggregation nodes for secret-shared secure aggregation",
+  "ledger type": "Permissioned blockchain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay in hospitals; updates get adaptive DP noise, hybrid QKD-PQC encryption and Shamir sharing. The text conflicts: the central server holds the key and decrypts updates, yet secret sharing supposedly hides them from everyone.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "anyone outside the hospital (data never leave it)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "federated learning server and other recipients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers in transit, including quantum-capable ones; not the central server, which decrypts",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "central server and the sending node (shared hybrid QKD-PQC key)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single entity, including the server and aggregation nodes (up to T−1 colluding)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "T or more aggregation nodes acting together",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain's AI-driven smart contracts verify signatures and identities, filter updates, manage reputation-weighted aggregation and rewards. It stores signed, encrypted updates as transactions and a recorded global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Signed, encrypted local model updates (as transactions)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node (hospital) reputation values",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server (honest-but-curious, yet shown decrypting updates), fewer than T colluding aggregation nodes, and the permissioned blockchain validators, of which only a bounded fraction may be malicious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central (federated) server",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation nodes (fewer than T may collude)",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain validators (only a bounded fraction may be malicious)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify PQC signatures and hospital identity on encrypted updates, reject suspicious ones, and score quality by anomaly detection, gradient verification or accuracy gain; how they read the content is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "PQC (Dilithium) signature on the encrypted update and the sender's identity",
+      "who checks": "smart contract on the permissioned blockchain",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "quality metric from anomaly detection, gradient verification or accuracy improvement; suspicious participants rejected",
+      "who checks": "smart contracts (contribution assessment and reputation)",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist interception, replay, impersonation, tampering, quantum attacks, update reconstruction and limited collusion. No attack is carried out experimentally; only encryption metrics and learning performance are measured.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Federated (central) server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Colluding nodes",
+      "behaviour": "not stated",
+      "how many": "fewer than the Shamir threshold T",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain validators",
+      "behaviour": "malicious",
+      "how many": "a bounded fraction",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary on the communication channel",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Future quantum-capable adversary",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction of individual updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding aggregation nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "message tampering / model manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "interception and replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "quantum attacks / quantum-enabled forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "statistical and differential attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "dishonest or careless inputs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "MIMIC-III/IV experiments compare five ciphers and five federated methods; setup, client, node and round counts are not given. Reported: 96% accuracy, 250 J energy, 250 s time, millisecond crypto latencies.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-IV",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AES-256",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ECDSA",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Salsa20",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ECC-256",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Twofish",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedMA",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvgM",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedOpt",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedPAQ",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedBN",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PQS-BFL [21], [25] (literature figures)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "QBSF [22] (literature figures)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Generative AI-enabled quantum encryption [23] (literature figures)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "MARL-Federated Blockchain [24] (literature figures)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Energy consumption",
+      "value": "250 J (baselines 300–340 J)",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Run time of the federated method",
+      "value": "250 s (baselines 300–365 s)",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Key generation latency",
+      "value": "about 6.5 ms",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Encryption latency",
+      "value": "about 2.8 ms",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption latency",
+      "value": "about 2.9 ms",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Encryption throughput",
+      "value": "about 390 MB/s",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Confidentiality fails if T aggregation nodes collude, and security adds overhead. Future work: efficiency, edge deployment, clinical interpretability. The paper shows no attack tests, setup details or blockchain cost measurements.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Confidentiality of updates is lost if T or more aggregation nodes collude.",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Stronger security adds computation, communication and storage overhead.",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The server is described as decrypting each update before aggregation, despite the secure aggregation claim.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security rests on stated assumptions and encryption metrics; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Edge deployment is left for future work.",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Privacy levels and cryptographic mechanisms need careful configuration before real deployment.",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Clinical interpretability is proposed as further work.",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

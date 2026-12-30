@@ -1,0 +1,551 @@
+{
+ "id": "N010",
+ "kind": "design",
+ "title": "Blockchain-Based Federated Learning With Secure Aggregation in Trusted Execution Environment for Internet-of-Things",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial IoT; smart warehouses with IoT cameras and edge servers",
+  "learning arrangement": "decentralised: clusters' edge servers train locally; blockchain nodes each aggregate in SGX",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "hash-based: verify attestation quotes, then majority of matching global-model hashes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local. Local models are AES-encrypted to blockchain nodes, which hold the shared keys and re-encrypt them for their SGX enclaves, where aggregation runs. So the design does not clearly hide updates from the nodes.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants and any central server (kept local by federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "adversaries between the edge server and the blockchain nodes",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the edge server and the blockchain network (nodes)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "anyone outside the node and its enclave, on the node-to-enclave path",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the blockchain node and its SGX enclave",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "the hosting blockchain node and other software, during aggregation",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "the blockchain node also holds the shared key Ki used to send models into the enclave",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "parties outside the enclave (enclave output is encrypted)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain nodes replace the central server: they aggregate local models in SGX enclaves, verify attestations, agree on model hashes, and store and distribute the global model. Blocks hold the global model, hashes, version and timestamp.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model (each version)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "previous hash and current hash of each block",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "global model version number",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "timestamp",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Correctness and privacy rest on SGX enclaves and Intel's attestation service, and on a majority of blockchain nodes agreeing on the model. Nodes also share the keys protecting local models.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "SGX enclaves (Intel SGX hardware)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Intel attestation service (IAS)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "majority of blockchain nodes",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain nodes holding the shared keys for local models",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain nodes verify enclave attestations and compare global-model hashes; edge servers check the received global model's integrity. No check of local-update quality or poisoning is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "remote attestation quotes showing the global model was produced by an SGX enclave",
+      "who checks": "blockchain nodes with the Intel attestation service",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "whether hashes of the global models from different nodes match (majority)",
+      "who checks": "blockchain nodes (consensus)",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity of the received global model before use",
+      "who checks": "edge servers",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "model updates protected by digital signatures and hashes against tampering",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist model inversion, parameter stealing, tampering, biased aggregation and backdoors through encryption, SGX and blockchain. No attack is tested; experiments measure time and accuracy only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "internal or external attackers during aggregation and dissemination of the global model",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "software on the blockchain node's platform, including a compromised OS",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversary seeking information from local models",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "parameter stealing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tamper with or steal model parameters during aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper with or contaminate the global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "biased model generation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "inject a faulty trained model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy breach of local datasets by an internal attacker",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on Azure SGX virtual machines with three image datasets, 2–40 edge devices and 5–20 blockchain nodes. SGX added about 1.3 s to aggregation; blockchain verification and deployment took 60–230 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server (Azure Cloud DCsv2 VM, 4 vCPU, 16 GB, Intel Xeon E-2288G with SGX); blockchain timing described as simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 to 40 edge devices/servers",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 to 20",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 training iterations (accuracy experiment)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Myelin [14]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Chiron [15]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "aggregation/FL without SGX (normal CPU)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "aggregation time, VGG16, CIFAR-10, 40 edge devices",
+      "value": "21.8 s with SGX vs 19.1 s without",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "average extra aggregation time with SGX",
+      "value": "1.3 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time, LeNet, inside enclave",
+      "value": "8.1 to 9.4 s (outside: from 7.2 s, to 8.7 s at batch 16)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time, VGG-16, inside enclave",
+      "value": "1.5–2.9 s (outside: 1.1 s at batch 1, 2.2 s at batch 16)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "extra FL process time with SGX aggregation (LeNet, Fashion MNIST)",
+      "value": "about 70 ms (10 edge servers), 91 ms (40)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "global model deployment latency on blockchain",
+      "value": "about 100 ms (5 nodes) to 230 ms (20 nodes)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "global model verification latency",
+      "value": "60 ms (5 nodes), 180 ms (20 nodes)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan a more efficient consensus and support for heterogeneous tasks, and note SGX memory overhead. The paper shows no attack tests, no local-update quality check, and cloud-only experiments.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Develop a more efficient consensus mechanism to make the framework practical.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Support heterogeneous tasks; current design assumes homogeneous tasks and the same local approach.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments evaluate performance only; no attack is carried out against the design.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Local models are decrypted and averaged by data size; no quality or poisoning check is described.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The blockchain node itself encrypts each local model for its enclave, so it handles the model outside the enclave.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "SGX paging and memory limits add aggregation time.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Using SGX lowers model accuracy compared with running without it.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

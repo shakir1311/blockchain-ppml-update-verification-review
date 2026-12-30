@@ -1,0 +1,516 @@
+{
+ "id": "n3299",
+ "kind": "design",
+ "title": "Fed-EALE: Efficient Authentication With Lightweight Encryption for Federated Learning in Vehicular Ad-Hoc Networks Using SSI",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Vehicular ad-hoc networks (VANET), intelligent transportation",
+  "learning arrangement": "central server: RSUs aggregate with FedAvg for vehicles in their coverage area (horizontal FL)",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates and global models are encrypted with session keys against outsiders, but the RSU decrypts and reads each update. Pseudonyms and zero-knowledge proofs hide vehicles' real identities from all but the trusted authority.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "external adversaries on the wireless channel (AES-GCM under an ECDH/HKDF session key)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the vehicle and the receiving RSU",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "unauthorized parties without the session key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the RSU and the authenticated vehicle",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "RSUs and everyone other than the TA",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the trusted authority (TA)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifying RSU (Merkle path, root and root signature used as the witness)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "RSUs; data stay on the vehicle and only model parameters are exchanged",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores DID documents holding the public keys of the TA, vehicles and RSUs, which are retrieved to verify signatures and credentials. No smart contract or training role is given to it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Vehicle DID documents with the vehicle's public key",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Vehicle pseudonym public keys (pkic), retrieved from the chain",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "RSU DID documents with the RSU's public key",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "TA DID document with the TA's public key",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The trusted authority must be honest for identity, tracing and revocation. RSUs must follow the protocol and aggregate honestly. Credential issuers, the registration handheld device and vehicles' tamper-proof devices are also relied on.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Roadside units (RSUs), honest-but-curious",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Public Security Bureau (PSB), issuer of real-identity credentials",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Handheld device and its holder used for RSU registration",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Vehicle tamper-proof device (TPD) holding private keys",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The RSU decrypts each update, checks its hash, timestamp and ECDSA signature, and runs an unspecified anomaly detection algorithm on it. On a tracing request, the TA decrypts the update and re-verifies the signature.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "abnormal parameter updates, by an unspecified anomaly detection algorithm",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "message freshness and hash over the encrypted update",
+      "who checks": "RSU",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA signature of the local model under the pseudonym key",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature of the reported update during malicious tracing",
+      "who checks": "TA",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist linking, replay, modification, man-in-the-middle, Sybil, collusion and false accusation, and to trace malicious uploaders. These are argued in a security analysis only; no attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "RSU",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Vehicles",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External attackers on the public wireless channels",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Colluding RSUs, or a compromised RSU with malicious vehicles",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "location privacy and correlation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks / malicious model uploads",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "multiple RSUs collusion; RSU and vehicle collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious RSU falsely accusing vehicles",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "modification attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python/PyTorch federated learning with 100 vehicles on a Xeon and RTX 3060 machine, plus Hyperledger Fabric queries on a cloud server. Reports proof times, communication and storage, compared analytically and by timing with six schemes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulated HFL on Intel Xeon Silver 4210R, Windows 10, RTX 3060 GPU",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 vehicles (model performance also with 20, 40, 60, 80)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global iterations, 3 local epochs",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CALCE A123 battery data (DST, FUDS, US06) for state-of-charge estimation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Schemes [12] (Fed-Tor), [18] (FedComm), [19], [25], [29] (EBCPA), [30] (SSI-based)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/Aw-creat/Fed-EALE",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time",
+      "value": "1.19 s (1.12–1.15 s across vehicle numbers)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "0.69 ms (page 11 also says 0.61–0.66 s)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Authentication overhead reduction versus [30]",
+      "value": "about 76%",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Authentication communication",
+      "value": "81 bytes plus 9 bytes",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verifiable credential storage",
+      "value": "35.26 KB (50 pseudonyms) to 294.07 KB (300 pseudonyms)",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Merkle pseudonym identity tree storage",
+      "value": "3.07 KB (100 vehicles) to 18.42 KB (600 vehicles)",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain DID document query latency",
+      "value": "about 0.06–0.10 s average over 100 queries",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors note a central trusted authority and costly proof generation, proposing decentralised authorities, faster proofs and RSU logging. Updates are readable by RSUs, no attacks are tested, and no on-board hardware is evaluated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Reliance on a single trusted authority; decentralised or consortium TAs suggested",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Proof generation is slower than in some benchmarks",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Plan to cut proof generation time by precomputing paths, batch signatures and compact proofs",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The RSU decrypts and reads every individual local model",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Robust aggregation and multi-party auditing are only mentioned as possible integrations",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Logging RSU behaviour or reputation metrics against false accusations",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Communication analysis assumes a lossless, delay-bounded wireless channel",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attacks are analysed by argument; experiments cover model performance and efficiency, with no attack carried out",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

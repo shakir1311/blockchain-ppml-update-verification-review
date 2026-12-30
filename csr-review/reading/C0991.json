@@ -1,0 +1,537 @@
+{
+ "id": "C0991",
+ "kind": "design",
+ "title": "Quantum-Resistant Collaborative Cyber Threat Fusion using Federated learning, Blockchain and Secure Enclaves",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-organisation cyber threat intelligence sharing for intrusion detection",
+  "learning arrangement": "central server (single aggregation point in a cloud secure enclave)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local; training and aggregation run in secure enclaves closed to hosts and server administrators; updates and global model are post-quantum encrypted in transit. Key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other organisations and the aggregator (federated learning keeps data local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "raw data",
+      "from whom": "host operating systems of the organisations and the cloud provider (training data and weights during local training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "the administrator of the aggregation server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers, including future quantum-capable ones (also covers identity certificates)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "parties other than the participating organisations, during distribution",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers participants and their post-quantum public keys, supports identity verification before aggregation, and keeps a tamper-proof audit log of registrations, training hashes and model updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "participant registration (identity)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participants' PQC public keys",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "training hashes",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "record of model updates / model changes",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Though called “trustless”, the design relies on secure enclaves for confidentiality and integrity, and on registered participants to submit honest updates, since the ledger cannot stop mathematically valid poisoned gradients.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "secure enclaves (TEE hardware, e.g. Intel SGX, including the cloud aggregation enclave)",
+      "for what": "both",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "registered participating organisations (to submit honest updates)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation enclave verifies participants' identities against a blockchain registry before combining updates; participants can check process integrity from the ledger. No check of update quality or poisoning is implemented.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "each participant's credentials against the blockchain registry before aggregation",
+      "who checks": "the secure enclave at the aggregation point",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity of the collaborative process via the on-chain record of registrations and training hashes",
+      "who checks": "participants",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter poisoning, aggregator poisoning, unauthorised participants, record tampering, host or server inspection and harvest-now-decrypt-later. No attack is tested; the authors concede valid poisoned gradients are not prevented.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious users or participants",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregator",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "server administrator, host and cloud operating systems",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external eavesdropper who stores traffic to decrypt later with quantum computers",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "aggregator poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious users adding to the model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof record",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "server-side inspection / protection from host and cloud operating systems",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "harvest now, decrypt later",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Cryptographic benchmarks, a simulated 1 MB update transfer, federated versus isolated model accuracy, and SGX aggregation timing. Kyber768 exchange took 0.52 ms; enclave aggregation 112 ms versus 45 ms plaintext.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (1 MB transfer) and an Intel SGX-enabled enclave; other equipment not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not named; non-IID partition across organisations (e.g. DDoS vs botnet)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "isolated local models",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RSA-2048",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "RSA-4096",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "ECC P-256",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "ECC P-384",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kyber512",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kyber1024",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "NTRU-HPS-2048",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "SABER-768",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "AES-128",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "ChaCha20",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "AES-GCM",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "plaintext aggregation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "enclave aggregation time",
+      "value": "112 ms",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "plaintext aggregation time (baseline)",
+      "value": "45 ms",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Kyber768 key exchange (generation, encapsulation, decapsulation)",
+      "value": "0.52 ms",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "1 MB update transfer, Kyber768 + AES, total",
+      "value": "2.22 ms",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "cryptographic overhead of hybrid transfer",
+      "value": "0.22%",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "1 MB transfer, RSA-2048 + AES, total",
+      "value": "60.0 ms (6.0% overhead)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "AES-256 encryption throughput",
+      "value": "980 MB/s",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Valid but poisoned gradients are not stopped, and post-quantum keys may burden IoT devices. Authors propose Byzantine-robust aggregation in smart contracts, lightweight PQC and token or reputation incentives.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "The ledger cannot stop mathematically valid poisoned gradients; Byzantine-robust rules (Krum, Trimmed Mean) in smart contracts are proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Larger PQC keys and ciphertexts may burden IoT devices; hybrid or lightweight PQC is to be investigated.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is carried out against the design; effectiveness is measured only as detection performance of federated versus isolated models.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Enclave aggregation is about 2.5 times slower than plaintext, which the authors judge negligible for 5-10 minute rounds.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Results are preliminary; the transfer test is simulated, and no data set or client count is named.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregation relies on an aggregation point inside a cloud secure enclave.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "No economic incentive model yet; smart-contract token or reputation rewards and penalties are planned.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

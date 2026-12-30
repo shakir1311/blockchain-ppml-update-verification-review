@@ -1,0 +1,422 @@
+{
+ "id": "C0009",
+ "kind": "design",
+ "title": "A Secure Blockchain-Enabled Federated Learning Framework for Privacy-Preserving Public Health Surveillance and Pandemic Intelligence",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "public health and pandemic surveillance across healthcare institutions (adolescent health)",
+  "learning arrangement": "central server (coordinating server with 10 institutions)",
+  "ledger type": "permissioned blockchain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Patient records stay local. Updates get local differential-privacy noise and secure aggregation, so the coordinating server reads only their sum. Who holds any aggregation key is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions, coordinating server and ledger (records stay at the originating institution)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "recipients of the updates; limits leakage about individual records",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "coordinating server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain authenticates institutions, smart contracts check submissions, and the ledger keeps update hashes, institution IDs, trust scores, validation results and model-version information. Patient data and raw parameters stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "update hashes",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "institutional IDs",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trust scores of institutions",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "validation results (acceptance or rejection outcomes)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model-version information",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A network membership authority must be trusted to issue identities and keys, and a coordinating server to aggregate. The paper states no trust assumption about blockchain nodes or consensus.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "network membership authority (NMA)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "coordinating server",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check identity, signature, hash, version, time and duplicates. A trust score using similarity and validation performance filters updates; who computes it and what it reads are not stated. Aggregation is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "institutional identity, digital signature, update hash, model version, submission time, duplicate submission",
+      "who checks": "smart contracts on the permissioned blockchain",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trust score from similarity to the accepted global-update direction, validation performance, historical reliability and integrity checks; accepted if at least 0.60",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims defences against poisoning, backdoor, model replacement, inference and tampering through differential privacy, secure aggregation, trust filtering and blockchain checks. No attack was tested; tests are only planned.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participating institutions (compromised or malicious)",
+      "behaviour": "malicious",
+      "how many": "10%, 20% and 30% (planned evaluation rates)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "coordinating server (to be kept from seeing individual updates)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "intruder attempting to uncover training records",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "random-gradient",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model replacement",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership-inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model-inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper evident audit histories / update integrity",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "not registered or unauthorised institutions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "No experiment was run. The paper gives only an evaluation protocol with planned baselines, attacks and acceptance targets (for example latency of at most 2 seconds); no overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "no experiment (proposed protocol only; no equipment stated)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 healthcare institutions in the design; 5 to 50 planned for scalability; none run",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 maximum (proposed)",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "local (per-institution) LSTM (planned)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized LSTM (planned)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "conventional Federated Averaging (planned)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "differentially private Federated Averaging (planned)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The design is untested: no experiments or clinical validation. The blockchain cannot judge an update's clinical validity, and scale may raise overhead. Authors propose multi-institution studies, attack, fairness and usability tests, and prospective evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Proposal only; not evidence of clinical effectiveness or pandemic readiness.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Multi-institution studies, external validation, privacy and poisoning attack evaluation remain to be done.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Blockchain can show origin and integrity but not the clinical validity of an update.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Stronger privacy budgets reduce predictive utility; the budget still has to be chosen by evaluation.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "More institutions can increase cryptographic processing, model transfer and coordination time.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Server reads only the sum of updates, yet trust scoring needs each institution's similarity; the paper does not say how both work together.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,539 @@
+{
+ "id": "C0046",
+ "kind": "design",
+ "title": "Securing decentralized federated learning: An integrated approach with blockchain, TEE, and internal attack detection",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT; illustrated with a medical scenario",
+  "learning arrangement": "decentralised (round-robin temporary aggregator chosen among clients)",
+  "ledger type": "private blockchain",
+  "platform": "Ethereum (Geth 1.22)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gaussian noise partly hides updates from the temporary aggregator; nobody holds a removal key. Client-side TEEs shield local data and computation, key holder not stated, but staked clients may skip them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "temporary aggregator that receives the clients' gradient updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "raw data",
+      "from whom": "not stated (to prevent data leakage from the client's local device)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts register and authenticate devices, randomly pick the temporary aggregator, log behaviour, hold attestation and model-hash records, handle detection reports, timeouts and slashing. Model parameters stay off-chain; aggregation is done by a client.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Device registration data: on-chain address, name, IP address, MAC address or public key, authorisation status",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Selected temporary aggregator's name for each round",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model hash commitment",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "TEE attestation quote of each challenged client",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Attestation verification result",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Attacker detection and localization reports about clients",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Behaviour and transaction records, including audit log of silent or non-participating nodes",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is still needed in the contract administrator, SGX hardware, trustworthy clients running detection, the temporary aggregator for correct aggregation, and the single blockchain node of the prototype.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Contract creator/administrator who authorizes and revokes devices",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "TEE (Intel SGX) hardware on clients",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trustworthy clients that run attack detection and localization",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Temporary aggregator of the round",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "The one full blockchain node of the private chain (prototype)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Trustworthy clients check neighbours' updates for injection using spatial-difference scores or neural networks; the temporary aggregator verifies TEE attestation; clients match the global model against its on-chain hash. Aggregation correctness is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Spatial-difference (statistical) score of neighbours' model updates, to detect and locate injection attackers",
+      "who checks": "each trustworthy client",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Neural-network (SDNN) classification of spatial-difference features of neighbours' updates",
+      "who checks": "each trustworthy client",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Remote attestation quote of the client's TEE that runs the training",
+      "who checks": "temporary aggregator (other clients can also verify)",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Received global model matches the hash the aggregator committed on-chain",
+      "who checks": "clients",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter external attacks (Sybil, spoofing, DoS, tampering and others), poisoning, inconsistent global models and data leakage. Only internal data injection by one of ten clients is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External attackers without valid credentials",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Internal attackers: authenticated Byzantine clients",
+      "behaviour": "malicious",
+      "how many": "not stated (one of 10 clients in the experiments)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Temporary aggregator",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Block maker",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "internal data injection attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one of 10 clients (client 10)",
+      "result": "Under attack, accuracy fluctuates between 10% and 90% (MNIST) and falls to about 40% (DRI); detection shown only as ROC curves, no number stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks, spoofing, unauthorized access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of Service (DoS), Distributed Denial of Service (DDoS)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle, eavesdropping, replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "inconsistent global models from a temporary aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leakage / privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious intervention and early prediction of aggregator selection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation and a Raspberry Pi prototype with a one-node private Ethereum chain, 10 clients, MNIST-10 and retinopathy images, against FL and FPDP. Overheads reported are only smart-contract transaction costs.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation and a prototype of Raspberry Pi devices; TEE via Occlum on Intel SGX; private Geth 1.22 chain",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "1 full node",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 global epochs (read from the axes of the accuracy figures)",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST-10 (60,000 training, 10,000 test images)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Diabetic Retinopathy Image (DRI): 3,662 fundus images",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional FL with a central server (FedAvg)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FPDP (FL with parallel differential privacy)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas: registering a node (authorizeDevice)",
+      "value": "134067 gas (transaction cost)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: selecting the temporary aggregator (getFusionNode)",
+      "value": "62345 gas (transaction cost)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: querying node authentication (authenticate)",
+      "value": "11496 gas (transaction cost)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: querying the aggregator (queryFusionNode)",
+      "value": "4781 gas (execution cost)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit detection can be evaded, TEEs may not scale and block-based randomness is manipulable; they propose zero-knowledge proofs. The paper also shows one blockchain node, one attacker and attack tests without differential privacy.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Malicious users who know the detection algorithm might devise countermeasures and attack successfully",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Hardware TEEs may face practical limits in large-scale or heterogeneous deployments",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregator randomness from block timestamp and difficulty can be biased by the block maker; VRF or commit-reveal recommended",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore software-based verifiable computation such as zero-knowledge proofs for a hardware-independent defence",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The attack experiment uses a single malicious client",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The prototype blockchain has only one full node",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Accuracy under attack is evaluated only without differential privacy",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Each round needs model exchange and broadcast; for bandwidth-constrained networks the authors recommend reducing communication, e.g. by compression",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

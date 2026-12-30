@@ -1,0 +1,629 @@
+{
+ "id": "N018",
+ "kind": "design",
+ "title": "Blockchain-Assisted Privacy-Preserving and Robust Federated Learning in Edge Computing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "edge computing for the Internet of Things (smartphones, vehicles, roadside units)",
+  "learning arrangement": "hierarchical: clients to edge servers, then decentralised global aggregation on a blockchain, helped by a computing server",
+  "ledger type": "consortium blockchain",
+  "platform": "not stated",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client gradients are Paillier-encrypted under the computing server's key, hidden from the combining edge server; random masks hide them from the computing server during validation. Raw data stays local. Regional and global gradients are not hidden.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the edge server that filters and aggregates them",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "computing server (skcs)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "parties other than the receiving edge server (covers encrypted gradient and magnitude)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "edge server (skes)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "computing server, during gradient validation",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "edge server (holds the random vector r)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "edge servers and everyone other than the client",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain run by edge servers verifies signed regional updates, aggregates them by truth discovery, replaces a central server and releases the model. It stores regional updates, identities, hashes, signatures, weights and global updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Regional (area) gradient from each edge server",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Edge server identity",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round index",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the regional update and edge server's digital signature",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification result",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation weights of the edge servers",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global update and hash of the new global model",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial global model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted key center, an honest-but-curious computing server that never colludes with edge servers, a mostly honest set of edge-server miners, and a majority of well-behaved clients in each group.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key center",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Computing server (follows protocol, does not collude)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge servers (no collusion with the computing server)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of edge-server miners",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients in each group",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Edge servers with the computing server check client gradients' norm and direction without the edge server reading them; magnitudes are read in plaintext. Other edge servers verify signatures and down-weight deviating regional gradients, which they see fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Client gradient is unit-normalised (squared norm equals 1)",
+      "who checks": "computing server, with the edge server",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity between client gradient and previous global gradient; opposing directions discarded",
+      "who checks": "edge server, with the computing server decrypting the similarity",
+      "sees the update": "partly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Client gradient magnitude against threshold THc",
+      "who checks": "edge server",
+      "sees the update": "partly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signatures on regional (area) gradients",
+      "who checks": "edge-server miners",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Distance of each regional gradient from the global estimate (truth-discovery weighting with threshold)",
+      "who checks": "edge-server miners",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against update leakage, targeted and untargeted poisoning, malicious edge servers, rollback, 51% and denial-of-service attacks. Experiments test only label flipping, random updates and malicious edge servers; privacy is argued by proof.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Most edge servers",
+      "behaviour": "follows the rules but curious",
+      "how many": "most",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "A subset of edge servers (may collude with each other or clients)",
+      "behaviour": "malicious",
+      "how many": "a minority; up to 30% in experiments",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Computing server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one, non-colluding",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Most clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "majority of each group",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Some clients",
+      "behaviour": "malicious",
+      "how many": "minority of each group; 20% and 40% in experiments",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted attacks (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% and 40% of clients",
+      "result": "MNIST IID, 40% malicious clients: 98.17% accuracy vs 86.83% baseline",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted attacks (random model updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% and 40% of clients",
+      "result": "MNIST non-IID, 40% malicious clients: 73.63% accuracy vs 31.71% baseline",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious ES behavior (targeted)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10-30% of edge servers, 20% of clients",
+      "result": "MNIST IID, 30% malicious ESs: 94.76% accuracy vs 81.94% baseline",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious ES behavior (untargeted)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10-30% of edge servers, 20% of clients",
+      "result": "MNIST non-IID, 30% malicious ESs: 50.15% accuracy vs 34.35% baseline",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of ESs with each other or compromised clients to extract private information",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "51% attacks or denial-of-service attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "rollback prevention; tampered regional updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Mac Mini with 100 clients, 10 edge servers and four image data sets. Measured accuracy and client upload size; computation overhead is analysed only theoretically.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on an Apple Mac Mini (M4, 16 GB, macOS Sequoia 15.4.1); Python, PyTorch, PHE, emulated PBFT",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (10 per edge server)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 edge servers",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 global rounds",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SVHN",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TrimmedMean",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ShieldFL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PDFL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Client encrypted upload per round, MNIST (0.05 compression vs full)",
+      "value": "550.27 KB vs 10.66 MB",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client encrypted upload per round, CIFAR-10 (0.05 compression vs full)",
+      "value": "45.03 MB vs 893.55 MB",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client plaintext gradient size after compression, MNIST and CIFAR-10",
+      "value": "4.27 KB (from 85.31 KB); 356.45 KB (from 7128.91 KB)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client encryption computation per round (theoretical)",
+      "value": "O(s · Enc)",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Edge server validation and aggregation computation (theoretical)",
+      "value": "O(Nd · (Add + Mul + Enc))",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Computing server computation (theoretical)",
+      "value": "O(MN · (Enc + d · Dec))",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PBFT consensus operations per round (theoretical)",
+      "value": "O(M2) hash and signature operations",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Relies on a non-colluding computing server and trusted key center; regional gradients are unprotected; computation and latency are not measured; testing is simulated; compression costs accuracy on harder data. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Computing server is assumed honest-but-curious and non-colluding",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Regional aggregated models are given no confidentiality",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only label flipping, random updates and malicious edge servers; no privacy attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Computation overhead is only analysed theoretically; no times or energy are measured",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Cryptographic cost at the server tier is higher than in plain federated learning",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Regional gradients are placed in blockchain records in readable form and verified by other edge servers",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Top-k compression loses more accuracy on harder data such as CIFAR-10",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

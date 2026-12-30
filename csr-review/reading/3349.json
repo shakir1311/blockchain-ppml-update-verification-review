@@ -1,0 +1,583 @@
+{
+ "id": "3349",
+ "kind": "design",
+ "title": "Toward Privacy-Preserving AI Standards for Federated Learning in 6G-Enabled Digital Twin Environments",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "6G-enabled digital twins (industrial, vehicular, healthcare/wearable); testbed emulates a smart factory",
+  "learning arrangement": "decentralised: DT clients with blockchain-running base stations doing secure multi-party aggregation",
+  "ledger type": "permissioned (consortium)",
+  "platform": "not stated",
+  "consensus": "PBFT (given as an example); Proof-of-Authority also considered"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on devices. Updates get client-side DP noise, then homomorphic encryption or secret sharing, so no node sees plaintext. A controller manages keys and decryption is joint; the exact key holders are unclear.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the client device (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregator and others seeing updates or the model (inference attacks)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "all nodes and servers, including the aggregators",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the orchestration controller manages keys; the aggregate is 'jointly decrypted' (holders not stated)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single server or insider",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers and man-in-the-middle attackers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain on base stations records and validates encrypted updates, orders them, manages identity, tracks reputation and anomaly scores, supports aggregation, and holds the global model for broadcast. Encrypted updates, model, scores and identities are on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted model updates (as transactions)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final global model",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client reputation records",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Anomaly scores",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client identities and actions",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper says organizations need not trust a single party, yet relies on a controller for keys, budgets and allow-lists, on blockchain node consensus, 3GPP authentication, MEC servers for cryptography and an auditing module.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Orchestration controller",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium of blockchain nodes (consensus and secure aggregation)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "3GPP authentication (client enrolment)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "MEC servers performing cryptographic operations",
+      "for what": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Auditing module",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Anomaly detection, consistency validation and an auditing module flag bad updates; consensus and signatures reject tampered or stale ones; the global model is audited. The paper does not say how encrypted updates are inspected.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Anomalous or poisoned updates; flagged and downweighted using reputation",
+      "who checks": "blockchain-logged anomaly detection and reputation mechanisms (executing party not stated)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Consistency across clients to find correlated, colluding behaviour",
+      "who checks": "not stated (the framework)",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Outlier or potentially poisoned updates; offenders can be excluded",
+      "who checks": "auditing module",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Tampered or stale updates, via signatures and consensus",
+      "who checks": "blockchain nodes",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Global model audited periodically against backdoors",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover Sybil, poisoning, Byzantine, backdoor, leakage, eavesdropping, replay, MITM, DoS, collusion and malicious majorities. Only an unspecified \"attack resilience\" figure (60% to 85%) is reported; no attack or attacker share is described.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Compromised DT clients (colluding or majority)",
+      "behaviour": "malicious",
+      "how many": "over half in majority-malicious cases",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Fake or impersonating DT clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Network attackers on communication channels",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Single insider or server seeking updates",
+      "behaviour": "not stated",
+      "how many": "any single insider",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil and impersonation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning and Byzantine updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage and inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "eavesdropping, replay, and MITM attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DoS and jamming",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attack; majority-malicious scenarios",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "attack resilience (attack not specified)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attack resilience 60% (baseline) to 85% (DP+HE+SMC)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype with 50 emulated DT clients and 5 blockchain nodes compared plain FL and FL+DP with the full system: accuracy 87.8% vs 91.2%, 14.8 MB communication, 125 ms latency, 60 J energy per round.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "emulation: prototype testbed with emulated DT clients in a smart factory scenario; hardware not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 (consortium)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "convergence at about 55 (baseline), 60 (FL+DP), 65 (full system)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "unnamed common base dataset, partitioned non-identically",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline FL (no DP, no encryption)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL + DP (ε = 1.0, central aggregator)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Latency per round",
+      "value": "125 ms (baseline 65 ms, FL+DP 92 ms)",
+      "measured on": "emulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead",
+      "value": "14.8 MB (baseline 8.2 MB, FL+DP 11.3 MB)",
+      "measured on": "emulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Energy consumption per round",
+      "value": "60 J (baseline 42 J, FL+DP 51 J)",
+      "measured on": "emulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Battery use per round (4000 mAh device)",
+      "value": "about 0.9% (baseline 0.6%), converted from energy use",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Rounds to convergence",
+      "value": "65 (baseline 55)",
+      "measured on": "emulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Added training time",
+      "value": "about 1 s",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PBFT consensus finality (estimate, not measured)",
+      "value": "about 200–600 ms at up to 500 TPS",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Energy cost for fixed edge nodes",
+      "value": "less than $0.02 per month",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Energy, communication, latency and scale overheads remain; attacks are not described experimentally. Authors propose adaptive privacy budgets, quantum-safe encryption, latency SLAs, interoperability testbeds and pilot deployments.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack resilience is reported as a percentage without describing which attacks were run or how many attackers took part.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Energy use rises 43%, calling for hardware crypto acceleration.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scalability holds only to about 100 clients; beyond that, hierarchical FL and network optimisation are advised.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Pilot deployments under operational 6G conditions remain to be done.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Outlier updates are said to be flagged although updates are encrypted; no method for inspecting them is given.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Quantum-safe homomorphic encryption schemes are proposed.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One controller manages keys, privacy budgets and allow-lists.",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Adaptive privacy budget negotiation through standard FL APIs.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,563 @@
+{
+ "id": "C0415",
+ "kind": "design",
+ "title": "A Trust-Aware Hierarchical Blockchain Federated Learning Framework with Contribution-Driven Consensus for Secure Medical IoT Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "medical IoT",
+  "learning arrangement": "hierarchical (edge, regional, global)",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric",
+  "consensus": "MedPoS-FL (contribution-driven), with Raft for ordering"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local; updates get Gaussian noise and symmetric encryption, with CP-ABE and threshold-managed keys. Authorised regional nodes recover the keys and average the updates, so encryption does not hide them from the combiner.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other nodes, including regional and global layers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "anyone who sees the released update",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "parties without authorised access, including any single regional node",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "authorised regional consensus nodes, through threshold-based key recovery",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties without the authorised attributes (CP-ABE protects the symmetric keys)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "holders of the authorised attributes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any single regional node (decryption capability)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "several authorised key holders jointly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the regional verification node",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric smart contracts manage consensus, contribution evaluation and incentives; the blockchain gives auditability. An on-chain update is mentioned, but the stored content is not detailed.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model update (on-chain update after weighted fusion; exact content not stated)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Fewer than a third of nodes may be corrupted; honest nodes must hold over two thirds of contribution weight. Regional consensus nodes recovering keys handle individual updates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "honest majority of nodes (fewer than N/3 corrupted)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "honest nodes holding more than 2/3 of total contribution weight",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "authorised regional consensus nodes that recover keys and aggregate",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Regional verification nodes check zero-knowledge proofs of contribution scores. Proofs are also claimed for training and aggregation correctness, and a gradient-deviation penalty targets abnormal updates; what checkers see is mostly not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "correctness of the reported data quality and model contribution scores (zero-knowledge proof)",
+      "who checks": "regional verification node",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "directional deviation of a node's gradient from the average reference gradient",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "that an accepted update came from correctly executed local training (zero-knowledge proof)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "correctness of aggregation (zero-knowledge proofs; procedure not described)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims privacy, Byzantine robustness and verifiability against under a third corrupted nodes. Tests five poisoning attacks, membership and gradient inference, and rising malicious ratios; proof forgery and score manipulation are only argued.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "corrupted nodes (PPT adversary)",
+      "behaviour": "both",
+      "how many": "up to f < N/3",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gaussian noise attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (noise scale 0.1 × progress)",
+      "result": "accuracy CIFAR10 0.1004, PAMAP 0.1317, MedMNIST 0.4722, MedMNISTA 0.1091, MedMNISTC 0.2219",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (corruption ratio 0.2 × progress)",
+      "result": "accuracy CIFAR10 0.1000, PAMAP 0.0888, MedMNIST 0.2542, MedMNISTA 0.1852, MedMNISTC 0.0872",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Sign flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (strength 0.3 × progress)",
+      "result": "accuracy CIFAR10 0.1155, PAMAP 0.0408, MedMNIST 0.2395, MedMNISTA 0.0789, MedMNISTC 0.0639",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model replacement attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (replacement scale 0.5 × progress)",
+      "result": "accuracy CIFAR10 0.1000, PAMAP 0.0373, MedMNIST 0.1362, MedMNISTA 0.1187, MedMNISTC 0.1060",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (poisoning intensity 0.05 × progress)",
+      "result": "accuracy CIFAR10 0.1066, PAMAP 0.1029, MedMNIST 0.5894, MedMNISTA 0.1713, MedMNISTC 0.2221",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack (MIA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "MIA risk CIFAR10 0.4818, PAMAP 0.4877, MedMNIST 0.4940, MedMNISTA 0.5118, MedMNISTC 0.4992",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inference attack (GIA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "GIA risk CIFAR10 0.1703, PAMAP 0.2422, MedMNIST 0.2095, MedMNISTA 0.1702, MedMNISTC 0.1720",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine attacks (malicious node ratio)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0% to 100% malicious nodes",
+      "result": "consensus success 1.00 up to 30%, 0.90 at 40%, 0.60 at 60%, 0.15 at 90%, 0.00 at 100%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "invalid proof for an incorrect computation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "manipulating the selection process (inflating contribution)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Emulated testbed (H100 server, Xeon workstation, Raspberry Pi 4), 300 nodes, 100 rounds, image and sensor data sets. Reports proof times, latency, throughput, storage and network traffic; no gas or energy values.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "emulating testbed: Xeon Gold 6248R + NVIDIA H100 server, Xeon Silver 32 GB workstation, Raspberry Pi 4 to simulate edge devices",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "270 verification (training) nodes by default; throughput test varies clients up to 200",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "30 consensus nodes by default (300 total nodes)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PAMAP (wearable sensor time series)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MedMNIST (PathMNIST), with derived heterogeneous variants MedMNISTA and MedMNISTC",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDyn",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedIPR",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "iLEDGER",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "B6GUAV",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTrust",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEE and SPDZ (proof mechanism ablation)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "zero-knowledge proving time",
+      "value": "2.2726 to 4.6909 s across five data sets",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "zero-knowledge verification time",
+      "value": "0.6000 to 1.3457 s across five data sets",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "proof size",
+      "value": "221.49 to 467.09 (unit not stated)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "end-to-end latency per round (MedMNIST)",
+      "value": "about 5 s (50 nodes), 28 s (300), 92 s (1000), read from Fig. 3(a)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "system throughput (MedMNIST)",
+      "value": "about 345 updates/s at 200 clients, read from Fig. 3(b)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "storage",
+      "value": "about 100 MB on-chain and 450 MB off-chain, read from Fig. 4(a)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "network traffic",
+      "value": "about 210 MB data and 32 MB control, read from Fig. 4(b)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "communication overhead, three-layer architecture",
+      "value": "30.93 (MedMNISTC) to 1321.00 (CIFAR10), unit not stated",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note cryptographic overhead, imperfect data-quality estimates and assumed stable participation; they propose lighter cryptography, adaptive estimation, asynchronous aggregation and clinical deployment. Figures and tables also show high latency and low accuracy under attack.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Zero-knowledge proofs and encryption add computation that may be critical where latency matters.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Contribution components, especially data quality, may be estimated imperfectly and affect fairness.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Assumes relatively stable participation; churn needs study, and real clinical deployment remains to be done.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Explore lightweight cryptography, adaptive contribution estimation, and asynchronous or decentralised aggregation.",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Under attack, CIFAR10 (ten classes) accuracy of MedChain-FL stays between 0.1000 and 0.1155.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Regional consensus nodes recover keys and average the received updates, so encryption does not keep them from the combiner.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "On-chain storage is measured, but the items stored are barely described beyond an on-chain update.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

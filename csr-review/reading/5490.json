@@ -1,0 +1,326 @@
+{
+ "id": "5490",
+ "kind": "design",
+ "title": "Privacy-preserving and scalable federated blockchain scheme for healthcare 4.0",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare 4.0 / IoMT, COVID-19 chest X-ray detection across hospitals and a national health authority (NHMS)",
+  "learning arrangement": "Decentralised federated learning among hospitals; NHMS requests and aggregates local models (global model manager)",
+  "ledger type": "Private Ethereum-based blockchain with mainchain and sidechains; IPFS off-chain storage",
+  "platform": "Hyperledger Besu (Ethereum-based), Solidity smart contracts, IPFS, TensorFlow",
+  "consensus": "Proof of Accuracy for sidechain (mainchain not stated)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No update-hiding method is built into the design. Raw data stay local in hospitals; model updates go to IPFS with a SHA-256 hash on-chain. Differential privacy, SMPC and homomorphic encryption are only mentioned as countermeasures.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "NHMS and external parties (data kept local in hospitals)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger issues and records smart contracts between NHMS and hospitals, records audit of compliance, and stores IPFS hashes (CIDs) of local model results for integrity. Model updates themselves are off-chain on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hash (CID) of each hospital's local model results",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "NHMS and hospital addresses, expected accuracy, reported accuracy and contract status",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The NHMS and each hospital are trusted: the NHMS verifies results alone (no oracle), hospitals are trusted by the NHMS, and per-hospital middleware is trusted. Patients are assumed to consent.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "NHMS (verifies results, builds global model)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospitals",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospital middleware linking mainchain and sidechain",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The NHMS alone checks whether each hospital's reported accuracy meets the expected value, via the smart contract, and sees the results fully. Integrity of stored updates is checked by comparing the on-chain IPFS hash.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "reported accuracy against expected accuracy",
+      "who checks": "NHMS (via smart contract validateResults)",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "IPFS hash retrieved from blockchain matches stored data hash",
+      "who checks": "NHMS",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "sender address is the registered hospital or NHMS",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "No adversary model is stated and no attack is tested. Hash-mismatch tampering detection and sender checks are described. Inference attacks, smart contract and sidechain risks are only discussed with generic countermeasures.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data tampering / hash mismatch",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferential attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on 10 identical i7 computers with Hyperledger Besu and TensorFlow on a 152-image COVID X-ray set, compared with FedAvg. Reported CPU use, F1/accuracy, throughput and latency. No devices, no attack tests, no code.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation of 10 computers, i7 3.8 GHz, 32GB, Ubuntu 18.04",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 hospitals",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "38 rounds (VGG16); 53 for ResNet50",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "COVID-19 Chest X-ray dataset, 76 COVID and 76 normal images",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg baseline (20 epochs/round); single mainchain",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Mainchain throughput, 9000 transactions",
+      "value": "512.2 tp/s average",
+      "measured on": "emulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average transaction time with two sidechains",
+      "value": "288.6 s over 100 rounds",
+      "measured on": "emulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Latency for 500 transactions, mainchain vs 10 sidechains",
+      "value": "0.976 s vs 3.21 s",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "IPFS hash download latency, 500 downloads",
+      "value": "0.730 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage per record",
+      "value": "32 bytes",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU consumption FLB vs FedAvg",
+      "value": "lower than FedAvg (figure; no number)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Limits: NHMS and hospitals are trusted and the NHMS alone verifies; no attacks are tested and no privacy mechanism is built in; tests ran on simulated servers with a small dataset. No explicit future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "NHMS alone verifies results, trusted without an oracle",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Inference attacks on model updates are only noted, with countermeasures not implemented",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is simulated against the design",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation on 10 computers with a small dataset of 152 images",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs measured on desktop-class computers, not IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

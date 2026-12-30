@@ -1,0 +1,341 @@
+{
+ "id": "C0722",
+ "kind": "design",
+ "title": "Privacy Preservation and Attack Resistance in Blockchain-Enhanced Federated Learning for Medical Data",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "medical data analysis across healthcare institutions",
+  "learning arrangement": "central server (central aggregator) with blockchain auditing",
+  "ledger type": "permissioned (restricted access)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted and securely aggregated so the central aggregator sees only the aggregate; optional differential privacy or noise protects patient information; raw data stays local. The key holder is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "central aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "anyone outside the owning institution (data is kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Hyperledger Fabric blockchain records each model change as a tamper-evident audit trail and uses a consensus process to find and remove poisoned updates before they join the global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "record of each model change (audit trail); whether full updates or only references is not stated",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on a central aggregator to combine updates and on the blockchain consensus process to remove poisoned updates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregator",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain consensus participants",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A blockchain consensus process screens updates for poisoning, and the ledger makes records tamper-evident. The paper does not say how checks work or what checkers can read.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "potentially dangerous or poisoned modifications; method not stated",
+      "who checks": "blockchain consensus process",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "that the recorded collaborative learning process is real and untampered",
+      "who checks": "participants and authorities, using blockchain audit trails",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist membership inference, model poisoning, model inversion and tampering. Only membership inference has reported results: success rate 0.18–0.22, described as 40% lower.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "hacked (compromised) clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "membership inference attackers (position not stated)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attack success rate 0.18–0.22 for ε 1.5–2.3; stated as 40% reduction",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering of data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation with ten institutions, synthetic MIMIC-III data and 100 rounds. Latency rose from 100 ms to 110 ms versus baseline FL; accuracy was 94% with LightGBM.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation in Python 3.10 (PyTorch, TensorFlow) on a workstation: Intel i9, 32 GB RAM, NVIDIA RTX GPU",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 simulated healthcare institutions",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III synthetic datasets",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline FL (Random Forest), without blockchain",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline FL (LightGBM), without blockchain",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "system latency, proposed framework vs baseline FL",
+      "value": "110 ms vs 100 ms",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication complexity per round (stated, not measured)",
+      "value": "O(N) in number of clients",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note added latency and propose testing on real clinical data and streamlining consensus for latency and energy. Evidence also shows simulation only, no poisoning results and unspecified protection and checking methods.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Apply to real-life clinical data sets to measure feasibility and generalisability",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Streamline consensus to cut latency and energy, especially at large scale",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain adds some latency",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning is named as an evaluated threat, but the reported results cover only membership inference, accuracy and latency",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoned-update removal is assigned to a consensus process with no detection method described",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The encrypted aggregation method is not named and no key holder is given",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is a workstation simulation on synthetic data",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

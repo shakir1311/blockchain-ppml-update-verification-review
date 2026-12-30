@@ -1,0 +1,343 @@
+{
+ "id": "C1161",
+ "kind": "design",
+ "title": "A multi-center federated learning mechanism based on consortium blockchain for data secure sharing",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical institutions data sharing (healthcare, MedMNIST)",
+  "learning arrangement": "hierarchical multi-center (group aggregation nodes, then inter-group aggregation)",
+  "ledger type": "consortium (permissioned) blockchain with IPFS off-chain",
+  "platform": "Hyperledger Fabric; PyTorch; IPFS",
+  "consensus": "DG-PBFT (dynamic grouping PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No update-hiding method is used. Model parameters go to IPFS and the chain unencrypted; aggregation nodes download and read them. Privacy rests on keeping raw data local.",
+   "tables": {
+    "Hidden": []
+   }
+  },
+  "r2": {
+   "answer": "The consortium blockchain replaces the central server, records the training process, runs seven smart contracts (identity, tasks, reputation, aggregation) and stores CIDs, reputation values and global models. Parameters sit in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "CIDs of uploaded local model parameters",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation values of participants",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model parameters",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "data processing and model testing results",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not claim nobody need be trusted. Aggregation nodes are trusted to aggregate correctly, with reputation filtering. The consortium member nodes and the PBFT majority are trusted for consensus. Trust is not explicitly stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregation nodes (group centers, polled inter-group node)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium blockchain nodes (PBFT consensus)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Aggregation nodes score participants by reputation (accuracy, loss, and other attributes) and exclude those below a threshold. They download the parameters and see them in full. Consensus nodes check blocks. Smart contracts verify identity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "reputation of participant local models; only those above threshold are aggregated",
+      "who checks": "aggregation node using R-WFA",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "identity verification of task publisher through smart contracts",
+      "who checks": "smart contracts",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims resistance to data poisoning, model poisoning, malicious nodes and single point of failure. Tested: label flipping (10-30%), Gaussian-noise model poisoning (1 or 3 clients), and a stopped aggregation node. Privacy attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious participants/clients",
+      "behaviour": "malicious",
+      "how many": "0 to 50% of clients",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious consensus nodes and central nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data poisoning (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 clients; flip rate 10%, 20%, 30%",
+      "result": "accuracy 86.32%, 81.28%, 77.21%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model poisoning (Gaussian noise)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 or 3 clients",
+      "result": "accuracy 91.53% and 90.36%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one key aggregation node stopped",
+      "result": "about 6% and 25% higher accuracy than CFL and BFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious participants",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "proportion ω up to 0.5",
+      "result": "R-WFA keeps accuracy stable while FedAvg drops (no number)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Inference Attack",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Ubuntu server (i9-12900K, 128 GB, 3090Ti) with PyTorch and Hyperledger Fabric, 10 clients, MedMNIST2Dv2 and ResNet50. Compared with Con-FL, PBFT, C-PBFT, BFL, CFL, BGI-PDFL and ATFL. Consensus latency and throughput are shown in figures only.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Ubuntu server, Intel i9-12900K, 128 GB RAM, NVIDIA 3090Ti; PyTorch with Hyperledger Fabric; Java PBFT simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20, 30, 50 global; 3, 6, 9 local",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MedMNIST2Dv2 (12 2D datasets, BloodMNIST main), ResNet50",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Con-FL (traditional FL), FedAvg",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT and C-PBFT consensus",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BGI-PDFL, ATFL, BFL, CFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "consensus latency of a single transaction vs number of nodes",
+      "value": "DG-PBFT lowest, no numbers in text (Fig. 13)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput (transactions per second)",
+      "value": "higher than PBFT and C-PBFT, no numbers in text (Fig. 14)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name future work on a multi-dimensional reputation method. The evidence shows no privacy protection of updates, only two poisoning attacks tested, reputation checks by aggregation nodes on plain parameters, and no on-device costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Plan a multi-dimensional reputation assessment with participation frequency, data quality and historical behavior",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Model parameters are shared without encryption or masking; no update protection stated",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping and Gaussian-noise poisoning tested; inference attacks named but not tested",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs measured on one workstation; no real-device measurement",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "id": "C2743",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FBMP-IDS",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 6,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "Participants (Intrusion Detection Agents), jointly through the selected MPC protocol",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Secret sharing under an MPC protocol selected dynamically each round (no specific protocol named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each participant holds shares of every other participant's compressed gradients; only the shares of the average are joined",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 7,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "No blockchain platform is named; the experiments only simulate federated learning with Flower and TensorFlow",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Updated global model weights, which can be broadcast as transactions",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Reconstructed average of the compressed gradients (aggregate, not individual updates), broadcast to the blockchain and verified there",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Authenticity and integrity of the reconstructed average compressed gradients, verified with the participants' digital signatures before the global model is updated",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 5,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CICIoT2023",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "communication volume",
+    "value": "343.16 MB network overhead for the hybrid model (Table 7), calculated from rounds, clients and compressed model size",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "Hybrid model size 251 KB after compression, 807.04 KB before (Table 7)",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Intrusion detection agents in 6G networks compress and secret-share their gradients, average them under an MPC protocol selected each round, and have a blockchain verify the average through participants' signatures and manage the global model.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With five simulated clients on CICIoT2023, the CNN1D and multi-head attention model reached 91.35% accuracy and 79.92% average accuracy, above CNN1D, CNN2D, RNN, LSTM and DNN, with a 2.55% false alarm rate.",
+   "page": 15,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The hybrid model has the highest communication overhead of the compared models because of its many parameters.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: each participant holds its own share; reading 2: nobody; sheet: not stated.",
+   "decision": "Nobody: only shares of the average are reconstructed; shares of a single update are never joined.",
+   "page": 7
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: permissioned; reading 2: not stated.",
+   "decision": "Permissioned: Figure 2 labels the ledger and its validators \"Private Blockchain\".",
+   "page": 7
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "No blockchain was run: the experiments describe only a Flower and TensorFlow simulation, and no platform is named anywhere.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits \"records the training\"; reading 1 and the sheet include it.",
+   "decision": "Included: global model weights are written as transactions for transparency and immutability.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Averaged gradients: reading 1 \"other\", reading 2 \"updates in plaintext\".",
+   "decision": "Other: the item is the aggregate Q(∇), not the update of any participant.",
+   "page": 8
+  },
+  {
+   "field": "checks.update_stays_concealed",
+   "difference": "Reading 1: does not apply; reading 2 and sheet: verifier reads the update.",
+   "decision": "Does not apply: the signature check covers only the aggregate Q(∇).",
+   "page": 8
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 adds model size as storage; reading 2 gives communication only; sheet did not read the values.",
+   "decision": "Both kept: Table 7 reports model sizes and network overhead separately.",
+   "page": 17
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 and sheet list communication overhead; reading 2 lists none.",
+   "decision": "Included: the authors themselves call the highest overhead an \"apparent drawback\". The sheet's untested-attack point is not the authors' statement.",
+   "page": 17
+  }
+ ]
+}

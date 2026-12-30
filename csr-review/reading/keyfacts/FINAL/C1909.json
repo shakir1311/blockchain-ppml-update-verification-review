@@ -1,0 +1,308 @@
+{
+ "id": "C1909",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BVFed",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "any on-line blockchain node selected to aggregate (\"the selected blockchain nodes\")",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "multi-party CKKS with secret keys split by Shamir's secret sharing",
+    "conceals": "both",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "decryption key distributed among all data holders; at least t participants must cooperate to decrypt",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 12,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "version not stated; local deployment on one PC with 5 to 25 peer nodes and one orderer node",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "metadata, including hash values, of the encrypted intermediate results; the ciphertexts can be stored off-chain",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "information of the encrypted gradients, returned to the passive parties through the ledger",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "encrypted aggregation weights and their history, kept as the data auditing result for each party",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "sets of assistance partners for collaborative decryption",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Each passive party's data contribution, measured by continuously learned party-level weights of a linear top model trained on ciphertexts; the weights reduce the impact of low-quality data",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "low-quality data from malicious passive parties (Gaussian noise as intermediate results)",
+    "attackers": "1, 2 or 3 of 6 passive parties",
+    "result": "With 3 malicious parties, accuracy is 89.94% (MNIST), 61.9% (CIFAR-10), 82.32% (Credit) and 91.05% (Breast Cancer), against 73.98%, 50.95%, 64.61% and 82.98% for splitNN",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 6,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Credit",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Breast Cancer",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 2 s per full iteration with 6 passive parties on MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "about 1.5 MB of encrypted intermediate results per passive party per submission on MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "figure only",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "figure only",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Blockchain nodes coordinate vertical federated learning on labels and intermediate results encrypted with multi-party CKKS, whose keys are Shamir-shared, and learn encrypted aggregation weights that audit each party's contribution and reduce the influence of low-quality data.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With three of six passive parties submitting noise, BVFed's test accuracy exceeded splitNN by about 16.0 points on MNIST, 11.0 on CIFAR-10, 17.7 on Credit and 8.1 on Breast Cancer.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Label inference attacks are outside the scope; existing label protection methods could be integrated.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Reduce computational and communication overhead to improve training efficiency.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The added overhead is called acceptable for non-real-time applications with highly sensitive data.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Homomorphic evaluation during aggregation is relatively time-consuming.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "access",
+   "difference": "Reading 1: not stated; reading 2: permissioned.",
+   "decision": "Permissioned: the design is built on Hyperledger Fabric, which the paper's reference 39 titles a system for permissioned blockchains; the text itself does not say so.",
+   "page": 12
+  },
+  {
+   "field": "methods",
+   "difference": "Both readings and the sheet give secret sharing its own row.",
+   "decision": "One row: Shamir's sharing only splits the CKKS secret keys; it does not itself conceal updates or data.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists masking; the readings do not.",
+   "decision": "No row: the random mask protects aggregation weights during re-encryption, not updates or training data.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Encrypted gradients: reading 1 other, reading 2 absent, sheet present.",
+   "decision": "Recorded as encrypted updates: gradients are returned via the ledger and fetched from the blockchain in ciphertext.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Encrypted weights: reading 1 contribution, reading 2 encrypted updates.",
+   "decision": "Contribution: the weights are described as the data auditing result for each party, not as updates.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists encrypted labels as stored; the readings do not.",
+   "decision": "Omitted: labels are sent to blockchain nodes, but writing them to the ledger is not stated.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds integrity and correct aggregation checks; the readings do not.",
+   "decision": "Omitted: hashes and weight history are recorded, but no party is described as verifying them.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "The sheet says free riding; both readings say poisoning.",
+   "decision": "Poisoning: attackers submit Gaussian noise and the experiment measures the harm to accuracy, not unearned rewards.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Overhead: reading 1 speed or scale; reading 2 and sheet cost on small devices.",
+   "decision": "Speed or scale: the paper speaks of non-real-time applications and never of small devices.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists the honest-but-curious assumption as a limitation.",
+   "decision": "Omitted: the authors state it as a threat model assumption, not as a limitation.",
+   "page": 4
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 gives gains over splitNN; reading 2 gives accuracies and iteration time.",
+   "decision": "Gains on all four data sets kept; they match Table II and are the authors' main robustness result.",
+   "page": 8
+  }
+ ]
+}

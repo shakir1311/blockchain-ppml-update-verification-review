@@ -1,0 +1,239 @@
+{
+ "id": "C2754",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "aggregator rApp node, selected for each federated round among the non-RT RIC nodes by minimum Hamming distance between hashes",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "pairwise masks derived from elliptic curve points",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Masks cancel between xApps; each masking value results from contributions of all xApps and the aggregator rApp node",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Prototype on one server (20 CPU cores, 128 GB RAM) with Java chain code; version not stated",
+   "page": 4,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "masked local models sent by the xApps (message M3)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "model commitments and mask commitments (elliptic curve points)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "aggregated model of each round; initial models are also distributed through the blockchain",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "list of participating xApps, and list of xApps that sent incorrect masked models",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "elliptic curve domain parameters and the signed elliptic curve points from which masks are formed",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The masked model must match its model commitment plus the mask commitments shared in Phase 2, showing that the agreed masks were used",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "The elliptic curve point of the final model must equal the sum of the commitments submitted by the operators",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Deep Leakage from Gradients (DLG) and improved DLG (iDLG)",
+    "attackers": "a man-in-the-middle attacker; number not stated",
+    "result": "Training image not reconstructed from masked models within the 70 iterations shown; reconstructed from unmasked models of traditional FL",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 5,
+   "page": 5,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "5G-NIDD",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-100",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Base stations share local models under cancelling pairwise masks on a consortium blockchain; a per-round aggregator node checks masked models against elliptic curve commitments, and participants check the aggregate against the summed commitments.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 2 to 5 base stations on 5G-NIDD, accuracy (98 to 99%), precision and recall equalled those of conventional unmasked federated learning.",
+   "page": 4,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The framework is to be improved so that it can operate in public blockchain networks.",
+    "kind": "future work",
+    "page": 6,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "checks",
+   "difference": "Masked-model validation: integrity (reading 1, sheet) or correct training (reading 2)",
+   "decision": "Integrity: equation 11 shows only that committed masks and model were used; nothing about the training is proved.",
+   "page": 3
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and sheet list the cross-check of pairwise mask contributions; reading 2 does not",
+   "decision": "Left out: it examines mask points before any update exists, not an update, its training or the aggregation.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Only reading 1 records combines the updates",
+   "decision": "Included: blockchain nodes become the aggregator, and there is no separate server.",
+   "page": 2
+  },
+  {
+   "field": "roles",
+   "difference": "No reading records checks the updates",
+   "decision": "Added: the aggregator is a blockchain node and validates each masked model against commitments.",
+   "page": 3
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits participant lists, domain parameters and signed points; reading 1 splits the last two",
+   "decision": "All are published in the ledger; the two items of kind other are merged into one row.",
+   "page": 3
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet adds other encryption for mask commitments under the aggregator's public key",
+   "decision": "Left out: it protects mask commitments, not updates or training data.",
+   "page": 3
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 2 stresses random selection, reading 1 minimum Hamming distance",
+   "decision": "Same mechanism: the node whose hashed ID is closest to the hash of the previous aggregate is chosen.",
+   "page": 3
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet lists five limits, readings list one",
+   "decision": "Only the public blockchain extension is stated by the authors; the others are the reader's view.",
+   "page": 6
+  }
+ ]
+}

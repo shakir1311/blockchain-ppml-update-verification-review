@@ -1,0 +1,289 @@
+{
+ "id": "C0307",
+ "kind": "design",
+ "title": "BFCL: a secure decentralized framework for chest x-ray image classification using blockchain federated contrastive learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT: chest X-ray classification across hospitals",
+  "learning arrangement": "decentralised blockchain-based federated learning (workers, validators, miners)",
+  "ledger type": "not stated",
+  "platform": "not stated (simulated in Python/PyTorch)",
+  "consensus": "Proof of Stake"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Nothing is concealed from the aggregating party. Raw X-rays stay local, but model updates are sent in the clear as signed transactions. RSA signatures and SHA256 are used for integrity, and no confidentiality method is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions and the blockchain",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records local updates, validation results and block creation, aggregates validated updates into the global model, and applies PoS consensus. Blocks hold aggregated, validated model updates, timestamps, hashes and signatures. Personal-data status is unclear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "aggregated and validated model updates, timestamps, hashes, signatures",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "miner identification and digital signatures",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Not stated explicitly. The design relies on validators and a PoS stake-weighted chain choice to filter updates, and the attacker is assumed unable to control the blockchain infrastructure. The paper does not discuss trusted parties.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validators and miners, with stake-weighted chain selection",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain infrastructure (assumed not controlled by the attacker)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check the authenticity and quality of update transactions and sign them, and signatures are checked. The validators read the update parameters in full. The paper gives no detail on the quality test, and the label-flipping experiment shows accuracy drops.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "authenticity and quality of update transactions",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signatures and validation thresholds",
+      "who checks": "network nodes",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design is claimed to resist unreliable or adversarial contributions. Only label flipping by one insider client out of ten, plus a 100% flip scenario, is tested, and accuracy fell to about 79–81%. No other attack is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "one malicious client (insider)",
+      "behaviour": "malicious",
+      "how many": "one of ten clients",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping (PA1 virus, PA2 bacteria)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 10 clients; varied flip ratio, 100% in the worst case",
+      "result": "average accuracy 79.28% (PA1) and 80.55% (PA2) against 85.01% for Non-IID1 without attack",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation with the CoronaHack chest X-ray set, 5–10 clients and 100 rounds. It was compared with published FL results, and the overhead is given only as an asymptotic complexity, with no measured times or gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "HP Z8 G4 workstation, Xeon Silver 4108, 96 GB RAM, RTX 3090 and RTX 2080 Ti GPUs (simulation)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 or 10",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CoronaHack chest X-ray, 5908 images",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSGDCOVID, CXR-FL, SecureFed, FedLSM, FedMLP, ResNetFed, Cov-Fed, FedARC, FedBN+, FedCL, BlockchainFed",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "asymptotic complexity",
+      "value": "15K O(M)",
+      "measured on": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors plan to test other attacks, more heterogeneous settings and datasets, and explainable privacy metrics. The paper also shows that poisoning lowers accuracy, that only label flipping is tested, and that no real-device cost is measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "test against other attacks, heterogeneous settings and more diverse datasets",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "poisoning still lowers accuracy, so robustness is not complete",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "explainable privacy metrics to detect drift, anomalies, fairness issues",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "no specific privacy mechanism is used for the updates",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "run as a single-workstation simulation; no device overhead",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

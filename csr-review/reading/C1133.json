@@ -1,0 +1,536 @@
+{
+ "id": "C1133",
+ "kind": "design",
+ "title": "A decentralized privacy-preserving framework for diabetic retinopathy detection using federated learning and blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Medical: diabetic retinopathy detection in telemedicine across clinics and hospitals",
+  "learning arrangement": "decentralised (serverless federated learning)",
+  "ledger type": "consortium",
+  "platform": "Hyperledger Fabric (with IPFS off-chain storage)",
+  "consensus": "Raft in the deployment; PBFT mentioned in the analysis"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw images stay local. Updates are Shamir-shared, each share encrypted for a recipient client. Partial sums use a shared aggregation key the combining smart contract can remove. The global model is encrypted for all clients.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other clients and the aggregating party (images stay local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single entity; coalitions of fewer than t = K−1 clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "a coalition holding enough shares (t = K−1 clients)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "everyone except the intended recipient client (RSA-2048 on each share)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the recipient client (private key)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties without the shared aggregation key (protects partial sums on IPFS)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "holders of the shared aggregation key, which the aggregating smart contract uses",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "parties other than the clients",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the clients",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A Hyperledger Fabric chain logs hashes and content identifiers, coordinates and aggregates via smart contracts, checks integrity, controls access and broadcasts the global model. Encrypted shares, partial sums and models stay on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "SHA-256 hashes of encrypted update shares",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of partial sums",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "IPFS content identifiers (CIDs) of shares and partial sums",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round number, CID and hash of the encrypted global model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Despite calling itself trustless, the design relies on too few clients colluding, honest clients for model quality, enough blockchain nodes behaving, one ordering node, and a smart contract using a shared aggregation key.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Clients, as a group (fewer than t = K−1 colluding)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Each training client (assumed honest in the experiments)",
+      "for what": "correctness",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes (consensus majority)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Single Raft ordering service node (as deployed)",
+      "for what": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contract and its hosts, which decrypt partial sums and aggregate",
+      "for what": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only integrity is checked: the smart contract compares partial sums with on-chain hashes, and share integrity is verified by hashes and signatures. Update content and poisoning are not checked; anomaly detection is proposed.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Encrypted partial sums against their on-chain hashes",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Encrypted shares against blockchain hashes and signatures",
+      "who checks": "not stated clearly (smart contracts / recipient client)",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to inference, collusion below threshold, tampering and central-server risks, and says poisoning can be addressed, while admitting it cannot detect poisoned updates. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Colluding clients trying to learn another client's update",
+      "behaviour": "not stated",
+      "how many": "up to t = K−1 stated; 8 of 10 clients in the example",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious or colluding participating clients",
+      "behaviour": "malicious",
+      "how many": "fewer than the threshold t = K-1 (for example up to 8 of 10 clients)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks (e.g., model inversion)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks / malicious updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modifications",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "privacy vulnerabilities of the central aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated clients on APTOS 2019 (2–10), a Fabric network measured with Caliper (3–10 peers), and theoretical estimates. Accuracy about 90%; average chain latency 0.20–0.32 s; throughput 18.9 TPS. Hardware and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation of clients; Hyperledger Fabric network benchmarked with Hyperledger Caliper; hardware not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2–10 (blockchain tests 3–10)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3–10 peer nodes and one ordering service node",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "APTOS 2019 Blindness Detection (3,662 retinal images, 5 classes)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "C: non-private centralised training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "C-S: centralised training with SMOTE",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "C-DP: centralised training with differential privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-BC-SMPC: the framework without SMOTE",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-BC-SMPC-DP: the framework with differential privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedCNN (reported figure)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RSG-Net (reported figure)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Adnan et al. (reported figure)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain latency",
+      "value": "average 0.20–0.32 s, maximum 2.03–2.09 s (3–10 clients)",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain throughput",
+      "value": "18.9 TPS at a 20 TPS send rate",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain storage",
+      "value": "100 KB instead of 64 GB over 10 rounds (elsewhere stated as 100 KB per round)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Round time (theoretical estimate)",
+      "value": "about 48 s per round, 480 s for 10 rounds, K = 10",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "IPFS write time (taken from reference [38])",
+      "value": "6.573 s for 64 MB",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Network traffic",
+      "value": "inbound 4.51–7.10 MB/s, outbound 2.49–3.14 MB/s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU use",
+      "value": "maximum 0.87–3.27%, average 0.47–2.22%",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Memory use",
+      "value": "maximum 0.12–0.18 MB, average 0.12–0.17 MB",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No poisoning detection, stalls if clients drop out, no explicit non-IID or attack tests, limited scale. Authors propose anomaly detection, flexible thresholds, rewards, attack simulations, larger cohorts, real data and lighter cryptography.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoned shares cannot be detected; anomaly detection, robust aggregation and reputation are proposed",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Non-contributing clients can stall aggregation or skew the model; flexible threshold, timeouts and rewards are suggested",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "K−1 colluding clients could reconstruct another client's update",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "No explicit non-IID evaluation; real-world DR data beyond APTOS 2019 is suggested",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack resistance (model inversion, poisoning) is not yet quantified",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Latency and CPU rise with clients; sharding, lighter encryption and tests with 20–50 clients are suggested",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Lightweight models may need optimisation such as pruning or quantisation for constrained deployments",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The aggregating smart contract decrypts the partial sums with a shared key, so it reads them in the clear",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

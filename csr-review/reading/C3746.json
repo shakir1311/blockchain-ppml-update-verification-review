@@ -1,0 +1,442 @@
+{
+ "id": "C3746",
+ "kind": "design",
+ "title": "DeepChain: Auditable and Privacy-Preserving Deep Learning with Blockchain-Based Incentive",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "generic collaborative deep learning (healthcare and business examples); MNIST experiment",
+  "learning arrangement": "decentralised: parties train locally, workers aggregate encrypted gradients via smart contracts",
+  "ledger type": "permissioned blockchain (Corda simulation)",
+  "platform": "Corda V3.0 (simulation); Threshold Paillier in Java; TensorFlow",
+  "consensus": "blockwise-BA based on Algorand (cryptographic sortition leader, committee Byzantine agreement, gossip)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local gradients and model parameters are encrypted with Threshold Paillier, so workers aggregate ciphertexts without reading them. Decryption needs at least t parties' shares; the key is split among the parties, with a trusted setup.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "workers, other parties, anyone outside the group",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "secret key shared among the parties; at least t must cooperate to decrypt",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "workers and outsiders",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "shared among the parties (threshold t)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other participants",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "each party holds its own secret key",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain records the transactions and runs smart contracts for gradient collection and parameter update. It checks proofs and timeouts and enforces deposits, penalties and rewards. Stored items are encrypted gradients, proofs, the model and pseudonymous addresses.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted gradients with correctness proofs, sent under pseudonymous keys",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "asset statement (hash of data, keywords) and pseudonymous addresses",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted model parameters and trained models",
+      "personal data": "unclear",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "collaborative information transaction (party count, public keys, commitments, deposits)",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design needs an honest majority of parties, at least 2/3 of workers and of committee members, at least t honest key holders, and a trusted setup (SGX or a distributed method) for Threshold Paillier.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trusted component for threshold Paillier setup (or distributed setup)",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "at least 2/3 of workers and majority of participants",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "at least t honest participants (key share holders)",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "manager (party running the Trading Contract)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "consensus committee: no more than 1/3 malicious",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify zero-knowledge proofs of correct encryption and decryption shares, so any party can audit them without seeing gradients. Workers' aggregation is checked by majority voting, and a committee verifies blocks. No gradient quality check.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "proof that the ciphertext is a correct encryption of the gradient",
+      "who checks": "Trading Contract / any third party",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "leader's computed encrypted update compared with other workers' results by majority",
+      "who checks": "Processing Contract and other workers",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "weight update operations in the new block",
+      "who checks": "committee of participants",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "decryption shares with proofs",
+      "who checks": "any party in DeepChain",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to counter incorrect gradients, wrong decryption shares, dishonest workers, delays, and inference from gradients. None of these attacks was tested; experiments measure only accuracy and cost, and security rests on proofs and arguments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participants (parties)",
+      "behaviour": "malicious",
+      "how many": "minority; fully-colluding up to 1/3",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "workers",
+      "behaviour": "malicious",
+      "how many": "less than 1/3 (at least 2/3 honest)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "participants (corrupted parties, confidentiality of gradients)",
+      "behaviour": "malicious",
+      "how many": "at most t corrupted parties",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack / membership attack on gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "incorrect gradients / inappropriate behaviours",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "dishonest workers / leader",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of manager with traders",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "delay or abort (selfish behaviour)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype was run as a Corda simulation on one desktop with MNIST and 4 to 10 parties, measuring cipher size, throughput, accuracy and total time (about 392,000 to 398,000 s). It is compared only with a party that trains alone; no attack was tested.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on Corda V3.0, desktop with 3.3 GHz Intel Xeon CPU and 16 GB memory",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 to 10 parties",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1500 iterations, gradients shared 100 times",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "baseline party training alone on 5,500 samples",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total training time, E-4",
+      "value": "391,861 s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total training time, E-10",
+      "value": "398,079 s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "cipher size",
+      "value": "constant as number of gradients grows",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput",
+      "value": "decreases steadily with more gradients",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The prototype runs in a Corda simulation on one desktop with MNIST only, and no attack was tested. Encryption and decryption dominate the time. Gradients are shared only every 15 iterations. The authors name transfer-learning security as future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security rests on proofs and arguments; no attack experiment",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Trusted setup for threshold Paillier plus honest majority assumptions",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Encryption and decryption dominate time; total about 398,000 s for E-10; time rises sharply beyond 1306 parties",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only fully independent malicious behaviours considered",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Security problems for transfer learning must be redefined and analysed",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

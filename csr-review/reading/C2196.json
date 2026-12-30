@@ -1,0 +1,591 @@
+{
+ "id": "C2196",
+ "kind": "design",
+ "title": "Blockchain-Based Privacy-Preserving Federated Learning for Mobile Crowdsourcing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Mobile crowdsourcing with mobile devices and IoT sensors",
+  "learning arrangement": "Decentralised: a blockchain leader chosen each round aggregates; a system manager issues secrets",
+  "ledger type": "Consortium blockchain",
+  "platform": "Algorand (Algorand sandbox and SDK)",
+  "consensus": "Algorand (proof-of-stake with Byzantine agreement)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are pairwise-masked and CRT-encoded, hiding them and the aggregate from a non-colluding aggregator. The system manager generates the secrets, shares them with participants, and can decrypt the final model. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregator (leader); colluding participants, up to N−2",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "System manager (generates the seed matrix); each participant holds its own seed vectors",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "aggregator, which does not know the secret CRT primes",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "System manager and all participants (they hold the primes)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "System manager and participants",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "everyone but the addressed participant (security parameters, seeds and primes stored on the DFS)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "The addressed participant (secret key); the system manager created the contents",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "blockchain readers (only a hash of the data set is recorded)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium Algorand chain records training, selects a leader to aggregate, has validators verify, enforces deadlines and pays rewards. It stores accounts, signed hashes, DFS addresses, participant lists and rewards; model ciphertexts stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Accounts: public key, identifier, wallet address and deposit",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task statement: hash of initial model, publisher signature, task settings",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data asset statement: data set index, data hash, participant signature",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of selected participants' wallet addresses and public keys",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Parameter delivery record: wallet address and DFS hash address of encrypted security parameters",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-round upload record: hash of encrypted update and participant signature",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregate record: hash of aggregated ciphertext and leader signature",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reward record: wallet addresses and coins awarded",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted system manager issues secrets and can decrypt the final model. Also relied on: over two-thirds of validators, an aggregator not colluding with participants, and participants who upload correct updates, report data honestly and collude only up to N−2.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "System manager (for example a government authority)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validator committee (more than 2/3 must approve correctly)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator (leader), assumed not to collude with participants",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (upload correct updates)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (at most N−2 collude)",
+      "for what": "privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (honestly report data size and distance for rewards)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Workers check signatures, a time contract checks deadlines, and validators (and any participant) verify aggregation, working on ciphertexts. Update quality and training correctness are not checked. The task publisher checks the final decrypted model.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Digital signature on each upload transaction, confirming a legal participant",
+      "who checks": "Blockchain workers",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregated ciphertext equals the sum of all received ciphertexts",
+      "who checks": "Validator committee",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation results and reward allocation recorded in blocks",
+      "who checks": "All participants",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Upload timestamp is within the round deadline",
+      "who checks": "Time smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Whether the final model meets the publisher's requirement",
+      "who checks": "Task publisher",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to inference and collusion attacks, forged aggregation and reward misdistribution, by argument only. No attack is tested experimentally. Poisoning by malicious participants is explicitly not considered.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participants, who may collude with each other or the leader",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to N−2 colluding (Theorem 4)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator (leader) that may forge results or misdistribute rewards",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Task publisher that fails to pay rewards",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "forged aggregated results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "reward misdistribution",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "TP fails to pay the participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof ledger",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a Linux Xeon workstation with Fashion-MNIST and an Algorand sandbox, against standard FL, VFL and FedV. One round takes 4.7355 s with ten participants, mostly consensus; ciphertext files are 675 KB versus 442 KB plaintext.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: Linux workstation, 2 Intel Xeon Silver 4110 CPUs, 128 GB RAM, CentOS 7; Python/PyTorch; Algorand sandbox",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50, 100, 150, 200 (accuracy); 10 (timing and blockchain)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "One Algorand node for transaction generation; network size not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global rounds",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FL [19]",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VFL [42]",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedV [76]",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total time of one FL round (m=4, l=5, 10 participants)",
+      "value": "4.7355 s (VFL 27.5063 s; FedV 138.6685 s)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Consensus time per block",
+      "value": "4.44 s",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption time per participant (m=4, l=5)",
+      "value": "124.9 ms (VFL 13808.7 ms; FedV 128110 ms)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Decryption time per participant (m=4, l=5)",
+      "value": "51.6 ms (VFL 13556.6 ms; FedV 3704.5 ms)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregation time (10 participants)",
+      "value": "about 85 ms (Table VI: 82 ms)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ciphertext file size per participant (m=4, l=5)",
+      "value": "675 KB (plaintext 442 KB; VFL 1040 KB; FedV 18545 KB)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction generation time",
+      "value": "26 ms per transaction",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction and empty block size",
+      "value": "808 bytes per transaction; 898 bytes per block without a transaction",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Poisoning and malicious participants are not handled and are left to future work, as is incentive design under dishonesty. Anonymity is out of scope. Privacy assumes non-collusion with the aggregator; testing is on a workstation, small-scale for blockchain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoned or fake updates from malicious participants are not considered; to be addressed in future work",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Incentive design when participants are malicious (e.g. misreport data) is future research",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy from the aggregator is shown only if it does not collude with participants",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Anonymity and unlinkability of participants' transactions are not addressed",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain evaluation uses only ten participants",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "One data set, with equal numbers of randomly selected samples per participant",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Inference and collusion resistance is argued by proof; no attack is run experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

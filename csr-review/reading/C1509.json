@@ -1,0 +1,575 @@
+{
+ "id": "C1509",
+ "kind": "design",
+ "title": "Verifiable Personalized Mutual-Learning based on Blockchain and zk-SNARK",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT smart homes (activities of daily living recognition)",
+  "learning arrangement": "decentralised peer-to-peer mutual learning",
+  "ledger type": "hybrid two-tier: one global chain and a local chain per entity",
+  "platform": "Ethereum (Solidity, Truffle Ganache, ZoKrates)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local; peers receive readable distilled models, not originals. Pseudonyms, a hash of public keys and zk-SNARK proofs hide device identities. No encryption hides shared knowledge; key holders are mostly not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other entities",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "other entities (original local model, replaced by a distilled model)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other entities",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "identity",
+      "from whom": "devices outside the entity (device public keys, published only as a nonce-salted hash)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "verifiers outside the entity (public keys of endorsing workers)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A global chain holds knowledge commitments, endorsements and proofs, verified by a smart contract. Local chains hold device keys, models, quality claims and worker votes, with a contract doing majority voting. Full distilled models go off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Commitment (hash) of each entity's distilled model (global chain)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Worker endorsement signatures on the commitment (global chain)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zk-SNARK proof of endorsement (global chain)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device public keys and certificates (local chain)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Nonce used to hash the public keys (local chain)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cluster configuration, updated local model and quality claim (local chain)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Worker verdict, evaluated quality, signature and public key (local chain)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A majority of devices in each entity must be honest, and devices of different entities must not collude. Vendors certify device keys, and a human administrator may intervene on alarms. No trusted authority selects verifiers.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of devices in each entity",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Devices of different entities (not colluding)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Device vendors (certification of device keys)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Human administrator",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Selected local workers see knowledge and models in full, recheck commitments and clustering, and test the updated model's claimed accuracy. A global smart contract verifies a zk-SNARK proof of endorsements without seeing the model. Training itself is not proven.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Peers' knowledge models match the commitments on the global chain",
+      "who checks": "Selected local workers",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Cluster configuration and hierarchical distances used to weight peers' knowledge",
+      "who checks": "Selected local workers",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Updated model's accuracy against the coordinator's claim, within a tolerance, then majority vote",
+      "who checks": "Selected local workers and local smart contract",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Published knowledge matches the publisher's on-chain commitment",
+      "who checks": "Other parties in the system",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "zk-SNARK proof that at least T local workers signed the knowledge commitment",
+      "who checks": "Smart contract on the global chain",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter a dishonest coordinator (false training, faked models, wrong clustering, forged endorsements) and privacy exposure. No attack is experimentally carried out; only a probability analysis of catching dishonesty. Data poisoning is future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Coordinator of an entity, possibly colluding with participating devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Worker devices within an entity",
+      "behaviour": "malicious",
+      "how many": "minority per entity; analysis uses probability p of a worker being honest (e.g. above 70%)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Other entities (from which data and similarity are to be protected)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "may not honestly train local model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "share a faked model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "fake models shared from other entities",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "incorrectly cluster other entities",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "fabricating worker endorsements",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "exposure of sensitive local information inherent in original models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Privacy Threat (model similarity revealing living patterns)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on an Apple M1 Pro with SIMADL data, 21 homes and 30 rounds; contracts on Truffle Ganache. zk-SNARK costs and gas grow with verifying workers, compared with training-based and inference-based verification.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on an Apple M1 Pro system, 16GB memory; contracts deployed to Truffle Ganache",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "21 entities (homes)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 communication rounds",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SIMADL (simulated smart home activities of daily living)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Training-based zk-SNARK verification [22]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Inference-based verification with EZKL [31]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mutual learning with original models; learning without clustering (uniform weighting)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/okhobian/decentralized-situ",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time",
+      "value": "8.17 s (5 workers) to 198.55 s (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Global verification gas",
+      "value": "1,117,957 (5 workers) to 9,578,955 gas (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Local verification gas",
+      "value": "681,297 (5 workers) to 6,461,811 gas (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Circuit compile time",
+      "value": "18.53 s (5 workers) to 623.01 s (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof setup time",
+      "value": "9.24 s (5 workers) to 225.07 s (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Witness compute time",
+      "value": "6.37 s (5 workers) to 67.97 s (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proving key size",
+      "value": "0.18 GB (5 workers) to 2.04 GB (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Generated proof size",
+      "value": "8.77 KB (5 workers) to 78.70 KB (50 workers)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors assume honest majorities and no cross-entity collusion, and propose better endorsement, poisoning defences and broader scenarios. Evidence shows no attack experiments, simulated data and laptop-only costs that grow with verifiers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes an honest majority of devices per entity and no collusion between entities",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Improve defences against other threats such as data poisoning",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Optimise endorsement processes, such as coordinator re-selection",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Extend the framework to broader real-world scenarios",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs were measured on an Apple M1 Pro machine, not on IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Gas consumption rises almost linearly with the number of verifying workers",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Sharing distilled rather than original models costs some precision",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

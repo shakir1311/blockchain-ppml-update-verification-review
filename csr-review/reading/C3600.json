@@ -1,0 +1,373 @@
+{
+ "id": "C3600",
+ "kind": "design",
+ "title": "Permissioned Blockchain Frame for Secure Federated Learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT data owners (users) collaboratively training a shared model; breast cancer data in test",
+  "learning arrangement": "decentralised (blockchain replaces central coordinator; order nodes aggregate)",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric v2.0.0",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are Paillier-encrypted with threshold keys shared by Shamir among order nodes; ciphertexts go on the ledger. Order nodes aggregate ciphertexts and decrypt only the sum with t shares. Endorsing nodes see DP-masked updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "order nodes (aggregators), observers of ledger",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Key shared among order nodes by Shamir (threshold t); TA generates keys",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "endorsing nodes during verification",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "single order nodes (decryption key)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "TA distributes shares to order nodes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Fabric ledger records encrypted local update transactions and global model blocks, enforces access control and endorsement policies, and supports the FLcoin incentive. Stored items are ciphertexts, signatures, certificates and the model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted local updates in transactions with endorsements and signatures",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model parameters (genesis block and each block)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "user identity certificate/address in proposals",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The Trusted Authority is fully trusted and generates keys, noise and identities. Fewer than t order nodes must be non-colluding. Endorsing nodes must verify honestly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted Authority (TA)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "order nodes (fewer than t colluding)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "endorsing nodes, which test every update",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Endorsing nodes check signatures, mask-ciphertext consistency, and accuracy of the DP-masked update on a test set; they see noised updates only. Committing and order nodes validate signatures and endorsements.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of global model updated with masked update vs threshold",
+      "who checks": "endorsing nodes",
+      "sees the update": "with noise",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature, authorization and consistency of masked and unmasked ciphertexts",
+      "who checks": "endorsing nodes",
+      "sees the update": "with noise",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "user identity and endorsements per policy",
+      "who checks": "order nodes",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to collusion, sybil, poisoning and inference attacks by argument and proof. None is tested experimentally; experiments only measure accuracy and cost.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "curious participants/servers and order nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious users",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "colluding order nodes",
+      "behaviour": "malicious",
+      "how many": "fewer than t",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one laptop with PyTorch logistic regression on breast cancer data and a Fabric v2.0.0 system. Accuracy impact of encryption is negligible; crypto time is compared with Poster; throughput measured up to 1000 transactions.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "laptop 2.10GHz CPU, 16GB, Ubuntu 20.04.1; simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "breast cancer dataset (UCI)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Poster scheme [13]",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning without homomorphic encryption (FL)",
+      "page": 5,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "accuracy impact of homomorphic encryption",
+      "value": "almost negligible (no number given)",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption/decryption time vs Poster",
+      "value": "relatively more efficient (values in Fig. 4 only)",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "execution cost and throughput",
+      "value": "measured up to 1000 transactions (values in Fig. 5)",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors state no limitations or future work. Evidence shows a fully trusted TA, untested attacks, and a single-laptop evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Fully trusted TA generates keys, noise and identities",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack resistance argued only; experiments cover accuracy and cost",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Endorsing nodes see DP-noised updates during verification",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

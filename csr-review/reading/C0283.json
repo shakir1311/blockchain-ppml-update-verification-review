@@ -1,0 +1,434 @@
+{
+ "id": "C0283",
+ "kind": "design",
+ "title": "DeFedDist: A robust decentralized approach for federated knowledge distillation to thwart poisoning attacks against collaborative intrusion detection systems",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT/IIoT collaborative intrusion detection",
+  "learning arrangement": "decentralised (peer-to-peer federated distillation, logit exchange via gossip)",
+  "ledger type": "permissioned blockchain",
+  "platform": "Ethereum private network (Ganache, Solidity smart contracts, web3.py)",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design hides model weights by sharing only logits on a public dataset. No encryption, masking or noise is used; logits are submitted to the chain in plain form and are readable by all.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "global model",
+      "from whom": "other clients and the chain",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger and smart contract record logit submissions, run APoNS filtering, and append blocks via consensus. Full logits, reputation scores and aggregation results are logged on-chain; a hash-commitment variant stores only hashes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "logit vectors in blocks",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation scores and aggregation results",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "32-byte keccak-256 hash of logits (commitment variant)",
+      "personal data": "unclear",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in an honest majority of clients, the smart contract, the ledger and the membership service. Nobody is claimed to be untrusted-free; the public dataset is also trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of clients (over 50% honest)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contract running APoNS",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain ledger",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Membership service authenticating identities",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PBFT validators (fewer than n/3 Byzantine)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The APoNS smart contract checks every client's logits on-chain using PCA, HDBSCAN clustering and cosine similarity plus reputation. It sees the logits in full. Block validation by consensus checks integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "logit vectors clustered; cosine similarity to benign centre and reputation score",
+      "who checks": "APoNS smart contract",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity of the block containing logits",
+      "who checks": "PBFT consensus nodes",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes under 50% non-adaptive poisoning clients. Claims resistance to label flipping, backdoor, Byzantine and logit poisoning, all tested at 10–40% attackers. Adaptive evasion, collusion forging a cluster and Sybil attacks are untested and excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Poisoning clients uploading manipulated logits (non-adaptive)",
+      "behaviour": "malicious",
+      "how many": "less than half; tested 10%, 30%, 40%",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label Flipping Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30% IID; 30%, 40% non-IID",
+      "result": "IID 30%: acc 0.986 CICIoT; non-IID 40%: acc 0.581 CICIoT",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor Poisoning Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30% IID; 30%, 40% non-IID",
+      "result": "IID 30% CICIoT acc 0.971; non-IID 40% acc 0.632",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30% IID; 30%, 40% non-IID",
+      "result": "IID 30% CICIoT acc 0.983; non-IID 40% acc 0.634",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Logit Poison Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30% IID; 30%, 40% non-IID",
+      "result": "IID 30% CICIoT acc 0.989; non-IID 40% acc 0.532",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion forging a second dense cluster",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on Colab and MacBook for ML, plus Ganache testbed on a workstation for blockchain. 20 clients, 10 rounds, two datasets; compared with ExpGuard, Yu et al. and ablations. Consensus dominates latency; hash storage cuts gas about 4x.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Google Colab and MacBook Pro M1; blockchain on Windows workstation with Ganache",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIoT-2023",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "N-BaIoT",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ExpGuard",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Yu et al. logit spectral clustering defense",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Aggregation time, decentralised vs centralised at 50 clients (no blockchain)",
+      "value": "0.60 s vs 7.53 s",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas per round, full logits, 100 clients",
+      "value": "53.72M gas",
+      "measured on": "emulation",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas per round, hash commitment, 100 clients",
+      "value": "13.23M gas",
+      "measured on": "emulation",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregation time, full vs hash, 100 clients",
+      "value": "132.44 s vs 62.73 s",
+      "measured on": "emulation",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "PBFT consensus latency per round, 20 clients",
+      "value": "0.476 s (75.8% of 0.627 s)",
+      "measured on": "emulation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication per client: prediction size vs model size",
+      "value": "264–520 bytes vs 140,080–478,880 bytes",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit only non-adaptive attackers, untested Sybil and collusion, simulated Ganache blockchain, accuracy drop at 40% attackers and non-IID, and PBFT scaling limits. Future work: adaptive adversaries, multiclass, more datasets, cheaper blockchain transactions.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only non-adaptive attackers; defense-aware evasion and collusion untested",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Adaptive adversaries to be considered",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Sybil and identity attacks untested; membership attestation left for future",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain run only in Ganache; real networks may differ",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Accuracy degrades with 40% malicious clients under non-IID",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Large networks need bounded validator committee; PBFT quadratic messages",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "No measurement on IoT devices; ML run on Colab and laptop",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Optimise blockchain transactions to cut gas costs",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

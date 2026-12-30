@@ -1,0 +1,256 @@
+{
+ "id": "C3199",
+ "kind": "design",
+ "title": "Secure and Efficient Federated Learning for Robust Intrusion Detection in IoT Networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT intrusion detection (MEC domains, UNSW-NB15)",
+  "learning arrangement": "hierarchical (edge devices, secure aggregators, MEC server, cloud server orchestrator)",
+  "ledger type": "not stated",
+  "platform": "PySyft (PyTorch) for FL; blockchain platform not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model updates are encrypted and split into shares sent to several secure aggregators using SMPC, so no single aggregator sees an individual update. The server only decrypts the aggregated global model. Key holder is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "secure aggregators and other parties",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain is said to record model updates for integrity and tamper-resistance and to store reputation scores. The paper gives no detail of on-chain data beyond this.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "model updates",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation scores of peers",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not explicitly stated. The design relies on model aggregators to assess quality and report reputation, and on the server to decrypt the global model.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Server (decrypts the aggregated global model, orchestrates)",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Model aggregators (evaluate local models on their own data)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Model aggregators assess each local model's quality by its marginal effect on global accuracy, using their own data, and feed this into reputation scores. Whether they read the update is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "marginal impact of each local model on global model accuracy (loss-based marginal approach)",
+      "who checks": "model aggregator",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims resistance to data poisoning, privacy leakage and tampering through reputation, SMPC and blockchain. No attack experiments are reported; only accuracy and training time are measured.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious data owners/devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning / label flipping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse-engineering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Implemented with PySyft on UNSW-NB15. The secret-sharing scheme is compared with homomorphic encryption and FedAvg on training time, and 99% accuracy with four other methods. Equipment, client and node counts and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "data set",
+      "value": "UNSW-NB15",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Homomorphic Encryption and FedAvg (training time)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "IDS-LSTM, Stacking, Generalized Outlier Gaussian, Hidden Markov Model (accuracy)",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "10, 25 and 50 rounds",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total training time (encryption, decryption, aggregation)",
+      "value": "lower than HE; values only in figure, not stated in text",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations or future work. Evidence shows no attack experiments, no blockchain details or costs, and only training time and accuracy measured on one dataset.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only accuracy and training time are reported; no attack is run against the design.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Blockchain implementation, consensus and on-chain data are not specified or evaluated.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

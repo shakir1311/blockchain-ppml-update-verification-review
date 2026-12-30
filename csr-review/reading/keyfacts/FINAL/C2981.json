@@ -1,0 +1,339 @@
+{
+ "id": "C2981",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "DRA-FLchain",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "committee members (edge devices)",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "PPK server sends the private key SKhomo to all clients except committee members, then goes offline",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "additive mask per client and round, cancelled through the mask accumulation",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "committee members upload each client's mask, encrypted with that client's public key, and the mask accumulation; the masks protect against other clients",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "unnamed blockchain; mining difficulty 22, a block every 40 seconds, blocks of about 3KB",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Paillier-encrypted, masked local models; cut-through later removes local models that have been aggregated",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial global model uploaded by the task initiator; clients and task initiator download the global and final model from the blockchain",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "ring signature of each client per round, containing the public keys of the ring",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "rewards of the round, uploaded to the blockchain by the reward institution (Fig. 4, step 10)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "masks encrypted with each client's public key, and the mask accumulation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "homomorphic private key SKhomo encrypted with the public key of each client except committee members",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "In preparation, the task initiator evaluates each client's basic local model on its own data with cross entropy to verify data quality and set the client's weight.",
+    "who": "other",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The reward institution verifies the ring signature made over the encrypted local model, showing that a member of the key set signed it.",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "malicious clients with flipped labels",
+    "attackers": "2 of 10 clients (20%)",
+    "result": "Final accuracy falls below the expected 91% in both DRA-FLchain and traditional FL; about 84% for DRA-FLchain in Fig. 7, with drops in rounds 4 and 13.",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 7,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "EEG emotion data set collected by the authors (2040 samples, unnamed)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "ring signature verification less than 0.25 ms longer than digital signature verification over 20 rounds",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "about 7 minutes for 20 rounds, close to FLchain; traditional FL under 2 minutes (read from Fig. 8)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "about 24 KB after 20 rounds, against about 80 KB for FLchain (read from Fig. 10)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Patients upload masked, Paillier-encrypted local models with ring signatures to a blockchain, and a committee aggregates them; a reward institution verifies the signatures, and the hospital checks basic models for data quality beforehand.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 10 clients and no malicious client, DRA-FLchain and traditional federated learning both reached a reported accuracy of about 91%; with 20% malicious clients, both stayed below that value.",
+   "page": 7,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Homomorphic encryption of local models makes it difficult to defend against poisoning attacks.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Defence against poisoning attacks in the encrypted federated learning architecture will be studied.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "A malicious user who controls the PPK server can obtain accurate unencrypted models; only anonymity then protects clients.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The reward mechanism may give small rewards to clients who do not take part in training.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The fairness of the reward mechanism RMBRS needs further research.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "data stored on the blockchain",
+    "what": "Ring signatures need more storage than the digital signatures of FLchain, which reduces the storage advantage.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: homomorphic encryption, concealed_from_combiner",
+   "difference": "Reading 1 and sheet yes; reading 2 no.",
+   "decision": "Yes: SKhomo goes to all clients except committee members, and page 9 says the committee cannot obtain the parameters.",
+   "page": 9
+  },
+  {
+   "field": "methods: masking, concealed_from_combiner and key_holder",
+   "difference": "Reading 1 no, combining party; reading 2 yes, another named party; sheet yes.",
+   "decision": "The committee uploads the masks and gives a disconnected client's mask, so it knows them. The masks protect against other clients.",
+   "page": 4
+  },
+  {
+   "field": "methods: ring signature",
+   "difference": "Reading 2 and sheet give a row; reading 1 none.",
+   "decision": "No row: a ring signature hides the signer's identity, not updates or training data.",
+   "page": 9
+  },
+  {
+   "field": "methods: public-key encryption of masks",
+   "difference": "Sheet gives a row; both readings none.",
+   "decision": "No row: it protects the delivery of masks, not the updates themselves.",
+   "page": 5
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1 not stated; reading 2 own implementation or simulation.",
+   "decision": "A blockchain was run with set difficulty, block time and block size, but no platform is named.",
+   "page": 7
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1 not stated; reading 2 committee mechanism.",
+   "decision": "The committee mechanism is described for aggregation; mining is mentioned, but no consensus is named for the design.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Readings and sheet differ on recording, combining, rewards, identity and checking proofs.",
+   "decision": "Blockchain stores models, provides accounts, and its committee aggregates. Rewards and signature checks belong to the reward institution; no zero-knowledge proofs exist.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits masks, encrypted key and rewards; sheet omits rewards.",
+   "decision": "Steps 2 and 5 write masks and the encrypted key to the blockchain; Fig. 4 step 10 shows rewards uploaded.",
+   "page": 4
+  },
+  {
+   "field": "checks: quality of the basic local model",
+   "difference": "Reading 2 omits it; reading 1 says not explained; sheet says fully seen.",
+   "decision": "Included: steps 8 and 9 test each client's model. Cross entropy needs a readable model, and no protection is mentioned.",
+   "page": 4
+  },
+  {
+   "field": "costs: latency",
+   "difference": "Reading 1 separate row, figure only; reading 2 merges it into computation time.",
+   "decision": "Separate row: run time includes mining delay; Fig. 8 shows about 7 minutes at round 20.",
+   "page": 7
+  },
+  {
+   "field": "costs: storage",
+   "difference": "Reading 1 gives values; reading 2 and sheet figure only.",
+   "decision": "Fig. 10 reads about 24 KB against about 80 KB at round 20.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested and result: accuracy",
+   "difference": "Text says about 91%; Fig. 7 shows about 88% without attackers.",
+   "decision": "The authors' stated 91% is kept; the attacked value of about 84% is read from Fig. 7.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 gives two; reading 1 six; sheet adds realistic testing and a toy case study.",
+   "decision": "PPK server exposure and ring signature storage are stated by the authors; the sheet's additions are reviewer views and are omitted.",
+   "page": 9
+  }
+ ]
+}

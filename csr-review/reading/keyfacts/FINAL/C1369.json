@@ -1,0 +1,268 @@
+{
+ "id": "C1369",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SecureVFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "finance and commerce",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "a pair of VFL participants (all three in the three-party protocol) reconstructs the feature sum; the label holder and training requester P1 (Bank 1) trains XGBoost on it",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Replicated Secret Sharing (RSS): three-party RSS and 2-out-of-4 (4 2)-sharing, with correlated random numbers that sum to zero",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each participant holds its own random number; joined shares give only the feature plus that number, and the numbers cancel in the sum",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "the described test software is the MP-FedXGB code with an added RSS module; no blockchain platform is named",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of Feature Sharing (PoFS) among VFL participants for transaction blocks; Delegated Proof of Stake (DPoS) among committee members for registration blocks",
+   "page": 4,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "hashes of each feature plus its random number (four-party protocol) and of every feature share",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "registration blocks created from the registration requests (pseudonym, public key, proof values)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "VFL training transactions, including the training request with the required attributes, in transaction blocks",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Received feature shares are hashed and compared with the on-chain hashes; in the four-party protocol their sum is also compared with the feature hash",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "At reconstruction, the hash of the received feature plus random number is compared with the hash published before sharing",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 4,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "GiveMeSomeCredit",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "UCI Credit Card",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "figure only for absolute times; MP-FedXGB took 4.1–4.9 times more computation time with 10 features",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "95.38 MB (GiveMeSomeCredit) and 95.37 MB (UCI Credit Card) at default settings",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Three or four institutions sum overlapping users' features through replicated secret sharing with cancelling random numbers, check shares against hashes on a permissioned blockchain, and let the label holder train on the sums.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With four parties and 10 features, MP-FedXGB took 4.1–4.9 times more computation time than SecureVFL and, on GiveMeSomeCredit, communicated 5498.88 MB against 95.38 MB.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Privacy protection schemes for vertical federated training that involves any party remain to be investigated.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "In the three-party protocol, features cannot be reconstructed if any party goes offline.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "The three-party protocol verifies only the consistency of feature shares, not of the features themselves.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list masking separately; reading 2 has one row.",
+   "decision": "One row: the zero-sum random numbers are a step inside the RSS and (4 2)-sharing protocols, not a separate scheme.",
+   "page": 6
+  },
+  {
+   "field": "methods.concealed_from_combiner",
+   "difference": "Reading 1 yes; reading 2 no.",
+   "decision": "Yes: the reconstructing party receives shares and features with random numbers and learns only sums, not individual features.",
+   "page": 7
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1 each participant for sharing; reading 2 nobody; sheet each owner.",
+   "decision": "Nobody: joined shares still carry the owner's random number, and these numbers cancel only in the sum.",
+   "page": 7
+  },
+  {
+   "field": "platform",
+   "difference": "Both readings say not stated.",
+   "decision": "The setup describes only MP-FedXGB code plus an RSS module; no blockchain component or blockchain measurement appears in the experiments.",
+   "page": 9
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 omits checks the updates; reading 2 omits records the training.",
+   "decision": "Both kept: parties validate shares through on-chain hashes, and training transactions are packaged into blocks.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Whether combines the updates belongs with replaces the server.",
+   "decision": "Omitted: participants exchange shares and reconstruct the sum offline, not on the blockchain.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists reward distribution; reading 1 lists training transactions.",
+   "decision": "Training transactions kept; the paper says rewards are distributed after recording the block, not that rewards are written on the chain.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 calls the hash check correct training and says the verifier reads the update.",
+   "decision": "It is integrity: hashes of shares and masked features are compared, training is not tested, and individual features stay hidden.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 adds the committee's registration check.",
+   "decision": "Omitted: registration is a log-in step and examines no update.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet separates three-party and four-party share checks.",
+   "decision": "Merged: the same hash comparison of shares; the check at reconstruction keeps its own row.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 merges the two three-party shortcomings; the sheet adds reviewers' own points.",
+   "decision": "Two separate shortcomings are stated by the authors; points not stated by them are left out.",
+   "page": 6
+  }
+ ]
+}

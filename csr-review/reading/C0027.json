@@ -1,0 +1,711 @@
+{
+ "id": "C0027",
+ "kind": "design",
+ "title": "PoL-BFL: Towards Trustworthy Federated Learning with Zero-Knowledge Proofs and Verifiable Incentives",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-silo federated learning among organisations (e.g. hospitals, banks)",
+  "learning arrangement": "decentralised (blockchain-based, with an aggregator and verifier committee)",
+  "ledger type": "permissioned or semi-permissioned cross-silo deployment model",
+  "platform": "Ethereum (local testnet)",
+  "consensus": "not stated for the chain; M-of-N verifier consensus for proofs (3 of 5)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local, batches appear as hashes, and zero-knowledge witnesses remain private. Model updates are not encrypted or masked: clients submit them to the aggregator, which reads them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants and verifiers (data batches represented by SHA256 hashes; raw data never exposed)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "verifiers and the chain (the proof witnesses, including private data batches)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts hold stakes, select verifiers, issue audits, slash failed clients, distribute rewards and replace a trusted coordinator. Merkle roots are anchored on-chain and signed verifier receipts checked there; full training traces stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Merkle root of each client's training trace (commitment CM_i)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed M-of-N verification receipts",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Stakes of clients and verifiers, subject to slashing",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An honest majority of the verifier committee, the aggregator (its aggregation is not verified), Groth16 setup, an authenticated gas-price oracle and a protocol randomness source must be trusted, despite the claim of no trusted coordinator.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of the verifier committee (M-of-N)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Groth16 trusted set-up (CRS generation)",
+      "for what": "both",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authenticated gas-price oracle (Chainlink)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authenticated protocol-randomness source",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verifier committee checks zero-knowledge proofs of training for a random subset of clients, without seeing private witnesses. The aggregator screens for Sybils and applies robust aggregation to readable updates. Aggregation itself is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "zk-SNARK proof that sampled checkpoint transitions match k steps of SGD and the committed trace (audited clients only)",
+      "who checks": "committee of N_v verifier nodes (M-of-N)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2-norm bound on update magnitude, enforced inside the proof circuit",
+      "who checks": "verifiers, through the proof",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "numerical consistency of the trace within pairwise and final tolerances",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "sampled checkpoint hashes belong to the Merkle root committed before the challenge",
+      "who checks": "verifiers, through the proof",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Sybil patterns: similar checkpoint sequences or identical batch indices across identities",
+      "who checks": "Layer 2 screening (before aggregation)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "statistical outliers among verified updates, by reputation-weighted robust aggregation (Trimmed Mean, Krum or Median)",
+      "who checks": "aggregator",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "availability of the off-chain trace through random retrieval challenges",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover free-riding, Byzantine and data poisoning, model replacement, Sybil, replay and verifier collusion. Experiments test free-riding, poisoning, Sybil and adaptive forging attacks; replay, batch reordering, commitment tampering and verifier collusion are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Corrupted, fully coordinated clients with full knowledge of the protocol",
+      "behaviour": "malicious",
+      "how many": "f < N/2 of N clients (10 of 50 in tests)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Rational clients tempted to cheat",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Verifier nodes",
+      "behaviour": "malicious",
+      "how many": "minority of the committee (M > N_v/2 needed; 3 of 5 in tests)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "free riding",
+      "named in the paper": "Free-riding with No Training (NT)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 96.5%, FPR 2.1%, MA 86.8%",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "Lazy Training (LT)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 92.3%, MA 85.2%",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine (Random)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 91.5%, MA 84.2%",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Replacement (MR)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 89.2%, MA 83.5%",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "ALIE",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 85.6%, MA 82.8%",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "MinMax",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 84.0%, MA 82.0%",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data Poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 50 (20%)",
+      "result": "CIFAR-10: DR 82.3%, MA 81.5%",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% malicious; 5 identities per attacker by default, up to 20",
+      "result": "CIFAR-10: DR 92.8% (main table); 87.5% at 20 identities",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "Checkpoint Interpolation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "CIFAR-10: DR 94.2%, FPR 2.8%",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Gradient Mimicry",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "CIFAR-10: DR 91.5% at 2.3× cost",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "Partial Replay",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "CIFAR-10: DR 88.8% at 1.2× cost",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Combined Adaptive",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "CIFAR-10: DR 85.2% at 2.8× cost",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks and batch reordering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "retroactive fabrication of trajectories",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion or capture (verifiers)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "building reputation before launching attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "slow poisoning with carefully curated malicious data",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on one GPU workstation with a local Ethereum testnet, three image datasets, 50 clients and 200 rounds. PoL-BFL took 78.5 s per round (vanilla 52.3 s), 178.2 MB communication and $0.85 gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one workstation (Intel i7-13700, 64 GB RAM, dual RTX 4090) with a local Ethereum testnet",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 (10 malicious); 100 and 200 in the scalability test",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FEMNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed Mean",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SDEA",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ShapleyFL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FoolsGold",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Veriblock-FL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kaizen",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedCoin",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median (as aggregator, standalone vs with PoL-BFL)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/weixiubo/PoL-BFL",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Time per round (CIFAR-10, 50 clients)",
+      "value": "78.5 s (vanilla 52.3 s; Veriblock-FL 1850.2 s; Kaizen 265.8 s)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof generation time",
+      "value": "4.2 s (Kaizen-style 12.5 s)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total verification time",
+      "value": "52 ms (8.5 ms per proof)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Prover memory",
+      "value": "2.5 GB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per round",
+      "value": "178.2 MB (vanilla 98.5 MB)",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas per round",
+      "value": "about 225,000 gas, USD 0.85 at 1.5 gwei",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Storage per client",
+      "value": "2.5 MB",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Time per round at 200 clients",
+      "value": "298.5 s",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limits on hardware heterogeneity, model size, semantic poisoning, fixed audit probability, gas prices and cross-silo scope; they propose hardware-agnostic or recursive proofs and adaptive parameters. Updates also remain readable by the aggregator.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Data semantics are not verified; slow curated poisoning may need trusted data attestation.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Verifying large modern models needs hierarchical or recursive proof aggregation.",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Tailored to controlled cross-silo hardware; heterogeneous settings need hardware-agnostic circuits or tolerance mechanisms.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Spot-check probability is fixed; adapt it to reputation or attack history.",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "High gas prices undermine economic viability; beyond about 800 gwei participation is uneconomical.",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates are sent to the aggregator with no encryption or masking described.",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Stake adjustment relies on an authenticated gas-price oracle, limiting it to permissioned or semi-permissioned deployment.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All experiments run on a single workstation with a local testnet.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

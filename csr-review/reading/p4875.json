@@ -1,0 +1,458 @@
+{
+ "id": "p4875",
+ "kind": "design",
+ "title": "Secure Aggregation for Federated Learning in VANETs with Anonymous Handover Authentication",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Vehicular ad hoc networks (VANETs), intelligent transportation",
+  "learning arrangement": "server-based: roadside unit (RSU) aggregates vehicle updates, with handover across RSUs",
+  "ledger type": "editable (redactable) blockchain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Vehicles mask updates with a homomorphic pseudo-random generator under their own secret, Shamir-shared among vehicles; the RSU learns only the sum of secrets. Pseudonyms hide real identities from the RSU; raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "RSU (aggregator) and adversaries numbering fewer than t",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each vehicle (its secret si); any t vehicles could reconstruct it from shares",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any group with fewer than t shares of a vehicle's mask secret",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "any t vehicles together",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "RSU, which relays the encrypted secret shares between vehicles",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the sending and receiving vehicles (pairwise key Kij)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "global model",
+      "from whom": "parties other than the RSU and the receiving vehicle",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "RSU and the vehicle (session key KiR)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "RSU and others; the TA keeps the real identity",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "TA",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data stay on the vehicle)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An editable blockchain manages identity: it stores chameleon hashes of vehicles and RSUs with expiry, and authentication status, which parties look up during authentication. The paper gives it no role in training or aggregation.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Vehicle chameleon hash CHi with expiry time TExp",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Vehicle authentication status",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "RSU chameleon hash CHR",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The trusted authority (parameters, registration, real identities), the RSU to run aggregation and authentication honestly (it may be curious), and enough vehicles that colluders stay below the secret-sharing threshold t.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "RSU (follows the protocol; aggregates and authenticates)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Vehicles (with possibly the RSU): colluders must number fewer than t",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No party verifies update content, training or aggregation correctness. Vehicles only check the participant set and threshold before helping unmask; RSUs authenticate vehicle identity, not updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Set of users whose updates are aggregated is a subset of the earlier set and has at least t members",
+      "who checks": "each vehicle",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection of model confidentiality and integrity, vehicle anonymity and authenticity, and against replay and collusion below threshold t. Only security arguments are given; no attack is tested experimentally (experiments measure running time).",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Vehicles",
+      "behaviour": "both",
+      "how many": "adversaries (including possibly the RSU) fewer than threshold t",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "RSU",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "group of adversaries composed of some vehicles and potentially the RSU",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "leakage of vehicle identity information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Authenticity / Unforgeability (illegitimate vehicle)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "integrity of intermediate model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper resistance",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on an i5 laptop, one server and up to 30 vehicles, compared with DMCFE-FL; running time only, communication ignored. The authors report about 36% (no dropout) and 43% (dropout) better efficiency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python; Intel Core i5-8265U 1.60GHz, 8G memory, Windows 11 64-bit",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 to 30 vehicles (30 fixed in the epoch test); 10%, 20%, 30% dropout",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 to 50 epochs; single epoch for the user-number tests",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DMCFE-FL (Qian et al.): running time and feature table",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bonawitz et al.: feature table only",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Running time improvement, no dropout",
+      "value": "about 36% on average",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Running time improvement, with dropout",
+      "value": "about 43% on average",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total running time, 50 epochs, 30 vehicles, no dropout",
+      "value": "about 7.4×10^5 ms (DMCFE-FL about 1.25×10^6 ms), read from plot",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running time, one epoch, 30 users, no dropout",
+      "value": "about 1.5×10^4 ms (DMCFE-FL about 2.5×10^4 ms), read from plot",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running time, 30 users, 10% dropout",
+      "value": "about 1.65×10^4 ms (DMCFE-FL about 2.6×10^4 ms), read from plot",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Computation per iteration (analytic)",
+      "value": "vehicle O(n + m log N); RSU O(nm log N)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per iteration (analytic)",
+      "value": "vehicle O(n + m); RSU O(n^2 + mn)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No future work is proposed. TA and RSU are assumed always online; communication is ignored in tests; updates are not verified, attacks are untested, and evaluation is a small laptop simulation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "TA and RSU are assumed to be always online",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Vehicles may be malicious, but the security theorems cover only curious adversaries and no update check is described",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation assumes honest-but-curious parties and ignores all communication costs",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Tests assume a particular dropout timing: shares already sent, masks not yet sent",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure running time only; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Running time measured only on a laptop-class processor, not on vehicle or RSU hardware",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Per-epoch comparison excludes registration and authentication time",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Tests model only one server and users; no blockchain setup, consensus or overhead is reported",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

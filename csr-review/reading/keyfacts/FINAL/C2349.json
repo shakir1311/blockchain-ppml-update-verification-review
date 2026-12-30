@@ -1,0 +1,267 @@
+{
+ "id": "C2349",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SCSA",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Cloud Server (CS), after regional aggregation by the Edge Servers (ES)",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "double masking: security mask assigned by smart contract plus a random mask chosen by the client",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each mobile client knows its own two masks; other mobile clients hold secret fragments of both and honest ones release only one kind",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir t-out-of-N secret sharing of the two masks",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "a chosen subset of mobile clients in the region holds the fragments",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "symmetric encryption (128-bit) with session keys from certificateless mutual authentication",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "both communicating parties (mobile client and edge server, or edge server and cloud server) hold the session key",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 9,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Local private test chain with Ganache; Solidity contracts; Truffle prototype",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "other",
+    "detail": "Security masks of the mobile clients, encrypted with each client's public key",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Regional shield values of the edge servers, stored under a hash index",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Registration list of the KGC; participating edge servers and mobile clients",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Intermediate data and smart contract execution results of the aggregation process",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hashes sent with masked parameters and regional results, bound to the session key, show whether messages were altered in transit",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 5000,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "8.27 ms for one mutual authentication (both parties); mask generation, secret sharing and reconstruction times figure only",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "figure only",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Smart contracts on an edge-server blockchain distribute masks to mobile clients, whose doubly masked updates are combined by edge servers and then the cloud; secret sharing handles dropouts and session-key hashes verify message integrity.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Mutual authentication costs 8.27 ms against 9.48 to 14.16 ms for four certificateless schemes; with 5000 terminals, splitting into 10, 50 or 100 regions generates masks faster than a single-region cloud-client architecture.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The optimal scheme for partitioning clients into regions remains to be studied and identified.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Secret reconstruction should become more efficient by refining the secret sharing algorithm.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Application to real-world scenarios is still a goal.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "A dropout of 40% of users is the worst case the system can tolerate.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "The time that individual clients spend on authentication cannot be ignored.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "name",
+   "difference": "Reading 1 adds the expansion; reading 2 gives SCSA.",
+   "decision": "SCSA is the name; the expansion is only its long form.",
+   "page": 1
+  },
+  {
+   "field": "methods: masking key_holder",
+   "difference": "Reading 1: each participant; reading 2: another named party (edge server).",
+   "decision": "Edge server obtains only one of two masks per client; the client and its share-holding peers hold the rest.",
+   "page": 7
+  },
+  {
+   "field": "methods: other encryption",
+   "difference": "Reading 1: session-key encryption, combining party; reading 2: certificateless encryption of masks merged with it, each participant.",
+   "decision": "Session keys protect messages and are held by the receiving server. Encrypting masks for delivery is part of the masking scheme.",
+   "page": 8
+  },
+  {
+   "field": "on_chain: masks",
+   "difference": "Reading 1: other; reading 2: encrypted, masked or shared updates.",
+   "decision": "The stored ciphertext contains masks, not updates, so other.",
+   "page": 7
+  },
+  {
+   "field": "on_chain: intermediate data",
+   "difference": "Only reading 1 lists intermediate data and execution results.",
+   "decision": "Kept: the paper says intermediate data and contract execution results are recorded on the blockchain.",
+   "page": 11
+  },
+  {
+   "field": "access",
+   "difference": "Same value; reading 2 quotes the consensus-node role, reading 1 the private chain.",
+   "decision": "Permissioned, resting on the explicit private chain statement.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "40% dropout is missing in reading 2; authentication time appears only in the sheet.",
+   "decision": "Both kept, since the authors state them about their own design.",
+   "page": 10
+  },
+  {
+   "field": "limits: honest entities",
+   "difference": "The sheet lists the honesty assumptions as limitations; the readings do not.",
+   "decision": "Left out: these are threat model assumptions, not stated as limitations.",
+   "page": 4
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet gives approximate values read from figures; the readings say figure only.",
+   "decision": "The text gives no numbers for these figures, so figure only; 8.27 ms is in Table 3.",
+   "page": 11
+  }
+ ]
+}

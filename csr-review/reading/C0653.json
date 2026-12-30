@@ -1,0 +1,610 @@
+{
+ "id": "C0653",
+ "kind": "design",
+ "title": "Privacy-Preserving Federated Learning With Blockchain Auditing for Consumer Electronics Applications",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "consumer electronics / IoT (wearables, smart cameras, smart TVs, vehicles)",
+  "learning arrangement": "hierarchical (devices, edge gateways, cloud)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "HotStuff-style BFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on devices. Updates get Gaussian noise and pairwise masks, hiding individual updates from edges; the cloud sees only edge aggregates. Device pairs share the mask seeds; the ledger holds only hashes and signatures.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "edges, cloud and ledger (data stay on the device; federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "whoever receives the clipped, noised updates or their aggregates (edge, cloud)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "edge gateways (including colluding ones); the cloud sees only edge aggregates",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "device pairs sharing Diffie-Hellman seeds; an additive one-time pad share is escrowed to the edge if a client aborts",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "ledger and validators (only hash commitments and signatures recorded)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain audits training: validators verify device signatures and finalise blocks of hash commitments by BFT voting. Only hashes and signatures are said to be on-chain; transactions also include public keys. Raw updates are not stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes of devices' DP-noised updates (with timestamp and identity tag)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device digital signatures",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device public keys, listed in edge transactions",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of each edge aggregate",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round commitment: hash of the aggregated update, round number and nonce",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of each pairwise mask seed (logged)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block hash chained to the previous hash, with header fields (time, proposer id)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The cloud is assumed honest but curious and computes the global update. Over two thirds of validators must be honest. Malicious clients, and edges, are tolerated only up to bounded fractions.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Cloud coordinator (honest but curious)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validator set (fewer than one third Byzantine)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge gateways (colluding or Byzantine share bounded)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Client devices (at most a fraction fc malicious per edge)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators verify device signatures on update hashes without seeing updates. The cloud filters edge aggregates with robust rules (trimmed mean, Krum, median), seeing only aggregates. A bound on global update size and direction is also stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Device signatures on hashes of DP-noised updates; block approved by vote",
+      "who checks": "Validator set",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Outlying edge aggregates filtered by median, trimmed mean or Krum (anomaly scores trigger Krum)",
+      "who checks": "Cloud",
+      "sees the update": "partly",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Global update's magnitude cap and descent-direction cosine bound",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover inversion, poisoning, backdoors, collusion, Byzantine validators, tampering, replay and incomplete mask cancellation. Experiments report gradient inversion, poisoning and backdoors; adaptive poisoning is described without separate results.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Client devices (compromised, Byzantine)",
+      "behaviour": "malicious",
+      "how many": "at most a fraction fc (per edge)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge gateways (colluding; f Byzantine edges assumed for Krum)",
+      "behaviour": "not stated",
+      "how many": "at most a fraction fe colluding",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Cloud",
+      "behaviour": "follows the rules but curious",
+      "how many": "the single cloud",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain validators",
+      "behaviour": "malicious",
+      "how many": "fewer than one third",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attack success 10.3% (V-FL 41.2%, DP-FL 24.8%); leakage 8.9%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated for the 6.1% result; poisoning ratio f = 10% and 20% in the aggregator comparison",
+      "result": "accuracy drop 6.1% (90.8% to 84.7%), versus 23.9% for V-FL",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 83.1%, precision 81.6%, recall 80.4% (V-FL 70.5%, 61.2%, 58.9%)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "adaptive poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding edges",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "honest but curious cloud",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine validators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering and replay (also forgery)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "incomplete cancellation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on WESAD and CIFAR-10, non-IID, with 100 clients, 5 edges, 200 rounds; real versus simulated setup is not stated. Reported: 15.6 ms latency, 3.2% overhead, 95 ms finality, 1.2 GB storage.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "not stated whether real or simulated; described as a CE environment of devices, edge gateways and cloud coordinator; no equipment given",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (5 edges); sampling ratio 0.1",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "validators: 16, 32, 64, 128",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WESAD (wearable stress recognition)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (image classification)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "V-FL (FedAvg)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FL",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BC-FL",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SCAFFOLD",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDyn",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TrimMean+DP",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum+DP",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT (finality time)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Latency",
+      "value": "15.6 ms (V-FL 12.4 ms, BC-FL 25.3 ms)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain overhead",
+      "value": "3.2% (BC-FL 12.9%)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Finality time",
+      "value": "95 ms with 64 validators",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Finality time (second figure given in the framework section)",
+      "value": "about 200 ms, up to 64 validators",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput",
+      "value": "over 3,000 TPS at 800 transactions per block",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Storage growth",
+      "value": "1.2 GB after 200 rounds",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication",
+      "value": "reduced by about 20% (versus V-FL and BC-FL)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Rounds to converge",
+      "value": "30 rounds (V-FL 45)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No device-level CPU or memory profiling; robust aggregation may suppress personalised updates; auditing adds latency. Future work: hardware profiling, large-scale deployments, larger validator networks and more adaptive adversaries.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "No device-level CPU or memory profiling was done",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Hardware-level profiling and large-scale deployments remain to be done",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Robust aggregation may suppress benign but highly personalised updates under strong non-IID data",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Consider more adaptive adversarial strategies",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consider larger validator networks",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Blockchain auditing adds latency, so it runs asynchronously",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes the cloud, which computes the global update, is honest but curious",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Ledger storage keeps growing with rounds even with hash-only logging",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "id": "2951",
+ "kind": "design",
+ "title": "Blockchain-Assisted Reliable Federated Learning in 5G-Powered Vehicular Systems",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "vehicular HD map updating (connected/autonomous vehicles, 5G)",
+  "learning arrangement": "hierarchical (vehicles–RSUs–cloud), federated learning",
+  "ledger type": "two consortium blockchains (weight and reputation)",
+  "platform": "Hyperledger Fabric (two channels)",
+  "consensus": "not stated (a 'straightforward protocol' for weight chain; highest-reputation client commits block)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No cryptographic concealment of updates. Raw data stay local under FL, but weights are sent in the clear to RSUs and stored on the weight blockchain. No encryption, masking or noise is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "RSUs, cloud, other clients",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two ledgers: a weight blockchain recording weight updates per iteration, and a reputation blockchain holding reputation scores and balances, used for rewards. Both keep per-vehicle data; whether identifiers are personal is unclear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "model weights of each participant per iteration",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation scores and balances per vehicle",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "RSUs and cloud run the system and compute reputations; the highest-reputation client aggregates and commits blocks. Operators are assumed to be honest. No claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Cloud and RSU operators (calculate reputation, store chains, proxy)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Highest-reputation client (aggregates and commits the block)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Cloud/RSUs compute reputation scores from gradients, seeing the weights in full. Other clients validate the committed block against their own data. Reputation also weights contributions via the Fool's Gold algorithm.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient-derived reputation of each participant, used to weight aggregation",
+      "who checks": "cloud/RSU",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "block committed by the top-reputation client",
+      "who checks": "other clients",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Design claims to counter malicious participants and free riders through reputation weighting and rewards. No adversary share is stated, and no attack was simulated; experiments cover only utility and latency.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious or free-riding clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious actors",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with CARLA, CarlaFLCAV and YOLOv5 on an A100 server with Hyperledger Fabric, plus a laboratory 5G testbed for download latency. Results are utilities and time-to-content up to about 175 ms. No baseline compared.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on cloud machine with NVIDIA A100 GPU and AMD Epyc-Rome 16-core CPU; separate lab 5G testbed (EURECOM)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5, 10, 50 and 100 clients",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "two organizations, two channels",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 iterations (5 clients), inverted for 10 clients, 1 iteration (100 clients)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CARLA-generated data, YOLOv5 object detection",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Download time-to-content, 100 kB",
+      "value": "up to 175 ms",
+      "measured on": "network link",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Download time-to-content, 1 kB and 10 kB",
+      "value": "below 25 ms",
+      "measured on": "network link",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU/GPU energy usage",
+      "value": "measured in 1-minute intervals; no number given",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose game-theoretic participation modelling and research on handover and tile delivery. The evidence shows no attack tests, trusted operators, server-based simulation, and an unimplemented 5G MBMS.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Game-theoretic (Stackelberg) model of participation choice",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "User handover and HD map tile delivery",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack experiments; only utility and latency evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation centralized on one machine; 5G test in a lab without MBMS",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Only a single iteration at 100 clients",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

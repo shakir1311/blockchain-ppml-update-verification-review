@@ -1,0 +1,470 @@
+{
+ "id": "C4061",
+ "kind": "design",
+ "title": "Private and Secure Decentralized Federated Learning for IoT Smart Healthcare via Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT smart healthcare (Internet of Medical Things)",
+  "learning arrangement": "decentralised (committee-based)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "stake-based VRF committee selection; blocks gossiped and verified by peers"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates are masked with peer-supplied DP noise for verifiers, given light Gaussian DP noise, then Shamir-shared so the aggregation committee recovers only the sum. Commitments protect on-chain data. Key holders are largely not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "verification committee (verification-time masking with noise from noising peers)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregators (light Gaussian noise after L2 clipping)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "aggregation committee (individual updates)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "aggregation committee members jointly (k or more shares); k for the design not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "readers of the blockchain (metadata; cryptographic commitments)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records each round's global model, aggregate update, per-peer commitments, verifier signatures and stakes; its latest block hash seeds committee selection, and it replaces central coordination. No smart-contract jobs are described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregated update of the round",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model w_t",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Per-peer commitments to updates, COMM(Δwi)",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Verification committee signatures on the commitments",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Updated stake of each peer",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Previous hash, iteration ID and block hash",
+      "personal data": "no",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The verification committee must judge and sign updates honestly, and the aggregation committee must not pool enough shares to expose individual updates. The paper states no explicit honest-majority threshold for its own committees.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Verification committee",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation committee",
+      "for what": "privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Noising committee (peers supplying noise)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verification committee runs K-means, per-cluster Multi-Krum and variance screening on noise-masked updates, then signs approved ones. Peers verify each block's integrity and computations, using commitments and signatures.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "K-means clusters, Multi-Krum distance scores within clusters, lowest-variance cluster selected",
+      "who checks": "verification committee",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "that the update was approved, via verification committee signatures",
+      "who checks": "verification committee",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "block integrity and validity of computations, using per-peer commitments and signatures",
+      "who checks": "peers/clients receiving the block",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, collusion, inference, malicious aggregation, Sybil and stake manipulation. Only poisoning is tested: label flipping (10%) and adversarial noise injection (10–50% poisoners).",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients (poisoners, Byzantine participants)",
+      "behaviour": "malicious",
+      "how many": "10% label-flippers; 10–50% poisoners in attack-rate tests",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregators",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversaries accumulating stake",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%",
+      "result": "Accuracy at round 100: 0.886 (Wearables), 0.792 (MNIST); Biscotti 0.892, 0.779; baseline 0.731, 0.660",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "adversarial noise injection",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 40%, 45%, 50% poisoners (20–70% received updates)",
+      "result": "PS-DFL attack success rate 0.03–0.75 (Wearables), 0.07–0.68 (MNIST); 1–15% lower than Biscotti",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil–collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "strategic stake accumulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one Docker-containerised workstation with two non-IID datasets, 10–50 clients and 100 rounds, against Biscotti and a centralised baseline. Per-iteration time was measured; at 50 clients, about 72 s and 238 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single workstation (AMD Ryzen 7 7435HS, 24 GB RAM, RTX 4060 8 GB), Docker containers",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10–50",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Wearables_dataset (9,000 train, 1,000 test), Dirichlet(0.7)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60,000 train, 10,000 test), Dirichlet(0.7)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Biscotti",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized baseline [2]",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Time per iteration, 50 clients, Wearables_dataset",
+      "value": "71,995.57 ms",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time per iteration, 50 clients, MNIST",
+      "value": "238,245.92 ms",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Iteration time relative to Biscotti, 50 clients",
+      "value": "+16.93% (Wearables), +0.12% (MNIST)",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Iteration time relative to Biscotti, 30 clients",
+      "value": "-17.22% (Wearables), +2.76% (MNIST)",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note saturating system scalability and propose formal DP accounting, on-chain verifiable aggregation, backdoor testing and hierarchical aggregation. Evidence shows workstation-only costs and high attack success with many poisoners.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "System-level scalability saturates under the current configuration; hierarchical aggregation is proposed for large deployments",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Formalise differential privacy accounting",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Integrate on-chain verifiable aggregation commitments",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Assess resistance to backdoor attacks",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Clean-scenario speed is traded for adversarial robustness",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack success rate stays high with many poisoners (0.75 at 50% poisoners, 20% received updates, Wearables)",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  }
+ }
+}

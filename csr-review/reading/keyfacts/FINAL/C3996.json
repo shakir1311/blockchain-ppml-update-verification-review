@@ -1,0 +1,302 @@
+{
+ "id": "C3996",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SHAFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 10,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 14,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "primary committee node uq (gateways pre-aggregate the encrypted messages of their group)",
+   "page": 12,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "mask–DP exchange protocol (exchanged Gaussian masks that cancel in the group sum)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "training nodes of a group generate and exchange the masks, which are eliminated by the gateway's pre-aggregation",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier homomorphic encryption (PHE)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "committee nodes share the key pair upk/usk; the primary committee node decrypts the group updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian mechanism-based LDP with shuffle model, layer subsampling and dummy layers",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "each training node generates its own Gaussian noise; no key is involved",
+    "page": 18,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 19,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT",
+   "page": 15,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Paillier-encrypted, shuffled and pre-aggregated group updates uploaded by the gateways",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial model in block0; each new global model encrypted with the training nodes' public key cpk",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "rewards in block0 and the scores of the group updates in block t",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "signatures of the primary committee node and gateways on the messages they save",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "training hyperparameters γ, τmax, H, encrypted with the global model",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The primary committee node decrypts each group update, tests its accuracy on Dtest and derives from accuracy and delay a score used as aggregation weight.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "recomputation or comparison of results",
+    "what": "The other committee nodes re-score the decrypted group updates on Dtest and agree on the scores by PBFT before aggregation.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Byzantine attack by malicious training nodes (exact manipulation not stated)",
+    "attackers": "20% and 40% of the training nodes",
+    "result": "With 40% malicious nodes on MNIST, accuracy exceeds FedAvg, PBFL, PPAFL and RAFLS by 12.75%, 34.26%, 16.62% and 5.07%.",
+    "page": 24,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 21,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "name": "Heart Disease dataset",
+    "page": 21,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Training nodes exchange cancelling Gaussian masks and encrypt masked updates with Paillier; gateways shuffle and pre-aggregate them, and a blockchain committee decrypts the group updates, scores them by test accuracy and delay, and aggregates them.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Without attackers, accuracy was 92.77% on MNIST against 93.01% for unprotected FedAvg; with 40% malicious nodes on MNIST it exceeded FedAvg by 12.75% and PBFL by 34.26%.",
+   "page": 24,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Paillier encryption, used to resist collusion attacks, causes relatively high computational overhead.",
+    "kind": "limitation",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Experiments use only IID data; the effect of non-IID data on convergence is not considered.",
+    "kind": "limitation",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Explore ways to reduce computational cost under the existing security assumptions.",
+    "kind": "future work",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Account for the effects of non-IID data when designing the aggregation scheme.",
+    "kind": "future work",
+    "page": 26,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: IoT in general.",
+   "decision": "No particular domain: IoV and IoT are only typical applications of HAFL in general; the design is not proposed for IoT devices.",
+   "page": 1
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 merges masking into differential privacy; reading 1 and the sheet give masking its own row.",
+   "decision": "Separate rows: exchanged masks cancel in the group sum and hide individual updates from the committee; the DP noise is a separate purpose.",
+   "page": 19
+  },
+  {
+   "field": "methods, Paillier key_holder",
+   "difference": "Reading 1: the combining party; reading 2: participants share one key.",
+   "decision": "The combining party: usk belongs to the committee nodes, which aggregate; training nodes hold only the other pair, cpk/csk.",
+   "page": 10
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "Not stated: the paper names Python and PyTorch, and says neither which blockchain was used nor that none was run.",
+   "page": 21
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 and the sheet add recording and access management; reading 2 omits them.",
+   "decision": "Both kept: the global model is uploaded to the chain each turn, and the consortium chain restricts access to authorized nodes.",
+   "page": 19
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists rewards, signatures and hyperparameters; the readings omit them.",
+   "decision": "Rewards and signed messages are written to the chain in Algorithm 1; hyperparameters are only said to be published, so left out.",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 has one check; reading 1 two; the sheet adds staleness and signature.",
+   "decision": "Scoring and re-scoring are separate steps. Staleness concerns delay, not content, and no signature verification is described.",
+   "page": 12
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1: fake or malicious participants; reading 2 and the sheet: poisoning.",
+   "decision": "Poisoning: the test is of Byzantine attacks, which the paper describes as malicious nodes poisoning the model; the exact manipulation is not stated.",
+   "page": 1
+  },
+  {
+   "field": "limits, aspect of overhead",
+   "difference": "Reading 1: speed or scale; reading 2 and the sheet: cost on small devices.",
+   "decision": "Speed or scale: the authors speak of computational overhead in general and mention no small devices.",
+   "page": 26
+  },
+  {
+   "field": "limits, non-IID future work",
+   "difference": "Reading 1 lists it; reading 2 omits it.",
+   "decision": "Kept: the authors state it explicitly as future work on the aggregation scheme.",
+   "page": 26
+  }
+ ]
+}

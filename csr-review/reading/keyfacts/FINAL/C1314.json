@@ -1,0 +1,380 @@
+{
+ "id": "C1314",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FL-BC-SMPC",
+   "page": 18,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Blockchain smart contracts (Hyperledger Fabric), which decrypt, filter and average the partial sums; Fig. 3 instead shows each client combining them",
+   "page": 12,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir's Secret Sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Shares of a single update are only summed into partial sums, never joined; K_active − 1 colluding clients could reconstruct an update",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "AES-256 encryption of the shares, under the receiving client's public key",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Each client decrypts the shares addressed to it with its private key; partial sums are encrypted separately under Key_agg and decrypted at aggregation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "A Raft consensus node and peers simulating clinics; version not stated",
+   "page": 17,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft (experiments); PBFT is named in the fault tolerance analysis on page 12",
+   "page": 16,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hashes and IPFS CIDs of the encrypted shares and encrypted partial sums",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash and CID of the encrypted global model",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Real-time registry of active clients; ECDSA signatures",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Token awards per client, with the token records on IPFS referenced by CID",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Results of the drift monitoring (drift score)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Krum filtering discards the 10 % of partial sums that deviate most by Euclidean distance",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "KL-divergence between the filtered partial sums and the previous global model; drift above 0.5 is logged and training adjusted",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hash of each encrypted partial sum fetched from IPFS is compared with the on-chain hash; aggregation aborts on a mismatch",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Each client evaluates the new global model on its local data; the accuracy sets its token reward",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Label flipping (severe DR labels to No DR)",
+    "attackers": "2 of 10 clients (20 %)",
+    "result": "With Krum filtering accuracy is 90.50 % and attack success below 4 %, against 85.20 % and 25 % unprotected",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 16,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "APTOS 2019",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 72 ms for Krum filtering (same figure as the analytical estimate on page 12)",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "network traffic in 4.51-7.10 MB/s, out 2.49-3.14 MB/s for 3-10 clients",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "maximum blockchain latency 2.03 s (3 clients) to 2.09 s (10 clients); 2.50 s at 20 clients",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "18.9 TPS for 3-10 clients; 18 TPS at 20 clients",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "100 KB per round on-chain instead of 64 GB; peer memory 0.12-0.18 MB",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clinics train retinopathy classifiers locally and split updates into encrypted Shamir shares kept on IPFS; Hyperledger Fabric contracts verify hashes, filter partial sums with Krum, monitor drift, aggregate and award tokens.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On APTOS 2019, the framework with SMOTE and incentives reached 92.80 % accuracy with EfficientNet-B0 and 5 clients, compared with 96.40 % for centralized training with SMOTE.",
+   "page": 13,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Accuracy trails centralized models and falls beyond 6–8 clients; more advanced aggregation or personalization is needed.",
+    "kind": "limitation",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Effectiveness against sophisticated adversaries, such as camouflaged poisoning, or with unreliable clients is untested.",
+    "kind": "limitation",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Deploy the system in realistic healthcare environments to evaluate robustness under advanced attacks.",
+    "kind": "future work",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Classification experiments covered at most 10 clients, which limits conclusions about large multi-institution deployments.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incentives rest on accuracy alone and may miss fairness, data quality and long-term engagement.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "K−1 colluding clients could reconstruct an update; anomaly detection is left for the future.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "name",
+   "difference": "Reading 1 FL-BC-SMPC; reading 2 none",
+   "decision": "Pages 17-19 repeatedly call the proposed framework FL-BC-SMPC.",
+   "page": 18
+  },
+  {
+   "field": "methods: secret sharing, concealed_from_combiner",
+   "difference": "Reading 1 yes; reading 2 no",
+   "decision": "Contract decrypts only partial sums, each summing shares from all clients; it never receives a readable single update.",
+   "page": 11
+  },
+  {
+   "field": "methods: secret sharing, key_holder",
+   "difference": "Reading 1 each participant; reading 2 another named party; sheet colluding clients",
+   "decision": "Shares of one update are never joined in the protocol, so nobody; Key_agg opens only partial sums. Collusion is noted in key_detail.",
+   "page": 11
+  },
+  {
+   "field": "methods: other encryption",
+   "difference": "Reading 1 and sheet list it; reading 2 omits it",
+   "decision": "Shares are encrypted under peers' public keys, which the combining contract cannot remove; recorded as one row.",
+   "page": 11
+  },
+  {
+   "field": "methods: differential privacy",
+   "difference": "Reading 2 lists DPSGD; reading 1 does not",
+   "decision": "DP appears only in comparison variants C-DP and FL-BC-SMPC-DP, not in the proposed design.",
+   "page": 13
+  },
+  {
+   "field": "combiner",
+   "difference": "Both readings give the smart contract; Fig. 3 shows clients combining",
+   "decision": "Phase 2 text and the complexity analysis assign filtering and averaging to the blockchain; Fig. 3 is noted in detail.",
+   "page": 9
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1 adds PBFT; reading 2 only Raft",
+   "decision": "Raft was run in the experiments; PBFT appears only in the theoretical fault tolerance analysis.",
+   "page": 16
+  },
+  {
+   "field": "on_chain: participant identifiers",
+   "difference": "Reading 1 separate row; reading 2 under other",
+   "decision": "Client registry and ECDSA signatures are kept on the blockchain and match the identifiers item.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: partial model sums",
+   "difference": "Sheet lists partial sums stored on-chain; readings list only hashes",
+   "decision": "Pages 8 and 11 state that sums are stored on IPFS and only hashes and CIDs are logged.",
+   "page": 8
+  },
+  {
+   "field": "checks: Krum and KL concealment",
+   "difference": "Reading 1 yes; reading 2 no; sheet partly",
+   "decision": "The contract reads decrypted partial sums made of shares from many clients, not any single update.",
+   "page": 11
+  },
+  {
+   "field": "checks: KL-divergence, how",
+   "difference": "Reading 1 distance or similarity; reading 2 other",
+   "decision": "KL-divergence measures the dissimilarity between filtered sums and the previous global model.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested: model drift",
+   "difference": "Both readings list it; sheet does not",
+   "decision": "Drift is defined as data distributions changing over time and no adversarial participant acts, so it is not an attack.",
+   "page": 6
+  },
+  {
+   "field": "costs: communication volume",
+   "difference": "Reading 1 lists it; reading 2 omits it",
+   "decision": "Network traffic in and out is measured in Table 7 and the text.",
+   "page": 16
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 2 adds IPFS write 6.573 s",
+   "decision": "IPFS writing is storage delay, not computation; the 72 ms Krum time is the reported computation figure.",
+   "page": 15
+  },
+  {
+   "field": "limits: realistic testing",
+   "difference": "Reading 1 separate row; reading 2 merged with untested attacks",
+   "decision": "Deployment in realistic healthcare environments is stated as distinct future work.",
+   "page": 19
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "id": "C1900",
+ "kind": "design",
+ "title": "MID-LLM: Enhancing Medical Image Diagnostics With LLMs in a Blockchain AI Framework",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical imaging (brain tumour MRI, hospitals and research centres)",
+  "learning arrangement": "decentralised blockchain-based federated learning; hospitals as clients, research centres as workers",
+  "ledger type": "permissioned (Hyperledger Fabric)",
+  "platform": "Hyperledger Fabric v1.4, Go smart contracts, IPFS",
+  "consensus": "worker agreement: global hash-link accepted if more than 2/3 of workers submit matching aggregate hash; no named protocol"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Algorithm 1 says parameters are uploaded to IPFS using SMPC and differential privacy settings apply, but no mechanism is detailed. Workers fetch and verify parameters in the clear, so the combining party appears to read them. Keys: only registerSC key pairs.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other participants (via hash identifiers on chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records IPFS hash-links of local and global models, registers participants with key pairs, runs reward and reputation logic, and records validation reports and consensus on the global model hash. Model parameters stay off-chain in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hash-links of local model parameters and reward scores",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash-link of global model",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "validation report",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participant public keys and crypto-asset deposits",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust sits in the research-centre workers, where a more-than-2/3 majority must agree on the aggregate, and in the registration/key issuing smart contract. No claim that nobody needs trusting.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "worker (research centre) majority",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "registerSC key issuing / participant registry",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "workers who see the clients' parameters in the clear",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Workers (research centres) fetch each selected client's parameters and check its reported mean episodic reward against a threshold. Workers' aggregates are compared by hash on-chain. Workers see the parameters fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "client MER at least σ times global MER",
+      "who checks": "research-centre workers",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "workers' aggregated results agree by SHA hash, over 2/3 majority",
+      "who checks": "globalSC / blockchain network",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "IPFS content hash identifies parameters",
+      "who checks": "IPFS / participants",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist malicious participants, model poisoning and a single point of failure. Tests are simulated: 5 of 50 malicious clients, 95% detection, and ablation figures for poisoning. No adversary share is stated for workers beyond 2/3 agreement.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (hospitals)",
+      "behaviour": "malicious",
+      "how many": "5 of 50 in simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "dishonest workers",
+      "behaviour": "malicious",
+      "how many": "less than 1/3 implied by 2/3 agreement; not stated explicitly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious clients",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5 of 50 clients (10%)",
+      "result": "95% malicious detection accuracy; Dice variance 0.015",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "without blockchain, 3 successful breaches per 100 rounds; without verification, malicious clients cut accuracy by 18.5%",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "dishonest workers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated and prototype testing on BraTS 2020 (also BraTS-2019 semi-supervised) with A100 GPUs, 50 simulated hospitals for rewards, compared to FedBN, FedAvg, FedOPT, FedNova, FedADG, Swin-UNETR, centralised. Reported GPU memory cut 75%, training time 40%, plus throughput and latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "prototype on NVIDIA A100 GPUs (40GB), Hyperledger Fabric; reward test simulated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 simulated hospitals",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 rounds",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BraTS 2020",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BraTS-2019 (semi-supervised)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedBN, FedAvg, FedOPT, FedNova, FedADG, Federated Swin-UNETR, centralised training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/raja21068/MID-LLM/",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "GPU memory reduction with PEFT and quantisation",
+      "value": "75%",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time reduction",
+      "value": "40%",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "GPU memory per client per epoch",
+      "value": "18 GB VRAM",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "convergence time",
+      "value": "2.1x faster than FedAvg",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The paper states no limitations or future work. Evidence shows verification relies on workers reading parameters, privacy mechanisms are undetailed, tests use A100 GPUs and simulation, and few attacks are tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "SMPC and differential privacy are mentioned but not specified; workers access parameters directly",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "costs measured on high-end A100 GPUs, 18GB VRAM per client, not IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only a small malicious share tested (5 of 50 clients) in simulation",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "verification relies on client-reported reward scores compared with a threshold",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

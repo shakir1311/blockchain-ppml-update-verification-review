@@ -1,0 +1,507 @@
+{
+ "id": "C2407",
+ "kind": "design",
+ "title": "Lattice based distributed threshold additive homomorphic encryption with application in federated learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning (examples: cars, wearable devices, browsers)",
+  "learning arrangement": "central parameter server with blockchain smart contract",
+  "ledger type": "consortium suggested for real deployment",
+  "platform": "not implemented; Ethereum or any smart-contract blockchain mentioned",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Users' gradients are threshold homomorphically encrypted, so the server sees only ciphertexts and the aggregate. Decryption needs at least t users. Key shares travel encrypted to each recipient over assumed secure channels.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "parameter server and, in the enhanced protocol, anyone reading the blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "users jointly (at least t of them, via Shamir shares of their secret keys)",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "parties holding fewer than t shares (user secret keys and decryption noise)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "at least t users together",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "server and other users who are not the intended recipient of a key share (hybrid encryption)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the recipient user",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "outsiders on the network (all protocol messages between server and user)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the server and the user at each end",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "In the enhanced protocol, a smart contract records users' encrypted gradients and public keys, rechecks the server's aggregation, and shares the server's deposit among users if it cheats. The basic protocol uses no blockchain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted user gradients (ciphertexts)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User public keys",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User blockchain accounts (stored with records and listed in the server's Check transaction)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Epoch session ids",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated ciphertext and aggregation coefficients sent by the server",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Server account, threshold, deposit and number of epochs",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The certificate authority and blockchain miners are assumed correct; fewer than t users may be corrupted. The server is only deterred by its deposit. The basic protocol requires an honest server.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Certificate authority",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miners",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Users (fewer than t corrupted)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Parameter server (basic protocol: must be honest)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Parameter server (enhanced protocol: assumed not to forfeit its deposit)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract, run by miners, recomputes the server's homomorphic aggregation over recorded ciphertexts and checks enough users are included; users check the server's transaction. Nobody checks update quality.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Server's aggregated ciphertext equals Eval over recorded ciphertexts of the same session, from at least t users",
+      "who checks": "smart contract EncCheck (executed by miners)",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Whether the server sent two different Check transactions with the same session id",
+      "who checks": "smart contract, on transactions submitted by users",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Server's user set is within the round-2 set, has at least t users, and carries the current session id, before partial decryption",
+      "who checks": "each user",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection of user inputs against a semi-honest or active adversary corrupting the server and some users, including small-set aggregation, Sybil and replay. Only proofs and arguments; no attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Parameter server",
+      "behaviour": "both",
+      "how many": "the one server (semi-honest in basic protocol, malicious in enhanced)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Corrupted users",
+      "behaviour": "both",
+      "how many": "at most n_c per epoch, with n_c < t",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruct raw data from gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious server returning a single user's or few users' cipher for decryption",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "different transactions with the same esid",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "withdraw deposit before the penalty is paid",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "corrupted server and users",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay messages",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Security proofs, calculated communication for 10–100 users, and Python timing of three schemes on one computer with 35 users. No data set, training or blockchain experiment. Client computation is about 76 seconds.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "One computer (two Intel i7-8550U CPUs, 16 GB), Python timing of DTAHE algorithms; communication calculated analytically",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "35 for computation timing; 10 to 100 for calculated communication",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "none (no data used); synthetic input of dimension 10^5 for communication",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pedersen (EC-ElGamal)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BD [13] (communication only)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BGGJK-1 [14] (communication only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BGGJK-2 [14]",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "User-side computation time, proposed scheme",
+      "value": "about 76 s (BGGJK-2 about 37 s, Pedersen about 13 s)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Server-side computation time, proposed scheme",
+      "value": "3 s (BGGJK-2 5 s)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PartDec time (includes share decryption)",
+      "value": "51.17 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Share generation time",
+      "value": "17.46 s (BGGJK-2 4.03 s, Pedersen 0.03 s)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "CombKey and Enc time",
+      "value": "7.50 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Per-user communication at 35 users (calculated)",
+      "value": "less than 100M bytes for each of the three timed schemes",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication relative to BGGJK-2 (calculated)",
+      "value": "lower when users exceed 26",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Client computation is heavy; large on-chain transactions cost much gas; privacy rests on the server's deposit and trusted CA and miners; the contract was not evaluated. Authors suggest parallel computing and multi-secret sharing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Reduce client computation time using parallel computing and multi-secret sharing",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Large transactions cost much gas on Ethereum; a consortium chain is suggested",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "A dishonest server can still try to obtain a user's input at the price of its deposit",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "CA and blockchain security are assumed, not modelled",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only DTAHE algorithms are timed on one computer; no training or contract experiment",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "EC-ElGamal communicates less than the proposed scheme beyond 20 users (but is not post-quantum)",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

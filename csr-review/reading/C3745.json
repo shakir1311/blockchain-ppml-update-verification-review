@@ -1,0 +1,399 @@
+{
+ "id": "C3745",
+ "kind": "design",
+ "title": "BDFL: A Byzantine-Fault-Tolerance Decentralized Federated Learning Method for Autonomous Vehicle",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "autonomous vehicles / Internet of Vehicles",
+  "learning arrangement": "decentralised peer-to-peer; a randomly elected leader aggregates each round",
+  "ledger type": "not stated (no ledger used)",
+  "platform": "not stated (implemented in Python with PyTorch)",
+  "consensus": "no blockchain consensus; HydRand BFT randomness protocol for leader election"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model parameters are encrypted with per-vehicle secrets shared by PVSS. This hides them from outsiders and small coalitions, but not from the combining leader, which recovers every secret. Raw data stays on vehicles.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "external adversaries and coalitions of fewer than f+1 participants; not the leader, which recovers all secrets",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each vehicle (its own secret); the leader after receiving decrypted shares; any f+1 share holders",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "global model",
+      "from whom": "those without the leader's secret shares (external adversaries)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the leader; all participants after exchanging shares of the leader's secret",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The design uses no blockchain or ledger. A peer-to-peer network running the HydRand randomness protocol selects the leader that aggregates; blockchain appears only as related work, comparison and future work.",
+   "tables": {
+    "Its jobs": [],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "At most f of n=3f+1 vehicles may be Byzantine, for privacy and progress. The leader, although treated as untrusted, obtains every vehicle's secret and aggregates unchecked.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "at least 2f+1 of the n=3f+1 participating vehicles (at most f Byzantine)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "the round leader (aggregator)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Participants or any verifier check only that secret shares were encrypted correctly (PVSS DLEQ proof), without seeing the secret. No check of update quality, training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "that each encrypted secret share matches the sender's commitment (DLEQ proof), not the model update itself",
+      "who checks": "other participants; any verifier",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to an untrusted leader, up to f Byzantine participants, collusion and external attackers. Experiments simulate shut-down or Byzantine nodes and measure accuracy; privacy attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "leader (aggregator)",
+      "behaviour": "both",
+      "how many": "one per round, if a Byzantine participant is elected",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine fault participants (vehicles)",
+      "behaviour": "malicious",
+      "how many": "at most f of n = 3f+1",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external adversaries",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "incorrect encryption (wrong public key)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (at most f)",
+      "result": "not stated (paper says Algorithm IV-B1 effectively verifies it; no figure)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine fault nodes",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "8 of 25",
+      "result": "BDFL testing accuracy 99.1% on MNIST; better than RSA, Krum, Median, VBFL",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "attacked nodes shut down; not exchanging shares",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not more than f (exact number not stated)",
+      "result": "e.g. CNN IID mean accuracy 98.52% (BDFL under attack) vs 98.47% (FL without breakdown)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion / conspiring to obtain secrets",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion and membership attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "external adversary obtaining shares",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on one GPU server with MNIST and KITTI, compared with FL, CenterTrack, DP and Byzantine-tolerant methods. PVSS took 5.2 s for 512 nodes; leader selection about 16.5 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a server (32 GB memory, Intel Xeon E5-2678 2.50 GHz, Nvidia RTX-2080Ti)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (MNIST); 3 models as participants (KITTI); 25 (BFT comparison)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 epochs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (IID and Non-IID)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "KITTI",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "general FL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CenterTrack",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL with differential privacy (DP-1)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL with BFP (Groups 1 and 2), no privacy protection",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VBFL, RSA, Krum, Median (Xie et al.)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "time to run PVSS once, 512 nodes",
+      "value": "5.2 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "time to split a secret, 512 nodes",
+      "value": "0.97 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "leader selection time, 5 to 25 nodes",
+      "value": "16.4 to 16.6 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per round, worst case (analysis, not measured)",
+      "value": "O(n^2); leader O(n^2 + n)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "computation per participant (analysis, not measured)",
+      "value": "O(3n)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "computation of the leader (analysis, not measured)",
+      "value": "O(n^2 + n)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose a Byzantine-tolerant aggregation algorithm, blockchain-based incentives against leaders stealing results, and wider scalability. The evidence shows leader-visible updates, narrow attack tests and server-only measurements.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The leader recovers all vehicles' secrets and so can obtain each individual model.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Design a BFT-based aggregation algorithm to impede abnormal parameters.",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Introduce blockchain economic mechanisms to stop leaders stealing aggregation results.",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The only dishonest behaviour assumed for Byzantine nodes is encrypting shares with a wrong key, besides shutdowns.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes at most f Byzantine vehicles out of n = 3f + 1.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Leader election timed only up to 25 nodes because of limited computing resources.",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Evaluation was run on a server, not on vehicle hardware.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore the scalability of BDFL in different fields.",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

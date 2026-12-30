@@ -1,0 +1,422 @@
+{
+ "id": "4433",
+ "kind": "design",
+ "title": "DPP-GAN: A decentralized and privacy-preserving GAN system for collaborative smart meter data generation",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "smart meter data generation among power companies (smart grid)",
+  "learning arrangement": "decentralised (federated learning with blockchain miners replacing the central server)",
+  "ledger type": "not stated (Hyperledger Fabric used; Algorand PoS consensus)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Algorand (PoS, VRF committee, cryptographic sortition leader)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No concealment of updates: local GAN parameters are uploaded signed in plaintext to miners and stored on-chain. Only raw data stays local. Differential privacy is proposed only as future work.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "miners and other users",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: it stores local and global parameters, verifies updates, elects leaders, aggregates, and runs the incentive mechanism. On-chain are signed local parameter pairs, global parameters, contribution scores, seeds.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global parameter pair per round",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "all valid local parameter pairs with signatures and contribution scores",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "random seed for next round",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in a majority of honest users for Multi-KRUM, in the verification committee (more than 2/3 honest), and in the key allocation and genesis block distribution; the design claims randomness limits any single leader.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "honest majority of users (Multi-KRUM needs f<(n-1)/2)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "verification committee (>2/3 approve)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "key allocation and genesis block distribution (unnamed setup authority)",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Miners check signatures; a VRF-elected committee runs Multi-KRUM on plaintext parameters to filter poisoned updates and verifies the leader's block and aggregation. All checkers see the updates fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature validity of uploaded parameter pairs",
+      "who checks": "miners",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance scores (Multi-KRUM) to remove malicious updates",
+      "who checks": "verification committee",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "signatures in new block and correct global parameter calculation",
+      "who checks": "verification committee",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Dishonest users (low-quality, poisoning) and malicious miners (token accumulation, altering global model) are assumed. Only poisoning with 10–30% malicious users and incentive penalties were tested; tampering, impersonation and single-point failure are argued only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "dishonest or malicious users",
+      "behaviour": "both",
+      "how many": "0%, 10%, 20%, 30% in tests; f<(n-1)/2",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious miners",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0%, 10%, 20%, 30% of 10 users",
+      "result": "at 30% malicious, 58.88% higher classification accuracy than scheme without blockchain",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "low-quality local models trained with a small amount of data",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "user types U3, U4 (not stated share)",
+      "result": "token balances track behaviour; U3 depleted and blacklisted",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious leader altering global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Xeon/V100 server with Hyperledger Fabric, using MNIST (10 users) and CER, 5 miners, 60 rounds. Compared with standalone, FedAvg and non-blockchain FL. Time per stage is reported; broadcast takes over half.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single server: Intel Xeon Platinum 8269 CPU, NVIDIA V100 16GB GPU, Hyperledger Fabric",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 users (MNIST); 2-4 (CER)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 miners",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "60",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CER (Irish smart meter data)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "standalone generation scheme",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "federated generation scheme without blockchain",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "validation stage share of time per iteration",
+      "value": "rises from 6% to 40% of total as users go 2 to 10",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "broadcast stage share of time",
+      "value": "more than half of total time",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "aggregation and block generation share",
+      "value": "below 15%",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limited validation (one task, few datasets) and privacy attacks on shared models not considered; propose differential privacy as future work. Evidence: parameters are plaintext, tests ran on one server, blockchain adds time overhead.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "privacy attacks on shared model not considered",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "differential privacy to protect model parameters",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "only household classification validated; more datasets and tasks needed",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "blockchain adds time overhead, validation grows with users",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "plaintext local parameters stored on chain",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "costs measured on a single GPU server only",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

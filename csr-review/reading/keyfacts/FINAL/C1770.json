@@ -1,0 +1,347 @@
+{
+ "id": "C1770",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "TrustFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 14,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Aggregator, a member selected by VRF from the Algorand committee",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "System Manager (SM), a trusted entity that keeps the secret key sks",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "other named platform",
+   "detail": "Algorand, deployed in Sandbox mode, operated with Python",
+   "page": 14,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Algorand",
+   "page": 1,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash address of each participant's gradient ciphertext; the ciphertext is stored in the distributed file system",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of the initial model parameters and hash addresses of the aggregated gradient ciphertexts",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Digital signatures of participants, model owner, system manager and aggregator in the transactions",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Trust levels of the aggregation server and the participating clients",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Task description, data set hash, encrypted weight sum, and hashes of encrypted norms, encrypted weights and the list of accepted participants",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Digital signature on the transaction that carries the hash of the gradient ciphertext",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Whether each gradient is normalized: the model owner computes the encrypted norm, the system manager decrypts only that value and tests whether it equals 1",
+    "who": "trusted authority",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Model owner computes encrypted cosine similarity of each gradient with its baseline gradient to set aggregation weights; negative similarities get small weights",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Committee members verify the aggregator's operations and vote; more than 2/3 must sign; the way of verifying is not detailed",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "targeted poisoning attack (label flipping)",
+    "attackers": "20%, 30%, 40% and 50% of 50 participants",
+    "result": "Accuracy close to 90% with non-IID data at 20% to 50% attackers; high accuracy also with IID data",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "untargeted poisoning attack (random gradients)",
+    "attackers": "20%, 30%, 40% and 50% of 50 participants",
+    "result": "Accuracy nearly unaffected by the attacker share with IID data; close to 90% with non-IID data",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Fashion-MNIST",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "93.0443 s in the initial round including blockchain operations (89.0043 s without), 90.6913 s in later rounds; 82.43 minutes for 50 participants and 50 rounds",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "15421 KB gradient ciphertext file (plaintext 447 KB)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "3.9 s consensus time",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "9.98 KB in total on the blockchain: 1 to 1.07 KB per transaction, 2.61 KB per new block (Table V)",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants encrypt normalized gradients with CKKS; the model owner weights them by encrypted cosine similarity to a baseline gradient, and an Algorand committee member aggregates the ciphertexts while the committee verifies the result.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On Fashion-MNIST with 20% to 50% malicious participants, accuracy was about 90%, compared with standard FL, Krum, PEFL and ShieldFL; initial-round computation took 89.0043 s against 100.9862 s for PBFL.",
+   "page": 14,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Gradient ciphertexts cause slightly higher communication overhead than PEFL.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Integrating federated learning with blockchain adds computational and storage costs.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Ciphertext multiplication makes weight computation and aggregation slow; high-performance servers are assumed.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "CKKS needs a longer key generation time, borne mainly by the system manager and model owner.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server",
+   "decision": "A randomly selected committee node combines the updates; the model owner's cloud server only computes weights.",
+   "page": 6
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 2 adds committee-based PoS with BA*",
+   "decision": "The name used for the design is Algorand; the rest describes its mechanism.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "'checks the updates' missing in reading 1",
+   "decision": "Consensus nodes check the signature on each update transaction, which is an integrity check of updates.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "'manages identity or access' missing in reading 2",
+   "decision": "Participants and model owners register accounts on the blockchain, so the role is recorded.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet lists 'replaces the server'; readings do not",
+   "decision": "The paper never says the blockchain takes over the server's work; it speaks of trust between aggregation server and participants.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits global model hash, trust levels and other items",
+   "decision": "Transactions record hashes of initial model, aggregate and data set; the abstract states that trust levels are recorded.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Encrypted weight sum appears only in the sheet",
+   "decision": "The weight transaction contains the encrypted weight sum itself; included under 'other' because it is not an update.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "Cosine check by: reading 1 central server or aggregator; reading 2 other",
+   "decision": "The model owner computes similarity but is neither the aggregator nor a central combining server, hence 'other'.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Aggregation check: reading 1 other; reading 2 recomputation",
+   "decision": "The paper says only that members verify and vote; recomputation is not stated.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 has two poisoning rows; reading 2 one",
+   "decision": "Label flipping and random gradients are separate experiments with separate results, so two rows.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "Computation: 93.0443 s against 89.0043 s",
+   "decision": "89.0043 s excludes blockchain operations (Table IV); 93.0443 s includes them (Tables IV and V). Both are given.",
+   "page": 14
+  },
+  {
+   "field": "costs",
+   "difference": "Storage missing in reading 2",
+   "decision": "Table V reports measured transaction and block sizes, 9.98 KB in total.",
+   "page": 14
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 and sheet list the trusted system manager as a limitation",
+   "decision": "The paper states this as a security assumption, not as a limitation; left out.",
+   "page": 5
+  },
+  {
+   "field": "limits",
+   "difference": "Key generation only in reading 1; slow weight computation only in sheet",
+   "decision": "The authors concede both drawbacks in the evaluation, so both are kept.",
+   "page": 14
+  }
+ ]
+}

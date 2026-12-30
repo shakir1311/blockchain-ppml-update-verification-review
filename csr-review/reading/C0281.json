@@ -1,0 +1,489 @@
+{
+ "id": "C0281",
+ "kind": "design",
+ "title": "Semi-supervised zero-knowledge federated learning for intelligent transportation systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Intelligent transportation systems / VANETs, street-scene classification",
+  "learning arrangement": "Vehicle clients with RSU aggregator(s); described by the authors as decentralised",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Besu",
+  "consensus": "QBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on vehicles and only hashes and metadata go on-chain. The RSU receives each quantised update unencrypted; the zero-knowledge proof does not hide the update from it.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "RSU and anyone outside the vehicle (local training; data never sent)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "Proof keeps the probe coordinates as private witness, but the RSU also receives the full quantised update and extracts the same probe",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "Blockchain readers (only commitments, digests and hashes are stored on-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Hyperledger Besu ledger keeps a tamper-evident audit log of each round: update commitments, proof digests, the aggregated model hash, accepted-client count and related metadata. Updates and proofs stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Update commitments (SHA-256) per accepted vehicle",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Digest of each vehicle's zk-SNARK proof",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the aggregated global model",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "FL round index",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Number of accepted client updates",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Participant-related metadata",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification outcomes",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust model. The design relies on RSUs to verify, aggregate and record, on a trusted setup, on the QBFT validators, and on vehicles not exploiting unprobed coordinates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "RSUs (verifier and aggregator, receive plaintext updates)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Groth16 trusted set-up (who runs it: not stated)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain validator nodes (QBFT, four-node testnet)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Vehicles (not to tamper with unprobed update coordinates)",
+      "for what": "correctness",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The RSU checks a zero-knowledge norm bound on a 64-coordinate-per-tensor probe and recomputes the update and probe commitments, while seeing the full quantised update. Anyone can check the model hash against the chain.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "zk-SNARK: fixed-point norm of a probe (64 coordinates per tensor) within threshold 5.0, with range constraints",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "SHA-256 commitment over the full quantised update and scale factors, recomputed outside the circuit",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Probe commitment and scales match the transmitted update, so the proof cannot be for another probe",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Integrity of a training round: recomputed global model hash against the on-chain record",
+      "who checks": "Any participant",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to reject malformed or norm-violating updates and provide tamper-evident records, but tests no attack. Poisoning, Byzantine, model-replacement and probe-avoidance robustness are explicitly not demonstrated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Vehicles (FL clients)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned, malformed, or manipulated updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model-replacement",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adaptive probe-avoidance",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "proof for a different probe or scale representation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-evident audit trail",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion or membership inference",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one four-GPU server with BDD100K and Mapillary Vistas, using a four-node Besu testnet. Proof generation and verification reach 560 s and 220 s for 100 vehicles; proofs are 0.90 KB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a single server with four NVIDIA A100 80 GB GPUs (training on one), Ubuntu 24.04",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (BDD100K), 5 (Mapillary), 5-100 (proof overhead)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (BDD100K), 20 (Mapillary and blockchain), 10 (proof overhead)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BDD100K",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Mapillary Vistas v2",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum, Trimmed Mean, Coordinate-wise Median, Norm Clipping (against FedAvg)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Threshold-based dataset construction baseline",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/meli-mira/zk-fl",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time per round, 100 vehicles (sequential)",
+      "value": "560 s (about 5.6 s per vehicle)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time per round, 100 vehicles (sequential)",
+      "value": "220 s (about 2.2 s per vehicle)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Per-round proof times, 5-10 vehicles",
+      "value": "generation below about 25 s; verification below 11 s",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size versus model size",
+      "value": "0.90 KB proof; 32.36 MB model",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving key size (stated as expected)",
+      "value": "320 MB",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain application payload per round (10 vehicles)",
+      "value": "736 bytes",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average transaction confirmation latency",
+      "value": "200 m (unit as printed)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average blockchain throughput",
+      "value": "5 tx/s",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Only a probe of each update is proved, the norm threshold is uncalibrated, no attacks are tested, and scalability was run sequentially on one server. Authors propose randomised probes, calibration, attack tests and concurrent deployment.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Only a deterministic 64-coordinate probe per tensor is verified; unprobed coordinates can be modified. Randomised probe selection is proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No malicious clients; robustness to poisoning or Byzantine attacks not shown.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Sequential execution on one server; no concurrent vehicle-RSU deployment.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Norm threshold 5.0 is not calibrated; threshold sensitivity to be studied.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Parallel proof generation, concurrent verification, latency and RSU contention at larger scale.",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The RSU receives the quantised update itself and reads probe coordinates from it.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof generation was measured only on a GPU server, not on vehicle hardware.",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

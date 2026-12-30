@@ -1,0 +1,468 @@
+{
+ "id": "3731",
+ "kind": "design",
+ "title": "SafeMEDInet: Fed AI Systems for Privacy-Preserving Threat Detection in Healthcare",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare networks and Internet of Medical Things (threat/intrusion detection)",
+  "learning arrangement": "central server",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates get Gaussian differential-privacy noise and CKKS encryption before reaching the aggregation server; decryption is collaborative (multi-party), but the key holders are not named. Raw patient data stay at each institution.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "anyone trying to reverse-engineer data points from the shared gradients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the central aggregation server (coordinator)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated (multi-party collaborative decryption; the parties are not named)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the central server (data stay local under federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain is mentioned only for data integrity and immutable auditing. The paper does not describe smart contracts, how the ledger works in the protocol, or what is stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "The paper states no trust assumptions. The design relies on a central server to filter and aggregate, unnamed parties to decrypt collaboratively, and enough honest institutions for robust aggregation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregation server",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "parties taking part in collaborative (multi-party) decryption, not named",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "enough of the participating institutions being honest",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation server filters outlier updates by trimmed mean, optionally geometric median (RAGA), on updates described as CKKS-encrypted. Model performance is also monitored. No proof of training or of correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "outlier values in each dimension of the updates are trimmed (Trimmed Mean)",
+      "who checks": "central aggregation server",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "distance-based robust aggregation by geometric median (optional RAGA), which mitigates outlier updates",
+      "who checks": "not stated (aggregation step of safeMEDInet)",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "convergence: global model performance on validation data and local model performance across institutions",
+      "who checks": "convergence monitoring system",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Byzantine updates, backdoors and gradient leakage, and detection of network attacks. Byzantine participants (30%, 50%) and synthetic network attacks are tested; backdoor and leakage attacks are not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "compromised institutions or malicious insiders sending corrupted updates",
+      "behaviour": "malicious",
+      "how many": "not fixed as an assumption; 30% and 50% tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "unnamed party reverse-engineering data from shared gradients",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine interference / corrupted model updates",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% and 50% malicious players",
+      "result": "88.4% accuracy at 30% (standard FedAvg 52.3%); 75.3% at 50% (FedAvg 45.2%)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoors",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "distributed denial-of-service (DDoS)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98.2% detection accuracy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "zero-day exploits",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "96.1% detection accuracy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "ransomware",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (no per-category figure)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (no per-category figure)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "data exfiltration",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (no per-category figure)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with institutional nodes built from MIMIC-IV, HealthData.gov and WHO data plus synthetic attacks. Reported: accuracy, round time, communication size, inference speed and encryption overhead. Blockchain costs are not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (simulated institutional nodes); CPU hardware mentioned for inference, equipment otherwise not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5-node and 20-node networks",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "converges within 50 to 100 federated rounds",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-IV v3.1",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HealthData.gov",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WHO Global Health Data",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized ML",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FedAvg",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLIDS",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Privacy-conscious hierarchical federated learning",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN and LSTM components alone (ablation)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "federated round time, 5 nodes",
+      "value": "127 seconds",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "federated round time, 20 nodes",
+      "value": "284 seconds",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per node with model compression",
+      "value": "3.2 MB, down from 12.8 MB (75% less)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "inference throughput",
+      "value": "6,823 samples per second",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "inference latency",
+      "value": "0.147 seconds per sample",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CKKS encryption overhead",
+      "value": "1.07 times plaintext aggregation",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "RAGA training time",
+      "value": "1.5 to 2 times standard federated averaging",
+      "measured on": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors report scalability and resilience problems, non-IID bias and vulnerability to adversarial and zero-day attacks. They propose scaling, adaptive federated optimisation, explainable AI and compliance. Testing is simulated, and blockchain use is undescribed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "major scalability and resilience issues; scaling and optimising for cross-institutional settings is left to future study",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "IoT-enabled medical systems remain vulnerable to adversarial and zero-day attacks",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "non-IID hospital data can bias convergence and equity; adaptive federated optimisation and explainable AI modules are proposed",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "nodes are simulated and attack traffic is synthetic, derived from clinical and public health data",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "blockchain is claimed in the conclusion, but no on-chain data, contracts, platform or consensus mechanism are specified",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "a central aggregation server coordinates the whole learning cycle",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "accuracy falls to 75.3% when half the participants are Byzantine",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,467 @@
+{
+ "id": "C3222",
+ "kind": "design",
+ "title": "Blockchain-Based Personalized Federated Learning Leveraging the SMPC protocol",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare (individualised healthcare models); tested on image benchmarks",
+  "learning arrangement": "decentralised: personalised FL with an aggregator node in a blockchain network",
+  "ledger type": "private blockchain",
+  "platform": "Quorum test environment, with IPFS off-chain storage",
+  "consensus": "committee consensus: randomly selected, token-staking validators vote"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Base-layer updates are additively secret-shared, claimed hidden from the server, but the algorithm has the aggregator reconstruct each client's update before averaging. Smart-contract encryption is mentioned without saying what it protects.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "Claimed: any single party, including the server; yet the aggregator reconstructs each client's model",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregator node, which recombines the k shares",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "not stated (validation images, shared for verifying updates)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain and smart contracts verify local models, spread aggregation across nodes, validate the global model by committee and keep an audit log. It stores IPFS hashes, metadata, access-control information and the global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hashes of model updates",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each client's encrypted local model (Algorithm 2; storage place not clearly said)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Metadata on local updates and global aggregation",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access control information",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregator node, which reconstructs individual updates (though the paper claims even a malicious one cannot corrupt aggregation), the committee of trusted validators, and whoever supplies the verified validation images.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator node",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Committee of validators",
+      "for what": "correctness",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Provider of the verified validation images",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract checks each encrypted local update against secret-shared validation images and a threshold; a random committee votes on the global model; IPFS content hashes protect integrity. How encrypted checking works is not explained.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Each local update against validation data and threshold θ (expected range or criteria)",
+      "who checks": "Smart contract",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Updated global model, by vote; criteria not stated",
+      "who checks": "Randomly selected committee of validators",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Stored data against its cryptographic content hash",
+      "who checks": "IPFS content addressing",
+      "sees the update": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter single point of failure, poisoning, inference, model inversion, malicious aggregation and tampering. No attack is carried out experimentally; only accuracy is measured, despite the conclusion saying mitigation was demonstrated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious client devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregation server (curious, or compromised by attackers)",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Outside adversaries exploiting local model updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised blockchain nodes",
+      "behaviour": "malicious",
+      "how many": "one or more",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Poisoning Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Inference Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Aggregation Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "Single-Point-of-Failure (SPoF)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Distributed Denial of Service (DDoS) attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one Ubuntu system with a T4 GPU and a Quorum test blockchain: 10 clients, 50 rounds, CIFAR-10 and Fashion-MNIST. Only accuracy is reported; no overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one Ubuntu 22.04 system (T4 GPU, 12GB RAM, 150GB storage) with a Quorum test blockchain",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (called epochs)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning with Convnet2 (standard setup)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Single machine learning model (centralised training)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors note communication overhead, to be optimised in future. The paper also shows no attack tests, no overhead measurements, individual updates reconstructed at the aggregator, and GPU-only experiments with evenly split data.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Architecture adds communication overhead; optimising it is left to future research",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Each client's update is reconstructed before averaging, so the aggregator can read it",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments report accuracy only; no poisoning or inference attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verification depends on a validation set and a threshold whose value is not given",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Experiments ran on a GPU system; no device-level costs are reported",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Data split evenly among ten clients, although non-IID data motivates personalisation",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Test blockchain used with an unreported number of nodes",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Training accuracy (73% CIFAR-10, 81% Fashion-MNIST) might improve with more epochs",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

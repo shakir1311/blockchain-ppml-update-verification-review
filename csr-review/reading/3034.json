@@ -1,0 +1,595 @@
+{
+ "id": "3034",
+ "kind": "design",
+ "title": "Zero knowledge verifiable, semi asynchronous federated learning for trajectory prediction on permissioned blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles: vehicle trajectory prediction",
+  "learning arrangement": "decentralised: semi-asynchronous federated learning with aggregation by PBFT validator nodes",
+  "ledger type": "permissioned consortium",
+  "platform": "Fabric-compatible images for peer/orderer components",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw trajectories and updates stay off-chain; commitments and zero-knowledge proofs avoid disclosing updates on the ledger. Authorized validators, who aggregate, fetch raw updates. Differential-privacy noise is optional. Key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the ledger and other parties (trajectories stay off-chain; local training on vehicles)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "anyone other than authorized validators (off-chain storage with restricted access)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "ledger readers (only a Pedersen-style vector commitment and hash go on-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "parties verifying clipping and anchor-consistency; validators still fetch the raw update for aggregation",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "whoever receives the off-chain update, including validators (optional Gaussian noise)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned PBFT ledger and contract record audit artifacts, screen updates via proofs, drive aggregation timing and weighting, manage eligibility and revocation, and track reputation. Headers, commitments, proofs, weights and model hashes are on-chain; tensors are off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Update header identifiers and metadata (vehicle ID, sample count, timestamp)",
+      "personal data": "yes",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update hashes and commitments",
+      "personal data": "yes",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proofs and proof verification outcomes",
+      "personal data": "yes",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "URIs of off-chain update payloads",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Eligibility attestations (link quality, compute, battery, dataset size)",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Declared integer aggregation weights per admitted client",
+      "personal data": "yes",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation commitment, PoCA and global model hash",
+      "personal data": "unclear",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Anchor direction (descriptor or commitment) from recent global updates",
+      "personal data": "unclear",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CBAT trigger policy parameters",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Validators must be Byzantine only within the PBFT bound (N ≥ 3f+1) and receive raw updates. The consortium credential issuer and authorized off-chain endpoints are also relied on. Proof soundness and commitment binding are assumed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PBFT validator nodes (at most f of N≥3f+1 Byzantine)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium credential (certificate) issuer",
+      "for what": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authorized off-chain endpoints holding raw updates",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "PBFT validators verify zero-knowledge proofs of clipping and anchor-consistency without needing the raw update, then fetch updates, check hash and commitment, aggregate, and verify a proof of correct aggregation. Vehicles check the global model hash.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 norm of the update is within the clipping bound (zero-knowledge proof)",
+      "who checks": "PBFT validators via contract logic",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity to the public anchor direction meets a threshold (zero-knowledge proof)",
+      "who checks": "PBFT validators via contract logic",
+      "sees the update": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Fetched payload matches the posted hash and commitment",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Header structure, dimensions and sender credentials",
+      "who checks": "validators",
+      "sees the update": "no",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation commitment equals the integer-weighted sum of admitted commitments (PoCA)",
+      "who checks": "validator replicas; any authenticated consortium member can verify",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Contribution score from validation utility gain, feeding reputation",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Integrity of the retrieved global model against the committed hash",
+      "who checks": "vehicle clients",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It assumes malicious clients, bounded Byzantine validators and network disruption. Experiments test only anomalous (scaled/rotated) and sign-flipped updates; validator misbehaviour, replay, malformed submissions and tampering are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Vehicle clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Validator nodes",
+      "behaviour": "malicious",
+      "how many": "at most f with N ≥ 3f+1 (f = 2 of N = 7 in the evaluation)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "anomaly injection (poisoning)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of clients (sweep 0–30%)",
+      "result": "ADE +4.8%, acceptance 80% (CSA_FedVeh +18.3%, BFRT +24.4%)",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign-flip perturbations",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of submitted updates (10% also listed)",
+      "result": "ADE +6.0%, acceptance 78% (CSA_FedVeh +19.1%, BFRT +26.3%)",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malformed update submission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Byzantine validator behavior (incorrect verification, weighting, aggregation)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-evident record",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "network-level disruption",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Containerised simulated vehicles, seven PBFT validators and an emulated network, on NGSIM US-101 and I-80, against CSA_FedVeh and BFRT. Proof building takes 1.82 s; round latency is 7.9 s versus 7.1 s (BFRT).",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation/emulation: vehicles in containers (4 vCPU, 8 GB), validators on servers (8 vCPU, 16 GB), emulated 1 Gbps network with 5–10 ms latency",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "7 PBFT validators",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global rounds",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NGSIM US-101",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NGSIM I-80",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CSA_FedVeh",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFRT",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof build time per update",
+      "value": "1.82 s median",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Round latency (trigger to commit)",
+      "value": "7.9 s (BFRT 7.1 s; CSA_FedVeh 5.6 s)",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PBFT block time",
+      "value": "2.3 s median",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verification time per round",
+      "value": "0.18 s (20 updates × 2 proofs at 225 proofs/s)",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PoCA generation time per round",
+      "value": "0.12 s",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Block size per round",
+      "value": "86 KB median",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size per update",
+      "value": "1.6 KB median",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PoCA artifact size per round",
+      "value": "3.0 KB",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Validators see raw updates and need a bounded Byzantine share; testing is simulated with few attacks. Authors propose broader baselines, cross-city tests, road-graph prediction, stronger poisoning defences and faster proof generation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Authorized validators receive the raw updates, so updates are not hidden from the aggregating party",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Safety and liveness rest on a bounded number of Byzantine validators",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Stronger verifiable defences against adaptive poisoning beyond clipping and anchor consistency",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reduce proof generation latency through circuit optimization and batching",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Client proving cost measured only in containers on commodity CPU hosts, not on vehicle hardware",
+      "who says so": "the evidence in the paper",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Stress tests cover anomalies and sign-flips plus non-attack conditions; no Byzantine validator test is among them",
+      "who says so": "the evidence in the paper",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Broader baseline coverage (FedAvg, FedProx, VFChain, VFL-Chain, ZkFL, BFL-SA)",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Cross-city transfer evaluation; current data are two highway segments",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

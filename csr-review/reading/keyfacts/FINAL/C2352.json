@@ -1,0 +1,304 @@
+{
+ "id": "C2352",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "VDFChain",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader elected by the committee, whose members are randomly selected from the participants",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Mask techniques of Bonawitz et al. (2017): pairwise masks from agreed keys plus a self-mask, with Shamir t-out-of-N sharing of the mask secrets for drop-outs",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Pairwise masks cancel in the sum; the committee rebuilds only self-masks of online and keys of offline participants from t shares. The trusted authority (TA) generates the key pairs.",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Smart contract gas is measured under Ethereum rules; version and network are not stated",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Masked (ciphertext) gradients of each participant",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Verifiable aggregation commitment (VAC): a polynomial commitment to each participant's gradients",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated gradients or global model sent by the committee",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Participant identifiers and public keys received and stored by the blockchain",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Verification results of each round",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Shares of mask seeds and secret keys, encrypted in Round 1 and uploaded for unmasking in Round 3",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Public parameters in the start block: initial model, learning rate, loss function, pseudorandom generator",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "The polynomial commitment of the aggregated gradients is compared with the sum of the online participants' commitments (VACs)",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The digital signature of each participant is checked when the ciphertext gradients arrive",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 500,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "With 500 participants: about 0.5 s preparation per participant, 0.15 s verification, 0.02 s aggregation (read from Fig. 3)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "Per participant (500 participants, 10K gradients): 0.125 KB Round 0, 19.62 KB Round 1, 19.53+0.125 KB Round 2, 31.25 KB Round 3; blockchain 63.11 KB in Round 0",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "About 8.2 million gas for verification with 10,000 gradients per participant (read from Fig. 5)",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants mask their gradients and post them with polynomial commitments on a blockchain; a committee leader aggregates the masked gradients, and a smart contract checks the aggregate against the summed commitments.",
+   "page": 12,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 500 participants on MNIST, preparation took about 0.5 s per participant, against about 1.1 s for VeriFL and 65 s for VerifyNet (read from the figure).",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The design currently suits only threat models in which participants are honest but curious.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Defence against poisoning by malicious participants, while keeping high-quality models, is left for future work.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "A scoring function from gradient quality (cosine similarity) and participants' credit values is planned to detect poisoning.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: healthcare",
+   "decision": "Title, abstract and introduction name no place of use; healthcare appears only as a possible application in the closing discussion.",
+   "page": 12
+  },
+  {
+   "field": "methods",
+   "difference": "Both readings give Shamir sharing its own row; sheet adds symmetric encryption and commitments",
+   "decision": "One row: Shamir sharing and encrypted shares protect mask secrets within the Bonawitz scheme, not updates; commitments serve verification.",
+   "page": 6
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: each participant holds its share; reading 2: nobody",
+   "decision": "Pairwise masks cancel and only one kind of secret per participant is rebuilt, so the clarification gives nobody.",
+   "page": 7
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: Ethereum; reading 2: not stated",
+   "decision": "Gas of the smart contract is measured under Ethereum rules, the only platform named for the experiment.",
+   "page": 10
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: not stated; reading 2: committee-based with elected leader",
+   "decision": "The committee election concerns aggregation; no consensus protocol is named for the design.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording and replacing the server; neither reading records checking updates",
+   "decision": "Paper states stored verification results and training without a third party; the committee, part of the blockchain system, checks upload signatures.",
+   "page": 7
+  },
+  {
+   "field": "roles: checks proofs",
+   "difference": "Readings agree, though the proof is not zero-knowledge",
+   "decision": "Kept: the contract verifies a commitment-based proof of the aggregate, and no other role covers this.",
+   "page": 3
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits verification results, shares and start-block parameters",
+   "decision": "The paper says each is kept on, uploaded to or stored in the blockchain, so all are recorded.",
+   "page": 7
+  },
+  {
+   "field": "checks.update_stays_concealed",
+   "difference": "Aggregation check: reading 1 does not apply; reading 2 yes",
+   "decision": "The check concerns only the aggregate, so does not apply.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2: figure only for time and gas; reading 1 gives values",
+   "decision": "Values can be read from the axes of Figs. 3 and 5 and match reading 1.",
+   "page": 10
+  },
+  {
+   "field": "result",
+   "difference": "Reading 2 and sheet: verification slower than VeriFL beyond 380 participants",
+   "decision": "Fig. 3(e) shows the opposite: VDFChain is slower below about 380 and faster above; the text sentence contradicts it.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 has four rows, reading 2 two; sheet adds trusted authority, computation and verification time",
+   "decision": "Quality and credit plans form one scoring function; the sheet's additions are assumptions or explanations, not stated as limitations.",
+   "page": 12
+  }
+ ]
+}

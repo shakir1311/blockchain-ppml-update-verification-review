@@ -1,0 +1,261 @@
+{
+ "id": "3678",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SBFL-GAN",
+   "page": 3,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 14,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 15,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central server (also called the aggregator or collector); a smart contract only triggers the aggregation",
+   "page": 15,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "Algorithm 1, Step 4, 'At the central server': the aggregated model is decrypted there using the private key; key generation and custody are not otherwise described",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ethereum network with three smart contracts (training, aggregation, completed); version and test network not stated",
+   "page": 17,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Paillier-encrypted model parameters after every local training session",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "update hash, with update time, in every transaction",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "hidden device ID in every transaction",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "training data or records",
+    "detail": "log of sensor data; Algorithm 2 also logs the data point of each detected anomaly",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "anomaly detection logs (timestamp and anomaly score) and records of GAN model changes or retraining events",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Smart contracts verify format, timing and correctness of each encrypted update before aggregation; how correctness is tested is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Updates recorded on the blockchain with their hash can be checked for later alteration",
+    "who": "not stated",
+    "update_stays_concealed": "yes",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "The GAN discriminator at each client filters potentially poisoned or adversarial samples during local training, before the update is encrypted",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "poisoning attack",
+    "attackers": "not stated",
+    "result": "Accuracy 98.3% against 97.6% for FedG2L, the best compared framework (Table 3, page 19); poisoning ratio for these figures not stated",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 18,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "HealthIoT (mHealth)",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "UNSW-NB15",
+    "page": 18,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Medical IoT devices train locally with GANs that filter suspicious samples, encrypt updates with Paillier and log them on a blockchain, where smart contracts check format, timing and correctness before a server aggregates and decrypts.",
+   "page": 14,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "SBFL-GAN is reported with 98.3% accuracy against 94.7–97.6% for six related frameworks; separately, it reaches 92% on HealthIoT and 89% on UNSW-NB15, against 88% and 85% for baseline federated learning.",
+   "page": 23,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "The design assumes homogeneity between several data sets.",
+    "kind": "limitation",
+    "page": 32,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Power and resource limits of IoT devices are not taken into consideration.",
+    "kind": "limitation",
+    "page": 32,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Model inversion and membership inference attacks were not examined and are left for later analysis.",
+    "kind": "future work",
+    "page": 31,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Global aggregation has marginally lower accuracy than some schemes because a benign reference gradient is lacking.",
+    "kind": "limitation",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Class imbalance and feature complexity are to be handled with class balancing and feature selection.",
+    "kind": "future work",
+    "page": 32,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Other AI techniques combining network traffic, sensor information and abnormal behaviour detection are to be explored.",
+    "kind": "future work",
+    "page": 32,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "roles",
+   "difference": "The sheet records \"replaces the server\"; both readings do not.",
+   "decision": "Left out: Algorithm 1 and Section 4.1 keep a central server that aggregates; the contract only triggers aggregation.",
+   "page": 15
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists the version history of global models; both readings omit it.",
+   "decision": "Left out: the paper says blockchain helps share the version history, not that global models are written to it.",
+   "page": 14
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists GAN model changes and retraining events; both readings omit them.",
+   "decision": "Added to the \"other\" row: Algorithm 2, Step 4 has the contract record them.",
+   "page": 16
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "The sheet counts UNSW-NB15 cyber-attacks as a tested attack; both readings do not.",
+   "decision": "Left out: these are labelled classes in the test data, not attacks carried out against the design.",
+   "page": 29
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists lower accuracy without a benign reference gradient; readings list missed UNSW-NB15 anomalies instead.",
+   "decision": "Gradient limitation added, as authors state it about their approach; missed anomalies dropped, being covered by the class-imbalance row.",
+   "page": 19
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 leads with the six-framework comparison, reading 2 with the baseline comparison.",
+   "decision": "Both kept with their numbers; Tables 3 and 4 report them separately.",
+   "page": 23
+  }
+ ]
+}

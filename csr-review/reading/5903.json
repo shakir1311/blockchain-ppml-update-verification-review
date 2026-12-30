@@ -1,0 +1,349 @@
+{
+ "id": "5903",
+ "kind": "design",
+ "title": "Privacy-Preserving Federal Learning Chain for Internet of Things",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT terminal-edge-cloud federated learning (general IoT)",
+  "learning arrangement": "hierarchical (terminals, edges, cloud)",
+  "ledger type": "public Ethereum test network (Ropsten)",
+  "platform": "Ethereum smart contracts (Solidity), Web3.py, Infura, Microsoft SEAL CKKS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Terminals' gradient updates are CKKS-encrypted, hidden from edges, which only add ciphertexts. The cloud server holds the secret key and decrypts partial aggregates, but does not know how many terminals each edge combined. Edges and cloud must not collude.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "edges (which combine updates) and blockchain miners",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "cloud server (key generator) holds the SK",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "cloud server (partial aggregates hide how many terminals contributed)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "cloud server holds SK; edges hide Me",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The smart contract registers peers, publishes the public key and global weights, relays encrypted gradients as events, and rewards edges with tokens. Only PK, global weights and peer information are on-chain; gradients are not stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "public key (PK) and encryption parameters",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model weights",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "peer registry (basic information, Ethereum address)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted gradients as event logs",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Edges and the cloud server must not collude, and the cloud server must generate keys honestly and follow the aggregation rules. Terminals are assumed honest but curious. The paper claims the design is trustless with respect to the smart contract.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "edges and cloud server (non-collusion)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cloud server as key generator",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "terminals (honest about local results)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The paper describes no verification of updates for quality, training or aggregation. Terminals are assumed honest. Poisoning detection is left as future work.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "Terminals are assumed honest but curious, and edges and cloud are untrusted but non-colluding. Only the DLG gradient-inversion attack is tested, against plain FedSGD and the FL chain. Poisoning and malicious participants are future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "terminals",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "edges and cloud server (third party, non-colluding)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "DLG (deep leakage from gradients)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one attacker (the cloud acting on aggregates; eavesdropper on ciphertext); share not stated",
+      "result": "gradient match loss for FL chain stays high versus FedSGD; with Me known the cloud gets partial leakage; no numbers",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between edges and cloud",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "distributed poisoning attack",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested with PyTorch on desktop PCs and a cloud server, with a smart contract on the Ethereum Ropsten testnet. 100 terminals, 10 edges, ResNet34 on MNIST and CIFAR-10, against FedSGD. Transaction fees and delays were measured; the paper reports no communication cost, and no code link is given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Ropsten testnet via Infura; cloud i9-10920X with RTX3090; terminals and edges i5-9600X without GPU; PyTorch",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 terminals",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated (Infura load-balanced node cluster)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (70,000 examples)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (60,000 examples)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSGD (plaintext baseline)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "contract creation fee",
+      "value": "0.007 Eth",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "send (event) transaction fee",
+      "value": "less than 0.0001 Eth",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "transaction latency",
+      "value": "7.6–30.4 s",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "call (query) latency",
+      "value": "2 ms",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design assumes edge and cloud non-collusion and honest terminals. Malicious participants and poisoning are not handled, and the authors plan to address them, including an HE plus secret-sharing scheme. The only attack tested is DLG, and leakage appears if the cloud learns Me.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Malicious participants and poisoning are not addressed; the authors plan future work",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Plan to build an HE and secret-sharing scheme for adversary detection in anonymous settings",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy relies on edges and cloud not colluding",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Leakage risk remains if the cloud knows the number of terminals per edge",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "On-chain transactions are slow and variable, 7.6 to 30.4 s",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "HE error accumulates, so accuracy is lower than FedSGD",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

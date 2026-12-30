@@ -1,0 +1,309 @@
+{
+ "id": "N017",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PBFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "industry and manufacturing",
+   "page": 13,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader (leader node) elected by the Algorand consensus algorithm",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "task publisher (TP), which receives the private key from the key generation center (KGC)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "single masking with a homomorphic pseudorandom generator (HPRG)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each client selects its own random seed; the leader recovers only the sum of the seeds and unmasks only the aggregate",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "(t, n)-threshold Shamir secret sharing of the mask seeds",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "clients hold shares of each other's seeds; only shares of the overall seed sum are joined, by the leader",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 10,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "a consortium blockchain; no platform is named",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Algorand",
+   "page": 2,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "masked, Paillier-encrypted local model of each client, sent as a transaction",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global model in Paillier ciphertext",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "client identifier and transaction signature in each upload transaction",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "reward R published with the task information",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "task information (learning rate, batch size); each client's share of the seed sum in its upload transaction",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The signature on each client's transaction carrying the masked encrypted model is verified before it enters the transaction pool.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Validators check the leader's election proof and the structure and content of the block with the aggregated model, then vote; more than 2/3 support is needed.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 500,
+   "page": 12,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "California Housing",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 5 s to encrypt the global model and about 1.5 s to decrypt the aggregated model with a 4096-bit key",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "18.81 MB in total with 100 clients at 0% dropout; 12.87 MB at 30% dropout",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "costs: latency (consensus time 5300 ms with 200 clients and 5410 ms with 100 clients at 0% dropout",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients train on a Paillier-encrypted global model and mask their encrypted updates with Shamir-shared seeds; a blockchain committee verifies signatures, an Algorand-elected leader aggregates and unmasks only the sum, and validators vote on the block.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On California Housing, MSE was 0.491126 with 100 clients and 0.462701 with 200; loss was similar to Fang et al. and lower than the differential-privacy baseline of Qi et al.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Encrypting local models may make malicious models harder to detect.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Develop efficient anomaly detection methods that work in encrypted computing environments.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Apply the design to real-world scenarios such as healthcare and intelligent transportation.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Local training in the encrypted domain adds homomorphic overhead, giving slightly higher computation time than Fang et al.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Communication overhead is slightly higher than that of Fang et al. because homomorphic encryption expands ciphertexts.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "clients",
+   "difference": "Both readings give 200; the sheet notes cost figures up to 500.",
+   "decision": "500: Fig. 6(a) plots measured computation time for 100 to 500 clients; 200 applies to the accuracy test only.",
+   "page": 12
+  },
+  {
+   "field": "checks",
+   "difference": "Aggregation check: reading 1 'other', reading 2 'recomputation or comparison'.",
+   "decision": "'Other': validators check the leader's proof and block structure and content, then vote; no recomputation is described.",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds a check that all clients uploaded on time.",
+   "decision": "Left out: it examines timeliness for the deposit penalty, not an update, its training or the aggregation.",
+   "page": 7
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists authenticated encryption of seed shares; the readings do not.",
+   "decision": "Left out: it protects seed shares in transit between clients, not updates or training data.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet says clients' shares can open masks or seeds; readings say nobody.",
+   "decision": "Nobody: only shares of the seed sum are joined, so no single update is unmasked.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists task information as 'other'; reading 2 does not. The sheet adds the seed-sum share.",
+   "decision": "'Other' kept: learning rate and batch size are published on chain, and the transaction contains the seed-sum share.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 lists consensus latency; reading 2 and the sheet do not.",
+   "decision": "Included: consensus time is measured and plotted in Fig. 5, without a number in the text.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 and the sheet list computation and communication overhead; reading 2 omits them.",
+   "decision": "Included: the authors state both as drawbacks compared with Fang et al.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists the trusted KGC and the absence of attack tests.",
+   "decision": "Left out: the first is a stated assumption, the second is not stated by the authors.",
+   "page": 5
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 2 quotes the consortium blockchain; reading 1 leaves page and quote empty.",
+   "decision": "Not stated, page 0: no platform is named; the consortium type is recorded under access.",
+   "page": 10
+  }
+ ]
+}

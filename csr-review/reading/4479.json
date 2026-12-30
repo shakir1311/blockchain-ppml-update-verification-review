@@ -1,0 +1,359 @@
+{
+ "id": "4479",
+ "kind": "design",
+ "title": "Fed-IoMT-Block: A Privacy-Preserving Framework for Secure Federated Learning in Consumer-Centric Internet of Medical Things",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Consumer-centric Internet of Medical Things (IoMT) healthcare",
+  "learning arrangement": "central server (cloud server aggregates; devices train locally)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Devices encrypt local model weights with a collaborative-key homomorphic scheme before sending; the cloud server sums ciphertexts. Devices compute decryption dividends, so the server recovers only the aggregate. Keys are held by the devices.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "cloud server / secure aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "IoMT devices (each holds its own secret key share)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores registered credentials and authentication tokens, sets the authentication threshold and records authentication decisions. The secure aggregator also handles blockchain transactions. Model updates are not stated to be on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Secret credentials of devices, doctors, assistants (ID, password, biometrics, roles)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Authentication results/decisions",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on a trusted authority, the cloud server/secure aggregator and VAA, and an honest blockchain assumed resistant to 51% attacks. It does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain (honest entity, no 51% attack)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted Authority, VAA, Secure Aggregator (cloud layer)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes majority (few malicious insiders)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The TA checks client authenticity via quantum-sequence error against a blockchain threshold; the VAA classifies device behaviour and traffic with LGBM. Neither inspects plaintext model updates, which are encrypted. No update-content or aggregation proof check.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client authenticity via error between quantum sequences",
+      "who checks": "Trusted Authority",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "device behaviour trust and network traffic classified normal or malicious",
+      "who checks": "Vulnerability Analysis Agent",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Malicious insiders (TA, VAA, SA, doctors) are assumed. The paper claims to resist MITM, DDoS, insider, model poisoning and cryptographic attacks. Experiments only measure malicious traffic and attack detection accuracy in aggregate; no per-attack tests, poisoning not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious insiders (doctors, healthcare assistants, TA, VAA, SA)",
+      "behaviour": "malicious",
+      "how many": "not stated (low number of malicious insiders)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "TA and clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Man-in-the-Middle Attack (MITM)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DDoS Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious IoMT devices / attack detection",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 to 50 malicious IoMT devices",
+      "result": "attack detection accuracy 99% at 50 malicious devices vs 86%, 83%, 79% for baselines",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Insider Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Cryptographic Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Insider Attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation in Python on a single laptop-class PC, compared with Fortified Chain, Fed-IoMT and ASCP-IoMT on malicious traffic, detection accuracy, attack detection and throughput. Clients, nodes, rounds and code are not stated; no real devices or blockchain overhead measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python 3.8.2 on Windows 11, 8GB RAM, AMD Ryzen 5 5600H",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 100 IoMT devices",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated (simulated IoMT sensor data)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fortified Chain, Fed-IoMT, ASCP-IoMT",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Malicious traffic at 100 devices",
+      "value": "38 bps (baselines 41, 45, 48 bps)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput at 1.6 s latency",
+      "value": "12 Mbps (baselines 11, 10.5, 10 Mbps)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput at 0.2 s latency",
+      "value": "23 Mbps",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan a stronger encryption algorithm, protection against further cyber-attacks, energy consumption and real-world testing. Evidence shows simulation only on a PC, with most attacks argued rather than tested and a centralised cloud.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Stronger encryption algorithm planned",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Real-world testing not yet done; evaluation is simulation on one PC",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Energy consumption not yet considered",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Centralised cloud with TA, VAA and SA must be trusted",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning, MITM, insider attacks claimed but not tested individually",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

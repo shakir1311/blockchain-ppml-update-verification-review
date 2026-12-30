@@ -1,0 +1,469 @@
+{
+ "id": "C2298",
+ "kind": "design",
+ "title": "CSFL: Cooperative Security Aware Federated Learning Model Using The Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "central server",
+  "ledger type": "not stated",
+  "platform": "Corda V3.0 (simulated)",
+  "consensus": "agreement of more than half of the nodes in the task cluster"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates and weights are homomorphically encrypted under a shared task key, hiding them from the server. Proxy re-encryption distributes that key to admitted collaborators; a separate key hides storage location indexes until downloaders pay.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "cloud server (honest but curious) and outsiders on insecure channels",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "holders of the shared task key EKk (collaborators; creator obtains it from the KMC)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "cloud server that stores and updates it",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "holders of the shared task key EKk",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "server and attackers not in the access policy (the shared task key, protected by proxy re-encryption)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "admitted collaborators, with their private keys SKcoll",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "users who have not paid (storage location index of the parameters on the chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the uploader (random key K, sent to paying downloaders)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records tasks, upload, download and punishment transactions, keeps credit balances, controls access by majority agreement and votes on poisoning appeals. Parameters stay on the cloud server; bills, identities and encrypted location indexes go on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "FL task publication (task request)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Participants' identity information (access policy; written to the chain in Fig. 4a)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Upload transaction bill (task ID, uploader ID, timestamp, signature, credit balance, download records)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted location index of the uploaded parameters",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Location index of the re-encrypted task key",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Download transaction bill (downloader ID, signature, cost, credit balances)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Punishment bill (punished uploader ID, voters' signatures, related downloads, punishment rounds)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An honest-but-curious cloud server must aggregate and re-encrypt correctly; a Key Management Center supplies the task key; a majority of blockchain nodes must decide permissions and punishment appeals.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Cloud server (aggregator, storage and re-encryption proxy)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Key Management Center (KMC)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of blockchain nodes in the task cluster",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Updates are checked only on appeal: a participant reports fake parameters, then blockchain nodes download the parameters, test accuracy on local data and vote. They need the decryption keys, so they see the parameters.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Downloader identifies fake parameters uploaded in a round and appeals",
+      "who checks": "any participant (downloader)",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of the downloaded parameters on local data against threshold T (as written, ACC > T means false), then majority vote",
+      "who checks": "blockchain nodes (participants)",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, free-riding, curious-server and outsider leakage, and tampering in transit. Simulations test only poisoning (fake data from some participants) and free-riding; privacy is argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Uploaders (malicious parties uploading fake local parameters)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Free-riding parties",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External attackers",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks / fake local parameters",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 or 2 of 5, 2 or 3 of 8, 2 or 4 of 10 (20–40%); data replaced with 20 Newsgroups",
+      "result": "Average AUC 92.769% without fakers; 92.026% average over 5, 8, 10 provider curves; about 92% vs about 83% (one faker) and 79% (two) for [20]",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Free-riding nodes' credit balance falls from 10 to 0 by about iteration 10",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "curious servers / privacy disclosure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "theft and tampering of weight parameters during transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "external attackers accessing model parameters / shared key",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on MNIST with Corda and Python, 5–10 participants, compared with one incentive scheme. Block formation averaged 93 ms and proxy re-encryption operations about 35 ms; homomorphic encryption cost was not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (Corda V3.0, Python 3.9.2, NumPy, TensorFlow, pyUmbral); hardware not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5, 8 and 10 participants (10 to 50 simulated users for re-encryption timing)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated separately; participants act as blockchain nodes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 iterations (Fig. 8 axis)",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "20 Newsgroups (unrelated data to simulate malicious participants)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kang et al. [20] incentive mechanism (reputation and contract theory)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average block formation time (10 participants)",
+      "value": "93 ms",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ledger size in transaction bills",
+      "value": "1014 bills",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average re-encryption key generation and re-encryption time",
+      "value": "35 ms",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proxy re-encryption encryption time at 114278 KB",
+      "value": "about 48 s (read from Fig. 9)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Proxy re-encryption decryption time at 114278 KB",
+      "value": "about 63 s (read from Fig. 9)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations; they propose better economic models and resisting other malicious behaviours. The paper shows simulation-only testing, one server, appeal-triggered checks, untested privacy and growing block times.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Resist other malicious behaviours of participants",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verification and punishment start only after the global model is found poisoned and someone appeals",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single server computes the global model and is assumed honest but curious",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy is only argued; the encryption named in the experimental setup is AES with pyUmbral, with no homomorphic encryption cost reported",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only simulation, with MNIST split into subsets to mimic participants",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Block formation time rises as learning proceeds",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve the setup and study of the economic models",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

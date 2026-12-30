@@ -1,0 +1,433 @@
+{
+ "id": "C1471",
+ "kind": "design",
+ "title": "FedShield: Privacy Preservation for Blockchain Enabled Federated Learning with Homomorphic Encryption and Zero-Knowledge Proof",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "video recommender system (personalised recommendations)",
+  "learning arrangement": "central server (horizontal FL with one aggregator, coordinated through a blockchain)",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are CKKS-encrypted, so the aggregator, holding only the public context, cannot decrypt them; clients hold the private key. Raw data stay on clients. ZKPs reportedly verify updates without revealing sensitive data.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the clients (private HE context)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; data stay on the client (federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifier (sensitive data behind the model update)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Hyperledger Fabric ledger logs local and global updates on separate channels; smart contracts store and retrieve them. Algorithms put encrypted updates in a database and participant and update IDs on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Participant ID",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update ID of each local update (points to the encrypted update in a database)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update ID of each global update",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model updates (the module description says the channels log them; the algorithms place them in a database)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not claim trustlessness. The design relies on a verifier to check proofs and hashes, an aggregator to average correctly, and clients holding the private HE context.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Verifier",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator (only a hash accompanies its aggregate)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients holding the private HE context",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verifier checks each client's training proof and encrypted-update hash before storage, and the hash of the aggregated update. It checks proofs and hashes, not readable updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "zero-knowledge proof (EZKL) of model training",
+      "who checks": "Verifier",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the encrypted local update",
+      "who checks": "Verifier",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the encrypted global update (the paper presents it as verifying aggregation correctness)",
+      "who checks": "Verifier",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter inference attacks (encryption), free-riding and fabricated updates (ZKP), and tampering (blockchain). No attack is carried out experimentally; only accuracy and execution time are measured.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Adversaries (clients) submitting fraudulent updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversaries analysing model updates on the blockchain",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator (denied the decryption key)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-rider attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "submission of invalid or fabricated model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Three clients on one GPU machine, Reasoner data. Accuracy exceeds 90% with encryption; total time rises from about 43 s (BCFL) to about 90 s with HE and ZKP.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "One machine: Debian 12, 16 GB RAM, 6 GB Nvidia GPU with CUDA 11.8; 3 trials per client",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 clients, 1000 users each",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Reasoner video recommendation data set",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BCFL (blockchain FL with raw updates)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BCFL-HE (without ZKP)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Individually trained client models (before aggregation)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total execution time, BCFL-HE-ZKP (per client)",
+      "value": "89.29-90.03 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total execution time, BCFL baseline",
+      "value": "43.00-43.72 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total execution time, BCFL-HE",
+      "value": "51.35-53.13 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof generation and verification time",
+      "value": "34.23-34.70 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Network communication time, BCFL-HE-ZKP (BCFL: 8.19-8.60 s)",
+      "value": "17.47-18.14 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption and decryption time",
+      "value": "1.34-1.38 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregation time, encrypted (raw: 0.002 s)",
+      "value": "1.59 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Local training time (all systems)",
+      "value": "22.37-24.21 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors note much higher execution time and propose improving efficiency and scalability. The paper also shows only three clients on one machine, no attack experiments, and a hash-only aggregation check.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Added HE, ZKP and blockchain considerably increase execution time",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Optimise computational efficiency and reduce time overheads to improve scalability and performance",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The evaluation compares accuracy and time across three variants; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Aggregation is checked only by a hash of the aggregator's output",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only three clients, run on a single GPU machine",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured only on a machine with 16 GB RAM and a GPU",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

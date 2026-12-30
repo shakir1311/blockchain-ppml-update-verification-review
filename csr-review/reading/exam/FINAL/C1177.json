@@ -1,0 +1,59 @@
+{
+ "id": "C1177",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "tests": [
+   {
+    "test": "similarity or distance to a reference",
+    "form": "the protected update itself",
+    "examiner": "Analyzer",
+    "disclosed": "nothing beyond the decision or the proved statement",
+    "seen_by": "Analyzer, Verifier and clients read only the sum of all scores; Verifier decrypts individual scores only in masked form",
+    "description": "in part",
+    "missing_step": "How the square root and division by an encrypted denominator in the adjusted cosine similarity (Eq. 13) are computed on CKKS ciphertexts.",
+    "in_procedure": "yes",
+    "assumption": "Analyzer and Verifier do not collude; a small clean root dataset is available",
+    "explanation": "Analyzer computes the adjusted cosine similarity between each encrypted gradient and an encrypted root-dataset gradient, sets negative scores to zero with an approximate encrypted maximum, and uses the scores as weights. Verifier decrypts masked values and re-encrypts them under the clients' key.",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "test": "norm or range",
+    "form": "the protected update itself",
+    "examiner": "Verifier",
+    "disclosed": "a score of each participant",
+    "seen_by": "Verifier",
+    "description": "complete",
+    "missing_step": "",
+    "in_procedure": "yes",
+    "assumption": "Analyzer and Verifier do not collude; Analyzer shuffles the gradients first",
+    "explanation": "Verifier, which holds the secret key, computes the inner product of each shuffled encrypted gradient with itself and obtains its length. Only gradients whose length equals one enter the accepted set used for aggregation.",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "test": "similarity or distance between updates",
+    "form": "a copy of the update with noise",
+    "examiner": "Verifier",
+    "disclosed": "the reduced or noisy version",
+    "seen_by": "Verifier",
+    "description": "complete",
+    "missing_step": "",
+    "in_procedure": "yes",
+    "assumption": "Weakened local noise plus shuffling by a non-colluding Analyzer protects the decrypted gradients",
+    "explanation": "Verifier decrypts the shuffled, noise-perturbed, normalized gradients, clusters them with DBSCAN and weights each member by its summed cosine distances. The resulting cluster gradients enter the aggregation as compensation; no gradient is rejected by this step.",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "contract_secret": {
+   "value": "no",
+   "what": "",
+   "page": 0,
+   "quote": ""
+  }
+ },
+ "agreed": true
+}

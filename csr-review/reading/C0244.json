@@ -1,0 +1,396 @@
+{
+ "id": "C0244",
+ "kind": "design",
+ "title": "uitPriPreFL: privacy-preserving federated learning system using homomorphic encryption and blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Android malware classification; also mentions IoT/edge, healthcare, finance",
+  "learning arrangement": "central server (aggregator) federated learning with clients",
+  "ledger type": "custom single-node permissioned blockchain on the aggregation server (Ganache local Ethereum also mentioned)",
+  "platform": "Flower, PySEAL, PyPHE, Python; Ganache/Truffle/Solidity",
+  "consensus": "Proof of Work (four leading zeros)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients encrypt local model updates with Paillier or CKKS homomorphic encryption so the server aggregates ciphertexts. But the server decrypts after aggregation using the private key, so hiding from it is only partial.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator server and eavesdroppers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "server decrypts after aggregation (private key); clients also use HE private key",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores each round's aggregated global model with version, timestamp and previous hash for immutability and auditability. It also keeps a client registry with reliability scores. Full aggregated parameters are stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "full aggregated (encrypted) global model parameters per round",
+      "personal data": "unclear",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model hash, version, timestamp, previous block hash, nonce",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "client participation history and reliability scores",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregation server must be trusted: it holds the decryption key, and acts as sole block producer and validator of the single-node blockchain. Clients holding keys are also relied on.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "aggregation server (decryption key holder)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "aggregation server as sole block producer and validator",
+      "for what": "correctness",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The only checks are integrity ones: the server mines PoW blocks that hash the aggregated model, and the paper says blockchain verification stops poisoning. No update-quality check is described. The server sees only ciphertexts of individual updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of aggregated global model recorded in a PoW block for tamper detection",
+      "who checks": "aggregation server (single-node blockchain)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "adversarial updates from malicious clients, addressed by blockchain verification and robust aggregation (no method given)",
+      "who checks": "blockchain verification / robust aggregation",
+      "sees the update": "not stated",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes a honest-but-curious server and eavesdroppers. Claims to resist model inversion, poisoning, Byzantine and tampering. Only gradient inversion is clearly tested: success 83.67% plain, 62.58% Paillier, 55.63% CKKS. Poisoning defence claim of 95% is vaguely reported.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "honest-but-curious aggregator server / eavesdropper",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious server or eavesdropper (gradient inversion)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model/gradient inversion attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate 83.67% plain, 62.58% Paillier, 55.63% CKKS",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning / adversarial updates",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "defended 95% of simulated poisoning attacks (no setup given)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering / unauthorized modifications",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failures",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation (Intel i5, 16GB, GPU) with Flower, 30 rounds, on three datasets, comparing plain, Paillier and CKKS. CKKS adds 32% training time per round and about 20.9 s latency versus 13.6 s plain.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "local server-client simulation on one workstation (Intel Core i5, 16GB RAM, NVIDIA GPU); Flower",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 baseline; 10, 20, 50, 100 extended",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "1 (single node)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 global rounds",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICMalDroid2020",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Plain (unencrypted) FL and Paillier FL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/camnt-taka/uitPriPreFL",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "CKKS encryption time, CICMalDroid2020",
+      "value": "1.89 s (Paillier 137.12 s)",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "training time overhead vs plain",
+      "value": "CKKS 32%, Paillier 456%",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "total latency per round",
+      "value": "Plain 13.6 s, Paillier 259.1 s, CKKS 20.9 s",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain storage time, CICMalDroid2020",
+      "value": "10.29 s plain, 30.45 s Paillier, 12.83 s CKKS",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ciphertext expansion",
+      "value": "Paillier 512x; CKKS about 10-20x",
+      "measured on": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "block storage size",
+      "value": "about 1-2 MB per block",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU use of PoW mining",
+      "value": "20-30% of CPU time",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name overhead, blockchain storage growth, key management, and a small client count and limited datasets. Future work: more clients and datasets, hybrid cryptography, adaptive encryption, off-chain storage. Key trust in the server and one-node chain remain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "evaluation limited to few clients and low dataset diversity",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "HE plus blockchain overhead hinders real-time and scalability",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "full model on-chain does not scale; hybrid off-chain storage proposed",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "key management remains a challenge",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "single aggregation server is sole block producer and validator",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "adaptive lightweight encryption by client capability",
+      "who says so": "the authors: future work",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "hybrid cryptography with post-quantum, DP or MPC",
+      "who says so": "the authors: future work",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "CKKS does not fully stop inversion attacks",
+      "who says so": "the evidence in the paper",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

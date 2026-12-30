@@ -1,0 +1,373 @@
+{
+ "id": "C2308",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BPFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Miner: miners compete, and the first to complete the aggregation obtains the accounting right",
+   "page": 9,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier cryptosystem with threshold decryption (PCTD)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "KGC generates the private key and distributes secret key shares to clients and verifiers; all verifiers together could decrypt a client's gradient",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Random blind vector added to the local and global gradient",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each client generates its own random vector; it is also uploaded encrypted under PCTD",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "Secure public-key encryption (encode/decode) of the blinded gradients under the leader's public key",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "the leader, selected from the verifiers, who obtains only the blinded gradients",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "Gas consumption is reported and the system is implemented in Python 3.7, but no blockchain platform or test network is named",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "PCTD-encrypted local gradients, blinded gradients encrypted for the leader, and encrypted blinding terms",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated gradient in encrypted form",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Client and node identifiers, node public keys, PCTD public parameters and key-share validation values",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Credit values and deposits in the participation and verifier-election transactions",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Aggregation weights of the gradients",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Partial decryption results with their verification values",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Accusations against malicious nodes and the clients' decisions on them",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Whether the gradient was normalized correctly; its squared length is computed under encryption and jointly decrypted",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity between local gradient and previous global gradient under encryption; lowest discarded, the others weighted",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Whether the miner's aggregated gradient passes verification by most nodes; the method is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Untargeted attack (labels randomly changed to wrong ones)",
+    "attackers": "50% of the clients; also 30% in the comparison on CIFAR-10 (Fig. 8)",
+    "result": "At 50% attackers, accuracy rises against plain FL from 5% to 90% on MNIST, 10% to 80% on Fashion-MNIST and 30% to 70% on CIFAR-10",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Label-flipping attack (label 9 changed to 7)",
+    "attackers": "30% and 50% of the clients",
+    "result": "At 50% attackers, accuracy of the attacked class rises from under 30% to 80%–90% on MNIST and Fashion-MNIST and from 10% to 70%–80% on CIFAR-10",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "gas or fees",
+    "value": "About 3546K gas for a client's transaction submission; 752K for verifier or miner; up to 351K for download; 48K for deposit",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Read from Fig. 5: poisoning defence about 2.4 min for the leader and 0.5 min for a verifier (10 clients, 10,000 dimensions)",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients post Paillier-encrypted, blinded gradients to a blockchain; elected verifiers check normalization and cosine similarity through threshold decryption and set weights, miners aggregate ciphertexts, and deposits and credit values punish or reward nodes.",
+   "page": 3,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With half the clients running an untargeted attack, accuracy rose compared with plain federated learning from 5% to 90% on MNIST, 10% to 80% on Fashion-MNIST and 30% to 70% on CIFAR-10.",
+   "page": 13,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Reduce the computing overhead of the client.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Further improve model accuracy against poisoning attacks.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Total time costs are slightly higher than those of PEFL, which the authors consider acceptable.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: industry and manufacturing",
+   "decision": "Industry 4.0 only motivates federated learning in the introduction, and medicine is also an example; the design itself is proposed for clients in general.",
+   "page": 1
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: own implementation or simulation",
+   "decision": "Python and PyTorch are named for the system, but the paper never says on which blockchain the gas was measured.",
+   "page": 11
+  },
+  {
+   "field": "methods: PCTD key holder",
+   "difference": "Reading 1: each holds own share; reading 2: another named party",
+   "decision": "KGC splits the key into shares for clients and verifiers; decryption needs several of them, which is threshold decryption.",
+   "page": 6
+  },
+  {
+   "field": "methods: encryption for the leader",
+   "difference": "Reading 1 and sheet: separate row; reading 2: merged with blinding",
+   "decision": "Encode is a separate public-key scheme with another key holder, the leader; the blind vector belongs to the client.",
+   "page": 7
+  },
+  {
+   "field": "methods: blinding key holder",
+   "difference": "Reading 1: each client; reading 2: the leader",
+   "decision": "The leader decodes only the blinded gradient; the client generates the random vector that removes the blinding.",
+   "page": 7
+  },
+  {
+   "field": "roles: records the training",
+   "difference": "Reading 1 and sheet include it; reading 2 omits it",
+   "decision": "Included: encrypted gradients, weights and aggregate are uploaded to the blockchain each round.",
+   "page": 4
+  },
+  {
+   "field": "roles: checks proofs, manages identity",
+   "difference": "Sheet lists both; the readings do not",
+   "decision": "Omitted: partial decryption checks are not called zero-knowledge proofs, and publishing key parameters is not identity or access management.",
+   "page": 8
+  },
+  {
+   "field": "on_chain: other items",
+   "difference": "Reading 2 omits partial decryptions and accusations and files weights under reputation",
+   "decision": "The text says all three are submitted to the blockchain; weights are aggregation factors, not reputation.",
+   "page": 8
+  },
+  {
+   "field": "checks: partial decryption",
+   "difference": "Reading 2 records it as correct aggregation; reading 1 omits it",
+   "decision": "Omitted: it tests decryption shares, not an update, its training or the computation of the aggregate.",
+   "page": 8
+  },
+  {
+   "field": "checks: aggregation, how",
+   "difference": "Reading 1: other; reading 2: recomputation",
+   "decision": "The paper only says most nodes verify the aggregate; recomputation is not mentioned.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested: label flipping",
+   "difference": "Reading 1: accuracy; reading 2: Table 4 values with 30% attacker quote",
+   "decision": "The reported gains concern the attacked class, since overall accuracy hardly differs from FL.",
+   "page": 13
+  },
+  {
+   "field": "attacks_tested: untargeted, attackers",
+   "difference": "Readings: 50%; sheet: 30% and 50%",
+   "decision": "Fig. 7 uses 50%; Fig. 8 shows both 30% and 50% on CIFAR-10.",
+   "page": 13
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Readings: figure only; sheet: values from the figure",
+   "decision": "Fig. 5 is readable: about 2.4 min for the leader and 0.5 min for a verifier at 10,000 dimensions.",
+   "page": 12
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1: untargeted attack results; reading 2: abstract's 10% to 75%",
+   "decision": "The untargeted results at 50% attackers cover all three data sets with a stated baseline.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits the time cost; sheet adds trusted KGC and reviewer observations",
+   "decision": "Authors concede the higher total time; the KGC is a model assumption, and reviewer observations are excluded.",
+   "page": 11
+  },
+  {
+   "field": "limits: accuracy against poisoning, aspect",
+   "difference": "Reading 1: checking the updates; reading 2: attacks covered or tested",
+   "decision": "The aim is better accuracy under the same attacks, so it concerns the defence, not further attacks.",
+   "page": 14
+  }
+ ]
+}

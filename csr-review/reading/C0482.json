@@ -1,0 +1,370 @@
+{
+ "id": "C0482",
+ "kind": "design",
+ "title": "Federated Learning Based Heart Disease Prediction Using a Secure Hierarchical Blockchain Aggregation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare: heart disease prediction across hospitals and clinics",
+  "learning arrangement": "hierarchical",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw patient records stay at the hospitals. Updates are said to be encrypted, but scheme and key holder are not stated, and cryptographic protection during aggregation is left to future work.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other clients and the aggregator (federated learning: records stay local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Sidechains record registrations, Proof-of-Quality results and reputations; a mainchain anchors Merkle roots of aggregated updates for audit. Smart contracts register clients, validate quality, post reputations and select participants. It provides no confidentiality.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client registration events",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "PoQ verification outcomes",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client reputation updates",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Merkle roots of aggregated model updates",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation results / global model anchor",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no trust assumptions. Its design relies on the aggregator to validate, score and combine updates, with no cryptographic protection, and on clients that may compute their own quality scores.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator(s) in the aggregation layer",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients (self-evaluation of their own updates)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Proof-of-Quality compares each update's accuracy with the median; the paper variously places this at the client, the aggregator or smart contracts. Merkle roots give tamper evidence. Training and aggregation correctness are not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Validation accuracy of each update must be at least the median minus tolerance δ; reputation threshold then gates selection",
+      "who checks": "Client itself on local validation set, or aggregator on a public reference set; elsewhere smart contracts",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Tampering with aggregated model updates, via Merkle roots anchored on the mainchain",
+      "who checks": "not stated (post-hoc audit)",
+      "sees the update": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist noisy or poisoned updates and free-riding and to make records tamper-evident; only noisy-update poisoning is simulated. Backdoor and membership inference attacks are not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating clients (noisy or low-quality updates, free-riders, Byzantine noise)",
+      "behaviour": "malicious",
+      "how many": "not stated as a bound; 3 of 25 in the simulation, 0 to 4 in Fig. 3(a)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Random poisoning (Byzantine noise)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 25 clients; Fig. 3(a) varies 0 to 4 malicious clients",
+      "result": "With 4 malicious clients proposed stays above 88.8%, plain FL falls from 84.5% to 55.2%; threshold 0.45 gives 89.8%, 3 malicious detected",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "Free-riding behavior",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Python simulation with 25 hospitals (3 malicious) on two heart-disease data sets, against centralised and plain federated Random Forests. Accuracy is reported; no overhead figures are given despite an announced analysis.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python; blockchain is a simulated layer; equipment not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "25 hospitals, 3 malicious",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "8–12",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UCI Heart Disease (303 records, 13 features)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Framingham Cardiovascular Study (4,240 records, 15 attributes)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized Random Forest",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated Random Forest without blockchain (plain FL)",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The authors admit no defence against backdoor or membership inference attacks and no cryptographic secure aggregation; they propose larger multi-hospital data and deep-learning comparisons. No overhead values are reported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "No cryptographic secure aggregation (MPC or homomorphic encryption)",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Backdoor and membership inference attacks are not addressed",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluate on larger multi-hospital datasets",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Compare with recent deep learning-based federated healthcare frameworks",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Overhead, latency and scalability are said to be evaluated, but no values are reported",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The blockchain is only a simulated layer, not a deployed ledger",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Quality score may be computed by the submitting client itself",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

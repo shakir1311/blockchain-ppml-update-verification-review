@@ -1,0 +1,305 @@
+{
+ "id": "4200",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "finance and commerce",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 9,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 14,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central server, also called coordination server or aggregation server",
+   "page": 14,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "PRG-derived random masks with (t, n)-threshold Shamir secret sharing of the mask seeds",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "clients hold Shamir shares of each seed; any t clients (3 of 7 in the experiments) can reconstruct it",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian mechanism with per-layer clipping and Rényi differential privacy composition",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise is added by the clients, not by a trusted curator",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "blockchain coordination is only simulated; no distributed ledger was deployed and no platform is named",
+   "page": 39,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "cryptographic hashes of the global model parameters for every round",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Smart contracts reject malformed updates or submissions that exceed the clipping thresholds",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Recorded hashes of the global model are meant to allow later verification that the server executed FedAvg correctly",
+    "who": "not stated",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Each node compares the received global model with the hash recorded on the blockchain",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Unspecified cryptographic verification that aggregated parameters derive from legitimate edge node updates",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Coordinate-wise median or trimmed mean limits the effect of outlier updates during aggregation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 7,
+   "page": 20,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Top 100 Cryptocurrency 2020–2025 (Kaggle)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "Cryptocurrency Order Book Data (Kaggle)",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 310 s per round with secret sharing versus about 270 s without (roughly 15% overhead)",
+    "page": 34,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "approximately 130 MB in total over 30 rounds with 7 clients",
+    "page": 39,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/KuznetsovKarazin/crypto-confidence-execution",
+   "page": 14,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Financial nodes add differential privacy noise and masks with Shamir-shared seeds to their updates, so the server sees only aggregates; a blockchain records global model hashes and smart contracts reject updates exceeding clipping limits.",
+   "page": 9,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 7 clients, federated models reached 62.0–66.5% direction accuracy against 73.5% for centralized training; differential privacy (ε = 3.0) with secret sharing changed accuracy by a reported less than 0.3 percentage points.",
+   "page": 35,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "hiding the updates",
+    "what": "Primary experiments use only ε = 3.0; tighter privacy budgets impose substantial costs and remain underexplored.",
+    "kind": "limitation",
+    "page": 39,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Scaling the theoretical noise by 0.001 deviates from standard differential privacy practice and needs theoretical study.",
+    "kind": "limitation",
+    "page": 39,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The blockchain is only simulated; its communication overhead, latency and consensus costs are not quantified.",
+    "kind": "limitation",
+    "page": 39,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Communication overhead becomes prohibitive for resource-constrained edge devices or bandwidth-limited networks.",
+    "kind": "limitation",
+    "page": 39,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Clients must trust each other enough to exchange seed shares peer-to-peer.",
+    "kind": "limitation",
+    "page": 39,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Data come from public sources; proprietary institutional data could show different heterogeneity and privacy-utility tradeoffs.",
+    "kind": "limitation",
+    "page": 39,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 splits masking and Shamir sharing into two rows; reading 2 has one.",
+   "decision": "One row: Shamir sharing only protects the mask seeds, so both form a single secure aggregation scheme.",
+   "page": 13
+  },
+  {
+   "field": "methods.key_holder (masking)",
+   "difference": "Reading 1: each participant holds a share; reading 2: nobody.",
+   "decision": "Each participant holds a share: clients combine at least t shares to reconstruct every seed, so shares are joined.",
+   "page": 13
+  },
+  {
+   "field": "methods.key_holder (differential privacy)",
+   "difference": "Reading 1 and sheet: nobody; reading 2: not stated.",
+   "decision": "Nobody: clients add random noise that no party later removes.",
+   "page": 14
+  },
+  {
+   "field": "methods.concealed_from_combiner (differential privacy)",
+   "difference": "Sheet: partly; readings: no.",
+   "decision": "No: by definition noise alone does not make the update unreadable.",
+   "page": 16
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: own implementation or simulation; reading 2: no blockchain was run.",
+   "decision": "The authors say their implementation simulates the blockchain coordination, which matches own implementation or simulation.",
+   "page": 39
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds a third job, verifying the canonical global model by hash.",
+   "decision": "Not a separate role: the nodes compare with the recorded hash, which belongs to recording the training.",
+   "page": 10
+  },
+  {
+   "field": "checks (correct aggregation)",
+   "difference": "Reading 2 labels the global model hash comparison as correct aggregation; reading 1 separates it from the audit.",
+   "decision": "Two rows: the audit concerns FedAvg execution; the hash comparison shows only that the received model is unchanged.",
+   "page": 10
+  },
+  {
+   "field": "checks (origin)",
+   "difference": "Only reading 1 records cryptographic verification of legitimate edge node updates.",
+   "decision": "Kept: the paper states it as part of the design, though the mechanism and verifier are unspecified.",
+   "page": 10
+  },
+  {
+   "field": "checks (median, trimmed mean)",
+   "difference": "Reading 2 omits it; sheet says the server sees the update fully.",
+   "decision": "Kept: page 24 applies coordinate median to the federated models; its operation on masked updates is not explained.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "Sheet adds share creation time, 30% share overhead, training time and accuracy cost.",
+   "decision": "One row per cost kind with the main value; accuracy loss is no cost category.",
+   "page": 34
+  },
+  {
+   "field": "limits",
+   "difference": "Readings differ on noise scaling, peer trust and MLP or aggregation future work; blockchain aspect differs.",
+   "decision": "Six author-stated limitations about the design kept; the simulated blockchain concerns realistic testing, not stored data.",
+   "page": 39
+  },
+  {
+   "field": "result",
+   "difference": "Readings cite a 9–15 point loss.",
+   "decision": "Absolute accuracies given, because the tabled gaps mix percentage points and relative percent (73.5% to 62.0% is 11.5 points).",
+   "page": 35
+  }
+ ]
+}

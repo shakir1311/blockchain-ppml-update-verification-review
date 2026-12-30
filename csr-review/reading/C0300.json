@@ -1,0 +1,449 @@
+{
+ "id": "C0300",
+ "kind": "design",
+ "title": "Fully Decentralized Authentication and Key Exchange Scheme for Data Sharing in AIoMT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Artificial Intelligence of Medical Things (healthcare IoT)",
+  "learning arrangement": "not stated",
+  "ledger type": "consortium (registration centres form a blockchain-backed consortium)",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No model updates exist. The design hides user identity by pseudonym, splits the master secret among registration centres, protects stored credentials, and establishes session keys. All registration centres together can reveal identity.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "Others during normal operation, including any single registration centre at tracing; all registration centres together can recover it",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "All n registration centres together, with the Network Administrator reconstructing the identity",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "Any single registration centre, or up to t−1 compromised ones (global master secret)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "At least t registration centres jointly",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "Someone who captures the device (stored credentials, masked by XOR with a hash of user and device secrets)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "The legitimate user with password, biometric and the bound device's PUF",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "raw data",
+      "from whom": "Outsiders on the public channel (later health data exchange under the session key)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "The healthcare user device (AHU) and the multi-server (AHMS)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "Attackers reading device memory (raw PUF responses are not stored)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain-backed registration centres handle registration and tracing; the figure shows a smart contract for registration. Authentication avoids the blockchain. The paper does not state which data are stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "Registration centres are semi-trusted: fewer than t may be compromised, and all must cooperate for tracing. The Network Administrator, who sets up the system, maintains the blockchain and reconstructs traced identities, is also relied upon.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Registration centres (MRCs): threshold, at most t−1 compromised; all n needed for tracing",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Network Administrator (NA): system set-up, deploys MRCs, maintains blockchain, reconstructs identities",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "None. The paper is an authentication and key exchange scheme with no model training, updates or aggregation, so no party verifies updates; its checks concern users' and servers' credentials and messages.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to impersonation, replay, man-in-the-middle, guessing, modelling, physical, key compromise and insider attacks. None is tested experimentally; support is formal proof of session-key security and informal argument.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External PPT network adversary controlling the public channel between AHU and AHMS",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Registration centres (MRCs): semi-trusted, partially corruptible",
+      "behaviour": "both",
+      "how many": "up to t−1",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Users who behave maliciously or suspiciously",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "impersonation attacks (user, device, AHMS)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "guessing attacks (offline)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "physical attacks / device cloning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "modeling attacks (machine learning-based, on PUF)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "key-compromise attacks / session key exposure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "insider threats / compromised MRCs, unilateral deanonymization",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Primitive operations were timed on an i5 workstation and scheme costs computed from operation counts against six schemes. Authentication takes 5.6881 ms in total and 228 bytes. No blockchain costs were measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Workstation (Intel Core i5-8265U 1.60 GHz, 8 GB RAM); primitive timings combined with operation counts",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Xie et al. [9]",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ma et al. [10]",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Awais et al. [13]",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Liu et al. [14] (PSRAKA)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vangala et al. [18]",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Wei et al. [19]",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total authentication and key exchange computation time",
+      "value": "5.6881 ms (17.25% to 40.95% lower than compared schemes)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "User device (AHU) computation time",
+      "value": "2.8451 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Multi-server (AHMS) computation time",
+      "value": "2.843 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total communication per authentication",
+      "value": "228 B",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PUF evaluation time",
+      "value": "0.210 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Fuzzy extractor generation time",
+      "value": "2.040 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Fuzzy extractor reproduction time",
+      "value": "1.279 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Elliptic curve scalar multiplication time",
+      "value": "0.472 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note slower constrained devices and PUF sensitivity to environment and ageing, and propose post-quantum variants. The paper also shows workstation-only costs, untested attacks, and tracing that needs every registration centre.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Timings come from a workstation; constrained user devices may run slower",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "PUF responses are sensitive to environment and ageing, needing careful fuzzy extractor tuning",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Adapt the scheme to post-quantum primitives such as lattice-based or code-based key exchange",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Tracing fails if any single registration centre is absent",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Resistance to attacks is argued informally, not tested experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Scheme costs are derived from operation counts and primitive timings, not from a deployed system",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scalability depends on the processing capacity of the multi-server or edge servers",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

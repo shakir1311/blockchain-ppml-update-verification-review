@@ -1,0 +1,283 @@
+{
+ "id": "3157",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "IDFed",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "security monitoring",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract (reconAndUpdateGlobalModel), after local aggregation by the fog nodes (FNs)",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random additive mask per client, removed only from the aggregate",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "only the aggregated mask is reconstructed, by the smart contract; a single mask would need at least t colluding FNs",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir's secret sharing (t-out-of-m, additively homomorphic) of the masks",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each FN holds one share per client; shares are summed before reconstruction, so a single client's shares are never joined",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "AES-GCM authenticated encryption of the mask shares with Diffie–Hellman shared keys",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "another named party",
+    "key_detail": "the corresponding fog node (FN), which shares the key with the client and decrypts its mask share",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 15,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Solidity smart contracts on the Sepolia test network, accessed from Python via Web3",
+   "page": 11,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "aggregated mask shares and sums of masked updates submitted by the fog nodes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "updated global model parameters",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "lists of received client IDs submitted by the fog nodes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The smart contract verifies the fog node's digital signature on the aggregated mask share before accepting the submitted result.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10000,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CICIDS2017",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "CICIDS2018",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "CICIOT2023",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "1000 clients: 395.01 ms per client, 3887.11 ms per fog node, 9.889 ms for the blockchain",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "1000 clients: 0.391 MB per client, 78.371 MB per fog node, 0.896 MB for the blockchain",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "Algorithm 1: 80,785 gas submission per FN, 406,467 execution per area; Algorithm 2: 127,246 submission per FN, 61,104 execution per area",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "IoT clients mask their updates and secret-share the masks among fog nodes, which sum them; a smart contract verifies fog-node signatures, reconstructs only the aggregated mask and updates the global intrusion detection model.",
+   "page": 8,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Compared with SecAgg, runtime fell by up to about 22–130 times and communication by up to about 8–67 times; accuracy on three data sets differed by less than 1% from SecAgg, FedAvg and centralized training.",
+   "page": 12,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Extend beyond the current threat model to malicious clients: backdoor, Sybil, model poisoning and Byzantine updates.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Add robust aggregation, participant verification and detection of malicious updates.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods.key_holder (mask, Shamir)",
+   "difference": "Reading 1: another named party; reading 2 and sheet: nobody",
+   "decision": "Nobody: fog nodes sum shares first and only the aggregated mask is reconstructed, so single-client shares are never joined.",
+   "page": 8
+  },
+  {
+   "field": "methods (AES-GCM)",
+   "difference": "Concealed from combiner: reading 1 and sheet no, reading 2 yes; key holder differs",
+   "decision": "No: the receiving fog node decrypts the mask shares with the key shared with the client; it is transport protection.",
+   "page": 11
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1 page 15, reading 2 page 14",
+   "decision": "The consortium blockchain sentence stands on page 15; the public Sepolia network served only for testing.",
+   "page": 15
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1 Ethereum; reading 2 other named platform",
+   "decision": "Sepolia is an Ethereum test network, and Solidity, Web3 and gas confirm Ethereum.",
+   "page": 11
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Only the sheet records it; the sheet also has checks proofs",
+   "decision": "The contract verifies signatures on submitted aggregates, an integrity check. No zero-knowledge proofs exist, so checks proofs is dropped.",
+   "page": 9
+  },
+  {
+   "field": "roles: manages identity or access",
+   "difference": "Reading 1 records it; reading 2 and sheet do not",
+   "decision": "Kept: the paper names participant management as a contract function, and only legitimate fog nodes can submit results.",
+   "page": 6
+  },
+  {
+   "field": "checks.update_stays_concealed",
+   "difference": "Reading 1 does not apply; reading 2 yes; sheet partly",
+   "decision": "The signature covers the aggregated mask share, so the check concerns an aggregate only.",
+   "page": 9
+  },
+  {
+   "field": "checks (additional rows)",
+   "difference": "Sheet adds client-list intersection and signed key-exchange messages",
+   "decision": "Dropped: the first handles dropouts, the second authenticates keys; neither examines an update, its training or the aggregation.",
+   "page": 6
+  },
+  {
+   "field": "clients",
+   "difference": "Readings 10000; sheet 1000",
+   "decision": "The client-selection simulation over 1000 rounds assumes 10,000 clients; the prototype cost tests reach 1000.",
+   "page": 13
+  },
+  {
+   "field": "costs",
+   "difference": "Readings report different client counts and gas entries",
+   "decision": "Used the 1000-client rows of Tables 4 and 5 and all four gas values of Table 7.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet adds trust in fog nodes and fog-node cost growth",
+   "decision": "Dropped: the sheet itself marks these as its own inference; authors state only the two future-work items.",
+   "page": 15
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "id": "C3958",
+ "kind": "design",
+ "title": "Diffusion-Chain: A Verifiable and Collusion-Resistant Framework for Secure Air–Ground Robot Collaboration in Edge Intelligence Networks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Air–ground (UAV–UGV) robot collaboration for industrial inspection in edge intelligence networks",
+  "learning arrangement": "Hierarchical: robots, local aggregators, a central scheduler and a trusted off-chain evaluator; the diffusion model is not trained federatedly as described",
+  "ledger type": "not stated",
+  "platform": "Local EVM network with Solidity 0.8.x contracts; Circom and snarkjs for proofs",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw behavioural evidence is kept off-chain from public verifiers and on-chain participants using commitments and score-level proofs. The trusted evaluator and aggregators still read it; scores are not hidden.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "public verifiers and on-chain participants (commitment to the evidence instead of the evidence)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the participant (holds commitment randomness ri); evidence and ri are also given to the trusted evaluator",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "public verifiers and on-chain participants",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Three chained contracts accept evaluation records and verify score proofs, audit aggregation, and settle rewards. The ledger holds commitments, receipts, attestations, proofs, transactions and state (scores, credibility, balances), not raw evidence.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Evidence commitments with participant, task ID, epoch and timestamp",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "DSRC verification receipts (participant and aggregator IDs, commitment, seed, score, task, time, model ID, hash)",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transactions with signatures and proofs, appended with the state",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "AAC aggregation attestations (aggregator, contributor set, aggregate commitment, quality factor, receipts)",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global state: account balances, behaviour-deviation scores and credibility scores",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Settlement transaction: attestations, contributions, rewards, budget, signature, timestamp",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted off-chain evaluator must compute scores correctly and protect its signing key. Authorised off-chain entities see raw evidence, and an independent randomness service must generate unpredictable challenges.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted off-chain evaluator",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authorised off-chain processing entities (including aggregators)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Protocol-authorised randomness service",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The trusted evaluator scores raw evidence. DSRC checks signature, commitment, context and a score-threshold proof; AAC checks aggregation; ISDC checks settlement. Diffusion inference itself is not proven.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "behaviour-deviation score of the evidence, computed by diffusion model and compared with threshold",
+      "who checks": "trusted off-chain evaluator",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "evidence matches its registered commitment",
+      "who checks": "trusted off-chain evaluator",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "zero-knowledge proof that the encoded score is within the threshold",
+      "who checks": "DSRC smart contract",
+      "sees the update": "partly",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "evaluator and participant signatures, commitment, seed, context and freshness",
+      "who checks": "DSRC smart contract",
+      "sees the update": "partly",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "each aggregation input against its commitment",
+      "who checks": "aggregator",
+      "sees the update": "fully",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "aggregation proof: every prescribed input included and result consistent with accepted evidence",
+      "who checks": "AAC smart contract",
+      "sees the update": "partly",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "settlement proof: attestations valid, contributions correctly derived, rewards follow the rule",
+      "who checks": "ISDC smart contract",
+      "sees the update": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It targets trajectory deviation, state injection, task hiding, aggregation manipulation and collusion, all simulated (F1 0.936–0.953), plus forged scores and signatures (rejected). Replay, seed grinding and scheduler manipulation are claimed but untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participating agents and aggregators, possibly colluding",
+      "behaviour": "malicious",
+      "how many": "not stated (arbitrary subset in Theorem 5.2)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "task scheduler",
+      "behaviour": "malicious",
+      "how many": "the one scheduler",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Trajectory Deviation Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1 0.953",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "State Injection Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1 0.952",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "Task Hiding Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1 0.947",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Aggregation Manipulation Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1 0.941",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "collusive behaviour instances 0% to 40% (not a share of robots)",
+      "result": "F1 0.936; compliance decision accuracy 0.851 at 40%",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "coalition-favoring reward transfers (collusion reward gain)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "assumed collusion ratio 0% to 40% (numerical scenario)",
+      "result": "normalised collusion reward gain 0.005 (0.241 without incentive protection)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forged low score",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "rejected (proof passes, signature fails)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forged evaluator signature",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "rejected despite valid proof",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "scheduler manipulating contribution aggregation or reward allocation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "seed grinding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "individual strategic deviation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one deviating participant (utility model)",
+      "result": "not stated (no number; honest execution preferred in a larger region as detection probability rises)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "AirSimAG simulation with two UAVs and four UGVs, plus proof benchmarks on a workstation and local EVM. F1 0.956; Groth16 proving 128 ms; ZKP adds about 51–63% protocol latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "AirSimAG simulation of UAV–UGV inspection (2 UAVs, 4 UGVs, 1 edge scheduler)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "server: workstation (AMD Ryzen 9 5950X, 64 GB RAM, Ubuntu 22.04) for proof benchmarks, local EVM network",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "6 robots; protocol-level participant scale 5 to 50",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "self-generated AirSimAG data set: 100 collaborative task executions, split 60:20:20",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VAE",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LSTM-AE",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Anomaly Transformer",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "GDTS",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CT-DDPM",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Groth16, PLONK and Marlin proof systems",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proving time (Groth16, representative workload)",
+      "value": "128 ms",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verification time (Groth16)",
+      "value": "3.1 ms",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size (Groth16)",
+      "value": "0.20 KB",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction gas",
+      "value": "215 kGas (Groth16), 328 kGas (PLONK)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Added protocol-processing latency with ZKP (excludes diffusion inference)",
+      "value": "about 51% at Np=5, 63% at Np=50",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving-time growth from Np=5 to 50",
+      "value": "about 695% (DSRC), 467% (AAC), 374% (ISDC)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving key size (DSRC, AAC, ISDC)",
+      "value": "0.8, 3.2, 6.4 MB",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Peak memory (Marlin, lowest reported)",
+      "value": "385 MB",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Proofs cover only the score threshold, the evaluator must be trusted, and testing is simulated. Authors propose proving the full diffusion evaluation, more efficient proofs, physical deployments and calibrated incentive models.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Proof covers only the score threshold, not diffusion inference or commitment opening",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Score correctness rests on a trusted off-chain evaluator",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Evidence is not secret from authorised off-chain processing entities",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Extend the circuit to the complete commitment-linked behaviour-evaluation relation",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Larger physical air–ground deployments and incentive models calibrated on observed behaviour",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Incentive and collusion deterrence results are parameterised numerical scenarios, not observed behaviour",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reported latency excludes diffusion inference; full latency and transaction confirmation not measured",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof costs are measured on a desktop-class workstation only, not on robots",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

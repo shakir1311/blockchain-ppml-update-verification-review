@@ -1,0 +1,280 @@
+{
+ "id": "C3648",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "ST-BFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 4,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "other",
+   "detail": "FL-aggregator: a server selected from the ST-BFL market for each global epoch, aggregating off-chain",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS (single-key, TenSEAL library)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "FL-task publisher TPf, who generates the SKHE private context for each global epoch",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Local Ethereum blockchain with Ganache; Solidity smart contract deployed with Truffle",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "IPFS hash and meta-data of each encrypted local model",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS hashes of the initial, encrypted and decrypted global models; the models are kept on IPFS",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Addresses or meta-data of the task publisher, trainers, selected FL-aggregator and FL-verifiers",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "IPFS hashes of the aggregation scheme, model architecture and homomorphic encryption contexts",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Accuracy of the decrypted global model on the test dataset",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Votes of the FL-verifiers on the aggregated model",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "FL-verifiers repeat the aggregation on the encrypted local models, compare the IPFS hash with the FL-aggregator's result and vote; two thirds must agree",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "dishonest server",
+    "named": "aggregation attack at the FL-aggregator",
+    "attackers": "The aggregator, in 3 (MNIST) and 4 (Fashion-MNIST) of 35 global epochs, with 10 trainers",
+    "result": "ST-BFL accuracy shows no drop (about 0.95 on MNIST, 0.87-0.88 on Fashion-MNIST at the attacks); traditional FL falls to about 0.13 and 0.15 (read from figures)",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Aggregation per global epoch, N = 3: MNIST 3.722 s (encrypted-aggressive), 4.323 s (encrypted-lazy); Fashion-MNIST 7.598 s and 8.236 s",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "Encrypted local model 111.46 MB (1.79 MB unencrypted) for MNIST, 196.75 MB (0.56 MB) for Fashion-MNIST; encrypted global model 84.89 MB and 149.84 MB",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Organisations encrypt local models with single-key homomorphic encryption and store them on IPFS with hashes on Ethereum; a selected aggregator combines the ciphertexts, and selected verifiers repeat the aggregation and vote on its correctness.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Encrypted aggregation gave the same accuracy as unencrypted aggregation (0.74 on MNIST, 0.87 on Fashion-MNIST after eight epochs, three trainers), while MNIST aggregation time rose from 0.030-0.040 s to 3.722-4.323 s per epoch.",
+   "page": 12,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "hiding the updates",
+    "what": "The task publisher or other trainers can decrypt a local model under single-key encryption; multi-key encryption would resolve this.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Homomorphic encryption of local models makes it difficult to verify them for poisoning attacks.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Computation and communication costs are higher than in traditional federated learning.",
+    "kind": "limitation",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Evaluate the framework with multi-key homomorphic encryption once feasible libraries are available.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Work on input verification while maintaining input privacy.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Extend the work to cross-device federated learning and integrate a reward mechanism.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server",
+   "decision": "Without: the aggregator is reselected each epoch from a market of servers, and the paper claims removal of the central aggregation server.",
+   "page": 3
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: another named party; reading 2: trusted authority or key server",
+   "decision": "Another named party: the FL-task publisher, a member of the client layer, generates and holds the private context; no separate authority exists.",
+   "page": 8
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: not stated; reading 2: public",
+   "decision": "Public: the design uses the Ethereum network with nodes over the globe, controlled by no single entity; Ganache serves only the test.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 and the sheet add checks the updates; reading 1 does not",
+   "decision": "Omitted: the contract only counts votes on the aggregate; verifiers off-chain do the checking, and no update is examined.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists only the global model hash; reading 1 and the sheet list more",
+   "decision": "Steps 1 to 6 and the contract diagram show update hashes, addresses, contexts, votes and accuracy are also logged.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and the sheet add an optional accuracy check of local models; reading 2 does not",
+   "decision": "Omitted: done only 'if necessary', not a step every update undergoes; input verification is named as future work.",
+   "page": 15
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 and the sheet: dishonest server; reading 2: other, attackers not stated",
+   "decision": "Dishonest server: the aggregator computes the global model incorrectly; Figs. 4 and 5 mark three and four attacked epochs.",
+   "page": 13
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2: figure only; reading 1 and the sheet give values",
+   "decision": "Values are printed on the bars of Fig. 3 (a) to (d) and were confirmed there.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Readings and sheet choose different items, including honesty assumptions and skipped IPFS encryption",
+   "decision": "Kept six explicit limitations and future work items; trust assumptions and the simplification on IPFS left out for the limit of six.",
+   "page": 15
+  }
+ ]
+}

@@ -1,0 +1,515 @@
+{
+ "id": "3335",
+ "kind": "design",
+ "title": "Blockchain-enhanced federated learning for IoT security and privacy using the GSR-C2N model",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT security: crypto-mining malware detection, aimed at smart healthcare and smart cities",
+  "learning arrangement": "decentralised (blockchain validators act as FL coordinator and aggregate on-chain)",
+  "ledger type": "permissioned",
+  "platform": "Ethereum (Ganache local simulation, Web3.py)",
+  "consensus": "Proof-of-Stake with >2/3 validator supermajority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on devices. Selected model parameters are Paillier-encrypted, but the authorised validators that aggregate them also perform decryption, of the aggregate only. AES protects transactions; its keys are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "validators/FL coordinator during aggregation (Paillier; applied selectively to the most sensitive parameters)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "authorised validators (they decrypt the aggregated result)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated (AES encryption of transactions by the Block Transaction Controller)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the local IoT device (data is kept local in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned PoS blockchain records encrypted updates, validates them by validator consensus, aggregates them on-chain and penalises misbehaviour by slashing stake. Transactions hold sender address, encrypted deltas, timestamp, round, model hash and signature.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "replaces the server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted model update deltas",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "sender address (IoT client identifier)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "timestamp and round number",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of the last global model",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "digital signature of the transaction",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated encrypted update",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The blockchain validators, described as trusted participants, must be trusted: a supermajority (over 2/3) accepts blocks and updates, and authorised validators aggregate and decrypt.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PoS validators (more than 2/3 supermajority), who also act as FL coordinator and decrypt the aggregate",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "PoS validators authenticate updates by supermajority, and the Block Transaction Controller checks transaction integrity and anomalies; digital signatures verify authenticity. The paper does not say what checkers can read or how encrypted updates are assessed.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validity of updates before addition to the ledger (invalid or malicious updates lead to slashing); criterion not stated",
+      "who checks": "PoS validators (>2/3 supermajority)",
+      "sees the update": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "anomalies in the expected update behaviour of the model",
+      "who checks": "Block Transaction Controller",
+      "sees the update": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity of transactions",
+      "who checks": "Block Transaction Controller",
+      "sees the update": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "authenticity of the transaction by digital signature",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover Sybil, gradient inversion, model poisoning, tampering and stake grinding. Only gradient inversion and Byzantine clients (10% and 20%, random noise or inverted gradients) were tested; Sybil, tampering and stake grinding were not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "compromised or malicious (Byzantine) clients",
+      "behaviour": "malicious",
+      "how many": "10% and 20% in tests",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "entity trying to reconstruct data from shared model updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious user creating Sybil identities",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "validator nodes",
+      "behaviour": "malicious",
+      "how many": "not stated (over 2/3 agreement required)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning; Byzantine clients (random noise or inverted gradient updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% and 20% of clients",
+      "result": "94.2% accuracy (10% or 20% unclear in text; p.14 says 10%); FedAvg baseline 82.4% and 71.3%",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion attack (gradient leakage)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "reconstruction MSE 3.87 with Paillier versus 0.42 without",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (tamper-proof verification)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "stake-grinding attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Windows 11 PC with Ganache, 10 clients and a crypto-mining malware dataset; compared with FedAvg and six published methods. Round latency 4.8 s, 3.8 MB per client; energy was estimated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: one Windows 11 machine, 8 GB RAM, Ganache local Ethereum blockchain; Python, PyTorch, Web3.py",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 simulated IoT clients",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 to 30 validators in scalability test; up to 10 active per round in the configuration",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 rounds for overhead averages (5 local epochs); 28 rounds to 96% accuracy (FedAvg 41)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "crypto-mining malware dataset, 609,359 samples, 15 features, non-IID split",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg (same graph CNN)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BSLFL",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PSLSTM",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedBlockHealth",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEE-FL",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoS-BFL",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLC",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "end-to-end latency per FL round",
+      "value": "4.8 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Paillier encryption time per update",
+      "value": "42 ms average, 68 ms max (latency breakdown gives 0.35 s)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per client per round",
+      "value": "3.8 MB",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy per client per round (estimated)",
+      "value": "about 0.85 J",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "client CPU use",
+      "value": "38% mean, 52% max",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "client memory use",
+      "value": "145 MB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas per model-update transaction",
+      "value": "about 185,000 gas",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "round latency with 30 validators",
+      "value": "6.3 s (4.2 s with 5)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note a proxy, non-IoT dataset and single-machine simulation; they propose real IoT datasets, physical testbeds, asynchronous FL, sharding, zero-knowledge proofs, bias correction, energy-efficient consensus and stronger attack tests.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Proxy crypto-mining dataset is not representative of IoT; IoT-23, TON-IoT and other real datasets planned.",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Results come from one Windows machine with Ganache; real constrained hardware and network conditions remain to be tested.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Further assessment against enhanced Sybil, gradient inversion and poisoning attacks on real testbeds.",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes validators are trusted participants; they select, validate and accept updates.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Zero-knowledge proofs and more advanced cryptography may be combined to strengthen privacy.",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Contention beyond 20 validators; very large networks may need sharding.",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Equity, transparency and bias problems remain; bias-correction procedures are needed.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

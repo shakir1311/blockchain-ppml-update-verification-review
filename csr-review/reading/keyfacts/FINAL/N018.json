@@ -1,0 +1,382 @@
+{
+ "id": "N018",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "edge servers (ESs) as decentralized miners; each miner runs the truth-discovery global aggregation over the area gradients",
+   "page": 9,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (additively homomorphic, 2048-bit)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "computing server (CS) holds the private key skcs",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "one-time random masking vector added to the encrypted gradient, hiding it from the computing server",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "the edge server (ES) samples and knows the masking vector r",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "standard public-key encryption (outer layer under the edge server's key)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "the edge server (ES) holds the private key skes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 4,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "consortium blockchain emulated by an own PBFT implementation on one Apple Mac Mini (M4)",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT",
+   "page": 10,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "updates in plaintext",
+    "detail": "signed regional (area) gradients of the edge servers, not single client updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "hash of the regional update, part of the regional record stored in the block",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global update of each round, and the initial global model",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "hash of the new global model",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "edge-server identity and digital signature",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "aggregation weights of the regional updates, round index, verification result, and training parameters read by clients",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Whether the encrypted client gradient is normalized (squared norm equals 1), tested by the computing server together with the edge server",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity between each encrypted client gradient and the previous global gradient; opposing gradients are discarded with ReLU",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Whether the gradient magnitude, readable by the edge server, exceeds a threshold; the gradient itself stays encrypted",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Signatures of the area gradients submitted by the edge servers",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Truth discovery gives lower weights to area gradients that lie far from the current global estimate",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "targeted attack (label flipping)",
+    "attackers": "20% and 40% malicious clients",
+    "result": "MNIST IID with 40% malicious clients: 98.17% accuracy against 86.83% for the baseline",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "untargeted attack (arbitrary, random model updates)",
+    "attackers": "20% and 40% malicious clients",
+    "result": "MNIST IID with 40% malicious clients: 92.39% accuracy against 82.81% for the baseline",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "dishonest server",
+    "named": "malicious ES behavior (manipulated regional model built from malicious clients' updates only)",
+    "attackers": "10%, 20% and 30% malicious edge servers, with 20% malicious clients",
+    "result": "MNIST IID with 30% malicious edge servers: 94.76% (targeted) and 86.07% (untargeted) against 81.94% and 76.43% for the baseline",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "SVHN",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "communication volume",
+    "value": "encrypted upload per client and round at compression 0.05: 550.27 KB on MNIST (from 10.66 MB) and 45.03 MB on CIFAR-10 (from 893.55 MB)",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients send sparse, Paillier-encrypted updates to edge servers, which check norm and cosine similarity on ciphertexts with a computing server; the edge servers then combine regional gradients by truth discovery on a consortium blockchain.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 20% malicious clients and 20% malicious edge servers, accuracy on non-IID MNIST under untargeted attack was 59.64%, against 34.72% for FedAvg, 55.43% for ShieldFL and 57.18% for PDFL.",
+   "page": 13,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "who must be trusted",
+    "what": "The computing server is assumed honest-but-curious and not colluding with the edge servers.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The aggregated regional model of each edge server is not kept confidential.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Direct data breaches and dataset theft from semihonest clients are not considered.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Encrypted validation and aggregation cost the servers more than plain federated learning.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Compression lowers accuracy more on CIFAR-10, a harder task that is more sensitive to sparsification.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "All blockchain nodes (reading 1) or elected miner/committee (reading 2).",
+   "decision": "All blockchain nodes: each miner collects all area gradients and runs the aggregation; no node is chosen for the round beforehand.",
+   "page": 9
+  },
+  {
+   "field": "methods: homomorphic encryption",
+   "difference": "Concealed from combiner: yes (reading 1, sheet) or no (reading 2).",
+   "decision": "Yes: edge servers aggregate ciphertexts under the computing server's key and cannot read single client gradients.",
+   "page": 5
+  },
+  {
+   "field": "methods: masking",
+   "difference": "Row in reading 1 and sheet, missing in reading 2.",
+   "decision": "Kept: a one-time random vector hides the gradient from the decrypting computing server; the edge server knows it.",
+   "page": 7
+  },
+  {
+   "field": "methods: other encryption, key holder",
+   "difference": "The combining party (reading 1) or another named party (reading 2).",
+   "decision": "The combining party: the edge server removes the outer layer with its own key skes.",
+   "page": 7
+  },
+  {
+   "field": "methods: raw data kept local",
+   "difference": "The sheet lists local data as a hiding method.",
+   "decision": "Left out: keeping data local is ordinary federated learning, not a concealing technique.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "Recording and identity roles missing in reading 2.",
+   "decision": "Both kept: blocks store round records, and new edge servers record their identity on the chain.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits plaintext regional updates, their hash and the weights.",
+   "decision": "Kept: the block stores accepted regional records with update and hash, plus weights; the 'other' items are merged into one row.",
+   "page": 6
+  },
+  {
+   "field": "checks: unit norm",
+   "difference": "Quality by norm (reading 1, sheet) or correct training (reading 2); verifier also differs.",
+   "decision": "Quality by norm: it tests the update, not its training. Verifier is the computing server, a helper, so 'other'.",
+   "page": 8
+  },
+  {
+   "field": "checks: magnitude threshold",
+   "difference": "Separate row (reading 1, sheet) or merged with cosine similarity (reading 2).",
+   "decision": "Separate row: a different test, made by the edge server on the magnitude alone.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested: malicious edge servers",
+   "difference": "Dishonest server (reading 1, sheet) or other (reading 2).",
+   "decision": "Dishonest server: a compromised aggregating edge server submits a manipulated regional model.",
+   "page": 10
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet also lists theoretical computation costs.",
+   "decision": "Only communication volume kept: computation is given as asymptotic formulas, not measured.",
+   "page": 15
+  },
+  {
+   "field": "limits",
+   "difference": "The readings and the sheet list different limitations.",
+   "decision": "Kept those stated by the authors; dropped the sheet's rows based on the reviewer's own view.",
+   "page": 5
+  }
+ ]
+}

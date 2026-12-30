@@ -1,0 +1,362 @@
+{
+ "id": "C0106",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BGFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader L, elected each round by highest stake; validators first sum the secret shares of honest trainers, then the leader reconstructs and decrypts the global model",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir's secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each validator holds one share; only distances and sums of shares are reconstructed; t or more colluding validators could recover a single update",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "Chinese remainder theorem batch encryption",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "the trainers and the leader receive the pairwise coprime integers (moduli); the leader decrypts the aggregate",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof-of-stake (PoS)",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "global model of each iteration; the genesis block contains the initial model",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "aggregated ciphertexts, not the individual updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "public keys of participants, registered with the key management smart contract",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "sets of honest and of Byzantine participants",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Validators compute Euclidean distances between trainers' secret shares; the leader decrypts the distances, and trainers outside a tolerance around the median are marked Byzantine.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The validator checks the trainer's ID, timestamp and signature on the secret shares.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "accuracy or loss on test data",
+    "what": "Trainers and validators evaluate the new global model on local data; if more than half find an accuracy drop beyond a threshold, the leader is judged malicious.",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "model poisoning attack",
+    "attackers": "5%–30% of participants",
+    "result": "Accuracy stays above 98% on MNIST and 65% on CIFAR-10 (98.39% and 65.33% at 30% attackers).",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "label flipping attack",
+    "attackers": "5%–30% of participants",
+    "result": "Accuracy stays above 98% on MNIST and 65% on CIFAR-10 (98.28% and 65.76% at 30% attackers).",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "hybrid attack (model poisoning with label flipping)",
+    "attackers": "10% and 20% of 20 to 1000 clients",
+    "result": "Accuracy on MNIST reported as high and stable as clients and attackers increase; values in a figure only.",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "gradient inference attack",
+    "attackers": "Byzantine participants, number not stated",
+    "result": "Only garbled images are reconstructed, while undefended federated learning reveals the originals; no numerical measure is given.",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 1000,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "Industrial Robot Harmonic Reducer Dataset",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "ISIC 2019",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "encryption 0.69 s, detection 0.02 s, decryption 7.63 s on MNIST; 5.91% of the overhead of BEPFL",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "5.69 to 27.51 MB of ciphertext per participant per round for 100 000 to 500 000 parameters",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Trainers batch-encrypt updates with the Chinese remainder theorem and Shamir-share them among validators, who filter outliers by distances computed on shares; a stake-elected leader reconstructs only the aggregate, and game-theoretic rewards and penalties discourage misbehaviour.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Test accuracy was 0.93%–22.75% higher than baseline methods, with 5.91% of the computational and 4.01% of the communication overhead of BEPFL, another scheme based on secret sharing.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The incentive mechanism assumes fully rational participants and hardly constrains irrational or destructive behaviour.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Colluding validators that reach the threshold t may compromise secret sharing, privacy and aggregation security.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Security rests on computational assumptions that future advances such as quantum computing could threaten.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Large-scale deployment on highly resource-constrained IoT edge devices remains challenging.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Slow convergence and high communication latency from device heterogeneity and dynamic networks are not sufficiently addressed.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Design lightweight cryptographic protocols for large-scale, distributed real-world devices.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: industry and manufacturing.",
+   "decision": "No particular domain: title, abstract and introduction name no place of use; the conclusion says various scenarios, with industrial robots only as an example.",
+   "page": 1
+  },
+  {
+   "field": "methods, Shamir key_holder",
+   "difference": "Reading 1: each participant holds a share; reading 2: nobody; sheet: t or more validators.",
+   "decision": "Nobody: shares of a single update are never joined; only distances and summed shares are reconstructed.",
+   "page": 6
+  },
+  {
+   "field": "methods, Chinese remainder theorem",
+   "difference": "Concealed from combiner: reading 1 no, reading 2 yes, sheet partly; key holder: combining party or another party.",
+   "decision": "No, combining party: the leader receives the moduli and performs the decryption itself. Concealment from the leader comes from Shamir sharing and aggregation.",
+   "page": 5
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: own implementation or simulation.",
+   "decision": "Not stated: the setup names only hardware, Python and PyTorch and never says how or whether a blockchain was run.",
+   "page": 10
+  },
+  {
+   "field": "roles, rewards",
+   "difference": "Reading 2 lists pays rewards; reading 1 and the sheet do not.",
+   "decision": "Left out: rewards are allocated by \"the system\"; the paper does not assign this to the blockchain or a contract.",
+   "page": 7
+  },
+  {
+   "field": "roles, combines and checks the updates",
+   "difference": "Neither reading nor the sheet lists them.",
+   "decision": "Added: leader and validators keep the chain as its nodes; the leader computes the global model and validators examine the updates.",
+   "page": 6
+  },
+  {
+   "field": "on_chain, public keys",
+   "difference": "Reading 1 and the sheet list public keys; reading 2 does not.",
+   "decision": "Included: a contract deployed on the blockchain registers public keys and answers queries for them.",
+   "page": 4
+  },
+  {
+   "field": "checks, global model evaluation",
+   "difference": "Reading 1 and the sheet: correct aggregation; reading 2: quality or poisoning of the update.",
+   "decision": "Correct aggregation: the test examines the leader's global model and decides whether the leader is malicious.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested, hybrid attack",
+   "difference": "Reading 1 and the sheet list it; reading 2 does not.",
+   "decision": "Included: defined in the setup and run with 20 to 1000 clients.",
+   "page": 13
+  },
+  {
+   "field": "attacks_tested, free riding",
+   "difference": "Reading 1 and the sheet list free riding; reading 2 does not.",
+   "decision": "Left out: one sentence says free-riding, but the setup, the Fig. 9 caption and the concluding text call this experiment model poisoning.",
+   "page": 13
+  },
+  {
+   "field": "limits, heterogeneity and latency",
+   "difference": "Aspect: reading 1 speed or scale; reading 2 and the sheet realistic testing.",
+   "decision": "Speed or scale: the stated issues are slow convergence and high communication latency.",
+   "page": 17
+  }
+ ]
+}

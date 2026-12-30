@@ -1,0 +1,289 @@
+{
+ "id": "N016",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "LiPFed",
+   "page": 3,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 3,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 13,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "edge or fog servers",
+   "detail": "edge nodes, which are also the consensus nodes of the consortium blockchain; each one computes the masked global model",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Additive Secret Sharing (Add-SS) with cancelling pseudorandom numbers from a PRG",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Edge nodes hold one share each and join only sums over users; the user's global random number, also shared by Add-SS, masks the global model",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Fabric 1.3, chaincode in Go, in a virtual machine with 4 GB memory",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Byzantine Fault Tolerance",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Masked partial aggregated models: each edge node's sum of local model shares, covered with shares of a user's random number",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Global models masked with the user's random number, one from each connected edge node",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Edge node ID (address) and IDs of the users selected for the next iteration",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Iteration round",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Masked global models recorded by different edge nodes are compared to detect fake ones (isolating attack); the benign one is returned to the user",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "white-box membership inference attack on the local and the global model",
+    "attackers": "not stated",
+    "result": "Attack accuracy on LiPFed 48.0-49.7% (local model) and 46.7-48.5% (global model), against 82.3-87.4% and 86.3-89.7% for FedAvg (CIFAR-10)",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10000,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "User side 3.050, 0.310 and 0.040 s; aggregation side 0.366, 0.406 and 0.736 s, for small, medium and large scale (Table VII)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Blockchain communication time per iteration, upload plus query: 0.366 s with 4 edge nodes, 0.426 s with 7, 0.468 s with 10 and 0.500 s with 13 (Table IV)",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Users split local models into additive secret shares for several edge nodes, which sum them and record masked aggregates on a consortium blockchain, where a smart contract compares the masked global models and returns a benign one.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Membership inference accuracy was 46.7-49.7% against 82.3-89.7% for FedAvg; model accuracy was 91.96-98.47% against 92.07-98.53%; user-side time was 0.04-3.05 s against 34.94-53.12 s for Partially-HE.",
+   "page": 12,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Communication overhead between users and edge nodes is to be reduced.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Defence against malicious participants is to be strengthened.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "At large scale, training needs more iterations and final accuracy is lower than at smaller scales.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Blockchain upload and query overhead grows with the number of edge nodes.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: edge servers; reading 2: elected committee.",
+   "decision": "Edge nodes aggregate outside the contract; none is elected per round. They are edge servers that also run the blockchain.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 and sheet add a masking row for the global random number; reading 1 does not.",
+   "decision": "One row: that number is itself shared by Add-SS and masks aggregated models, not single updates; noted in key_detail.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet lists ledger access control and local data as hiding methods.",
+   "decision": "Left out: neither is a cryptographic or noise technique concealing updates from the combiner.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 omits combining; reading 2 omits replacing the server.",
+   "decision": "Both recorded: blockchain consensus nodes aggregate, and the blockchain decentralises the central server's authority.",
+   "page": 13
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds identity or access management and other jobs.",
+   "decision": "Left out: restricted access describes the permissioned ledger itself, not a service managing the participants' identity.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "All record 'checks the updates', though the contract examines aggregated models.",
+   "decision": "Kept as the nearest role: the contract identifies malicious models uploaded by edge nodes.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits masked global models and the iteration round.",
+   "decision": "Both recorded: page 7 says masked global models are recorded and lists iteration round in the uploaded data format.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "update_stays_concealed: reading 1 'does not apply', reading 2 'yes'.",
+   "decision": "Only aggregated global models are checked, so it does not apply.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet adds a second check by the user accepting the majority model.",
+   "decision": "One row: the proof describes the same comparison; the protocol assigns it to the smart contract.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 gives no numbers; sheet splits local and global model and lists untested attacks.",
+   "decision": "One membership inference attack with Table V numbers; isolating and collusion attacks are only argued or proved.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 gives no values; sheet adds baseline time and O(1) complexity.",
+   "decision": "Table VII values confirmed in the picture; baseline costs and complexity formulas are not the design's measurements.",
+   "page": 12
+  },
+  {
+   "field": "result",
+   "difference": "Reading 2 says no figures are given.",
+   "decision": "Tables V, VI and VII give the figures, confirmed in the pictures.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 and sheet add scale limits; sheet adds semi-honest assumption and untested isolating attack; reading 2 has future work only.",
+   "decision": "Scale limits are stated by the authors; the assumption and the missing test are not presented by them as limitations.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Aspect of communication overhead: reading 2 'cost on small devices', others 'speed or scale'.",
+   "decision": "Speed or scale: the sentence concerns communication between users and edge nodes, not device resources.",
+   "page": 13
+  }
+ ]
+}

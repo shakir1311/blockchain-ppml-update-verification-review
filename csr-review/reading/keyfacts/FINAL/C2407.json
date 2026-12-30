@@ -1,0 +1,265 @@
+{
+ "id": "C2407",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "parameter server S1",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Lattice-based distributed threshold additive homomorphic encryption (DTAHE) built on BFV, with Shamir sharing of secret keys and decryption noise",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each user generates a key pair and shares its secret key among the users; at least t users must partially decrypt",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Ethereum is named only as a possible instance; only the DTAHE algorithms were timed, on one computer",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "each user's encrypted input with epoch session id and account, stored by the Record function",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "public keys of users, linked to their blockchain accounts",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "deposit of the parameter server",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "the server's Check transaction with session id, aggregated ciphertext, user account list and coefficients",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "The EncCheck contract re-evaluates the aggregated ciphertext from the recorded user ciphertexts and checks that at least t users are included",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "The contract compares server transactions submitted by users; differing ones for the same epoch session cost the server its deposit",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Before partial decryption each user checks that the server's user set is valid, has at least t users and carries the current session id",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 35,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 76 s on the user side and 3 s on the server side (35 users)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "figure only (calculated for 10 to 100 users)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Users encrypt gradients with a BFV-based threshold additive homomorphic scheme whose keys and decryption noise are Shamir-shared; a parameter server aggregates ciphertexts, and a smart contract holding its deposit recomputes the aggregate to verify it.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 35 users, computation took about 76 s per user and 3 s on the server, against 37 s and 5 s for BGGJK-2; calculated communication was lower than BGGJK-2 above 26 users.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Client-side computation time should be reduced through parallel computing and multi-secret sharing schemes.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "data stored on the blockchain",
+    "what": "Miners must process large transactions, which costs much gas in Ethereum.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The basic protocol requires an honest server; a malicious one could have a single user's ciphertext decrypted.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The certificate authority and blockchain miners are assumed not to be corrupted; their security is not modelled.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "A malicious server could still obtain a user's input if it accepts losing its deposit.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "platform",
+   "difference": "Reading 1: Ethereum; reading 2: no blockchain was run.",
+   "decision": "Ethereum is only a possible instance, any other is fine, and the experiments time only DTAHE algorithms; no blockchain was run.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 adds checks the updates; the sheet adds manages identity or access.",
+   "decision": "The contract checks the server's aggregate, not the updates; identity is handled by the CA, the chain only stores public keys. Both omitted.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 and the sheet list the server's Check transaction.",
+   "decision": "Kept as other: the server sends the aggregated ciphertext, accounts and coefficients to the blockchain in a transaction.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 lists users checking signatures and certificates as update integrity.",
+   "decision": "Omitted: these signatures cover account and time stamp in round 1, not an update; it is participant authentication.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Duplicate-transaction check: reading 1 names the participants, the sheet the contract, reading 2 omits it.",
+   "decision": "Users submit the transaction; the contract compares and penalises. It concerns the aggregate only, so concealment does not apply.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Only the sheet lists the users' check before partial decryption.",
+   "decision": "Added: users verify the server's user set, threshold and session id before decrypting the aggregate.",
+   "page": 8
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 35; reading 2: 100.",
+   "decision": "35 users in the timed experiment; 10 to 100 users appear only in calculated communication bytes.",
+   "page": 10
+  },
+  {
+   "field": "costs",
+   "difference": "Communication is calculated, not measured on a network.",
+   "decision": "Kept because concrete byte totals are reported in Fig. 4, marked as calculated.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Client computation time: reading 1 speed or scale; reading 2 cost on small devices.",
+   "decision": "The authors speak of computation time on the client side, so the device-cost aspect fits better.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits the CA and miner assumption and the deposit-forfeiting strategy.",
+   "decision": "Both kept: the authors state them explicitly as assumptions or remaining possibilities of their design.",
+   "page": 9
+  }
+ ]
+}

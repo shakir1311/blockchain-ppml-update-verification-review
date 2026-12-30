@@ -1,0 +1,435 @@
+{
+ "id": "C3596",
+ "kind": "design",
+ "title": "PFLM: Privacy-preserving federated learning with membership proof",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "General cloud-based federated learning; no specific IoT setting",
+  "learning arrangement": "Central cloud server with a trusted authority",
+  "ledger type": "Public blockchain",
+  "platform": "Ethereum (smart contract in Solidity v0.4.23)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Users' gradients are double-masked, so the cloud server and other users see only the sum. Mask keys are secret-shared among users; at least t shares are needed to rebuild them. Verification proofs are encrypted under a key users hold.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the cloud server and other users",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Each user, who receives the mask keys from the trusted authority; t or more users' shares let the server rebuild masks",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "the cloud server and any group of fewer than t users (the mask private key and random seed)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "Any t users together; the server rebuilds the released secrets from their shares",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the cloud server, which forwards the ElGamal-variant ciphertexts of gradients used as result verification proofs",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "The users; the trusted authority generates the key",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "the cloud server, which relays the symmetrically encrypted shares of mask secrets",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "The two users who agree the pairwise key; the trusted authority generates their key pairs",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "readers of the public blockchain; user IDs enter only as hashed accumulator leaves",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The public Ethereum blockchain is a tamper-resistant bulletin board. A smart contract stores the server's signed membership proofs of online users and their number, so users can detect lies about who is online. Gradients are not stored on it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Membership proofs of online users: hashed user-ID leaf node and Merkle sibling paths",
+      "personal data": "yes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Server's signature on the Merkle tree root",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Number of online users and the block height",
+      "personal data": "no",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the session ID and unique parameter; the session ID is built from user IDs and random numbers",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted authority must generate and distribute all keys honestly. The server must honestly forward public keys in its first message. Fewer than t users may be corrupt, or privacy fails.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud server, only when forwarding users' public keys",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Users: the number of corrupt users must stay below the threshold t",
+      "for what": "privacy",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each user checks that the server's aggregate is correct, who produced the proofs, and the on-chain membership proofs. Users see other users' gradients only as ElGamal-variant ciphertexts. Nobody checks whether a gradient is good or poisoned.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Whether the aggregated gradient returned by the server equals the sum of the users' gradients",
+      "who checks": "Each user",
+      "sees the update": "no",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Identity-based aggregate signatures on the users' verification ciphertexts",
+      "who checks": "Each user",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Membership proofs on the blockchain: that the user is included and the number of online users matches",
+      "who checks": "Each user",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims resistance to deceiving attacks, forged aggregates, gradient privacy leakage, server-user collusion and message tampering, assuming active adversaries. These claims rest on proofs and arguments; no attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Cloud server",
+      "behaviour": "malicious",
+      "how many": "1, may collude with users",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Users",
+      "behaviour": "malicious",
+      "how many": "fewer than the threshold t",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "deceiving attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "returning incorrect or forged aggregated results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring the privacy of user data from gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "joint attacks; server colluding with users",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "message tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Users and server were simulated on one desktop with random numbers as gradients. With 100 users and 100 gradients each, a client needed about 76 s and 2.75 MB per iteration; recording membership proofs took about 15 s. No model accuracy was reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one desktop: Ubuntu, Intel Core i7, 32 GB DDR3 RAM; Python with Pypbc",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 120 users; 100 users in the per-round tables",
+      "page": 15,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "No real data set: random numbers from the normal distribution N(50, 20) used as masked gradients",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/JiangChSo/PFLM",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total client computation time per iteration (100 users, 100 gradients each, no dropout)",
+      "value": "76216 ms",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Client time in the Verification round (100 users, 100 gradients each, no dropout)",
+      "value": "17144 ms",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total cloud server computation time per iteration (100 users, 100 gradients each)",
+      "value": "86560 ms with no dropout; 102187 ms with 30% dropout",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total client communication per iteration (100 users, 100 gradients each, no dropout)",
+      "value": "2754 KB",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total cloud server communication per iteration (100 users, 100 gradients each, no dropout)",
+      "value": "57.44 MB",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Client communication per parameter update (20 users, 60000 gradients in the system)",
+      "value": "about 12 MB",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time to record membership proofs on the Ethereum blockchain",
+      "value": "about 15 s",
+      "measured on": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit slightly higher computation costs than earlier schemes and no guarantee of correctness when users misbehave. The server must forward keys honestly, and a trusted authority issues all keys. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Adversarial users can submit out-of-range inputs or false shares; only input privacy of honest users is considered, not correctness or availability",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The server must act honestly in its first message, when it forwards public keys",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Transaction confirmation and membership proof make user and server computation slightly costlier than PPML and VerifyNet",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One trusted authority generates the mask key pairs and the verification key for users",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security analysis covers only gradient confidentiality and deceiving attacks; other security indicators are left out",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Gradients in the experiments are random numbers, not the result of training on a real data set",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "All costs are measured on a desktop, none on a constrained device",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

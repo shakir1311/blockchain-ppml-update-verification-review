@@ -1,0 +1,377 @@
+{
+ "id": "C1797",
+ "kind": "design",
+ "title": "A Federated Meta Learning-Based Secure Data Consolidation Scheme for Industrial AIoT Leveraging Drone",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Industrial AIoT with drones (anomaly classification, Industry 4.0)",
+  "learning arrangement": "hierarchical: drone as consolidator/aggregator over IIoT collaborators, federated meta-learning (iMAML + FedAvg)",
+  "ledger type": "consortium blockchain, dual-chain (fluffy chain and bulky chain)",
+  "platform": "customized Multichain, 20 mining nodes",
+  "consensus": "rotational consensus algorithm (RCA)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates are encrypted with a temporary symmetric key created by the drone, which also decrypts and aggregates them. So the drone can read them. Outsiders on the channel are shut out; the aggregator is not.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers and outsiders on the device-drone link",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the drone (creates Φ and shares it with the collaborators)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "outsiders",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the drone (Φ)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium blockchain stores registration data and consolidated training results permanently, with miners validating blocks by consensus and penalising misbehaviour. Stored items include device public keys, location and the encrypted global model with client updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "registration record: confidential token, public key (identity), location",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted global model, selected clients and their local updates (fluffy chain)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model, drone public key, training history (bulky chain)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The drone must be trusted: it decrypts and checks all updates, holds the session key and aggregates. MEC servers handle registration and issue tokens. Blockchain miners must be honest, as the scheme is limited to consortium settings.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "drone (consolidator/aggregator)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "MEC server (registration, tokens)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "consortium miners / validator majority",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The drone checks each update: sender authentication with XOR filter and nonce, then a Hampel outlier filter and a performance check on the readable updates. Miners check blocks for duplicates and training significance.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "sender identity and replay (XOR filter, chronological nonce)",
+      "who checks": "drone",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "statistical outliers in update values (Hampel filter)",
+      "who checks": "drone",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "performance of updates; unimproved updates discarded",
+      "who checks": "drone",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "block duplicates and training significance before approval",
+      "who checks": "miners",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning by compromised devices, impersonation, replay, man-in-the-middle and data tampering. Only poisoning by hostile collaborators is tested, in Table II; the others rest on arguments. No attacker share is stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "compromised industrial AIoT devices (collaborators)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attackers (drone takeover, interception, flooding)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning / incorrect updates (negative updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "FMDB filtered malicious updates with a slight performance drop versus non-hostile case; numbers in Table II",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Man-in-the-Middle (MITM)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data poisoning of stored data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A proof of concept used a Holybro X500 drone, Jetson devices and an MEC server, with 13 IIoT clients, 20 mining nodes and 23 datasets. FMDB was compared with five methods on accuracy, validation time and block latency. Rounds and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Real proof of concept: Holybro X500 drone with Jetson Xavier NX, Jetson TX2 IIoT devices, MEC server with i9-12900KF and RTX 3080",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "13 IIoT devices",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "20 mining nodes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "23 datasets from Kaggle, IEEE Dataport, UCI ML Repository, WUSTL",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Conv. FL, Conv. ML, Zhang et al., B. Chen et al., J. Chen et al., Liu et al.",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Validation search: exhaustive, logarithmic, bloom filter, cuckoo filter",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "request validation duration",
+      "value": "shorter than ES, LS, BF and CF; values in Fig. 2 (not in text)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "block addition latency",
+      "value": "rises with training-history size and number of miners; values in Fig. 3",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design is limited to consortium blockchains, with public or semi-honest settings left for future work. The drone sees all updates in the clear. Only poisoning is tested, and costs are given as latency only. Authors plan energy harvesting, multi-modal FML and drone reliability.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Scheme is for a consortium blockchain; extension to semi-honest consortium and public chains with reputation and incentives is future work",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The drone decrypts every update and validates it in the clear",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only poisoning by hostile collaborators is tested; other attacks are argued by lemmas",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Future work: drones with energy harvesting, multi-modal FML, drone reliability in adverse weather",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The authors note the compared method of B. Chen et al. accepts improved updates without validating their legitimacy; FMDB's performance check likewise discards only unimproved updates",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,357 @@
+{
+ "id": "5670",
+ "kind": "design",
+ "title": "BCE-FL: A Secure and Privacy-Preserving Federated Learning System for Device Fault Diagnosis Under Non-IID Condition in IIoT",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Industrial IoT device fault diagnosis (HVAC chillers, wind turbine gearboxes)",
+  "learning arrangement": "decentralised (no central server; edge computing servers act as miners)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "Algorand (PoS with BFT, VRF-selected validation committee)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design hides nothing from the aggregating party. Raw data stay local, but weights go to miners in readable form with signatures. Differential privacy is only future work.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "cloud, miners, other clients",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: miners verify signatures, score weights, aggregate the global model, keep reputations and pay token rewards. On-chain items are model weights, global weights, reputations and training request information.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Model weights uploaded by clients as transactions with digital signatures",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client reputations",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Genesis block with training request information (purpose, initial weights, token budget, incentive parameters)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "New block with global model weights",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on an honest majority of the validation committee (more than 2/3 agreement) and on the registration system that verifies identity and issues keys. The model demander sets the parameters. The paper does not claim nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validation committee / miners (more than 2/3 honest)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Registration system issuing identities and keys",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Model demander (sets f, threshold and incentive parameters)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Miners check signatures on each update. A validation committee scores every weight, seeing it in full, by cosine-similarity interaction, and the leader aggregates with those scores. Committee members verify the new block. Reputation is updated from the scores.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signatures on uploaded weights",
+      "who checks": "associated miners",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "each weight scored by cosine-similarity interactivity with the global weights and others",
+      "who checks": "validation committee",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "legitimacy of the new block produced by the leader",
+      "who checks": "validation committee",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist poisoning by malicious clients and tampering with updates, and Algorand resists Sybil and DDoS. Only label-flipping poisoning is tested, with up to 40% attackers resisted. Privacy attacks are left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (poisoning)",
+      "behaviour": "malicious",
+      "how many": "no more than 1/3 assumed for f; tested up to 50% poisoned samples",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "six tasks per case with varying malicious clients and 10-40% poisoned samples",
+      "result": "accuracy stays close to benchmarks (95.50% and 89.25%) up to 40% poisoned samples; multi-KRUM worse than no defence; drops significantly at 50% in case 2",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with the data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Sybil attack, DDoS attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Accuracy was tested in simulation-style experiments on two public fault data sets, with 25 clients and 30 rounds, against FedAvg, FedProx, MOON, FedBN, SCAFFOLD and FedNova, and multi-KRUM for poisoning. No blockchain cost was measured, and no code is given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "not stated (no hardware or blockchain deployment described)",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "25",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 global epochs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ASHRAE 1043-RP chiller faults",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "XJTU planetary gearbox",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, FedProx, MOON, FedBN, SCAFFOLD, FedNova, SOLO",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "multi-KRUM and nonresistance (poisoning); incentive methods of [24] and [25]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "accuracy gain over FedAvg, case 1 (not an overhead)",
+      "value": "4.94% and 6.29%",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors plan differential privacy against membership inference. Weights are sent unprotected, only label flipping is tested, and the design resists up to 40% poisoning. No overhead, latency or on-chain cost is measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Plan to add differential privacy to protect weights against membership inference",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping poisoning tested; accuracy drops at 50% poisoned samples",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes malicious clients are at most 1/3 of the total",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Scoring may give a higher score to a malicious weight",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "No cost, latency or blockchain overhead measured",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

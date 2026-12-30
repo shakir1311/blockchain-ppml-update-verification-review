@@ -1,0 +1,281 @@
+{
+ "id": "6303",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "the smart contract in the blockchain network, which acts as the aggregator",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "double masking: pairwise masks plus an individual mask generated from a random seed (PRG)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "pairwise masks cancel in the sum; the blockchain obtains only the individual or the pairwise mask, never both (an honest node is assumed)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Publicly Verifiable Secret Sharing (PVSS) of the mask secrets, with shares encrypted under the public keys of the DHT participants",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "at least t authorized DHT participants cooperate; the smart contract then reconstructs the mask secret",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "only the PVSS scheme was run, on a local threshold cryptography platform (PROTECT) in a laptop virtual machine; Hyperledger Fabric is named only as an example",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "combines the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "pointer and hash of the encrypted secret shares (of the update masks) that are kept in the DHT",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "the dealer's proof PROOF_D for the encrypted shares, which also serves as a commitment to the secret",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "zero-knowledge proof",
+    "what": "that the encrypted secret shares distributed to the DHT participants are correct and consistent; shares concern the update masks, not the update's content",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "zero-knowledge proof",
+    "what": "that the shares decrypted by DHT participants for reconstructing a mask secret are correct",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 400,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "at 400 users: 229.38 s polynomial computation on the server and 8.39 s client process time (Fig. 3)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "total PVSS execution time including communication and reconstruction: 611.44 s at 400 users, against 309.17 s for Shamir's scheme (Fig. 4)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "A smart contract replaces the averaging server and sums doubly masked local updates; mask secrets are shared among distributed hash table participants through publicly verifiable secret sharing, whose zero-knowledge proofs show that the shares are correct.",
+   "page": 7,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Total execution time of the publicly verifiable secret sharing was about twice that of Shamir's scheme for up to 400 users, reaching 611.44 s against 309.17 s at 400 users.",
+   "page": 6,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Sharing shares with all participating users currently suits only small user groups.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The DHT participants need to be trusted in this setting.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Adopt the non-interactive PVSS algorithm to reduce the overall running time further.",
+    "kind": "future work",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "On-chain communication is costly; move it into a trusted operating environment such as Intel SGX.",
+    "kind": "future work",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Use VSSR technology to solve efficiency problems caused by Lagrange interpolation.",
+    "kind": "future work",
+    "page": 7,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Key holder of the double masking: each participant (reading 1), nobody (reading 2).",
+   "decision": "Nobody: pairwise masks cancel and the blockchain never obtains both masks of one update.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 1 adds a separate row for public-key encryption of the shares.",
+   "decision": "Dropped: the encryption is part of PVSS, and one scheme is not split.",
+   "page": 6
+  },
+  {
+   "field": "platform",
+   "difference": "No blockchain was run (reading 1), not stated (reading 2).",
+   "decision": "No blockchain was run: only PVSS on a local cryptography platform; Fabric is merely an example.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Only reading 1 and the sheet list rewards.",
+   "decision": "Kept: the architecture section describes adding an incentive mechanism to the blockchain so that users are rewarded.",
+   "page": 4
+  },
+  {
+   "field": "checks",
+   "difference": "Share proof is integrity (reading 1, sheet) or correct training (reading 2).",
+   "decision": "Integrity: the proof concerns the correctness of encrypted shares and says nothing about training.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Verifier of the dealer's proof: other (reading 1), smart contract (reading 2).",
+   "decision": "Smart contract: verification runs through it, although DHT verifiers and any other party can also verify.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Only reading 1 lists the proof of correct share decryption.",
+   "decision": "Kept: participants publish this zero-knowledge proof to the smart contract and the other participants.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists a check of correct aggregation.",
+   "decision": "Dropped: equation 10 is an algebraic derivation that masks cancel, not a step performed by a party.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet adds public keys of participants.",
+   "decision": "Dropped: keys are registered through the smart contract, but the paper does not say they are written to the chain.",
+   "page": 6
+  },
+  {
+   "field": "clients",
+   "difference": "400 in both readings, not stated in the sheet.",
+   "decision": "400: the axes of Figs. 3 and 4 run from 50 to 400 users.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 gives figure only and one row; reading 1 gives values and two rows.",
+   "decision": "Figures print the values; total time includes communication, so it is recorded separately as latency.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Aspect of the SGX item: other (readings), speed or scale (sheet).",
+   "decision": "Speed or scale: the authors propose it because on-chain communication is costly.",
+   "page": 7
+  }
+ ]
+}

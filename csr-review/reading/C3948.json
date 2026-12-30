@@ -1,0 +1,583 @@
+{
+ "id": "C3948",
+ "kind": "design",
+ "title": "Interpretable Models as Verifiable Oracles: Zero-Knowledge Quality Attestation for Artisanal Food Supply Chains",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "artisanal agri-food supply chain (Sardinian pane carasau bread), edge quality grading",
+  "learning arrangement": "not stated",
+  "ledger type": "public root of trust on an EVM-compatible Layer 2, or a permissioned ledger where consortium governance is preferred",
+  "platform": "EVM-compatible Layer 2",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Images, feature vectors, process data and model parameters stay in the producer's domain; zero-knowledge proofs, blinded hash commitments and selective credential disclosure hide them from verifiers. There are no training updates or combining party.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifiers (image-derived feature vector x)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "global model",
+      "from whom": "verifiers (grading model parameters θ)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the producer, including the certification body in routine operation (data kept locally)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "anyone seeing the commitment cx (blinding nonce against dictionary recovery)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "retailers or other verifiers (process-related claims withheld by BBS selective disclosure)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "producer (credential holder)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two contracts register audited model versions and anchor batch attestations, enforcing one acquisition commitment per batch and optionally verifying proofs. On-chain: model commitment, governance metadata, batch identifier, acquisition commitment, credential hash, proof reference and timestamp.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "model commitment cθ (hash of model parameters)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model governance metadata (version, audit reference, validity window)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "batch identifier did:batch",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "acquisition commitment cx",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of the Verifiable Credential",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "proof π, or its reference or hash",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "timestamp",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The certification body (honest, audits models and trusted setup), the producer's capture and feature extraction (physical binding), the ledger's integrity and availability, and possibly a gateway verifying proofs for consumers must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "certification body (CB)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "trusted setup ceremony, audited by CB",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "producer and its capture and feature-extraction component",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "ledger (consensus)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "gateway verifying proofs for lightweight verifiers (alternative to on-chain verifier)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No training updates are checked. The certification body audits models before registration; verifiers or an on-chain contract check zero-knowledge proofs of correct grading without seeing inputs or parameters; credential signature, status and commitment uniqueness are also checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "model parameters, training documentation and validation metrics before registration",
+      "who checks": "certification body",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "zero-knowledge proof that the grade is the committed model's output on the committed input",
+      "who checks": "full verifier (CB, regulator); on-chain verifier or gateway for consumers",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "credential revocation and model-version status",
+      "who checks": "verifiers",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "only the first acquisition commitment per batch is accepted, and attestation must open against it",
+      "who checks": "anchor smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "periodic re-validation of model reliability",
+      "who checks": "certification body",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter false grades, model substitution, replay, input or parameter reconstruction and record tampering, and only expose recorded resampling. Physical substitution and fabricated inputs remain. Nothing is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "producer (A1)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "verifiers (A2)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "network-level adversary (A3)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "publishing a grade the committed model did not output (inflation)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "silent model substitution",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "resampling",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstructing I, x or θ (incl. dictionary recovery)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with anchored records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "imaging a different loaf / committing to a fabricated vector",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forging proofs via compromised setup ceremony",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Only an analytical cost estimate, with nothing built or benchmarked: about 3.5×10^6 constraints, 3.5–35 s proving and 2.2×10^5 verification gas, compared with CNN baselines.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "no experiment: analytical estimate; architecture specified but not built",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "pane carasau grading task and held-out set from [14], 116 features",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MobileNetV2",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "EfficientNet-B0",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "zkCNN (VGG16, CIFAR-10, reported figures)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "EZKL/Halo2 Siamese CNN figures from [18]",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "circuit constraints, XGBoost (estimated)",
+      "value": "≈3.5×10^6 constraints",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "proving time, XGBoost (estimated)",
+      "value": "≈3.5–35 s",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "on-chain verification gas, XGBoost (estimated)",
+      "value": "≈2.2×10^5 gas",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "circuit constraints, CNN baselines (estimated)",
+      "value": "≥10^8 constraints",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "proving time, CNN baselines (extrapolated)",
+      "value": "≫10^3 s",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "on-chain verification gas, CNN baselines",
+      "value": "∼10^6 gas",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "acquisition commitment constraints (estimated)",
+      "value": "≲1.5×10^4 constraints",
+      "measured on": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Costs are only estimated and nothing is built; physical batch-to-image binding and feature extraction are unproven. Future work: measured benchmarks, proving feature extraction, a pilot with Digital Product Passport mapping, device attestation, proof aggregation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Costs are analytical and the system is not built; measured benchmarks and a pilot deployment are needed.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Batch-to-image and image-to-feature links are outside the guarantee.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Extend the proven predicate to feature extraction, after measured benchmarks across ZK toolchains.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Physical substitution needs hardware-rooted capture-device attestation or RFID/NFC tags with sampling.",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Constant factors and prover memory may affect edge-feasibility claims.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Aggregating proofs across batches to amortise verification.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The proof certifies inference, not model accuracy or reliability.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Attestations of the same batch remain linkable because batches are anchored publicly.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

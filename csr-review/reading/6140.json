@@ -1,0 +1,508 @@
+{
+ "id": "6140",
+ "kind": "design",
+ "title": "Blockchain-Enabled and Multisignature-Powered Verifiable Model for Securing Federated Learning Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial IoT / IoT-enabled smart manufacturing",
+  "learning arrangement": "federated learning with edge servers; aggregation by blockchain nodes through aggregation and database managers",
+  "ledger type": "private blockchain",
+  "platform": "custom private blockchain written in Python",
+  "consensus": "Proof-of-Work; also agreement on identical global model hashes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local and training runs in SGX enclaves. Local models are AES-encrypted on the way to the aggregation manager, but the aggregating nodes decrypt them with the shared key and see them in plaintext.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "trusted execution environment",
+      "what": "raw data",
+      "from whom": "compromised operating system and other untrusted parts of the edge server",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the enclave (private key generated inside it)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "parties able to observe the transfer from the edge server into its enclave (local data set and model)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the enclave Si (private key pri)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "parties other than the edge server and the aggregation side, during transmission",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the edge server and the BAM (shared AES key); aggregation nodes decrypt with it",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties other than the Intel Attestation Service (the attestation quote)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Intel Attestation Service (private key PRIAS)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server and other participants (data are kept local, only models are sent)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain aggregation nodes verify attestation quotes and aggregate local models; database nodes multisign the global model, reach consensus and store it as a block. Only the global model is stated to go on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "aggregated global model GMn of each round",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Intel SGX and its attestation service, the aggregation manager and nodes (which see plaintext models), the database manager and nodes, and a correctly executed multisignature setup must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Intel SGX enclave and processor on each edge server",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Intel Attestation Service (IAS)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain aggregation manager (BAM)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain aggregation nodes (they decrypt and aggregate, and must agree on identical results)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain database manager (BDM)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain database nodes (all sign; majority of hashes must match)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Multisignature set-up between BDM and edge servers",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation manager and nodes check SGX attestation quotes of local training; nodes compare global model hashes; database nodes and edge servers verify the multisigned global model. No check of update content is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "SGX remote attestation quote for each local model",
+      "who checks": "BAM and blockchain aggregation nodes, with the Intel Attestation Service",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signed attestation report containing the local model hash and enclave state",
+      "who checks": "BAM",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "integrity of the model received from the BDM before it enters the enclave",
+      "who checks": "edge server (implied by the training procedure)",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "hashes of the global models computed by all aggregation nodes are identical",
+      "who checks": "BAM-initiated consensus among aggregation nodes",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "aggregated multisignature (R, S) and matching global model hashes before adding the block",
+      "who checks": "blockchain database nodes",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "multisignature on the received global model (integrity)",
+      "who checks": "each edge server",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter local model tampering or poisoning on edge servers, global model tampering and single points of failure. No attack is carried out experimentally; tests cover only accuracy and processing time.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "attacker exploiting a misconfigured edge server",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attacker tampering with the global model during aggregation",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "compromised operating system and other untrusted components of the edge server",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "model tampering (global model)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "any attack on the ML model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "compromised operating systems (access to enclave data)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on Azure SGX virtual machines with MNIST and Fashion-MNIST, comparing with and without SGX and multisignature. SGX and multisignature add time; SGX costs about 1–2% accuracy.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: Azure DCsv2 SGX virtual machines (4 vCPUs, 16 GB, Intel Xeon E-2288G 3.7 GHz) for blockchain and edge servers",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 to 20",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "training without the SGX enclave (baseline)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "blockchain deployment and verification without multisignature",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "local training time, LeNet on Fashion-MNIST, without vs with SGX",
+      "value": "7.8–10.8 s without; 10.2–13.3 s with",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "local training time, LeNet on MNIST, without vs with SGX",
+      "value": "51.1–184.5 ms without; 80.8–258.1 ms with",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "global model deployment time, 5–20 nodes, without vs with multisignature",
+      "value": "98–236 ms without; 160–310 ms with",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "maximum block verification time, without vs with multisignature",
+      "value": "181 ms without; 240 ms with",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "average additional time of multisignature versus baseline blockchain",
+      "value": "3 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note accuracy loss from enclave memory limits and propose faster, more secure enclave training. The paper also shows plaintext models at aggregators, no attack experiments, cloud-only testing and time rising with node count.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is carried out; the evaluation covers training time, accuracy and blockchain processing time.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Aggregation nodes decrypt every local model and see it in plaintext.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Develop a faster and more secure training process in the enclave.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Enclave training reduces accuracy because of paging and memory limitations.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The multisignature set-up between BDM and every edge server is assumed correct.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Deployment and verification time grow linearly with the number of blockchain nodes (tested up to 20).",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain and edge servers run on Azure cloud VMs; no IoT or physical edge devices are used.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verified models are combined by plain FedAVG; the described check is on attestation, not on update content.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

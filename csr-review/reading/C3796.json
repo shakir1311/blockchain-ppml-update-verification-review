@@ -1,0 +1,477 @@
+{
+ "id": "C3796",
+ "kind": "design",
+ "title": "Blockchain-Orchestrated Privacy Preservation for Cloud-Based Data Mining",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cloud-based data mining (health, finance, e-commerce)",
+  "learning arrangement": "central server (federated learning with an aggregation server)",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on clients; updates get differential-privacy noise, optional homomorphic encryption, secure aggregation and encrypted channels. Who holds any decryption key is not stated, nor whether the aggregator can read updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "anyone outside the client's local environment (local preprocessing and training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (recipients of client updates)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "not stated (optional; applied before transmission to the aggregation layer)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "not stated (secure aggregation named; no mechanism described)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "parties outside the communication channel",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain immutably logs updates and accept/quarantine/reject decisions; smart contracts control access, track privacy budgets, monitor compliance and raise alerts. Figures show validated updates sent to it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Update decisions (accepted, quarantined, rejected)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Logs of the update process and transactions",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Validated model updates (shown in Figures 1 and 3 as sent to the blockchain layer)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Participants' differential-privacy budget usage",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on the aggregation server to screen and combine updates correctly, and on the permissioned consortium nodes to keep records and run contracts.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregation server (Defense and Aggregation Layer)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Permissioned consortium of blockchain nodes",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The Defense and Aggregation Layer screens updates by gradient norm, cosine similarity and anomaly detectors; smart contracts admit only verified senders. Whether checkers can read the encrypted updates is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Gradient norms and cosine similarity of updates, to detect abnormal ones",
+      "who checks": "Defense and Aggregation Layer (aggregation server)",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Anomaly score (Isolation Forest or Autoencoder) deciding accept, quarantine or reject",
+      "who checks": "Defense and Aggregation Layer (aggregation server)",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "That the sender is a verified client or aggregator",
+      "who checks": "Blockchain smart contracts (access control)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to poisoning, evasion, model inversion and unauthorised use. Only data poisoning and evasion are reported as tested, without attacker share or attack method; model inversion is not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients or sources sending malicious updates or poisoned data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Untrusted or semi-trusted cloud processing environment",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Combined 'under attack' figures: accuracy drop 3.6% (MIMIC-III), 3.2% (Credit Card), 4.8% (CIFAR-10); robustness 0.94–0.97",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "evasion attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Not reported separately; combined accuracy drop 3.2–4.8%, robustness 0.94–0.97",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized exploitation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (immutable logging)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "abuse of DP budgets",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on MIMIC-III, Credit Card Fraud and CIFAR-10 against non-blockchain federated learning; equipment, clients and rounds unstated. Reported: 153 ms latency, 248 TPS, 620 ms finality, under 10% more energy.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Not stated for the reported experiments; the deployment strategy mentions Docker Compose for small-scale testing and Kubernetes on AWS, Azure, GCP",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 to 40 nodes in the throughput test (Figure 6); peak near 30",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit Card Fraud",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard federated learning without blockchain (baseline)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ModelChain, Enigma, Double-Blockchain, FastSecAgg, AHEAD (qualitative comparison only, Table 1A)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average transaction latency",
+      "value": "153 ± 5 ms",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain throughput",
+      "value": "248 ± 3 TPS",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Consensus finality time",
+      "value": "620 ± 8 ms",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Audit query response time",
+      "value": "95 ± 4 ms",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Energy consumption increase at full load",
+      "value": "less than 10 percent",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose better scalability and energy use, adaptive defences, zero-knowledge proofs, multi-cloud deployment and real-world pilots. The paper omits attack-test settings, privacy-attack tests and encryption costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Use Layer-2, sharding or side chains to cut latency and energy and raise throughput with many nodes",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Add self-training anomaly detectors and adaptive aggregation against emerging attack strategies",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Introduce zero-knowledge proofs for verifiable computation without disclosing sensitive data",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Real-world pilots in healthcare and finance to test enterprise scale, cost and regulatory compliance",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack tests give only combined accuracy figures; no attacker share or attack method is given",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy is evaluated only as accuracy under varying ε; no privacy attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A central server performs the defence, aggregation and model storage",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to multi-cloud or hybrid cloud for interoperability and fault tolerance",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

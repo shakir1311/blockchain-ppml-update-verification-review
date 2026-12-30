@@ -1,0 +1,297 @@
+{
+ "id": "C2376",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FedAnil",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 8,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader miner (aggregation server)",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS-FHE",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "The central enterprise generates a separate key pair for each selected enterprise and registers public and private keys in the blockchain for them to receive",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Stake (PoS)",
+   "page": 8,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "The two CKKS-encrypted vectors of each local update: cluster heads with their index, and initial gradients using that index",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Initial global models and the final global models of each round",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "CKKS public and private keys of each selected enterprise",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Evaluation result (benign or poisoned) of each local model, given in a new block",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity between each encrypted update and the prior-round global model must lie between two thresholds; validators vote, a miner decides by highest vote; five failures exclude the enterprise",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "data poisoning and model poisoning (noise injection)",
+    "attackers": "20% malicious rate",
+    "result": "Accuracy at least 77% under data poisoning, 75% under model poisoning, and 60% with all five attacks combined (Table 8)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "within-update collude attack",
+    "attackers": "20% malicious rate",
+    "result": "Accuracy at least 79% under the collude attack alone, and at least 65% combined with data and model poisoning (Table 8)",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "membership inference and reconstruction attacks (gradient matching)",
+    "attackers": "20% malicious rate",
+    "result": "Gradient matching loss stays above the 0.15 no-leak level, while the compared approaches fall below 0.15",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 15,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Sent140",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "FEMNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "325 min in total with 100 enterprises",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/rezafotohi/FedAnil",
+   "page": 1,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Enterprises upload CKKS-encrypted updates to a consortium blockchain; validators filter them by cosine similarity to the previous global model, and a leader miner clusters and averages them, then trains the global model with a WGAN against non-IID skew.",
+   "page": 8,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Accuracy was reported as more than 11, 15 and 24% better than ShieldFL, RVPFL and RFA; computation with 100 enterprises took 325 minutes, against 365, 390 and 398 minutes.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Does not resist data poisoning by label-flipping, whether clean-label or dirty-label.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Weak resistance to model poisoning by flipping gradient signs or replacing gradients with a constant value.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Weak resistance to white-box membership inference and white-box reconstruction attacks; only black-box types are considered.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The model may still diverge, for example with large numbers of epochs or large batch sizes.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Reduce the communication overhead in a future model.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Address data type, feature and label skew of non-IID data together.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: each participant; reading 2: combining party; sheet: central enterprise generates, keys on chain.",
+   "decision": "Separate key pair is generated for and received by each selected enterprise; the paper never gives the leader miner a decryption role.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet adds the restricted consortium blockchain as a second hiding method.",
+   "decision": "Restricted access is no concealing technique under the definitions; only CKKS-FHE gets a row.",
+   "page": 10
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Reading 1 and sheet include it; reading 2 omits it.",
+   "decision": "Included: blockchain miners aggregate in a decentralized manner to remove the single point of failure.",
+   "page": 8
+  },
+  {
+   "field": "roles: manages identity or access",
+   "difference": "Only the sheet includes it, based on key registration.",
+   "decision": "Left out: distributing CKKS keys is storage of keys, not identity or access management; recorded under on_chain.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits keys and evaluation results.",
+   "decision": "Both included: keys are registered in the blockchain and evaluation results are given by creating a new block.",
+   "page": 8
+  },
+  {
+   "field": "checks.who",
+   "difference": "Reading 1: selected validators; reading 2: blockchain nodes in general.",
+   "decision": "Validators, a role assigned randomly each round, evaluate and vote; a miner counts the votes.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested results",
+   "difference": "Readings cite baseline gains or no separate collusion result; sheet reads values from figures.",
+   "decision": "Table 8 gives accuracy per attack state, including collusion alone (at least 79%); these stated values are used.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet adds divergence, server retrieval of training data and central key generation; readings omit them.",
+   "decision": "Divergence is author-stated and kept; retrieval concern is countered by the authors themselves; key generation is not an author-stated limitation.",
+   "page": 10
+  }
+ ]
+}

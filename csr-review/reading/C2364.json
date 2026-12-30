@@ -1,0 +1,382 @@
+{
+ "id": "C2364",
+ "kind": "design",
+ "title": "FL-R: An Interoperability Solutions for Blockchain Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-chain federated learning among organisations with private blockchains (IoT and medical mentioned only as possible uses)",
+  "learning arrangement": "central aggregator: a relay chain runs FedAvg over participants' training chains",
+  "ledger type": "private training blockchains linked by a relay chain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Blind RSA private set intersection hides participants' set members from each other; access control limits data to authorised participants. Local gradients reach the aggregating relay chain with no stated protection.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "the other participant (training chain) in the set intersection",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "training chain B (its smart contract generates the RSA key pair); the paper's account of who uses the private key is inconsistent",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "unauthorised participants (authentication and access control)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties, including the central aggregator (federated learning keeps data local)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The relay chain registers and verifies participants, relays cross-chain messages, coordinates training, and aggregates and broadcasts the model by smart contract. It receives registration details and local gradients; what is permanently stored is unclear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "participant registration information (contact information, identification documents) sent to the relay chain",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local gradients uploaded to the relay chain",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model parameters aggregated and broadcast by the smart contract",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "training data partitions uploaded to the different training blockchains",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "set-intersection values (public key, blinded and hashed data) passed through the relay chain",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The relay chain must be trusted to verify identities, receive gradients and aggregate them correctly; training chain B's smart contract must generate the intersection keys and random numbers. The paper gives no explicit trust analysis.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "relay chain C (its nodes and smart contract)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "smart contract on training chain B's network (generates RSA keys and the random number)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No party checks updates, training or aggregation. The relay chain verifies only registration information and training requests before aggregating the gradients it receives.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop private-data leakage during cross-chain intersection and to admit only authorised participants. No attack is tested; experiments measure intersection overhead and model convergence.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious participants (clients) in federated learning",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "only legitimate and authorized parties can participate",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated experiments on Cars730 compare RSA-PSI with three intersection methods (CPU, memory, time) and FL-R with three federated algorithms (accuracy, loss). Equipment, client count, node count and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation; equipment not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "up to 40 global epochs",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "Cars730",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hash-PSI, HE-PSI, OT-PSI",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAVG",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedNova",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "RSA-PSI running time at 50M data volume",
+      "value": "about 930 s (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "RSA-PSI running time at 10M data volume",
+      "value": "about 110 s (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "RSA-PSI CPU usage at 50M data volume",
+      "value": "about 42 % (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "RSA-PSI memory usage at 50M data volume",
+      "value": "about 42 MB (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note blockchain delays and relay-chain overhead, and suggest differential privacy or homomorphic encryption and practical testing. The paper shows no update checks, no attack tests and a single aggregating relay chain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus and transaction confirmation cause delays; the relay chain may add communication and computation overhead.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Add differential privacy or homomorphic encryption to strengthen privacy protection.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Test and optimise the framework in practical applications to address data challenges and security risks.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is carried out; the evaluation covers intersection overhead and model accuracy and loss.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Gradients from all participants are aggregated and averaged with no check described.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One relay chain is the central component, both bridging the chains and aggregating the model.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Contact information and identification documents are registered to the relay chain, with no protection described.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The claimed 3.7% accuracy gain over FedProx is not matched by the plot, which shows under one point; FedAVG is plotted at or above FL-R.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  }
+ }
+}

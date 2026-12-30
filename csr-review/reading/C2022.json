@@ -1,0 +1,353 @@
+{
+ "id": "C2022",
+ "kind": "design",
+ "title": "An integrated framework of blockchain and federated learning with explainable AI for enhanced security of IoT healthcare systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT healthcare (medical IoT) intrusion detection",
+  "learning arrangement": "hierarchical edge, fog and cloud federated learning with blockchain verification; described as decentralised",
+  "ledger type": "private blockchain",
+  "platform": "Hyperledger Fabric (with PySyft for federated learning)",
+  "consensus": "not stated (only \"decentralized consensus\")"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on each device. Model updates are encrypted for transmission, but the paper names no scheme or key holder and does not say whether the checking or combining party can read them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "not stated (encrypted to secure transmission to the blockchain layer)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone beyond the local node (local training in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A private blockchain's smart contracts validate model updates and reject outliers; the ledger records the aggregated global model and holds historical updates or gradients for comparison.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Historical model updates / gradients",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated global model",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no trust assumptions. The design relies on the private blockchain's smart contracts and consensus to filter updates, and on a cloud layer to aggregate models.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Private blockchain nodes running smart contracts and consensus",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud layer that aggregates the models",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check each update's distance from the current model against a threshold and compare it with historical updates, discarding outliers. Whether they read the update decrypted is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Norm of the difference between a node's updated model and the current model is below a predefined threshold",
+      "who checks": "Smart contracts on the blockchain",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Update compared with historical model updates or gradients; outliers discarded",
+      "who checks": "Smart contracts on the blockchain",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against model poisoning, malicious participants and tampering, but tests none. Experiments only measure network intrusion detection on three datasets. Model inversion defence is left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating nodes submitting poisoned or harmful updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attackers on the IoT healthcare network (intrusions to be detected)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "network intrusions (e.g. Fuzzers, Backdoors, Exploits, denial-of-service)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Accuracy 98.65% (NSL-KDD), 98.79% (UNSW-NB15), 98.88% (WUSTL-EHMS-2020); false alarm rate 1.38%, 1.72%, 1.07%",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion and data reconstruction",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one workstation using NSL-KDD, UNSW-NB15 and WUSTL-EHMS-2020, with detection metrics compared against three works. About 50 rounds to converge; no time, communication, storage or energy overhead reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single workstation: Intel Core i7-10700K, 32 GB RAM, NVIDIA RTX 2080 Ti; Ubuntu 20.04; Hyperledger Fabric and PySyft",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "About 50 communication rounds to converge for each node cluster",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NSL-KDD (25,192 training, 8,102 testing samples)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UNSW-NB15 (175,341 training, 82,332 testing samples)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WUSTL-EHMS-2020 (11,422 training, 4,896 testing samples)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Alohali et al. [22]",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Qarafi et al. [23]",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Al et al. [24]",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Future work: test on constrained edge devices, add differential privacy and homomorphic encryption, use more data types, adaptive reinforcement learning and consortium blockchains. Evidence shows one-workstation testing and no overhead measurements.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Validate in real time on resource-constrained edge devices",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Add differential privacy and homomorphic encryption against model inversion and data reconstruction",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments ran on a single workstation",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Only detection metrics are evaluated; no latency, communication, storage or blockchain overhead",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Incorporate reinforcement learning so adaptive response handles evolving cyberattacks",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to multi-modal, multi-source healthcare data such as images, wearables and health records",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Cross-institutional federated training over consortium blockchains",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

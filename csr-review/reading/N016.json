@@ -1,0 +1,452 @@
+{
+ "id": "N016",
+ "kind": "design",
+ "title": "Secure Decentralized Aggregation to Prevent Membership Privacy Leakage in Edge-Based Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "edge networks (IoT, mobile and vehicle users)",
+  "learning arrangement": "decentralised aggregation across multiple edge nodes",
+  "ledger type": "consortium blockchain",
+  "platform": "Hyperledger Fabric 1.3 (written as \"Fabric 1.3\")",
+  "consensus": "Byzantine Fault Tolerance (stated preference)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Users additively secret-share local updates among edge nodes and mask the global model with their own random numbers; edge nodes and ledger see shares or masked models. Outsiders cannot access ledger transactions. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "edge nodes, single or colluding (under the Byzantine assumption)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody (claimed: neither one nor colluding edge nodes can recover, under the Byzantine assumption)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "global model",
+      "from whom": "edge nodes and the shared ledger",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the user who generated the random number R (shared among edge nodes with Add-SS)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "entities other than edge nodes (access control on ledger transactions)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the aggregator and other parties (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium ledger records partial and final masked aggregates; smart contracts assist aggregation, detect fake global models, mark suspect edge nodes and select users. It stores aggregates, round number, edge node IDs and user IDs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Masked partial aggregated models set",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final masked global models from each edge node",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Users ID (users selected for the next iteration)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Edge node ID (address)",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Iteration round",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Edge nodes must have an honest majority and are assumed semi-honest, following the protocol and smart contract; users are assumed to perform secret sharing correctly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Edge node majority (fewer than half compromised)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge nodes (semi-honest: execute the contract and protocol as specified)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Users",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only aggregation is checked: a smart contract examines edge nodes' masked global models on the ledger, and users accept the majority result. No check of users' local updates is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Masked global models uploaded by the edge nodes, to detect fake ones (isolating attack)",
+      "who checks": "smart contract on the consortium blockchain",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Global models returned by different edge nodes; the majority version is accepted",
+      "who checks": "the user (victim)",
+      "sees the update": "partly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims defence against isolating attacks (colluding edge nodes sending fake global models) and membership inference. Only membership inference on local and global models is tested; isolating-attack defence is argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Edge nodes (aggregators and consensus nodes): semi-honest, colluding; in Type-I attack also send fake global models",
+      "behaviour": "both",
+      "how many": "c ≤ n/2 − 1 compromised for isolating attacks; c < n colluding in the semi-honest security definition",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "isolating attack (Type-I Attack)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack on local model",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Table V attack accuracy with 100, 1,000 and 10,000 users: LiPFed 48.0, 48.9, 49.7% against FedAvg 82.8, 87.4, 82.3%",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack on global model",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Table V attack accuracy with 100, 1,000 and 10,000 users: LiPFed 47.2, 46.7, 48.5% against FedAvg 88.6, 89.7, 86.3%",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Type-II Attack (colluding semi-honest edge nodes acquiring shares)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a PC with chaincode on Fabric 1.3 in a VM, using MNIST and CIFAR-10 with 100 to 10,000 users against five methods; accuracy, membership-inference accuracy, training time and blockchain communication time measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a PC (AMD Ryzen 5 2600X, 32 GB RAM); Go chaincode on Fabric 1.3 in a 4 GB virtual machine",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100, 1,000 and 10,000 users; 5%, 10% and 15% selected",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Not fixed in text; accuracy plots run to about 70 (MNIST) and 200 (CIFAR-10) iterations",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (IID and non-IID), CNN",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10, ResNet18; used for the membership inference experiments",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Partially-HE (Paillier)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CDPFed",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PSA",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VerifyNet",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "User-side training time, LiPFed (Table VII)",
+      "value": "3.050, 0.310, 0.040 s (three column groups, presumably small, medium, large scale)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregation-side time, LiPFed (Table VII)",
+      "value": "0.366, 0.406, 0.736 s (three column groups, presumably small, medium, large scale)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "User-side time, Partially-HE baseline (Table VII)",
+      "value": "34.940, 35.210, 53.120 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain communication time per iteration",
+      "value": "not stated (values not in the provided text); rises with number of edge nodes",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "User-side time complexity of secret sharing",
+      "value": "O(1) (analytical)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan to cut user–edge communication and resist malicious participants. The design assumes semi-honest edge nodes; large-scale accuracy is lower; isolating-attack defence is untested; evaluation is simulated on a PC.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Improve robustness against malicious participants",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reduce communication overhead between users and edge nodes",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Edge nodes are assumed honest-but-curious",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Isolating-attack detection is supported by argument only, not by an experiment",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "At large scale, more iterations are needed and final accuracy is lower",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain upload and query overhead grows with the number of edge nodes",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

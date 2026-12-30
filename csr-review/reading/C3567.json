@@ -1,0 +1,412 @@
+{
+ "id": "C3567",
+ "kind": "design",
+ "title": "TEE-based Selective Testing of Local Workers in Federated Learning Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "central server",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local training data stays with each worker, and secret pairwise keys secure the monitor's links to worker and server. Model updates are not hidden from the aggregation server.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "others (data stays with the local worker for local training)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "parties outside each link (communications of the trusted monitor with its worker and with the server)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the trusted monitor and its peer on each link (worker or central server)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A blockchain smart contract binds the server and each worker, who makes a deposit that is forfeited if selective testing finds cheating. The paper does not say what else is stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "smart contract between the server and each worker, with the worker's deposit",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on each worker's trusted monitor in a TEE, a central server that does not collude with workers, and authorised signers who vouch for the training records.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trusted local monitor (TEE enclave) on each worker",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "central aggregation server",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "authorised signers of data records (holders of certified keys)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each worker's TEE monitor validates records, picks the training record, spot-checks a few computations per stage, and endorses the update. The server accepts only endorsed updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "randomly selected computations of each stage: committed input and output elements and that g(input) equals output; final layer recomputed",
+      "who checks": "trusted local monitor in the worker's TEE",
+      "sees the update": "partly",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "validity of each training record through its digital signature",
+      "who checks": "trusted local monitor",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "that the worker trains on the record the monitor randomly selected, via Merkle evidence against the root hash",
+      "who checks": "trusted local monitor",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "that the model update is endorsed by the worker's trusted monitor",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter rational, lazy workers who use invalid data, choose data non-randomly, fake computation or overstate data. Side channels are out of scope. No attack is tested experimentally; support is game-theoretic analysis.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "untrusted local workers (economically rational, selfish or lazy)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "using invalid data for local learning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "failing to choose training data randomly",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "faking computation / failing to honestly conduct computation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "pretending to have more data for training",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious UW modifying the global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "side-channel attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype on one SGX computer timed forward and backward propagation of convolutional and fully-connected layers against No-SGX and Full-SGX schemes. Enclave cost is much lower; untrusted-side cost is higher.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "prototype on one real computer with SGX enclave: Intel Core i5-8400 (2.80GHz, six cores), 8 GB RAM",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Original (No-SGX) scheme",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Full-SGX scheme",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Conv forward, selective test in enclave vs full-SGX, input 16×16 to 256×256",
+      "value": "35–360 µs vs 145–76868 µs",
+      "measured on": "real device",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Conv forward, untrusted-side time vs original, input above 32×32",
+      "value": "1.14–1.55 times the original",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Conv backward, input 16×16: original, full-SGX, new (untrusted), selective test",
+      "value": "188, 398, 4611, 112 µs",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Conv backward, input 256×256: original, full-SGX, new (untrusted), selective test",
+      "value": "112449, 223482, 173460, 658 µs",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Conv backward, filter 64×64: original, full-SGX, new (untrusted), selective test",
+      "value": "488914, 981685, 1037886, 446 µs",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Fully-connected forward, input 4096, output 4096: original, full-SGX, new, selective test",
+      "value": "191713, 1600367, 249100, 56 µs",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Fully-connected backward, input 4096, output 4096: original, full-SGX, new, selective test",
+      "value": "80876, 1461079, 503361, 152 µs",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Untrusted-side overhead is higher, side channels are out of scope, and server non-collusion is assumed. Tests time layers on one computer only. Authors propose more network types and faster commitments.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes the central server does not collude with any worker.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The server collects and applies the updates directly; the design gives no method to hide them from it.",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "SGX side-channel attacks are out of scope.",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Lower enclave cost comes with higher cost in the untrusted environment.",
+      "who says so": "the authors: a limitation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Improve commitment performance using alternative cryptographic constructions.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend the scheme to more kinds of neural networks.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation runs layer-level schemes on a single computer, not a federated deployment with a blockchain.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Only computation time is measured; detection of cheating is argued by game-theoretic analysis, not tested.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "id": "C1137",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "LPV-FL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "aggregation server (AS)",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "single-mask gradient encryption (linear masking with pairwise seeds and a PRG, AES in CTR mode)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Masks cancel in the sum; the trusted authority (TA) assigns the shared pairwise seeds",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Initial model and the aggregated global model of each round",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Linear homomorphic hash of a fragment of each client's raw gradient, used as verification parameter",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Whether the linear homomorphic hash of the aggregate's fragment equals the linear combination of all clients' fragment hashes; done by a randomly selected client, possible for any client",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 500,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Verification 3.3134 s on MNIST and 3.4216 s on CIFAR-10; verification preparation 88.2518 s and 89.7809 s",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "1.28 KB per round for verification on both data sets",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients hide gradients with pairwise masks that cancel at the aggregation server, and check the aggregate against linear homomorphic hashes of gradient fragments, which are stored on a blockchain together with the global model.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST, verification took 3.3134 s against 9.0000 s for VCC (63.18% less); on CIFAR-10, verification communication was 1.28 KB against 100.4120 KB for VeriFL (98.73% less).",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Membership inference attacks and data poisoning of local updates are outside the threat model.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Clients are assumed to be honest-but-curious and not to collude.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Optimise system performance in more complex scenarios, such as more adversarial federated settings.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Explore adaptability and improve robustness under relaxed trust assumptions.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "Not stated: the setup names no blockchain platform, but the paper never says that no blockchain was run.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 adds \"checks proofs\"; the sheet adds message relay.",
+   "decision": "Only records the training: clients do the verification, no zero-knowledge proofs exist, and relaying is not a listed role.",
+   "page": 6
+  },
+  {
+   "field": "checks: update_stays_concealed",
+   "difference": "Reading 1: yes; reading 2: does not apply.",
+   "decision": "Does not apply: the step checks only the aggregate, which the definition assigns to this value.",
+   "page": 6
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 500; reading 2: 0; sheet: 20 and 50 in total.",
+   "decision": "500: the axis of Fig. 5 runs to 500 clients; Table II gives 50 at most for training.",
+   "page": 10
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Readings: nobody; sheet: trusted authority, which assigns all seeds.",
+   "decision": "Nobody: masks cancel in the sum, as the clarification requires; the authority's role is recorded in key_detail.",
+   "page": 6
+  },
+  {
+   "field": "methods: hash row",
+   "difference": "The sheet lists the homomorphic hash as a concealing method; the readings do not.",
+   "decision": "No row: the hash serves to verify the aggregation and is recorded as a check.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet adds relayed verification messages; the readings do not.",
+   "decision": "Left out: the paper says the blockchain forwards these messages, not that they are stored as a separate item.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 merges items; the sheet adds limits drawn from evidence.",
+   "decision": "Four separate items kept; the evidence-based limits are not stated by the authors as limitations.",
+   "page": 5
+  }
+ ]
+}

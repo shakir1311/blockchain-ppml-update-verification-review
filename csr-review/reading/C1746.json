@@ -1,0 +1,462 @@
+{
+ "id": "C1746",
+ "kind": "design",
+ "title": "BZ-BFT: An Efficient and Scalable Consensus Mechanism for Blockchain Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "public network environments; healthcare and finance named as applications; IoT not stated",
+  "learning arrangement": "decentralised (rotating primary node aggregates)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "BZ-BFT (batch zero-knowledge proof-based practical Byzantine fault tolerance)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs let replicas verify aggregation without seeing other nodes' gradients. The primary node that aggregates receives the gradients. Homomorphic encryption is mentioned once but not described; key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "replica nodes (other network nodes) verifying the primary node's aggregation",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other nodes (data are used for local training)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces a central server: its BZ-BFT consensus aggregates gradients, verifies proofs, scores reputation and elects leaders. Blocks hold the new global model; other block contents are barely described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "new global model (in a block)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "block height and block digest (hash of the block)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "transactions in the block (content not described)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A majority of nodes must be correct. The supervisor node is relied on to score reputations and stand in for the primary. The primary node receives replicas' gradients, so privacy depends on it.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of nodes (more correct than faulty, N − f > f)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "supervisor node",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "primary node (aggregator, receives the gradients)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "issuer of the proof keys (not named)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Replicas verify the primary's zero-knowledge proof of aggregation without seeing others' gradients. The primary verifies signatures on gradient messages. The supervisor rates replica responses against the majority vote.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "the primary node's aggregation process and result, by zero-knowledge proof",
+      "who checks": "replica nodes",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signatures and node authentication on PREPARE messages carrying gradients",
+      "who checks": "primary node",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "whether replica responses are timely, valid and agree with the majority vote, for reputation",
+      "who checks": "supervisor node",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to Byzantine nodes (below one half), malicious primaries or servers, data reconstruction, inference, model extraction and tampering. No attack is carried out experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "faulty or malicious (Byzantine) nodes",
+      "behaviour": "malicious",
+      "how many": "f nodes with N − f > f (tolerance 1/2)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious node acting as primary node (aggregator)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious node attacks / Byzantine faults",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious servers modifying model architectures and parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data reconstruction attacks, such as linear layer leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "model extraction attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one i9 computer: 10-node federated learning on MNIST and FMNIST, ZKP versus BatchZKP timings, and analytical comparison with PBFT variants. Batching cut constraints 95.83% and setup, proving and verification time.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "one computer: Intel i9-13900H 2.60 GHz, 32 GB RAM",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 nodes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 (1 local epoch)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (IID)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FMNIST (IID)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT, CA-PBFT, RB-BFT and P-V PBFT (feature and fault-tolerance comparison)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ZKP without batching (Circom2 and Groth16)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "federated learning without BatchZKP (accuracy)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZKP initialization (setup) time",
+      "value": "95.9 s with BatchZKP vs 4,370.3 s without (97.81% less)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof generation time",
+      "value": "0.73 s vs 2.44 s (figure totals with witness calculation: 0.91 s vs 3.17 s)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof verification time",
+      "value": "0.43 s vs 0.82 s (47.64% less)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "circuit size for aggregation",
+      "value": "25,740 constraints vs 617,060 (95.83% less)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication (analytical message count)",
+      "value": "5(n−1) messages, O(n)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no future work; they assume an honest majority. The paper shows no attack tests, no measured consensus latency, only i9 computer measurements, and gradients reaching the primary node.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is carried out; the listed evaluation covers consensus comparison, quantisation accuracy, reputation scores and node selection.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Replicas send gradient information to the primary node, and no protection of it from that node is described.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Resilience assumes the majority of nodes are correct.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The proof comes from a summation circuit for aggregation; it does not check the quality or training of local updates.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scalability of consensus rests on a message count; no consensus latency or throughput is measured.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured only on an Intel i9 system with 32 GB RAM.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Federated learning is tested with only 10 nodes on IID MNIST and FMNIST.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

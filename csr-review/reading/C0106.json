@@ -1,0 +1,640 @@
+{
+ "id": "C0106",
+ "kind": "design",
+ "title": "Privacy-Enhanced Federated Learning Algorithm Empowered by Blockchain and Game Theory",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial IoT (fault diagnosis of industrial robot harmonic reducers); also image and medical data sets",
+  "learning arrangement": "decentralised: participants act as trainers, validators and a leader",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "proof-of-stake (highest-stake participant becomes leader)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are CRT-encoded, then Shamir-shared among validators; fewer than t colluding validators learn nothing. The leader and trainers hold the CRT moduli. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "individual validators, fewer than t colluding validators, and the leader (which receives only aggregated shares)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "t or more validators pooling their shares",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "validators, who are not given the Chinese remainder theorem moduli; the leader is given them",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "trainers and leader (holders of the coprime moduli)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other participants (training data are not shared in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server, records participant sets, aggregated ciphertexts and global models, hosts a key management smart contract for parameters and public keys, and uses proof-of-stake to elect the leader.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "set of honest participants",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "set of Byzantine participants",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated ciphertexts",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model of each iteration",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "initial model (genesis block)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participant public keys (registered through the key management smart contract)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "key management smart contract code, including its parameter generation algorithm",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Fewer than t validators may be Byzantine or collude; a key generation party and the key management contract are relied on at setup; a participant majority must catch a malicious leader.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validator majority (Byzantine validators fewer than the threshold t)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "key generation party",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "key management smart contract (KMSC), at initialisation",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "majority of participants who test the leader's global model",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check signatures and compare Euclidean distances computed on secret shares (the leader reconstructs distances) to filter Byzantine trainers; participants test the new global model's accuracy to detect a malicious leader.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "trainer ID, timestamp and signature on the secret shares",
+      "who checks": "validators",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "distance of each trainer's model from the others must lie within ε of the median",
+      "who checks": "validators, using distances computed on shares and decoded by the leader",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity of validators' messages carrying aggregated shares",
+      "who checks": "leader",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "accuracy of the new global model on local data does not fall beyond threshold ξ",
+      "who checks": "trainers and validators; majority vote",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, label flipping, inference, collusion, malicious leader, validator refusal and malicious setup contract. Experiments test poisoning, label flipping, hybrid, free-riding and gradient inference; the others are only argued.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine trainers",
+      "behaviour": "malicious",
+      "how many": "not stated; 5% to 30% in the experiments",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine validators",
+      "behaviour": "malicious",
+      "how many": "fewer than threshold t",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine leader",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "honest-but-curious participants (including validators)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "key management smart contract (strong threat scenario)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5%–30% Byzantine participants",
+      "result": "At 30%: 98.39% accuracy on MNIST, 65.33% on CIFAR-10 (Table V)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label ﬂipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5%–30% Byzantine participants",
+      "result": "At 30%: 98.28% accuracy on MNIST, 65.76% on CIFAR-10 (Table VI)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "hybrid attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% and 20% of 20 to 1000 clients",
+      "result": "not stated (reported as stable without significant degradation)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Accuracy about 1.11% or 0.93% above the baseline under the two attack types",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inference attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated numerically; only garbled images reconstructed (Fig. 5)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between validators and Byzantine trainers or the leader",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious leader corrupting the global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "validators refusing to inspect",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious KMSC backdoor through parameter tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "alter the information in a block",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one GPU server with four data sets, 50 rounds and mainly 20 participants. Measured encryption, detection and decryption time, upload size and communication cost; no blockchain, gas or latency measurements.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server computer: Intel i5-12600KF, 32 GB RAM, RTX 3070 Ti; Python 3.7, PyTorch 1.13.0",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 participants, 9 validators, 1 leader; scaled 20–1000 clients; 10 participants for ISIC 2019",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "industrial robot harmonic reducer fault data (self-collected)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ISIC 2019",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Foolgold",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum and Mult-Krum",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trim",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VPPFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DetectPMFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BEPFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 13,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encryption time (MNIST)",
+      "value": "0.69 s (BEPFL 17.6 s), Table IX; Table III gives 1.33 s at a = 25",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "decryption time (MNIST)",
+      "value": "7.63 s (BEPFL 128.6 s), Table IX; Table III gives 6.22 s at a = 25",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "detection time (MNIST)",
+      "value": "0.02 s (BEPFL 0.4 s)",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "computational overhead relative to BEPFL",
+      "value": "5.91%",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption time by model size (CNN1–CNN5)",
+      "value": "0.86 s to 5.74 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ciphertext upload per participant per round",
+      "value": "5.69–27.51 MB for 100 000–500 000 parameters (BEPFL at least 142.33 MB)",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "reduction in ciphertext transmission versus BEPFL",
+      "value": "95.99%",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication cost per participant (upload only, 50 rounds, 10 Mbps assumed)",
+      "value": "0.14–0.69 ¥ (BEPFL 3.57–17.25 ¥)",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security fails if t or more validators collude and assumes rational participants; constrained IoT devices and unstable networks remain open. Authors propose lightweight cryptography and robustness for asynchronous networks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Colluding validators reaching threshold t may break both privacy and aggregation security.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Large-scale deployment on highly resource-constrained IoT edge devices remains challenging.",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Slow convergence and latency from device heterogeneity and dynamic networks are not sufficiently addressed.",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Incentives assume fully rational participants and may not constrain destructive or otherwise motivated behaviour.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Design lightweight cryptographic protocols for large-scale devices, and mechanisms for asynchronous, unstable networks.",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The coprime sequences used for CRT encryption are described as non-confidential parameters.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Security rests on computational assumptions that quantum computing could threaten.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

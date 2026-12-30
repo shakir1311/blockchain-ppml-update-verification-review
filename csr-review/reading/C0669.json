@@ -1,0 +1,471 @@
+{
+ "id": "C0669",
+ "kind": "design",
+ "title": "Blockchain-Driven Federated Learning Framework for Intrusion Detection in Edge-IoT Networks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Intrusion detection in edge-IoT networks",
+  "learning arrangement": "central server (encrypted FedAvg) with blockchain logging and validation",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Ethereum Light Clients at the edge); ledger simulated in the evaluation",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local; model updates and global model are homomorphically encrypted, hiding them from the aggregating server; device IDs are anonymised. Secret-key custody is unclear: clients decrypt, or a trusted place or key-sharing.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central aggregating server and blockchain participants",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "clients (they decrypt with sk); also 'a trusted place or through a secure key-sharing method'",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "clients (decrypt with sk); or a trusted place or key-sharing",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "not stated (Gaussian noise added to local parameters to enhance security)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "not stated (readers of blockchain transactions)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the device (local training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain logs update hashes and metadata, validates updates by smart contract, and distributes the global model. Encrypted updates, anonymised device IDs, timestamps, epochs and contract logs go on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted model updates",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash/checksum of the encrypted update",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Anonymised device ID",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Timestamp and training epoch",
+      "personal data": "unclear",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Smart contract execution logs",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Updated global model",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A central server must aggregate correctly; a trusted place or key-sharing method, and key-holding clients, must protect decryption; blockchain nodes must validate updates. The paper states no explicit threshold for any of them.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server / secure aggregator",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted decryption place or key-sharing method",
+      "for what": "privacy",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients holding the secret key",
+      "for what": "privacy",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes running the smart contracts",
+      "for what": "correctness",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain nodes' smart contracts check only hash, format/structure and epoch consistency of updates. No check of update quality, correct training or correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash integrity and format validity of the update transaction",
+      "who checks": "blockchain nodes via smart contracts",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "structure, hash integrity and epoch consistency before inclusion in a block",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against inference, malicious updates, tampering and single-point failure, none tested by attack. Only network intrusion detection is evaluated, on three public datasets.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Parties who can see updates (adversaries, ledger participants)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Uploaders of fraudulent or malicious updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "sensitive patterns could be inferred; privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious updates / malicious contributions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof / fraudulent manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of communication and target for attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "intrusions (DoS, DDoS, Reconnaissance, Brute Force, Backdoors, etc.) in IoT traffic",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 98.8% (BoT-IoT), 93.44% (CIC-IDS-2017), 91.3% (UNSW-NB15); FPR 0.02, 0.04, 0.05",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation in Python with 100 simulated edge nodes on BoT-IoT, CIC-IDS2017 and UNSW-NB15, with a simulated ledger. Latency, communication and storage are plotted; encryption time is not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (Python 3.8, TensorFlow.Keras, scikit-learn; hardware not stated); simulated blockchain ledger",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 simulated nodes (also 10 and 50 mentioned; Table 5 also says non-IID among 10 clients)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (result figures show 14)",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "BoT-IoT",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC-IDS-2017",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UNSW-NB15",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized model",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Torre et al. Privacy-Preserving FL-CNN IDS",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sefati et al. Blockchain-FL Cybersecurity Framework",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "M. Hassan et al. Hybrid Deep Learning-Based Intrusion Detection Model",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain latency per epoch",
+      "value": "about 120 ms (epoch 1) to 174 ms (epoch 14)",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication cost per round",
+      "value": "about 500–550 KB",
+      "measured on": "simulation",
+      "page": 21,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Blockchain storage growth",
+      "value": "about 10 MB (epoch 1) to 41 MB (epoch 14)",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit moderate training complexity and propose lightweight consensus and energy-efficient encryption. The paper also shows simulated encryption and ledger, format-only update checks, no attack tests and unclear key custody.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Evaluation parameters show encryption simulated by added noise; no encryption timing values are reported.",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments report detection metrics only; resilience to malicious updates is asserted but no attack on the learning is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Smart contract validity rests only on hash and format.",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Decryption location and key management are left open.",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The blockchain ledger is only simulated, with simulated nodes.",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Investigate energy-efficient encryption for highly resource-constrained edge infrastructures.",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Investigate lightweight blockchain consensus protocols.",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Moderate training complexity of the proposed model.",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

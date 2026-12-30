@@ -1,0 +1,267 @@
+{
+ "id": "C1408",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BFTL",
+   "page": 10,
+   "quote": ""
+  },
+  "domain": {
+   "value": "energy and smart grid",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contracts",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier with threshold decryption",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Consortium validators collaboratively decrypt; each client is said to generate a Paillier key",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "pairwise masks",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Pairwise masks are added to the encrypted gradients; no party is named that removes them",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Private blockchain with go-ethereum; smart contracts in Solidity",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Authority",
+   "page": 8,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Accepted chunks of the local model are pushed to the chain; data stored there is homomorphically encrypted",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Latest global model, which devices fetch in chunks through a smart contract",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Bids with chunk scores submitted to the smart contract",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Log of all aggregation operations",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Each device scores chunks of its own local model by the norm difference from the latest global copy and submits the scores as bids",
+    "who": "the participants",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Smart contracts validate the ciphertexts before aggregating them; what is validated and how is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Decentralized verification of the aggregation through Ethereum's Merkle-Patricia trie",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 20,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "EVnetNL",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "communication volume",
+    "value": "7.6 MB with 10 clients (federated GRU: 12.4 MB)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Organizations train GRU load-forecasting models and conceal updates with Paillier encryption and pairwise masks; Ethereum smart contracts validate and aggregate the ciphertexts, validators jointly decrypt the result, and transfer learning adapts the model to other charging scenarios.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 10 clients on EVnetNL data, the design reached an MAE of 0.2264 and 7.6 MB of communication, compared with 0.2933 and 12.4 MB for a federated GRU.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Training data covers only Dutch charging patterns and may not generalize to other regions.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Latency of homomorphic encryption makes real-time forecasting at sub-hourly granularity challenging.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Participants are assumed honest-but-curious; malicious clients could theoretically disrupt consensus through Sybil attacks.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Gradient inversion attacks are to be simulated in future work.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Integrate Graph Convolutional Networks to capture temporal and spatial relationships in the data.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "checks",
+   "difference": "Concealment in the chunk-score check: reading 1 says verifier reads the update, reading 2 says not explained.",
+   "decision": "Algorithm 2 has the device compute the norm on its own plaintext local model, so the scoring party reads the update.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet lists Paillier latency of 148 ms/key; both readings omit it.",
+   "decision": "Omitted: the figure appears only in the limitations, with no experiment described that measured it.",
+   "page": 11
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 and the sheet add the stated 61.29% reduction; reading 2 does not.",
+   "decision": "Only table values kept: 7.6 against 12.4 MB is a 38.7% reduction; 61.29% is the ratio of the two.",
+   "page": 10
+  },
+  {
+   "field": "clients",
+   "difference": "The sheet gives 2, 4, 8, 10 clients and 20 organizations; the readings give 20.",
+   "decision": "20 is the largest stated number of participating organizations; the comparison itself varies clients only up to 10.",
+   "page": 9
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet gives the mask key holder as not stated; the readings say nobody.",
+   "decision": "Pairwise masks between organizations cancel in the sum by definition; no party is named that removes them.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet files encryption latency under cost on small devices; the readings under speed or scale.",
+   "decision": "The authors speak of latency hindering real-time forecasting, not of constrained devices.",
+   "page": 11
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet merges global model chunks and bids and omits the log; the readings list them separately.",
+   "decision": "Separate rows: the paper describes the model, the bids and the aggregation log as distinct items.",
+   "page": 7
+  }
+ ]
+}

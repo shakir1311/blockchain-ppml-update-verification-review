@@ -1,0 +1,387 @@
+{
+ "id": "C2897",
+ "kind": "design",
+ "title": "A Data Sharing Scheme Based on Federated Learning in IoV",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles (road-condition warning / data sharing)",
+  "learning arrangement": "decentralised (multiple RSUs aggregate secret-shared fragments)",
+  "ledger type": "not stated",
+  "platform": "locally built blockchain (no named platform)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model parameter fragments are Shamir-shared, CKKS-encrypted, then AES-encrypted; RSUs strip only the AES layer and aggregate ciphertexts they cannot read. The CKKS key is shared among vehicles only. Initial model and requests use asymmetric encryption.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "RSUs (aggregators) and eavesdropping vehicles",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "participating vehicles (CKKS key pair negotiated among vehicles in Vtop-k)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single RSU",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdropping vehicles",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each RSU holds the AES key it receives from vehicles (symmetric key encrypted under RSU public key)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records and broadcasts data: DQI values, encrypted requests, key ciphertexts, encrypted fragments, aggregated ciphertexts and final models. Models are cached for reuse. Stored items are encrypted or model-level; vehicle identifiers and keys are on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Data Quality Index of each vehicle",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted fragments of local model updates (CKKS+AES) with RSU index",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated ciphertext results from RSUs",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted CKKS key pair for vehicles",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final global model and service type",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public keys of vehicles and RSUs, and their indices",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "RSUs are assumed honest but curious, so they must follow the protocol, and fewer than t colluding RSUs is implied. Vehicles must also run the key agreement honestly. No claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "RSUs (execute scheme honestly)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Vehicles / data owners (honest reporting of DQI and training; passive attackers only)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Quality check is the TOP-K selection: vehicles self-report an accuracy-based DQI on the blockchain and RSUs rank them. RSUs see only the DQI, not updates. No check of training, aggregation or signatures is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "local model accuracy via Data Quality Index, top-k selected",
+      "who checks": "RSU (reads DQI from blockchain)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims, by argument only, that curious roadside units and eavesdropping vehicles cannot infer data. The experiments test failing roadside units and clients with noisy data, which are faults and low-quality data. No attack is carried out against the design.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "RSU",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Vehicle (passive eavesdropper)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack by honest-but-curious RSU",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping / packet sniffing then inference by vehicle",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "low-quality / noisy data clients (Gaussian noise, label changes)",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "5 of 15 clients with noisy data",
+      "result": "top-10 selection keeps accuracy about 86%; with 5 noisy clients arbitrary selection gives about 78%",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one laptop with a locally built blockchain, Fashion-MNIST, 15 clients and 10 RSUs. DSSFL reaches 86.29% accuracy versus 87.87% for traditional FL, and beats DP and Lu et al. Service response is 2 to 636 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Laptop, 64-bit OS, Intel Core i5, 16 GB RAM, local blockchain (simulation)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "15 clients, 10 selected for training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 RSU nodes (vehicles also nodes)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "40 epochs; 20 rounds reach over 83%",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional federated learning (centralised, no privacy)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Differential privacy (Gaussian mechanism)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lu et al. [17] (Laplace noise, gossip)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Service response time, 1000 samples",
+      "value": "636 ms",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Service response time, 1 sample",
+      "value": "2 ms",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model training wait avoided versus [17]",
+      "value": "about 232.3 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training time for 20 rounds",
+      "value": "about 9 minutes",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Accuracy loss versus traditional FL",
+      "value": "86.29% vs 87.87%",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note deployment needs in-vehicle software changes and assume all owners share data willingly; future work is incentives and secret service requests. Evidence shows laptop-only tests on Fashion-MNIST and no tested privacy attack.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Assumes all data owners share proactively; incentive mechanism proposed as future work",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Future work: request a service while keeping the service type secret",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Deployment needs modifications to in-vehicle system software and a fully-fledged IoV",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Fashion-MNIST is used, not road data",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy attacks are argued only; no inference attack run against the design",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Selection relies on accuracy reported by vehicles themselves; updates are not otherwise verified",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Approximate CKKS and interpolation error slightly lower accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

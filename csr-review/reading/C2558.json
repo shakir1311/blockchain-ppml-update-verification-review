@@ -1,0 +1,227 @@
+{
+ "id": "C2558",
+ "kind": "design",
+ "title": "When Collaborative Federated Learning Meets Blockchain to Preserve Privacy in Healthcare",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "healthcare (breast cancer diagnosis, SDN-based healthcare domains, IoT healthcare devices)",
+  "learning arrangement": "central aggregator nodes with a healthcare institution leader; described as decentralised",
+  "ledger type": "public Ethereum test network (Ropsten); also private Ganache",
+  "platform": "Ethereum, Solidity smart contract, Truffle, Ganache, Ropsten; PySyft/PyTorch; Mininet",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clinicians split their encrypted local model updates into SMPC shares sent to aggregator nodes, which learn nothing about them. The healthcare institution leader sums the aggregates and decrypts the global model. Key holder is not clearly stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "aggregator nodes",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Ethereum smart contract lets the institution leader add and remove authorised clinician collaborators and keeps a credibility score. Only collaborator addresses, public organisation information, timestamps and credibility are on-chain; model updates are not.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "EOA address of clinician collaborator and public organisation information, with timestamp",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "credibility score of each collaborator",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The institution leader creates the contract, selects collaborators, and decrypts the global model, so it must be trusted. The paper does not explicitly state trust assumptions; aggregators are assumed not to learn secrets.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "healthcare institution leader (organization)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of update quality, training or aggregation correctness is described. Only authentication of collaborators through the smart contract is stated, and it does not examine updates.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "The design claims to protect local models against reverse-engineering attacks via SMPC. No adversary model is stated, and no attack is tested experimentally; only accuracy is evaluated.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse-engineering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Emulated with Mininet and PySyft on the Breast Cancer Wisconsin data with four SDN domains, tested on Ganache and Ropsten. It reached 98-99% accuracy in 12-60 s of training. No communication or gas costs were reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Mininet emulation with four SDN controllers, PySyft/PyTorch, Ganache private chain and Ropsten testnet",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 SDN-based healthcare domains",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10, 25 and 50 rounds",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Breast Cancer Wisconsin (Diagnostic)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized models: AdaBoost, J-Rip, NB, J48, MC, LR, MLP, MDNNMD, RF-EGA, VoteEns",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "training time, 10 rounds",
+      "value": "12.04 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time, 25 rounds",
+      "value": "32.31 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time, 50 rounds",
+      "value": "60.48 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors propose only testing further healthcare datasets. The paper tests no attacks and does not measure communication, gas or device costs. Verification of updates and trust in the leader are not addressed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Plan to use other healthcare datasets for other diseases",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One leader deploys the contract, manages members and decrypts the global model",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation covers accuracy only; no attack is tested",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

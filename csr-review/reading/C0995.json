@@ -1,0 +1,353 @@
+{
+ "id": "C0995",
+ "kind": "design",
+ "title": "Secure Medical Diagnostics Through Federated Learning on the Blockchain",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare: hospitals jointly training a chest X-ray multi-label disease classifier",
+  "learning arrangement": "Central aggregator server with hospital clients, linked through a blockchain layer (FedAvg)",
+  "ledger type": "not stated",
+  "platform": "Ethereum, emulated in Python (Web3.py, py-solc, Solidity smart contracts)",
+  "consensus": "Proof-of-Work (simulated in Python with SHA-256)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Hospitals encrypt their model updates with homomorphic encryption, so the aggregating server is said never to see raw parameters. The aggregated global model is then decrypted, but the paper does not say who holds the key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "The aggregating server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records model updates, checks their hashes, validates blocks by Proof-of-Work, and its smart contracts govern aggregation. It stores encrypted models, update hashes, the global model, node identifiers, timestamps and block metadata.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local model updates",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SHA-256 hashes of the model updates",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated global model",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node identifier (hospital node) and timestamp",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block metadata: nonce, timestamp, block size",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper gives no explicit trust model. It calls the blockchain layer a trusted intermediary, and relies on one server to aggregate updates and generate blocks. The holder of the decryption key is not identified.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain layer",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator server, which combines the updates",
+      "for what": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Server that generates the blocks",
+      "for what": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A blockchain validation step compares each update's submitted hash with a recomputed one, on the encrypted model. Nodes also verify each block's Proof-of-Work. No check of an individual update's quality or of correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Whether the submitted SHA-256 hash matches the hash computed from the received encrypted model",
+      "who checks": "The blockchain's transaction validation step; the exact party is not named",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Validity of each new block: its contents, hash difficulty and Proof-of-Work",
+      "who checks": "Every participating node or client, independently",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Test loss and accuracy of the aggregated global model on a validation dataset",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist tampering with updates and the ledger, and to reduce data breaches. It reports resilience near 90% across three attack vectors, but never names them or states attacker shares. No adversary model is given.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Three key attack vectors (major cyber-attack scenarios), not named",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Resilience scores approaching 90%",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Altering the blockchain (modifying an appended block)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Tampering with model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Data breaches",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "It was evaluated on 120,720 radiology cases with a Python-simulated Ethereum blockchain, reporting 48.6225 ms latency and 12,062 bytes/s throughput. Equipment, clients, nodes and rounds are not stated. Encryption, energy and gas costs are not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: Ethereum environment and Proof-of-Work mining reproduced in Python; equipment not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Large-scale radiology (chest X-ray) dataset of 120,720 cases; name not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain latency (average time between consecutive blocks)",
+      "value": "48.6225 ms",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain throughput (size of appended blocks divided by time to include them)",
+      "value": "12,062 bytes/s",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit only that Proof-of-Work is resource-intensive. They plan multimodal data and transfer learning. The paper also leaves attacks unnamed, the decryption key holder unidentified, and checks updates only by hash.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Ethereum's Proof-of-Work consensus is resource-intensive",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend the framework to multimodal learning over images, clinical records and genomic data, with advanced transfer learning",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only three attack vectors are reported as tested, without names, attacker shares or individual results",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "An update is accepted when its hash matches; this confirms integrity, not whether its content is harmful",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The aggregated model is decrypted, but the paper does not say by whom or who holds the key",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Block generation is assigned to a server, which must complete the Proof-of-Work before clients verify the block",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Encrypted models trained on patient data are submitted to the permanent ledger with a node identifier",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

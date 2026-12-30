@@ -1,0 +1,330 @@
+{
+ "id": "C2236",
+ "kind": "design",
+ "title": "Responsible Recommendation Services with Blockchain Empowered Asynchronous Federated Learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Recommender systems (e-commerce; Amazon Appliances, Food, MovieLens), not IoT specific",
+  "learning arrangement": "hierarchical asynchronous federated learning with cluster heads, mediator and FL server",
+  "ledger type": "private blockchain",
+  "platform": "not stated (compatible with Ethereum, Ripple, Hyperledger Fabric)",
+  "consensus": "Proof of Work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No cryptographic concealment of updates is described. User vectors stay local; only gradients go to cluster heads, who read them. Multi-Krum is robust aggregation, not hiding.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "cluster heads, FL server (data stays on user device)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The private blockchain stores semi-global models as a tamper-proof history, validates them by PoW, enables restoring safe models, and records cluster-head rewards. No raw user data on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "semi-global models and item factors from cluster heads",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "cluster head reward scores",
+      "personal data": "unclear",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Cluster heads, the mediator and the FL server must be trusted; the paper calls cluster heads trusted nodes and the mediator an independent observer.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "cluster heads (aggregators)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "mediator component",
+      "for what": "correctness",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "FL server",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The FL server applies Multi-Krum to semi-global models, seeing them fully; the mediator monitors cluster heads and compares models; miners check block hash and signature integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "semi-global models via Euclidean-distance Multi-Krum",
+      "who checks": "FL server",
+      "sees the update": "fully",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "faulty models by comparing global with cluster-wise models",
+      "who checks": "mediator",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "block hash and signature of aggregated model block",
+      "who checks": "miners",
+      "sees the update": "fully",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to single-point failure, tampering and model poisoning. Only single-point failure (disabled clusters) is tested; poisoning and others are not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "internal or external attacker tampering with aggregation; malicious cluster heads/actors f",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data and model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failure",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2, 4, 6, 8 of 16 clusters disabled (12.5–50%)",
+      "result": "only slight NDCG degradation up to 50% failed clusters",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a server with PyTorch on three public datasets, compared with NCF and FNCF on NDCG and loss. Failure tests used 16 clusters. No measured latency, gas or device overhead.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "a single server holds all data and simulates cluster heads; no real devices",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Amazon Appliances",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Food (food.com)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Ml-1M",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "NCF (centralized)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FNCF (federated NCF)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 sampled clients per round; K=4 or 16 clusters",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "500 federated iterations",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "on-chain aggregation delay (analytical argument only)",
+      "value": "not measured; argued off-chain round time exceeds on-chain time",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Evidence shows few attacks tested (only node failure), no measured blockchain cost, simulated cluster heads on one server, and no update confidentiality. Authors leave forking, staleness and scalability to mature platforms.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "poisoning and tampering claimed but only failed clusters are tested",
+      "who says so": "the evidence in the paper",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "cluster heads simulated on one server holding all data",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "forking, staleness and scalability of blocks left out of scope",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "cluster heads are assumed trusted",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

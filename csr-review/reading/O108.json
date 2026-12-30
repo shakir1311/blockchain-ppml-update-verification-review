@@ -1,0 +1,421 @@
+{
+ "id": "O108",
+ "kind": "design",
+ "title": "zkFDL: An efficient and privacy-preserving decentralized federated learning with zero knowledge proof",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Wearable IoT (daily and sports activity recognition)",
+  "learning arrangement": "central server (trusted aggregator with blockchain verification; the authors call it decentralised)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (local Ganache network), Solidity smart contracts",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay with clients. Client models are hidden from other clients and chain viewers by MiMC7 hashes and zero-knowledge proofs, but the trusted server receives them unprotected.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "server and other parties (local training; only the model is sent)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other clients and anyone viewing the blockchain (MiMC7 hashes)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "other clients",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts verify the server's aggregation proof and check that the sum of client hashes matches the server's claim. Hashes, proof, verification key and public data are sent to the contracts.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of each client's local model, sent to the contract",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Server's claimed sum of the input hashes",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public data: hashes of the inputs and of the output",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Proof and verification key, passed in contract calls",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client public addresses",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server is trusted and receives the client models. All clients are assumed honest. A trusted third party or trusted setup must generate the proof system's common reference string.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server (aggregator)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "All clients",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted setup / third party generating the CRS",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts, called by clients, verify a Groth16 proof of hashing and FedAvg and compare hash sums. Each client checks its own hash is listed. Update quality is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Groth16 proof that FedAvg was applied to the hashed inputs",
+      "who checks": "verification smart contract, called by clients",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Sum of client-submitted hashes equals the sum claimed by the server",
+      "who checks": "hash-summing smart contract",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Client's own input hash appears in the server's hash list, so its model was used",
+      "who checks": "each client",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to detect incorrect aggregation or omitted inputs by the server and to hide client models from others. Poisoning is assumed away. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Central server (called trusted, but its aggregation is to be proven)",
+      "behaviour": "malicious",
+      "how many": "one",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Other clients and anyone who can see the blockchain",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "global aggregation attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy concern (leakage of clients' model data)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated with PyTorch, circom2/Groth16 and a local Ganache Ethereum chain on activity-sensor data. Measured accuracy, constraints, memory and gas; gas was about 1.4–1.8 million units versus 160 million to 2 billion.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: Python/PyTorch, circom2 with Groth16, Ganache local Ethereum; hardware not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50; participating per round varied from 2 to 50 (proof analysis: 10 and 20)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "One aggregation in one epoch for the proof and gas results; rounds for accuracy not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UCI Daily and Sports Activities (19 activities, 8 subjects)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional decentralised FL with aggregation in a smart contract",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas, zkDFL",
+      "value": "about 1.4 million units (10 clients), 1.8 million units (20 clients)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, traditional DFL baseline, 10 clients",
+      "value": "160 to 980 million units",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, traditional DFL baseline, 20 clients",
+      "value": "320 million (Model1) to 2 billion units (Model5)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof memory, 10 clients",
+      "value": "about 300 MB (Model1) to 5.25 GB (Model5)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof memory, 20 clients",
+      "value": "860 MB (Model1) to about 12 GB (Model5)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Circuit constraints, 10 clients",
+      "value": "about 113,000 (Model1) to 812,000 (Model5) constraints",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Circuit constraints, 20 clients",
+      "value": "about 226,000 (Model1) to 1.6 million (Model5) constraints",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "It relies on a trusted server that sees client models, honest clients and a trusted setup; proving load grows with model size and clients; no attacks are tested. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Depends on one trusted central server for aggregation",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "All clients are assumed honest, so poisoning is not addressed",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The server receives the clients' local models directly",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Proof generation adds load on the server",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Proof memory rises steeply with model complexity and client count, up to about 12 GB",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Needs a trusted, circuit-specific setup that must be redone if the program changes",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments address cost and accuracy; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain tested only on a local virtual Ethereum network",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

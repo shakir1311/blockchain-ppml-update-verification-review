@@ -1,0 +1,669 @@
+{
+ "id": "C0908",
+ "kind": "design",
+ "title": "Security and Verifiability in Federated Learning: A Zero-Knowledge Reputation-Based Blockchain Framework",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: cross-silo hospitals, brain tumor MRI classification",
+  "learning arrangement": "central server (with blockchain and mutual client verification)",
+  "ledger type": "private, permissioned",
+  "platform": "custom blockchain written in Python, with IPFS",
+  "consensus": "Proof of Reputation-Weighted Voting (PoRWV)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates and the global model are CKKS-encrypted, so the server aggregates ciphertexts; clients decrypt. Zero-knowledge proofs hide weights and training data from verifiers. Key generation and distribution are not described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the honest-but-curious server; the aggregated global model also stays encrypted on the server side",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the clients (they decrypt the global model; key generation not described)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifiers of the proof (another client, server): model weights and local training data stay private",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A private blockchain records client submissions (hashes, signatures, proofs, accuracy), client details, reputation, votes and the global model identifier; blocks are approved by reputation-weighted voting before aggregation. Encrypted models stay on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client ID and authenticated client details (clients are hospitals or medical organisations)",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Hash of each encrypted local model update",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Client digital signatures",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "ZKP proofs (shown as proof file names) and reported accuracy",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Reputation scores",
+      "personal data": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Voting outcomes",
+      "personal data": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Content identifier / hash of the encrypted global model",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block metadata: block ID, timestamp, round number, Merkle root, previous and block hashes",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A certificate authority is trusted for admission, the server to follow the protocol (though curious), and honest clients must hold most reputation-weighted voting power. The paper nevertheless calls the setting zero-trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Certificate Authority",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central server (honest-but-curious: trusted to follow the protocol and aggregate)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest clients holding a majority of reputation-weighted voting power",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The previous client verifies each proof of one SGD step and accuracy, plus the signature, without seeing weights; the server checks hashes and signatures on ciphertexts; clients vote on blocks. Aggregation itself is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "zero-knowledge proof of one valid SGD step on a challenge-selected batch",
+      "who checks": "the previous client (mutual verification)",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "that the reported validation accuracy matches the hidden computation (same proof)",
+      "who checks": "the previous client",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA signature over the hash of the encrypted model",
+      "who checks": "the previous client and the server",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the encrypted model retrieved from IPFS against the reported hash",
+      "who checks": "the server",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "reputation-weighted up or down vote on the proposed block of client transactions",
+      "who checks": "all clients",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover inversion, inference, poisoning, lazy, Sybil, rogue, tampering, repudiation, replay and collusion attacks. Only underperforming clients, false clients and collusion are simulated; Scyther analysis is formal, not a test.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Central server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients (lazy, underperforming, poisoning, false participation, Sybil, rogue)",
+      "behaviour": "malicious",
+      "how many": "less than a majority of reputation-weighted voting power (for consensus)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary tampering with updates in transit",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion and membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious client poisoning updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "underperforming clients",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0 to 4 of 10 clients",
+      "result": "at 4 underperforming clients, accuracy about 81% for ZK-RBFL versus about 62% for standard FL (read from Fig. 6(c))",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "false clients",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0 to 10 of 10 clients",
+      "result": "decision flip rate 20% with ZKP and PoRWV versus 50% without either or with only one (Table VII)",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion (fraction of colluding clients)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "fraction 0.1 to 1.0",
+      "result": "PoRWV attack success about 0 up to 0.3, 0.06 at 0.4, 0.43 at 0.5, 0.93 at 0.6 (read from Fig. 6(e))",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "tier-wise collusion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0 to 100% of clients in a low, medium or high reputation tier",
+      "result": "low and medium tiers 0 success; high tier 0 up to 70%, 0.6 at 80%, 1.0 at 90% (Fig. 6(f))",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "lazy clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks and rogue clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering in transit (integrity threats)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "false participation claims and repudiation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "precomputation or replay of proofs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on a DGX server, Colab and desktop, using brain MRI and MNIST with 10 and 15 clients. Proof generation took 360.77 s, verification 0.12 s; encryption grew the model from 214 KB to 7.33 MB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: custom Python blockchain and IPFS; NVIDIA DGX server for training; Google Colab for ZKP (ezkl); HP desktop (Intel i7, 16 GB) for integration",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (also 15; timing tests up to 50)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 (30 local epochs each)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Brain tumor MRI, 7,023 images, IID split",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ResNet18 (model ablation)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoR consensus",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoS consensus",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoA consensus",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT consensus",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mathivanan et al. (2024)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Rasool et al. (2022)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Khan et al. (2022)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lamrani et al. (2022)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vidyarthi et al. (2022)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Islam et al. (2023)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Albalawi et al. (2024)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ghanta et al. (2025)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZK proof generation time",
+      "value": "360.77 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proving key generation time",
+      "value": "191.6 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ZK proof verification time",
+      "value": "0.12 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model size (communication and storage), plain vs encrypted",
+      "value": "214 KB vs 7.33 MB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "IPFS upload time, encrypted model",
+      "value": "about 1 s (10 clients) to 5.4 s (50 clients)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Block finalization time",
+      "value": "about 90 ms (10 clients) to 340 ms (50 clients)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Signature verification time at 50 clients, mutual vs centralised",
+      "value": "about 2 ms vs 89 ms",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Accuracy cost of the proposed design (LeNet, brain MRI, 10 clients)",
+      "value": "94.22% vs 95.43% without CKKS (percent)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Only IID data and lightweight models are covered; the proof attests one SGD step; consensus assumes an honest weighted majority; some leakage may remain. Future work: non-IID data, personalised models and client incentives.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "The proof covers only one SGD step; proving full training is currently infeasible",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "ZKP verification works only with lightweight models such as LeNet, at some loss of accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only IID data tested; non-IID data left for future work",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Consensus is correct only if honest clients hold a majority of reputation-weighted voting power",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Some residual leakage may arise from protocol execution and system interactions",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof generation takes 360.77 s",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Resilience experiments simulate underperforming clients; no explicit poisoning or privacy attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add client incentives and personalised global models",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

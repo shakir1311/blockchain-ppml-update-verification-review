@@ -1,0 +1,508 @@
+{
+ "id": "C1983",
+ "kind": "design",
+ "title": "Secure FLOATING - Scalable Federated Learning Framework for Real-time Trust in Mobility Data using Secure Multi-Party Computation and Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "connected and autonomous vehicles, micromobility devices and pedestrians' smartphones (vehicular IoT)",
+  "learning arrangement": "decentralised",
+  "ledger type": "permissioned blockchain",
+  "platform": "IPFS for ledger storage; no blockchain platform named",
+  "consensus": "majority (51%) endorsement by neighbouring nodes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are split into additive secret shares among neighbouring nodes, with Laplace noise added for differential privacy. Raw training data stay local, but planned trajectories are shared with neighbours. No key holder exists.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "neighbouring nodes and the ledger, which receive only shares or sums of shares",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "parties seeing the updates or their aggregate (inference attacks)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other nodes (training data stay local under federated learning; planned trajectories are still shared with neighbours)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger (using IPFS) receives aggregated shares, holds the global model and endorsed node IDs, and supports majority consensus on trajectory trustworthiness, which decides whose updates enter the model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregated shares of model updates sent by each node",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node IDs of endorsed nodes",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Endorsement information",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A majority (51%) of neighbours must endorse honestly; share-holding neighbours must not all collude (collusion is out of scope); and an unspecified authentication mechanism must admit only legitimate nodes.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of observing neighbour nodes",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Neighbouring nodes holding secret shares (not all k colluding)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authentication mechanism admitting nodes to the permissioned blockchain (operator not stated)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Neighbours compare each node's shared trajectory with their own prediction; only majority-endorsed nodes' updates enter the global model, without inspecting updates. Nodes also match computed means. Zero-knowledge proofs are claimed but not described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Deviation of a neighbour's shared trajectory from the predicted one (threshold ω); endorsement by majority decides whether its update is included",
+      "who checks": "neighbouring nodes",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Whether the computed mean matches at every node (toy addition-based SMPC example)",
+      "who checks": "participating nodes",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of model updates through zero-knowledge proofs (no protocol described)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter fake trajectories, update manipulation and inference attacks; only fake (perturbed) trajectories are tested, up to 50% attackers. Sybil, denial-of-service and collusion are explicitly out of scope.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Authenticated or compromised nodes sending fake or misleading trajectories",
+      "behaviour": "malicious",
+      "how many": "not stated (tested up to an attacker ratio of 0.5)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Unnamed parties who could infer from model updates during aggregation",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "data integrity attacks (fake or malicious trajectory data)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "attacker ratio up to 0.5",
+      "result": "Around 75% of nodes successfully endorsed at 0.5 ratio and 300 m range (Figure 1b plots about 73% trusted groups; about 61% at 50 m)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model updates being manipulated by the nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof distributed ledger (data immutability)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "external unauthorized access threats",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "network-level denial-of-service (such as jamming)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "sophisticated collusion attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated with SUMO and NS3 on New York City vehicle trajectories, run on one PC. VFL is compared with non-federated models; training time, MAE, FLOPs, CPU use, communication overhead and endorsement under attack are reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation (SUMO/TraCI and NS3) on one Intel i7-7700HQ PC, 16 GB RAM, NVIDIA 1670 GPU",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Up to 8,000 nodes simulated; detailed analysis up to 100; neighbourhoods of 5, 10, 30, 50",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Trajectories from the New York City Connected Vehicle Pilot (about 8,000 vehicles), generated with SUMO",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla ML without SMPC-based VFL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla RNN, LSTM and GRU models",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Transformer (Informer)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Object Detection with Assistance (ODA), such as YOLO",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time, LSTM, 100 nodes: VFL vs non-VFL",
+      "value": "17.01 s vs 699.87 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time, Informer, 100 nodes: VFL vs non-VFL",
+      "value": "39.77 s vs 1944.50 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time, LSTM, 1 node: VFL vs non-VFL",
+      "value": "12.32 s vs 7.03 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication overhead, 50 nodes, 100 kb every 1 s",
+      "value": "about 650 × 10^7 bytes (read from Figure 1a)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication messages (theoretical)",
+      "value": "2n−1 messages for n nodes",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU utilisation, RNN vs Informer",
+      "value": "6.4% vs 92.2%",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "FLOPs, LSTM (unit not stated)",
+      "value": "43.34",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Sybil, denial-of-service and collusion attacks and the authentication system are out of scope; the threshold needs calibration. Evidence shows simulation-only testing on one PC and one attack type. No explicit future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Sybil, denial-of-service and collusion attacks are outside the threat model",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The node authentication system is assumed and not developed",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The only attack experiment perturbs node trajectories; update manipulation and inference are not tested",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain brings computation and communication overheads",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Compute costs are measured on one PC with a GPU, not on vehicle or mobile devices",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Wireless network and nodes are simulated, not deployed",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Endorsement threshold ω is application-specific and needs empirical calibration",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Detailed analysis covers only up to 100 nodes despite the 8,000-node claim",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "id": "C2841",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "TWFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Master Server (MS)",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "two-trapdoor homomorphic encryption based on Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "MS and SS jointly, each with a partial private key; KGDC generates and splits the key",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random additive noise put on the encrypted gradient by MS before SS decrypts it",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "MS, which knows the added noise and removes it from the results; the noise hides the gradient from SS",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash of each user's encrypted gradient and of its noisy and semi-decrypted forms; the data are kept in the DSS",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hashes of the encrypted and the MS semi-decrypted global model",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Deposits of users, confiscated from free-riders and paid out as rewards",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Hashes of intermediate data between MS and SS, such as encrypted square sums and cosine similarities",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Whether the encrypted gradient has unit norm (square sum); gradients that are not normalized are discarded",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity to the previous global gradient and the server's root-dataset gradient gives a confidence that sets the aggregation weight",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Accumulated cosine similarity to the server's root-dataset gradient gives a contribution; below zero the user is expelled as free-rider",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "untargeted poisoning attacks (UPA), label shifting",
+    "attackers": "40% malicious users; 20%, 30%, 40% and 50% also tested for poisoning",
+    "result": "Reaches the FedAvg baseline; on average 2% to 3% higher accuracy than Median and Trim-mean",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "targeted poisoning attacks (TPA), label flipping from \"1\" to \"7\"",
+    "attackers": "40% malicious users; 20%, 30%, 40% and 50% also tested for poisoning",
+    "result": "2% to 3% higher accuracy on label \"1\" than Trim-mean and Median",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "free riding",
+    "named": "naive free-riding attacks (NFA)",
+    "attackers": "5 of 10 users, after round 25",
+    "result": "Contribution declines after the attack starts; free-riders confirmed after 5-6 rounds once it is below 0",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "free riding",
+    "named": "noise-carrying free-riding attacks (NCFA)",
+    "attackers": "5 of 10 users, after round 25",
+    "result": "Contribution declines after the attack starts; free-riders confirmed after 5-6 rounds once it is below 0",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "FASHIONMNIST",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Users upload gradients under two-trapdoor homomorphic encryption; two servers check norm and cosine similarity without reading them, weight the aggregation and expel free-riders, while a blockchain records hashes and handles deposits and rewards.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 40% malicious users on MNIST and FASHIONMNIST, accuracy reached the FedAvg baseline and was on average 2% to 3% higher than with Median and Trim-mean.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "who must be trusted",
+    "what": "No strong defence against collusion between servers and clients, which may expose honest users' private data.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "With Non-IID data, gradients of honest users may be wrongly flagged as malicious.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Communication overhead and computational cost limit practical use.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Improve the encryption scheme to resist collusion between servers and clients.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Improve the aggregation algorithm to identify malicious gradients more accurately and reduce false positives.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Use more parallelism and SIMD to reduce computing and communication overhead.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: central server; reading 2: other (MS assisted by SS).",
+   "decision": "Central server: MS alone aggregates with (18) and (20); SS only assists in confidence and contribution calculation.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 omits the noise MS adds before SS decrypts.",
+   "decision": "Kept as masking: additive random noise hides the gradient from SS; MS knows and removes it, so not concealed from the combiner by masking.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet adds rows for the encrypted global model, local raw data and pseudonyms.",
+   "decision": "Left out: same encryption scheme, and local data or random addresses are not techniques concealing updates.",
+   "page": 5
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "Not stated: the paper names no platform and never says whether a blockchain was run; only the PC hardware is given.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds identity or access management and a communication medium.",
+   "decision": "Left out: MS decides and performs the expulsion; communication through the chain is covered by recording.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 merges all hashes; the sheet adds random addresses.",
+   "decision": "Separate rows for update, global model and intermediate hashes; the paper does not say that addresses are stored on the chain.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "Free-rider check: correct training (reading 1) or quality (reading 2, sheet).",
+   "decision": "Quality: it measures cosine similarity of the submitted gradient, not a proof or test of the training itself.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Normalization check: concealed (readings) or with noise (sheet).",
+   "decision": "Yes: MS handles ciphertext and SS sees only the gradient masked by uniformly random noise, not the readable update.",
+   "page": 6
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "TPA: poisoning (reading 1, sheet) or backdoor (reading 2).",
+   "decision": "Poisoning: the paper defines TPA as targeted poisoning by label flipping; no trigger is used, though backdoors are mentioned.",
+   "page": 10
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges the two free-riding attacks.",
+   "decision": "Two rows: NFA and NCFA are defined and plotted as separate experiments.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 files overhead under small devices and omits several items.",
+   "decision": "Speed or scale: the authors speak of general communication and computation overhead, not small devices; all six stated items are listed.",
+   "page": 13
+  }
+ ]
+}

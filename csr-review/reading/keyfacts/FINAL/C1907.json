@@ -1,0 +1,392 @@
+{
+ "id": "C1907",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SraFBS",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 13,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "aggregation committee (aggregators, also called miners), selected each round on a stake-weighted hash ring",
+   "page": 13,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Pairwise cancelable masks from Diffie-Hellman key negotiation and a PRG, with Shamir verifiable secret sharing of the seeds",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Masks cancel in the sum; each seed is known only to the paired workers, and seeds shared with filtered-out workers are rebuilt from Shamir shares during aggregation",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 7,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Simulation mode; no blockchain platform, version or test network is named",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Stake (PoS) combined with consistent hashing",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global model of the round and the aggregate of the updates in each block; initial model in the first block",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Stake record of each worker",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Role ID and signature of the miner; signatures of verifiers; public keys in the initial block",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Signed transaction records of the verification committee, stored to allow later verification",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "The norm of each masked model is divided by the median norm and must lie within set bounds",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "MeanShift clusters sign statistics of the masked parameters; the largest cluster is accepted",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Verifiers check the signatures of worker transactions before voting",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Aggregators check the verifier's signature on the transaction with the filtered updates",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Secret shares used to rebuild mask seeds are checked against polynomial commitments",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Signed verification records stored in each block allow later verification of the committee's decisions and the aggregated model",
+    "who": "not stated",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Noise attack",
+    "attackers": "30% by default; 0 to 50% in the ratio test",
+    "result": "At 30%, attack success 0.00%, accuracy 98.98-99.11% (MNIST) and 89.79-91.55% (Fashion-MNIST); accuracy stays high at 40%, detection fails at 50%",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Random attack",
+    "attackers": "30%",
+    "result": "Attack success 0.00%; accuracy 98.76-99.16% (MNIST), 89.42-91.39% (Fashion-MNIST), 46.75-54.80% (CIFAR-10)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Sign-flipping attack",
+    "attackers": "30%",
+    "result": "Attack success 0.00%; accuracy 98.84-99.12% (MNIST), 89.63-91.15% (Fashion-MNIST), 46.52-53.87% (CIFAR-10)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Label-flipping attack",
+    "attackers": "30%",
+    "result": "Attack success at most 0.72%; accuracy 98.88-99.10% (MNIST), 89.65-91.46% (Fashion-MNIST), 42.38-54.83% (CIFAR-10)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Lie attack",
+    "attackers": "30%",
+    "result": "CIFAR-10 accuracy 44.45-54.28%, against 46.92-54.92% for attack-free FedAvg",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Sudden noise attack from the 30th round",
+    "attackers": "not stated for this test",
+    "result": "FedAvg training fails; SraFBS removes the malicious parameters and training recovers (figure only)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Information inference attack (gradient inversion on aggregated gradients)",
+    "attackers": "not stated",
+    "result": "Reconstructed images are blurred and show only general category features (visual result, no number)",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Average total time per iteration 6.02 s (30 nodes), 10.08 s (60), 24.99 s (80), 22.37 s (100); secure aggregation 11.57 s of the total at 100 nodes",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "A stake-weighted hash ring assigns workers, verifiers and aggregators; workers hide updates with pairwise cancelable masks, verifiers filter masked updates by norm and sign clustering, and aggregators remove leftover masks using verifiable secret shares.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 30% attackers, accuracy was 98.76-99.16% on MNIST and 89.42-91.55% on Fashion-MNIST, against 99.11-99.15% and 90.02-92.01% for attack-free FedAvg; attack success was at most 0.72%, and detection failed at 50% attackers.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The system has limitations in its time performance.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Improve performance, reduce communication costs and develop more efficient secure aggregation strategies.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Attackers are not identified accurately when half of the nodes are Byzantine.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Device heterogeneity and network communication latency are not considered.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Training converges more slowly than attack-free FedAvg because some uploaded parameters are removed.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Add lightweight smart contracts to automate registration, model submission, auditing, rewards and consensus recording.",
+    "kind": "future work",
+    "page": 7,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet give Shamir sharing its own row; reading 2 gives one row.",
+   "decision": "One row: Shamir shares only the mask seeds and is part of the same masking scheme.",
+   "page": 5
+  },
+  {
+   "field": "methods.concealed_from_combiner",
+   "difference": "Reading 1 yes; reading 2 no.",
+   "decision": "Yes: aggregators receive masked updates; rebuilt seeds only cancel leftover terms in the sum.",
+   "page": 7
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1 each participant; reading 2 another named party.",
+   "decision": "Nobody: masks cancel in the sum. Shares are joined only for seeds shared with filtered-out workers.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits combining, checking and identity roles.",
+   "decision": "Included: nodes serving as committees verify and aggregate, and the paper says on-chain verification replaces the CA.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 records committee transactions as other; reading 2 as signatures.",
+   "decision": "Transaction records are other; miner ID, signatures and public keys form the identifier row.",
+   "page": 7
+  },
+  {
+   "field": "checks (filters)",
+   "difference": "Reading 2 merges both filters and says noise only; reading 1 has two rows, concealed.",
+   "decision": "Two different tests, so two rows; both run on masked parameters, the protected form.",
+   "page": 7
+  },
+  {
+   "field": "checks (shares)",
+   "difference": "Reading 2 zero-knowledge proof; reading 1 commitment; sheet kind other.",
+   "decision": "Shares are checked by a polynomial commitment equation, as part of the aggregation step.",
+   "page": 7
+  },
+  {
+   "field": "checks (missing rows)",
+   "difference": "Reading 2 omits worker signature checks and later verification from block records.",
+   "decision": "Both are stated as steps of the design, so both are included.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges the poisoning attacks; the sheet adds stake monopoly as a tested attack.",
+   "decision": "Separate rows, as results are separate. The stake test shows incentive effects, not a distinct attack.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives values; reading 2 says figure only.",
+   "decision": "Fig. 15 prints the numbers on its bars; they match reading 1.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits device heterogeneity and slower convergence; labels future work as small-device cost.",
+   "decision": "Authors state both. The future work concerns performance and communication, not small devices.",
+   "page": 4
+  }
+ ]
+}

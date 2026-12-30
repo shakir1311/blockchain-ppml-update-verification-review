@@ -1,0 +1,334 @@
+{
+ "id": "C1408",
+ "kind": "design",
+ "title": "Privacy-aware electric vehicle load forecasting via blockchain-based federated transfer learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Electric vehicle charging load forecasting (EV/smart grid IoT)",
+  "learning arrangement": "decentralised (blockchain smart contracts replace central aggregator), federated transfer learning with clustering",
+  "ledger type": "private Ethereum blockchain (public/private possible)",
+  "platform": "Ethereum (go-ethereum, Solidity smart contracts)",
+  "consensus": "Proof-of-Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Individual model updates are Paillier-encrypted and pairwise-masked before the blockchain smart contracts aggregate them; consortium validators jointly decrypt the aggregate by threshold decryption. The key holder is only loosely described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "smart contract aggregators / blockchain nodes",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "consortium validators (threshold decryption); each client generates its own Paillier key",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "smart contract aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central aggregator: smart contracts aggregate encrypted updates, coordinate rounds and chunk bids, and give an auditable log. Stored on-chain are encrypted model updates and global model chunks.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "homomorphically encrypted model data",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model weight chunks and bids with scores",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Consortium validators performing threshold decryption must be trusted, as must the Proof-of-Authority validators and honest-but-curious participants. The paper claims proofs of aggregation without trusted third parties.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "consortium validators (threshold decryption)",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participants assumed honest-but-curious",
+      "for what": "both",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts validate ciphertexts and give a Merkle-trie audit of aggregation; clients score chunks by norm difference from the global model. Contract checks run on encrypted data, and no poisoning detection is tested.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "aggregation correctness via Ethereum Merkle-Patricia trie proofs",
+      "who checks": "blockchain nodes",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity of ciphertexts submitted",
+      "who checks": "smart contracts",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "chunk score from norm difference to the latest global copy",
+      "who checks": "end user devices",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Honest-but-curious participants are assumed. Claims cover inference and gradient leakage, tampering and single points of failure. No attack was tested; gradient inversion simulation is deferred to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participants/clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks / gradient leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "manipulation / tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a private Ethereum PoA chain with EVnetNL data and up to 10 clients. Compared with SVM, LSTM, GRU and GRU+DP. Communication overhead was 7.6 MB versus 12.4 MB for federated GRU at c=10. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "private Ethereum blockchain simulation (go-ethereum, PoA), CentOS 7, TensorFlow and PyTorch",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2, 4, 8, 10 (20 organizations in setup)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "EVnetNL (ElaadNL) EV charging transactions",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SVM, LSTM, GRU, GRU+DP (eps=1.0)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication overhead at c=10",
+      "value": "7.6 MB vs 12.4 MB for federated GRU (61.29% reduction)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Paillier latency",
+      "value": "148 ms/key vs 22 ms for AES",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note Dutch-only data, homomorphic encryption latency, and an honest-but-curious assumption. They plan GCN integration and gradient inversion simulation. No attack is tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "honest-but-curious assumption; Sybil risk",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "HE latency hinders real-time forecasting",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "gradient inversion attacks to be simulated",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "data limited to Dutch charging patterns",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "integrate Graph Convolutional Networks",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,543 @@
+{
+ "id": "C2378",
+ "kind": "design",
+ "title": "Building PUF as a Service: Distributed Authentication and Recoverable Data Sharing With Multidimensional CRPs Security Protection",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT (smart grids, intelligent transportation, Internet of Drones, Internet of Videos); PUF-based authentication and data sharing",
+  "learning arrangement": "not stated",
+  "ledger type": "consortium",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No model updates exist; this is not a machine-learning design. PUF responses are secret-shared, randomised with a nonce and sent encrypted to verifiers; identities appear as hashed addresses; shared data is encrypted with PUF-derived keys.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "attackers or colluding providers holding fewer than t slices; verifiers do not store CRPs (PUF responses)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "any t slice providers together; the TA can request enough slices",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "other",
+      "from whom": "curious verifiers and public-channel attackers: the raw PUF response behind N·Slice1+Slice2",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "anyone on the blockchain or channel other than the requesting slice user (PUF secret slices)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the slice user (verifier or data receiver); each provider also knows the slice it encrypts",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "cloud storage and parties without the PUF-derived key",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the IoT device; data receivers who obtain the PUF secret; the TA or t providers can reconstruct the response",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "observers of the public channel; messages from one requestor remain linkable",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "slice providers: the verifier's private key",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the verifier (slice user)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain registers devices and users, synchronises challenge usage, carries proofs and encrypted secret slices, and traces and supervises sharing. On-chain: hashed identities, public keys, challenges, helper data, nonces, proofs, encrypted slices.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashed device identity H1(DID), the device's blockchain address",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Blockchain addresses of slice providers",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "PUF challenge and helper data of each device (initial and updated)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Slice user's hashed identity H1(VID) and public key",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Sharing request: nonce N, challenge and zero-knowledge proofs, with hashed user and device identities",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted PUF secret slices, δ·P values and nonce",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The trusted authority sets up and registers everything and handles slices; fewer than t slice providers may collude and at least t must participate semi-honestly; the consortium blockchain is assumed secure.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Slice providers (fewer than t corrupted or colluding; at least t participating semi-honestly)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium blockchain (its nodes)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "None. The design has no model training, updates or aggregation, so no party verifies any. Its verification concerns authenticating IoT devices and verifiers.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist impersonation, availability, machine-learning modelling, replay, collusion below threshold and desynchronisation attacks, through proofs and arguments. No attack is carried out experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Channel adversary (Dolev-Yao)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Physical or cloning attacker on IoT devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Slice users (verifiers, data receivers)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Slice providers (SPs)",
+      "behaviour": "follows the rules but curious",
+      "how many": "fewer than t collude; at least t semi-honest in reconstruction",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary corrupting slice provider storage",
+      "behaviour": "malicious",
+      "how many": "fewer than t SPs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation of an IoT device",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation of the verifier",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "machine learning attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "availability attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "SPs colluding or corrupted SP storage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "desynchronization attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "physical and cloning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype with an FPGA PUF, Raspberry Pi device, laptop and Hyperledger Fabric measured running time, overheads and contract latency. Authentication averaged 974.45 ms (mutual 1283.79 ms); invoke latency rose sharply beyond 50 TPS.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Real devices and simulated network: Xilinx Virtex-5 FPGA (XOR-APUF), Raspberry Pi 3b+ as IoT device, laptop (16 GB, I5) for verifier and SPs, Fabric on Linux (2 cores, 4 GB)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "Four network sizes: 2, 4, 6 and 8 nodes (legend of Fig. 8(h))",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Aman et al. [4] (PPSA)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Chatterjee et al. [10]",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPBMA [11]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SBPA [29] (storage only)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average running time, unidirectional authentication (UA) and PUF key sharing (PKS)",
+      "value": "974.45 ms (UA); 794.80 ms (PKS)",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average running time, mutual authentication",
+      "value": "1283.79 ms",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain communication time to transmit secret slices",
+      "value": "586.7 ms",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "IoT device computation in UA (three hashes, excluding PUF operations)",
+      "value": "about 0.816 ms",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "IoT device communication in UA",
+      "value": "1152 bits",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "IoT device storage for authentication",
+      "value": "16 bytes",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Smart contract invoke latency below 50 TPS",
+      "value": "about 0.01-0.15 s",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time to slice 10 000 CRPs on the IoT device",
+      "value": "13.051 s with (8-17)-SSS; 1.652 s with (2-3)-SSS",
+      "measured on": "real device",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Blockchain throughput limits scale, very constrained devices cannot afford the scheme, unlinkability is missing, and quantum resistance is absent. Authors propose optimising blockchain performance with deep reinforcement learning; post-quantum migration is raised as a new area.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "The implemented blockchain handles only about 50 TPS; latency grows with concurrency and node count.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Optimise blockchain performance for a given node scale with a Markov decision process and deep reinforcement learning.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Extremely resource-constrained settings such as implants and body area networks cannot afford the scheme.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Relies on a secure consortium blockchain, fewer than t colluding providers and at least t semi-honest providers.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "No unlinkability: messages from the same requestor can be linked.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Elliptic curve cryptography is exposed to quantum attack; post-quantum migration is an open research area.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure only time, overhead and contract performance; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Verifier and all slice providers ran on one laptop; the blockchain ran on a small two-core Linux system.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

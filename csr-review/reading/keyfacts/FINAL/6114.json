@@ -1,0 +1,345 @@
+{
+ "id": "6114",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BP-DSP",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 3,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "a smart contract within the Hyperledger Fabric blockchain",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "threshold Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "The private key part is held by multiple participants; the blockchain generates and splits the key",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Local deployment on one Ubuntu laptop, peer nodes in Docker containers, chain code in Go; version not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft (printed as \"Ratf\")",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Paillier-encrypted model gradient updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS hash of the initial global model M0, stored in the smart contract",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "training data or records",
+    "detail": "Data summaries (type, attributes, population, purpose, reputation, time) and data hash; the real data stay with the owner",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public key and provider identifier of the data owner in each data record",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation value r as a field of the data records (Fig. 4)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Baseline value for the parameters, such as their average or median",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Records of all data access activity, and customer data requests",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Whether the aggregated ciphertext times a random vector R equals the product over the individual encrypted gradients times R",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "zero-knowledge proof",
+    "what": "zk-SNARK proof on the encrypted gradient with the accuracy baseline as witness; valid proofs lead to a reward, invalid ones to a penalty",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Each submission's accuracy, precision, recall and F1 score against a predefined performance threshold; failures are penalised",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "During data matching, only data owners whose reputation, built from past contributions, exceeds the customer's required value are selected",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "incorrect (malicious) behaviour of a data owner",
+    "attackers": "one data owner, incorrect in interactions 5 to 20 of 30",
+    "result": "Reputation falls from about 58 to about 31 at z=0.9 (read from Fig. 8(b)), fastest at first, then partly recovers; effect on the model not measured",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Electrocardiography Dataset (ECGD, PTB-XL)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Heart Disease Dataset (HDD)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Chest X-ray Dataset (CXD)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "At least 40.54% (ECGD), 79.31% (HDD), 40.88% (CXD), 43.55% (MNIST) less than compared schemes at 30 iterations; running time in seconds in figure only",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Data owners matched to customer preferences train locally and encrypt gradients with threshold Paillier; a smart contract aggregates ciphertexts, a random-vector equation checks the aggregate, and zk-SNARK proofs and performance thresholds determine rewards, penalties and reputation.",
+   "page": 10,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "At 30 iterations, BP-DSP saves at least 40.54%, 79.31%, 40.88% and 43.55% of computational overhead on ECGD, HDD, CXD and MNIST, compared with CYAC, BRPC and DPSGD.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The blockchain demands more resources, so some efficiency is traded for privacy.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Quantify the tradeoff between efficiency and privacy and analyse the scalability of the framework.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Evaluate on applications beyond smart healthcare, such as electric vehicles, smart buildings and smart energy systems.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: IoT in general; reading 2: healthcare",
+   "decision": "Title, abstract and contributions propose the design for IoT; medicine is only an example and the origin of test data.",
+   "page": 3
+  },
+  {
+   "field": "combiner",
+   "difference": "Page 5 against page 6 for the same quote",
+   "decision": "The smart contract passage stands on page 5.",
+   "page": 5
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Reading 1 and sheet record it; reading 2 omits it",
+   "decision": "Smart contracts carry out the validation operations during model training, so the role is recorded.",
+   "page": 9
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Only reading 1 records it",
+   "decision": "The architecture has no server; a smart contract does the aggregation that the introduction assigns to the central server.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits data summaries, baseline value and access records",
+   "decision": "The paper says each is uploaded, published or recorded on the blockchain, so all are listed.",
+   "page": 6
+  },
+  {
+   "field": "checks: how aggregation is checked",
+   "difference": "Reading 1: recomputation; reading 2: other",
+   "decision": "The equation recomputes the product of individual ciphertexts and compares it with the aggregate.",
+   "page": 6
+  },
+  {
+   "field": "checks: who verifies the zk-SNARK proof",
+   "difference": "Reading 2: blockchain or contract; reading 1 and sheet: not stated",
+   "decision": "Algorithm 1 and its description name no verifier.",
+   "page": 6
+  },
+  {
+   "field": "checks: who evaluates submissions",
+   "difference": "Sheet: computational nodes; readings: not stated",
+   "decision": "Page 7 names nobody; the abstract points to computational nodes, page 9 to smart contracts. Left as not stated.",
+   "page": 7
+  },
+  {
+   "field": "checks: reputation",
+   "difference": "No reading records selection by reputation",
+   "decision": "Matching requires a minimum reputation, and reputation is computed partly from model contribution, so a row is added.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1: malicious participant; sheet: poisoning; reading 2: none",
+   "decision": "A simulation lets a data owner behave incorrectly, called malicious behaviour; no poisoned update is described, so malicious participant.",
+   "page": 10
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet also lists symmetric encryption and encryption of the global model",
+   "decision": "These protect the trained model, not updates or training data, so they get no row.",
+   "page": 8
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 reports overhead only; reading 2 adds ECGD accuracy",
+   "decision": "The overhead saving is the headline claim of abstract and contributions; it is reported for all four data sets.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits the resource demand; sheet adds reviewers' views",
+   "decision": "Authors state the resource demand themselves; the sheet's own judgements and the no-collusion assumption are left out.",
+   "page": 10
+  }
+ ]
+}

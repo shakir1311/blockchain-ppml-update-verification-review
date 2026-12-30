@@ -1,0 +1,426 @@
+{
+ "id": "C0861",
+ "kind": "design",
+ "title": "ZKPoFL: Zero-Knowledge Proof of Federated Learning for Cross-Silo Healthcare Collaboration with Consortium Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-silo healthcare collaboration between hospitals",
+  "learning arrangement": "decentralised: hospitals train locally, smart contract aggregates with FedAvg",
+  "ledger type": "consortium blockchain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs keep training data hidden from the verifying smart contract and auditors. Local model updates go to the aggregating contract and ledger unprotected, so the combining party can read them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifying smart contract and any third-party auditor",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium blockchain replaces the central server: smart contracts register devices, verify proofs, aggregate updates with FedAvg and record models. On-chain are the device registry, local model parameters, proofs, dataset sizes and global models.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Device registry: decentralised identifier and public key of each medical device",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local model parameters (updates) of each hospital",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proof of local training",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Metadata of accepted updates, such as local dataset size",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model of each round",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Despite calling itself trustless, the design trusts the blockchain for correct aggregation and unforgeability, a pre-selected group of organisations to maintain it, and registered C2PA devices as authentic data sources.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consortium blockchain (its nodes and smart contract)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Pre-selected organisations that maintain the blockchain and device registry (hospitals or a health authority)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Registered C2PA-compliant medical devices",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract verifies each hospital's zero-knowledge proof of correct training on signed device data, while receiving the model parameters in clear. It then aggregates them on-chain; no check of update quality is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Proof that the local model was computed by the prescribed gradient descent",
+      "who checks": "Aggregation smart contract",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Data provenance: training data hashed and signed by a registered C2PA device, proven inside the training circuit",
+      "who checks": "Aggregation smart contract, through the proof",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "FedAvg aggregation computed on-chain, trusted to be correct by the blockchain",
+      "who checks": "Consortium blockchain",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop malicious hospitals using fabricated or unauthenticated data, poisoning, skipping training or submitting wrong updates, and to remove reliance on a central aggregator. No attack is tested; experiments measure only overhead.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Hospitals (training clients)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "using unauthenticated or fabricated data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "lazy clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "incorrectly computed or malicious model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "central aggregator could deviate; faulty aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Hyperledger Fabric prototype on one Xeon server, LeNet on MNIST and CIFAR-10, compared with KAIZEN, 10–50 nodes. Proof time, proof size, verification time, latency and throughput were measured; no accuracy is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: Intel Xeon Gold 5218R, 96 GB DRAM; Hyperledger Fabric prototype measured with Hyperledger Caliper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 to 50 consortium nodes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "KAIZEN zero-knowledge proof of training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time, batch size 1 to 16",
+      "value": "about 126–310 s (KAIZEN about 123–248 s), read from graph",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Proof size, batch size 1 to 16",
+      "value": "about 429–505 KB (KAIZEN about 429–502 KB), read from graph",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "On-chain verification time, batch size 1 to 16",
+      "value": "about 32–36 ms (KAIZEN about 30–34 ms), read from graph; text claims under 6% increase, some graph points look higher",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Model upload latency, 10–50 nodes",
+      "value": "about 3150 ms, read from graph",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Model aggregation latency, 10–50 nodes",
+      "value": "320 ms to 350 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model aggregation throughput, 10–50 nodes",
+      "value": "42 TPS to 38 TPS",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model upload throughput",
+      "value": "about 63 TPS, read from graph",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Model fetch latency and throughput",
+      "value": "about 10 ms and 304 TPS, read from graph",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit higher proof generation time and assume a trusted blockchain; they propose no future work. The paper shows updates unprotected on-chain, no attack experiments, no accuracy results and single-server testing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Local model parameters are submitted to and stored by the smart contract with no encryption, masking or noise described.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is carried out experimentally; evaluation covers only cryptographic overhead and on-chain performance.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The blockchain is assumed trusted for correct on-chain aggregation and unforgeability.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Proof generation is slower than KAIZEN at every batch size, due to a per-sample provenance overhead.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Tested on one server with a small LeNet and MNIST and CIFAR-10; no medical data or real medical devices are used.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Aggregation latency rises and throughput falls as consortium nodes increase.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

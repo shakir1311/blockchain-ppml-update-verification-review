@@ -1,0 +1,572 @@
+{
+ "id": "3993",
+ "kind": "design",
+ "title": "BHFVAL: Block chain-Enabled Hierarchical Federated Variational Auto encoder Framework for Secure Intrusion Detection in Vehicular Networks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles intrusion detection",
+  "learning arrangement": "hierarchical (vehicle/edge, fog RSU, cloud)",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Sawtooth",
+  "consensus": "Reputation-Based Byzantine Fault Tolerance (RBFT); PoA also used against malicious nodes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on vehicles; Gaussian noise protects shared encoded features; elliptic-curve homomorphic encryption protects V2X transmissions, with a receiver's private key. Whether the aggregator sees updates encrypted is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other nodes and aggregators (local training; only encoded features or updates are shared)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "adversaries attempting model inversion on the shared encoded features",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "intermediate points on V2X communication",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the receiver (private key d)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain, run with reputation-based BFT, checks signatures, weights and aggregates updates by reputation, and keeps a tamper-proof record. Blocks hold updates, weights, update hashes, reputations, signatures and a Merkle root.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Local model updates / parameters (Ui)",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Aggregation weights per node (Wi)",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Model-update hashes",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reputations of the involved nodes",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cryptographic signatures",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Merkle root of model-parameter hashes",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated global model (shared from the blockchain in Fig. 3)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The consensus nodes must have fewer than one third malicious. A PoA mechanism is also relied on under many malicious workers, but its authorities are not described.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus node majority (fewer than n/3 faulty nodes)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PoA (authority) mechanism, activated against malicious workers",
+      "for what": "correctness",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain consensus nodes verify update signatures and replicas check proposed blocks; a trust module scores update quality and consistency; hashes protect integrity. What the checkers can read is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signature of each local update (BLS multisignature scheme)",
+      "who checks": "RBFT consensus nodes",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hashes of model parameters under a Merkle root, against later alteration",
+      "who checks": "blockchain (checker not named)",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Quality and consistency of a node's past contributions, giving a trust value and aggregation weight",
+      "who checks": "trust verification module",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Incorrect inputs filtered during aggregation by reputation (threshold 0.6 in Table 2)",
+      "who checks": "RBFT mechanism",
+      "sees the update": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Block suggested by the lead node, accepted on a threshold agreement",
+      "who checks": "replica nodes",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, model inversion, tampering and malicious nodes. Only malicious workers (30%, 50%), with and without PoA, are tested; their attack behaviour is not described.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious consensus nodes",
+      "behaviour": "malicious",
+      "how many": "f < n/3",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker sending contaminated updates or fake gradients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious workers (experiment)",
+      "behaviour": "malicious",
+      "how many": "0%, 30%, 50% in the test",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary attempting model inversion",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious workers (MW)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% and 50%",
+      "result": "Without PoA, 30% MW gave unstable accuracy (about 0.35 at the last round in Fig. 23); with PoA, 30% and 50% stayed stable (about 0.95 or higher)",
+      "page": 33,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning / contaminated model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "malicious data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "message tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious nodes controlling consensus decisions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated vehicular nodes on one workstation, using UNSW-NB15 and CIC-IDS-2017. Reported training, inference, encryption, consensus, communication and energy costs; the authors call the energy values projections.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a workstation (Intel Core i9, 64 GB RAM, NVIDIA RTX 3090); Hyperledger Sawtooth, TensorFlow Federated, PySyft",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 100 vehicular nodes; 50 and 100 users in sparsity tests",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "40 to 160 MEC nodes",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 rounds in sparsity tests; rounds 0 to 9 plotted in Fig. 23",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UNSW-NB15",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC-IDS-2017",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg baseline",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Chatterjee et al.",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Biyyapu",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Dang et al.",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mallampati",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoET",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Raft",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Clique",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training latency (0% to 90% sparsity, UNSW-NB15)",
+      "value": "2.1 to 0.8 s",
+      "measured on": "simulation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Energy per training round / inference",
+      "value": "0.3–0.8 kJ / 50–80 J (projections)",
+      "measured on": "simulation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus time (40 to 160 MEC nodes)",
+      "value": "0.1 to 3.6 s",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead (40 to 160 MECs)",
+      "value": "80 to 490 (unit not stated)",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Latency (40 to 160 MECs)",
+      "value": "30 to 60 ms",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ECHE encryption / decryption time (64 to 1024 bytes)",
+      "value": "0.85–3.80 ms / 0.65–3.60 ms",
+      "measured on": "not stated",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Inference latency (0% to 90% sparsity)",
+      "value": "0.40 to 0.25 s",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Added latency and energy of full design over baseline",
+      "value": "about 21% latency, 14% energy",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Energy figures are projections, scale to thousands of nodes and adaptive attacks are untested, and non-IID accuracy drops. Proposed: hardware-in-the-loop tests, post-quantum cryptography, transformer encoders, leaner blockchain and more defences.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Energy values are analytical projections, not hardware measurements",
+      "who says so": "the authors: a limitation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Limited testing against novel and adaptive attacks such as adversarial poisoning",
+      "who says so": "the authors: a limitation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Not validated on topologies with thousands of nodes; congestion and consensus delay may hurt",
+      "who says so": "the authors: a limitation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Blockchain and encryption may add non-trivial energy and latency on constrained vehicles",
+      "who says so": "the authors: a limitation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Hardware-in-the-loop experiment on an On-Board Unit platform to measure power and latency",
+      "who says so": "the authors: future work",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy and F1 drop on non-IID data; convergence and fairness could be further optimised",
+      "who says so": "the authors: a limitation",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The algorithm logs the model updates themselves, not only hashes, into immutable blocks",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Adopt post-quantum cryptography, as elliptic-curve encryption may be susceptible in the long run",
+      "who says so": "the authors: future work",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

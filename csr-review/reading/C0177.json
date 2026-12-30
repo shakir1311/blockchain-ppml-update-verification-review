@@ -1,0 +1,391 @@
+{
+ "id": "C0177",
+ "kind": "design",
+ "title": "Security-as-a-Function for Edge–Fog–Cloud multimedia systems: A zero-trust IoMulT surveillance framework",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoMulT multimedia surveillance (smart city IP cameras) over edge-fog-cloud",
+  "learning arrangement": "hierarchical (edge-fog-cloud) federated learning with fog/cloud coordinator",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric",
+  "consensus": "RAFT/PBFT (permissioned)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Edge multimedia is AES-encrypted before sending; accepted FL updates are encrypted with BFV homomorphic encryption. Key holder is not stated, so whether the aggregator can read updates is unclear.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregating server/fog/cloud (implied)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "network eavesdroppers and upstream layers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned ledger logs hashes and security metadata for integrity, provenance and audit, and holds device registrations. It does not check correctness of updates. Raw multimedia is not stored on it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "transaction payload: device ID, trust, risk, intrusion scores, metadata digest, control decisions",
+      "personal data": "no",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hashes of aggregated global model and fused data",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Blockchain validators (majority honest) and the cryptographic primitives must hold. The edge device is not assumed trusted, yet physical compromise before encryption is out of scope. Fog and cloud nodes that run aggregation and the SaaF checks are not discussed as parties to trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of permissioned blockchain validators",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cryptographic primitives (AES, hash, consensus)",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The SaaF mechanism checks trust, risk and intrusion scores of sources and clients before aggregation, and the fog IDS inspects fused data. These checks use scores, not clearly the updates. The chain checks only integrity of records.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "client trust and risk thresholds for update acceptance",
+      "who checks": "SaaF controller at fog/cloud FL coordinator",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "source eligibility and intrusion detection on fused edge data",
+      "who checks": "fog layer IDS",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash and ledger consistency of committed evidence",
+      "who checks": "permissioned blockchain",
+      "sees the update": "no",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Threat model has a polynomial-time external and insider adversary, including poisoned updates, spoofing, replay, DoS and tampering. Evaluation reports aggregate detection metrics. No separate attack experiment with a share of attackers or per-attack results is stated, except the unspecified attack scenarios.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "polynomial-time adversary, external and insider, including malicious FL participants",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "spoofing, impersonation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "dataset includes spoofing class (3629 instances); no per-attack result",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DDoS",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "DoS class 4806 instances; IDS accuracy 98%",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "tampering detection accuracy 97%",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping / data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation of 50 edge devices, 5 fog nodes, 1 cloud coordinator on a custom dataset and public IDS datasets, compared with PublicVision, PatronuS, Pinto and others. Latency 145 ms, accuracy 96%. Energy is estimated, not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation of 50 edge devices, 5 fog, 1 cloud VM (Raspberry Pi/NUC class), 24 h",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "50 edge clients, 30 per round",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "IoMulT-LID (30,000 instances); also CICIDS2017, UNSW-NB15, IoT-23, CICIoMT2024",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PublicVision, PatronuS, Pinto, Live Video Analytics, Fog-Supported FL, SCVS, baseline EFC",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (available on request)",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN-LSTM, Transformer-based IDS, Random Forest, XGBoost, Ensemble Model",
+      "page": 33,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "end-to-end latency",
+      "value": "145 ms",
+      "measured on": "simulation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain consensus latency",
+      "value": "1.2 s",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "authentication cost",
+      "value": "45 ms",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption-decryption time",
+      "value": "19 ms",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "homomorphic operation overhead",
+      "value": "24 ms",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "processing power at edge",
+      "value": "2.8 W",
+      "measured on": "simulation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "memory footprint",
+      "value": "43 MB",
+      "measured on": "simulation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Energy figures are estimates, not hardware measurements. Testing is simulated with 10–100 devices. Authors plan reinforcement learning coordination and real hardware validation. Physical device compromise is out of scope.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "no hardware power profiling; energy estimated",
+      "who says so": "the authors: a limitation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "hardware-backed large-scale real-world validation",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "scalability only shown for 10–100 devices",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "physical compromise and validator majority compromise out of scope",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "results hold only under assumed security of primitives, no universal guarantee",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

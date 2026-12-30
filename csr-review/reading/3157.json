@@ -1,0 +1,394 @@
+{
+ "id": "3157",
+ "kind": "design",
+ "title": "IDFed: A privacy-preserving collaborative intrusion detection framework based on blockchain and federated learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT intrusion detection (cross-area, large-scale IoT)",
+  "learning arrangement": "hierarchical (clients, fog nodes, blockchain smart contracts replacing central server)",
+  "ledger type": "consortium blockchain suggested; prototype on Sepolia test network",
+  "platform": "Ethereum Sepolia testnet, Solidity, Web3, Flower, TensorFlow",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are masked with a random mask; the mask is Shamir-shared across fog nodes with encrypted shares. Fog nodes see only masked updates and single shares. The smart contract reconstructs the aggregate mask, so only the aggregate is revealed.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "fog nodes, external eavesdroppers, blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody (mask reconstructed only in aggregate from at least t FN shares)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "individual fog nodes and colluding coalitions below t",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody (fewer than t colluding FNs learn nothing)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "external eavesdroppers on client-FN links",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "client and the receiving fog node (Diffie-Hellman shared key)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts replace the central server: they find valid clients, reconstruct the aggregate, update and publish the global model, and record fog results. On-chain: client ID lists, aggregated mask shares, sums of masked updates, global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregated mask shares and sums of masked updates from fog nodes",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model parameters",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Lists of received client IDs submitted by FNs",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Fog nodes are assumed honest-but-curious and must follow the protocol; fewer than t may collude. The blockchain and smart contracts are relied on for correct aggregation, and deployment assumes a consortium chain maintained by trusted parties.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Fog nodes (honest-but-curious, fewer than t colluding)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium blockchain maintainers",
+      "for what": "correctness",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Checks are on integrity, origin and aggregation liveness, not update quality. The smart contract intersects client lists and verifies fog node signatures; it sees only masked sums. No poisoning check exists.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature on fog node submissions",
+      "who checks": "smart contract",
+      "sees the update": "partly",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "valid client set via intersection of FN client ID lists (dropout handling)",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "key exchange messages signed to detect tampering",
+      "who checks": "clients and fog nodes",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: eavesdropping, honest-but-curious fog nodes, and collusion (clients plus fewer than t FNs), by security proofs only. No attack experiment; poisoning, backdoor and Sybil attacks are left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External curious third parties",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Fog nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "fewer than t colluding",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Colluding clients and fog nodes",
+      "behaviour": "malicious",
+      "how many": "arbitrary clients and fewer than t FNs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping / interception",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "honest-but-curious FNs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one MacBook laptop with a Sepolia testnet contract. Simulated clients (500 or 1000) and three IDS datasets were used. Compared with SecAgg and others: runtime 22–130× lower and communication 8–67× lower, with accuracy within 1%.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Personal laptop, Apple M2, 16 GB RAM; contracts on Sepolia test network",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "500 and 1000 (prototype); 20 in accuracy tests (10 per area)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 global rounds (Table 8)",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIDS2017",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIDS2018",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIOT2023",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecAgg, EPPDA, AHSecAgg, EDRAgg, MicroSecAggDL (cost); SecAgg, FedAvg, centralized (accuracy)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Per-client runtime, 500 clients",
+      "value": "384.43 ms",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Per-FN runtime, 1000 clients",
+      "value": "3887.11 ms",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Per-client communication",
+      "value": "0.391 MB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Per-FN communication, 1000 clients",
+      "value": "78.371 MB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas, Algorithm 1 execution per area",
+      "value": "406,467 gas",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Runtime vs SecAgg",
+      "value": "22–130× lower",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The threat model covers only honest-but-curious and colluding parties. Malicious clients, with poisoning, backdoor, Sybil and Byzantine updates, are future work. Tests run on a single laptop with simulated updates and no attack experiments.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Malicious client attacks are not handled; planned as future work with robust aggregation",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "No check of update quality; malicious-update detection is planned",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Fog nodes must follow the protocol; the design assumes a consortium chain run by trusted parties",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Per-FN runtime and communication grow with the number of clients",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

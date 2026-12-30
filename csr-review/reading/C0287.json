@@ -1,0 +1,544 @@
+{
+ "id": "C0287",
+ "kind": "design",
+ "title": "Supply chain information security sharing technology based on blockchain consensus algorithm and federated learning",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Supply chain information sharing between enterprises",
+  "learning arrangement": "Vertical federated learning between two participants; an elected blockchain master node acts as the third party",
+  "ledger type": "Consortium (alliance) blockchain",
+  "platform": "not stated",
+  "consensus": "Improved Raft with verifiable random function election, one master node and 5 consensus committee nodes, with sharding"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Intermediate values are Paillier-encrypted between participants, and gradients reach the master node masked with random numbers. The master node holds the private key, with shares at four committee nodes. Labels get differential privacy noise.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the other training participant",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "master node; shares of the private key at 4 consensus committee nodes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "master node",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Participants 1 and 2, who each obtain the random number",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "single consensus committee nodes (the private key is split)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "master node; a replacement master node can rebuild it from the shares",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "other",
+      "from whom": "attackers inferring labels from gradients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the other training participant, during sample alignment (oblivious pseudo-random function and cuckoo hashing)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium chain elects the nodes that replace the third party in learning, records training logs, controls access and is said to verify updates by smart contract. It stores training logs, gradients and loss.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Training gradient and loss",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training logs of each round",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verified transactions",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The authentication centre is called the trust core. The design also depends on the master node, which creates the private key and decrypts, on the committee holding key shares, and on pre-selected consortium nodes.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Authentication centre",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Master node",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consensus committee nodes holding the key shares",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Pre-selected consortium nodes",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Anomaly detection screens model updates during aggregation, and smart contracts are said to verify updates. The paper does not say which party runs the detection or whether it sees the updates in the clear.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Statistical features of model updates, to find abnormal ones",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Model updates; what is verified is not specified",
+      "who checks": "Smart contracts",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist Sybil identities, adversarial participants, data tampering, label inference and forged election timers. Only data tampering detection (98.87%) is measured, without describing the attackers; privacy breach frequency of 0.1% is reported without a named attack.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attackers who forge identities, tamper with data and may obtain partial model information",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversarial federated learning participants",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious blockchain nodes in the election",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "average detection rate 98.87% (98.50% in period 1, 99.24% in period 2)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "attacks similar to Sybil; identity forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "adversarial FL participants; abnormal model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring the original labels through gradient analysis",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forging timer values in the node election",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested by simulation on MNIST with 50 to 250 blockchain nodes, and for eight months with two supply chain enterprises. Election latency averaged 115.20 ms, node replacement 8.56 ms and system response 1.0 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on Windows 10 with Python 3.8 and PyTorch; network latency set to 50 ms, bandwidth to 100 Mbps; hardware not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "Actual supply chain environment: information sharing systems of two enterprises; equipment not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Two enterprises in the field test; 50 to 360 nodes in the learning scalability test",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "50 (20 master, 30 slave); scaled to 100, 150, 200 and 250",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Convergence at 12 global iterations; total not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Supply chain data from two enterprises, 43,433 pieces each, divided into five datasets by type",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional Raft",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "KRaft",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional federated learning model",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Privacy set intersection based on homomorphic encryption (Option 2)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Privacy set intersection based on naive hashing (Option 3)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Privacy set intersection based on secure multi-party computation (Option 4)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method 2: scheme of reference 29",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method 3: scheme of reference 30",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method 4: scheme of reference 31",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method 5: scheme of reference 32",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Node election latency",
+      "value": "115.20 ms on average",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Node replacement latency",
+      "value": "8.56 ms on average",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus latency at 250 nodes",
+      "value": "308.46 ms (Raft 350.26 ms, KRaft 340.89 ms)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput at 250 nodes",
+      "value": "1050 TPS (Raft 800, KRaft 950)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Federated learning running time",
+      "value": "2145 ms on average (traditional model 8462 ms)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Learning running time as nodes grow from 50 to 360",
+      "value": "8.11 s to 9.68 s",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption and decryption time",
+      "value": "52.48 ms and 26.33 ms on average",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average response time of the sharing method",
+      "value": "1.0 s",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit unsolved computing cost for high-dimensional data on constrained nodes and manually preset smart contract rules. They propose more efficient encryption, lighter algorithms and dynamic game models for adaptive rules.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Computing cost of federated learning on high-dimensional data is unsolved and may hinder deployment on constrained nodes",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Smart contract rules are preset by hand and adapt poorly to changing supply chain demands",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Only homomorphic encryption was used in training; more efficient encryption methods are to be considered",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Lightweight algorithm design, and dynamic game models to make the rule engine adaptive",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The security comparison reports only tampering detection and breach frequency; Sybil, adversarial participant and label inference attacks have no reported test",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A central authentication centre remains the trust core of the architecture",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The training gradient and loss are placed on the chain after training",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

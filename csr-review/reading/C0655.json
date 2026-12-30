@@ -1,0 +1,557 @@
+{
+ "id": "C0655",
+ "kind": "design",
+ "title": "Enhancing Collaborative AI Learning: A Blockchain-Secured, Edge-Enabled Platform for Multimodal Education in IIoT Environments",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Industrial IoT (IIoT) education platform, multimodal data",
+  "learning arrangement": "federated learning at edge nodes with SGX enclave aggregation and blockchain validators (cloud coordinator in testbed)",
+  "ledger type": "private consortium Ethereum blockchain",
+  "platform": "Ethereum with IPFS off-chain storage, Intel SGX, PyTorch 2.0",
+  "consensus": "Proof of Stake, 5 validators, 2/3 agreement on Merkle root"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are encrypted and decrypted only inside SGX enclaves, where Gaussian DP noise is added before aggregation. Raw data stay local. Zero-knowledge proofs hide learner identity attributes. Enclave aggregator cannot be read by the host.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers and the host outside the enclave",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "enclave (Diffie-Hellman shared key between edge node and aggregator)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "enclave administrators and server host",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregator and model recipients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "verifiers of credentials",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ledger issues credentials, runs token rewards, records Merkle roots of aggregated models and attestations, controls model access and validators vote on aggregation. Models and updates sit off-chain on IPFS; chain holds roots, CIDs, credentials.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Merkle root of aggregated model, signed by aggregator",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS CID of model binary",
+      "personal data": "unclear",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Credentials of learners",
+      "personal data": "yes",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Token rewards and transactions",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on Intel SGX enclaves and their attestation, a semi-honest assumption for nodes and consortium members, honest majority of under 1/3 malicious clients, and 2/3 of validators. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Intel SGX enclaves / attestation key",
+      "for what": "both",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "edge nodes and consortium blockchain members (semi-honest)",
+      "for what": "both",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validator nodes (2/3 majority)",
+      "for what": "correctness",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "honest majority of clients (under 1/3 malicious)",
+      "for what": "correctness",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Enclaves check attestation, validate cosine similarity across modalities and clip updates; validators vote on the Merkle root; peers vote on labels. The enclave sees decrypted updates; validators see only the root.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "attestation report of each local update",
+      "who checks": "blockchain node / enclave",
+      "sees the update": "fully",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of text/vision/sensor embeddings of aggregated model ≥ 0.85",
+      "who checks": "enclave aggregator",
+      "sees the update": "fully",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "agreement on Merkle root of aggregated model",
+      "who checks": "validator nodes (2/3)",
+      "sees the update": "no",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient clipping of update norm",
+      "who checks": "enclave aggregator",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "labels via reputation-weighted voting of peers",
+      "who checks": "group peers",
+      "sees the update": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Semi-honest aggregators, malicious clients (≤1/3), eavesdroppers and enclave insiders assumed. Claimed mitigations cover inversion, label flipping, backdoor, Sybil, free-riding. Tested: membership inference, Sybil simulation, free-riding via incentives; backdoor and others untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "honest-but-curious aggregators",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious clients",
+      "behaviour": "malicious",
+      "how many": "≤1/3 of participants",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external eavesdroppers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "insider enclave administrators",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "edge nodes and consortium blockchain members",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference / gradient inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "membership inference accuracy reduced from 85% to 12% on Edge-IIoTset",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 78.9% vs 68.2% without blockchain layer",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "free-riding 3.1% vs 52.7% with no incentives",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor injection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine failures",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "the enclave prevents a 12% loss of accuracy",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server-side tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated 50-node testbed (SGX nodes, AWS coordinator), 200 rounds, 10 runs, on multimodal IIoT datasets, compared with two baselines. Aggregation 5.2 s at 50 devices, latency 1.4 s. SGX adds 12 W vs 8 W; no real small-device test.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "50 × Intel SGX nodes (8-core, 32 GB) plus AWS c5.4xlarge coordinator; simulated edge devices",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "50 nodes (10 per round)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 validators",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "200",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "UMA-SAR, ModBand, OpenMMLA, CIFAR-10, Edge-IIoTset and others",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method 1: blockchain-based FL with SGX secure aggregation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method 2: multimodal federated learning at the edge",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized cloud-only baseline (Cloud FL)",
+      "page": 19,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "aggregation time at 50 devices",
+      "value": "5.2 s (vs 7.8 s and 6.9 s baselines)",
+      "measured on": "server",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "end-to-end latency",
+      "value": "1.4 s",
+      "measured on": "server",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "SGX power",
+      "value": "12 W vs 8 W edge-only",
+      "measured on": "not stated",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain validation per credential",
+      "value": "180 ms",
+      "measured on": "not stated",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "accuracy loss under DP",
+      "value": "1.9% at ε = 1.0",
+      "measured on": "server",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "aggregation time at 100 devices",
+      "value": "8.9 s",
+      "measured on": "server",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "initial setup time",
+      "value": "2–3 weeks vs 2 days for cloud FL",
+      "measured on": "not stated",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit SGX power overhead, deployment complexity, untested scaling beyond 100 nodes, simulated learners only, and limited generalization. Future work: cross-chain interoperability, foundation models, energy-efficient consensus and lightweight cryptography. Few attacks tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "SGX raises power 50%; authors plan lightweight cryptography and energy-efficient consensus",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "scaling beyond 100 nodes untested; setup complex",
+      "who says so": "the authors: a limitation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "evaluation uses simulated learners, not human outcomes",
+      "who says so": "the authors: a limitation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "healthcare needs stronger DP than ε = 1.0",
+      "who says so": "the authors: a limitation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "SGX side-channel vulnerability; edge hardware only semi-trusted",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "label flipping and backdoor claimed but no experiment reported",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "cross-chain interoperability and foundation models proposed",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

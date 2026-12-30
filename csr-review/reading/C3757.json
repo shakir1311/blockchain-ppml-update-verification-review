@@ -1,0 +1,368 @@
+{
+ "id": "C3757",
+ "kind": "design",
+ "title": "Efficient and Privacy-Preserving Byzantine-Robust Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated (general federated learning with resource-constrained clients)",
+  "learning arrangement": "central server (Aggregation server plus trusted Arbitrator server)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are secret-shared and processed with oblivious-transfer protocols, hiding them from the curious aggregation server. No encryption key exists; combining the aggregation server's and Arbitrator's shares could expose them, so non-collusion is assumed.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "Aggregation server (during cosine similarity computation, protocol FMcos)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated (no key; additive shares split between client and Aggregation server)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "Aggregation server (individual trust-weighted updates; it obtains their sum)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Arbitrator server together with the Aggregation server (assumed not to collude)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "Aggregation server and clients: which client was judged malicious and excluded (COPE, oblivious transfer)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Arbitrator server (it holds the trust scores)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The evaluated design uses no blockchain or smart contracts, so nothing is stored on-chain. The authors only propose adding a blockchain with a Proof of Verifying mechanism in a later paper.",
+   "tables": {
+    "Its jobs": [],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "A trusted third-party Arbitrator must generate Beaver triples, judge and exclude malicious clients, and not collude. The curious Aggregation server holds the clean baseline and updates the global model.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Arbitrator server (trusted third party)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation server (holds the clean baseline and updates the global model)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The Arbitrator checks each update using its cosine similarity to the server's clean-data update, computed on secret shares. It sees only the similarity, not the update, and excludes low scorers.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity of each client's normalised update to the server's baseline update, thresholded at β (shifted DReLU trust score)",
+      "who checks": "Arbitrator server (similarity shares computed by Aggregation server and client)",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning by up to 80% malicious clients and leakage to a curious server. Only Krum and Trim attacks are tested; label flipping, data poisoning and privacy attacks are not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregation server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server; assumed not to collude with the Arbitrator",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients (Byzantine participants)",
+      "behaviour": "malicious",
+      "how many": "less than 80%",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Krum attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of 100 clients; 20% with 50–400 clients; 0–80% of 100 clients",
+      "result": "Accuracy close to 0.96 as client number grows; resists 80% malicious clients, sacrificing about 5% accuracy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Trim attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of 100 clients; 20% with 50–400 clients; 0–80% of 100 clients",
+      "result": "Accuracy close to 0.96 as client number grows; resists 80% malicious clients, sacrificing about 5% accuracy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction attacks / Deep Leakage from Gradients (DLG)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Python and C++ test-bed (hardware not stated) measured accuracy under Krum and Trim attacks, plus computation time and communication against MLGuard and SecureFL. EP-FLTrust took about 2–7 seconds per iteration.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Test-bed implemented in Python and C++; hardware and environment not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (accuracy per round and malicious fraction); 50–400 (client-number test); 30 and 100 (cost tables)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "500",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (including non-IID)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (named in the conclusion; no results shown for it)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum, Trim, Median and FedSGD without attack (accuracy)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MLGuard and SecureFL (cost)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Privacy-preserving FLTrust with ReLU clipping",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Computation time per iteration, single process (MLP, 600k, 30 clients)",
+      "value": "7142 ms",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Computation time per iteration, single process (LeNet, 60k, 100 clients)",
+      "value": "2171 ms (SecureFL: 16723 ms)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Computation time per iteration, parallel (MLP, 600k, 30 clients)",
+      "value": "2712 ms",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Computation time per iteration, parallel (LeNet, listed as 600k, 100 clients)",
+      "value": "3175 ms",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per aggregation round (LeNet, 60k, 100 clients)",
+      "value": "277.2 MB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per aggregation round (MLP, 600k, 30 clients)",
+      "value": "0.92 GB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication of compared MLGuard (MLP, 600k, 30 clients)",
+      "value": "9.6 GB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Online communication of compared SecureFL (LeNet, 60k, 100 clients)",
+      "value": "16 MB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit reliance on a trusted third party and heavy centralised cost as gradients grow, and propose adding blockchain with Proof of Verifying. Only Krum and Trim attacks are tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The scheme relies on the assumption of a trusted third party",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "The centralised framework brings heavy communication and computation cost as gradient dimensions grow",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Combine a blockchain with the scheme and design a privacy-preserving Proof of Verifying mechanism to verify client updates",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only Krum and Trim attacks are tested, although label flipping and data poisoning are in the threat model",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Robustness against a large share of malicious clients comes with about 5% lower accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "id": "C0798",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "DVFL-CPN",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "each online computing node (node Ci) aggregates the encrypted models",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "single-masking encryption with pseudorandom masks; seeds exchanged under Diffie-Hellman keys and AES-256",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Nodes publish only summed masking values, which decrypt the aggregate; each node's own mask seed stays with that node",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Fabric v2.5.5, simulated on the authors' servers with one container per node",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "masked local model of each node",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "linear homomorphic hash of each node's scaled local model",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial global model, decrypted aggregated models and the selected global model of each round",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "evaluated homomorphic hash recorded with each validated aggregated model",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "public keys of the nodes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "encrypted seeds, aggregated masking values, and public parameters for key agreement and homomorphic hashing",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Each online node compares the homomorphic hash of the decrypted aggregate with the value evaluated from all nodes' local-model hashes",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CINIC-10",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "EMNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "Credit Card Fraud Detection (CCFraud)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "170.9 s per epoch; 0.0008 s for initialization",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "0.037 GB per node per epoch; 6.345 MB for initialization",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/wby0731/DVFL.git",
+   "page": 11,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Computing nodes mask local models with pseudorandom values, exchange them over a Fabric blockchain, each aggregate and unmask only the sum despite dropouts, and verify the aggregate by comparing linear homomorphic hashes.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The authors report 13.5% higher accuracy than existing decentralized verifiable methods; against PVD-FL, an epoch takes 170.9 s instead of 5,765,437.5 s and 0.037 GB instead of 6,272.749 GB per node.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Model protection, privacy and aggregation verification under backdoor, adversarial sample and Byzantine attacks remain to be explored.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incentive mechanisms that adjust nodes' contributions to the global model while preserving privacy are to be investigated.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Many training rounds or nodes slow the ledger synchronization of a newly joined node.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Model convergence is somewhat affected when 30% of the nodes drop out.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "iot",
+   "difference": "Reading 1 yes; reading 2 no.",
+   "decision": "Yes: page 1 defines computing nodes as abstracted devices across cloud, edge and end sides.",
+   "page": 1
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1 each participant; reading 2 nobody; sheet names the node and its seed partners.",
+   "decision": "Nobody: only summed masking values are published and only the aggregate is unmasked, as defined for cancelling masks.",
+   "page": 8
+  },
+  {
+   "field": "methods (seed encryption)",
+   "difference": "Sheet has a separate row for symmetric encryption of seeds; readings do not.",
+   "decision": "No separate row: it protects masking seeds, not updates, and belongs to the masking scheme.",
+   "page": 6
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1 not stated; reading 2 permissioned.",
+   "decision": "Not stated: the paper names Fabric but never calls the blockchain permissioned, consortium or private.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 adds identity management; sheet adds communication channel.",
+   "decision": "Only recording: storing public keys for key agreement is not identity or access management; no listed role covers communication.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Hash of the aggregated model is a separate item only in part of the records.",
+   "decision": "Added separate row: step 6 records the decrypted model and its corresponding hash.",
+   "page": 7
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1 and sheet 10; reading 2 0.",
+   "decision": "10: Table VI lists 10 nodes in the dropout experiments; Table V lists 4.",
+   "page": 10
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 figure only; reading 1 and sheet give values; sheet adds storage growth.",
+   "decision": "Tables VII and VIII give the values; storage growth is only a formula, not measured.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists only future work; reading 1 and sheet add limitations.",
+   "decision": "Kept synchronization and dropout effects, stated by authors; dropped near-linear storage growth and security assumptions, not presented as limitations.",
+   "page": 13
+  }
+ ]
+}

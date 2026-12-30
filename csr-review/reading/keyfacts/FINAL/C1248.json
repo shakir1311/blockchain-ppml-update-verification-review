@@ -1,0 +1,254 @@
+{
+ "id": "C1248",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BAFL-SVM",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "agriculture and food",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "trust committee of training participants chosen by reputation ranking and work efficiency",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (improved with a parameter t)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "the trust committee synthesizes the private key from its shares and decrypts; the blockchain generates the key pair",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir secret sharing of the Paillier private key",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "the N shares of the private key are assigned to the trust committee, which joins them",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "experiments in PyTorch on one machine; no blockchain platform is named and no blockchain measurement is reported",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "accumulator ciphertext to which each participant adds its encrypted training prototype",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial model posted by the task publisher; also published encrypted as the initial ciphertext",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "identity verification information of participants; the Paillier public key of the task is also published",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "bonus for the task",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "task content and the accumulated value Acc(S) generated after decryption",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Smart contracts evaluate the quality of participants' local models to deter low-quality submissions; the method is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Rice leaf disease images (5896 images, four classes; UAV photographs and a rice leaf disease atlas)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 40 ms encryption and 30 ms decryption, against about 50 ms and 40 ms for conventional Paillier (read from Fig. 7)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Farms train rice disease classifiers with prototypes and SVM and add Paillier-encrypted prototypes to an accumulator on a blockchain; a trust committee joins key shares to decrypt the aggregate, and smart contracts evaluate local model quality.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On rice leaf disease images, accuracy peaked at 93.8%; tabulated accuracy was about 93.1% in five of six settings, against at most 92.9% for FedAvg, 92.3% for FedProto and 84.0% for local training.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The framework is limited to smart agriculture and could not be applied to other fields.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The amount of data should be increased by an order of magnitude to control pests and diseases in all areas.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Accuracy declines in later rounds, attributed to uneven data distribution and potential overfitting.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server.",
+   "decision": "A trust committee of participants takes the central node's role and aggregates, which the definition counts as without a central server.",
+   "page": 5
+  },
+  {
+   "field": "methods: homomorphic encryption, concealed_from_combiner and key_holder",
+   "difference": "Reading 1: no, combining party; reading 2 and sheet: yes, other party or committee.",
+   "decision": "The trust committee is the combiner; it synthesizes the private key and decrypts, so it removes the encryption itself.",
+   "page": 7
+  },
+  {
+   "field": "methods: secret sharing",
+   "difference": "Reading 1: no, combining party; reading 2: not stated, another named party.",
+   "decision": "Shares of the private key go to the trust committee, the combiner, which joins them. Kept because the abstract names it for protecting parameters.",
+   "page": 7
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "Experiments cover only PyTorch training and encryption time; no chain, platform or blockchain measurement appears.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1: records the training; reading 2: combines the updates.",
+   "decision": "Participants add ciphertexts and the committee decrypts; the blockchain only stores the accumulator. Reading 2's quote concerns key generation.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 puts initial model and bonus under other; reading 1 gives separate rows.",
+   "decision": "The paper says initial model and bonus are posted to the blockchain; each fits its own category.",
+   "page": 7
+  },
+  {
+   "field": "checks and roles: page",
+   "difference": "Reading 2 cites page 8; reading 1 and sheet cite page 9.",
+   "decision": "The smart contract passage stands in Section 5.2.3 on page 9.",
+   "page": 9
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives values; reading 2 and sheet: figure only.",
+   "decision": "Fig. 7 has a millisecond axis and bars at 40 and 30 against 50 and 40, so values are readable.",
+   "page": 9
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1: peak 93.8%; reading 2: about 93%.",
+   "decision": "Both are in the paper: 93.8% is the peak in the text, about 93.1% the tabulated accuracy; one setting gives 89.47%.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 has three rows, reading 2 one; sheet adds the honest participant assumption.",
+   "decision": "Three statements are by the authors about their design; honesty is stated as an assumption, not a limitation.",
+   "page": 9
+  }
+ ]
+}

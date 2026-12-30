@@ -1,0 +1,331 @@
+{
+ "id": "C1391",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "EDVFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "trainers (training nodes) paired in a tree; in the four-node example node a sums the local results and distributes the global result",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "tree-structured aggregation based on secret sharing (paired random masks)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "pairs of nodes placed in separate aggregation groups negotiate a random number; the perturbations cancel during aggregation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "ρ-zCDP differential privacy (Gaussian noise)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "each trainer adds noise to its local model and gradient update before sending them to the evaluators",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "encryption with public-private key pairs (scheme not named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "noisy models and gradient updates are encrypted and broadcast to the evaluators, who compute on them; the key used is not stated",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "updates with noise only",
+    "detail": "noisy local models and gradient updates of each epoch, collected into a block by the leader",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "per-epoch contributions of the trainers, and the reward deposit of the requester",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "unique identity and public key of each data provider",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "dataset profile (type, size, hashed sample IDs, features, computing resources, total historical contribution) and model request (wanted model, total budget, division ratio)",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Shapley-value-based contribution of each trainer per epoch, from its noisy gradient update and the loss gradient on validation data; negative contributions get zero weight",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity between the submitted local model and a reweighted reference model; a model below the threshold is replaced with the reference",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "data poisoning attack (low-quality trainers whose features correspond to incorrect labels)",
+    "attackers": "25%, 50% and 75% of 4 trainers (1, 2 and 3 malicious nodes)",
+    "result": "Accuracy after 100 epochs with versus without reweighting, read from figures: about 0.83 vs 0.80 (25%), 0.82 vs 0.64 (50%), 0.65 vs 0.40 (75%)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 28,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "BTS",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "ASOS",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 15 s per training epoch with four trainers (Fig. 12); about 17 s for contribution estimation (Fig. 7)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "communication rounds per epoch, read from Fig. 13: about 17 with 4 trainers to about 137 with 28 trainers",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Aviation organisations train a vertical federated model without a server, hiding intermediate results with cancelling masks in tree aggregation; evaluators score noisy updates by Shapley value and cosine similarity, and a blockchain records noisy models and contributions.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Contribution estimates had an average RMSE of 0.1806, against 0.5833 and 0.7315 for TMC-Shapley and GT-Shapley, and valuation took about 17 s against 600 s and 480 s.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Synchronous training is assumed; differing computing and communication resources of participants may reduce efficiency.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Improve the efficiency of cooperative training in asynchronous vertical federated learning.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Collusion attacks among the participants are not considered.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Study collusion attacks in the cooperative learning process.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The evaluators are assumed to be trustworthy.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The design needs the most communication rounds per training epoch among the compared schemes.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1 transport; reading 2 no particular domain",
+   "decision": "Title, abstract and introduction propose the design for air traffic management, so vehicles and transport.",
+   "page": 1
+  },
+  {
+   "field": "methods (masking)",
+   "difference": "Conceals updates or training data",
+   "decision": "The masks cover the intermediate results that trainers exchange for combination, not the raw records; recorded as updates.",
+   "page": 6
+  },
+  {
+   "field": "methods (other encryption)",
+   "difference": "Reading 2 omits the row; reading 1 gives not stated for the combiner",
+   "decision": "Updates are encrypted for sending and evaluators then compute on the noisy values; by the rule a row with no.",
+   "page": 6
+  },
+  {
+   "field": "platform",
+   "difference": "Not stated against no blockchain was run",
+   "decision": "The paper names no platform and never says that no blockchain was run; not stated.",
+   "page": 8
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 2 describes leader selection by contribution",
+   "decision": "The highest contributor becomes leader, but no consensus name is given; not stated.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds replaces the server",
+   "decision": "Trainers do the server's combining work; the blockchain only records models and contributions, so the role is left out.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits the dataset profile and model request",
+   "decision": "Both are submitted to the blockchain by the text; recorded as other.",
+   "page": 6
+  },
+  {
+   "field": "checks (cosine similarity)",
+   "difference": "Reading 2: participants check and read the update",
+   "decision": "The evaluator performs it, and evaluators receive only noisy local models.",
+   "page": 6
+  },
+  {
+   "field": "checks (integrity)",
+   "difference": "The sheet lists signature and block verification",
+   "decision": "Updates are signed, but no verification of signatures is described; block validity gets no row.",
+   "page": 6
+  },
+  {
+   "field": "clients",
+   "difference": "28 against 8",
+   "decision": "Eight providers form the main setup, but the axis of Fig. 13 reaches 28 trainers for communication rounds.",
+   "page": 11
+  },
+  {
+   "field": "costs",
+   "difference": "Values against figure only",
+   "decision": "Bars in Fig. 7 and 12 are labelled 17 s and 15 s; Fig. 13 is readable.",
+   "page": 11
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Accuracy values against figure only",
+   "decision": "Figs. 9 to 11 allow approximate final accuracies, confirmed on the plots.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists two items, reading 1 six",
+   "decision": "Trusted evaluators, excluded collusion and highest communication rounds are stated by the authors and kept.",
+   "page": 5
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "id": "C0337",
+ "kind": "design",
+ "title": "Q-BFT: zero-knowledge data quality gate for byzantine fault-tolerant consensus",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Data-driven collaboration: federated learning, IoT data sharing, data markets, finance and medical data",
+  "learning arrangement": "decentralised",
+  "ledger type": "consortium (permissioned)",
+  "platform": "Solidity smart contracts with ZoKrates (Groth16); gas priced as on Ethereum",
+  "consensus": "Q-BFT: zk-SNARK quality gate before classical BFT (e.g., PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs and Pedersen commitments hide nodes' raw data and quality scores from verifiers and other nodes. Hiding model updates from whoever combines them is not described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifier contract and others seeing the proof; also covers intermediate quality scores",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "anyone seeing the Pedersen commitment to the data digest",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts verify quality proofs, admit qualified nodes to BFT voting, keep reputation, manage tasks and trigger consensus. On-chain: proofs, public inputs, commitments, parameters, qualified-node lists, reputation, reference distribution and emergency logs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Reference data distribution (Distref) aggregated from nodes' data, with its versions",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zk-SNARK public parameters",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Evaluation proofs submitted by nodes",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public inputs: data digest and thresholds",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task ID, data commitment and quality thresholds of each task",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Qualified-node list (node addresses)",
+      "personal data": "yes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node reputation records (success and failure counts)",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Emergency consensus round and all data submitted in it",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust remains in an honest node supermajority (f < N/3), the Distref bootstrapping committee, the MPC trusted-setup participants, the contract administrator and a threshold-governance committee, although the paper claims security without trust assumptions.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus nodes: fewer than one third Byzantine",
+      "for what": "both",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest majority of the committee that bootstraps the reference distribution",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants in the MPC trusted-setup ceremony",
+      "for what": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Contract administrator (node registration or removal, verifier upgrades, task state)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Governance committee of high-reputation nodes that adjusts quality thresholds",
+      "for what": "correctness",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "An on-chain Verifier contract checks each node's zk-SNARK that its data meets accuracy, completeness and consistency thresholds and matches its commitment, without seeing the data. No check of model aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Node's data meets accuracy, completeness and consistency thresholds (a gate on input data before voting)",
+      "who checks": "on-chain Verifier smart contract",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Data used in the proof matches the node's earlier Pedersen commitment",
+      "who checks": "Verifier contract, through a circuit constraint",
+      "sees the update": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Each version of the reference distribution (Distref) before it is finalised",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist Byzantine behaviour, data poisoning, inference, proof forgery, tampering and reference poisoning. Experiments test only conflicting messages and noisy or backdoored data, with 30% malicious nodes in total.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine adversary controlling some of the nodes (may also try to infer honest nodes' data)",
+      "behaviour": "both",
+      "how many": "up to f < N/3 of N nodes; experiments use 30%",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "behavioral Byzantine (sending conflicting messages)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "15% (half of the 30% malicious nodes)",
+      "result": "Combined with data attackers: consensus success 96.4% vs 41.5% for PBFT",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data Byzantine nodes uploading noisy data",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "noisy and backdoored together: 15% of nodes",
+      "result": "Global model accuracy above 85% (abstract: above 88%); PBFT below 20%",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoored data",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "noisy and backdoored together: 15% of nodes",
+      "result": "No separate figure; overall model accuracy above 85%",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "compromise privacy",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "semantic-level attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "commit-then-tamper",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned reference source (poisoning Distref)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil and replay attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated distributed setup on Kubernetes with an i9 machine, four public datasets, up to 200 nodes, compared with PBFT, TEE-BFT, Sample-BFT and HE-BFT. Reported: 3.27 s latency, 735 TPS, about 154,000 gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation via Kubernetes; Intel i9-13900K, 64 GB, 1 Gbps LAN; Intel Xeon SGX platform for TEE comparison",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 100 Data Providers",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100 in baseline comparison; 10 to 200 in scalability test",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit Card Fraud (CCF), 10% subset, about 28,481 records",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Air Quality (AQ), 9,358 records",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IMDB movie reviews, 50,000 records",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Breast Cancer Wisconsin (BCW), 569 records",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT (baseline)",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEE-BFT",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sample-BFT",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HE-BFT",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time",
+      "value": "1.83 s (10k records) to 6.83 s (500k records); 2.15 s on default CCF",
+      "measured on": "server",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "below 0.4 s",
+      "measured on": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus latency (30% malicious, 100 nodes)",
+      "value": "3.27 s (scalability table gives 2.05 s at 100 nodes)",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput",
+      "value": "735 TPS",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas per verification",
+      "value": "154,002 gas",
+      "measured on": "not stated",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "below 1.5 KB (1.52 KB at 500k records)",
+      "measured on": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead",
+      "value": "12.6 KB (10 nodes) to 218.9 KB (200 nodes)",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Peak memory (CCF)",
+      "value": "285 ± 18 MB",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Proof generation overhead, trusted setup, scaling beyond 150 nodes, semantic attacks and stalls from strict thresholds remain. Authors propose optimised circuits and proof systems without trusted setup.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Proofs verify computation but cannot judge whether data are true, so semantically malicious data may pass",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Latency grows faster beyond 150 nodes; proof generation is costly for large data",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Explore proof systems that remove the trusted setup",
+      "who says so": "the authors: future work",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Liveness: strict or mismatched thresholds may leave too few qualified nodes and stall the system",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Reference distribution was emulated from nodes pre-designated as honest",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The task broadcast to all replicas may carry local model updates or sample datasets",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments use conflicting messages and noisy or backdoored data at 30% malicious nodes; no privacy attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Performance measured on a high-end desktop processor, not on IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

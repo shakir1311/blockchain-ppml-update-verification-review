@@ -1,0 +1,275 @@
+{
+ "id": "6266",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "TrusCL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "industry and manufacturing",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "not federated",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "other",
+   "detail": "model demander",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "Data owners encrypt the high contribution part; the holder of the decryption key is not named.",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Laplace mechanism",
+    "conceals": "training data",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "No key; each data owner adds the noise locally.",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Simulation measures only the HE and DP components; no blockchain platform is named",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof of work (PoW), named as an example of existing algorithms",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "hash value of each data owner's encrypted dataset (protected training data, not a model update)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "contribution scores of the features",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "local sensitivity of each data owner's dataset, used for differential privacy",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "addresses of data owner and model demander and an identification number in each transaction",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The model demander examines the received encrypted dataset against the hash value recorded on the blockchain.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "The model demander examines the noised data against the recorded local sensitivity and negotiated privacy budget to find incorrect data or data violating the protocol.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Breast Cancer Wisconsin (Diagnostic) Dataset (BCWD)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Adult Dataset (Adult)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Credit Approval Dataset (CAD)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Car Evaluation Dataset (Car)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Seconds in figure only; more than 70 percent lower with few encrypted features than with all features encrypted",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Data owners encrypt high-contribution features with Paillier and add Laplace noise to the rest; a model demander trains on both parts and checks the received data against hashes and sensitivities recorded on a blockchain.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On four UCI datasets, encrypting fewer features cut total time by more than 70 percent compared with encrypting all features, while classifier accuracy fell by no more than 8 percent.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Recording data on the blockchain adds communication overhead; a lightweight recording method is suggested.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Nonlinear activation functions are difficult to support with homomorphic encryption; polynomial approximation is suggested.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "A malicious model demander is not covered; zero-knowledge proofs may let data owners verify its computation.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "A formal method to choose the number of encrypted features for an optimal trade-off is still to be developed.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Paillier key holder: reading 1 and sheet not stated; reading 2 each participant.",
+   "decision": "Not stated: the paper says only that data owners encrypt and never names who holds the decryption key.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Differential privacy concealed from combiner: readings no; sheet partly.",
+   "decision": "No: by definition noise alone does not conceal, and the model demander trains on the noised data directly.",
+   "page": 4
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1 not stated; reading 2 no blockchain was run.",
+   "decision": "No blockchain was run: the simulation reports only HE time, DP time and accuracy, and no platform is named.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits addresses and identification numbers.",
+   "decision": "Included: the transaction structure explicitly contains both parties' addresses and an identification number.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds miners verifying transactions as another job.",
+   "decision": "Left out: general transaction validity is not a listed role; the model demander examines the data.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and sheet give two checks; reading 2 merges them into one.",
+   "decision": "Two rows: the hash serves the encrypted data; sensitivity and privacy budget serve the noised data.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Kind of noised-data check: reading 1 correct training; sheet other.",
+   "decision": "Quality: it looks for incorrect or protocol-violating data; no training step is proved or tested.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Who checks: reading 1 central server or aggregator; reading 2 the participants.",
+   "decision": "Central server or aggregator: the model demander examines the data and is the party that combines the updates.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Concealment in hash check: reading 1 yes; reading 2 not explained.",
+   "decision": "Yes: the recorded hash is of the encrypted dataset, so the check works on ciphertext.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Overhead aspect: speed or scale, cost on small devices, or data stored on blockchain; limitation or future work.",
+   "decision": "Speed or scale, limitation: the authors state added communication overhead and do not mention small devices.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Nonlinear functions: readings limitation; sheet future work.",
+   "decision": "Limitation: the authors state that HE hardly supports them; the approximation is only a potential solution.",
+   "page": 8
+  }
+ ]
+}

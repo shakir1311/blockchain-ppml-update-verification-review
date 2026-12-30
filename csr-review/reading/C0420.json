@@ -1,0 +1,518 @@
+{
+ "id": "C0420",
+ "kind": "design",
+ "title": "ClusterGuard: Secure Clustered Aggregation for Federated Learning With Robustness",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general large-scale federated learning (image classification benchmarks); no specific IoT domain stated",
+  "learning arrangement": "central server with client clusters; decentralised variant with cluster heads",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Individual updates are masked from the server, which learns only cluster sums. Each client holds its mask key, secret-shared within its cluster; shares travel encrypted. Enough colluding cluster members could reconstruct keys.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "server (learns only each cluster's aggregate)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client; t or more cluster members holding its shares could reconstruct it",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "server and any fewer than t clients (individual mask keys; server obtains only their sum)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "t or more members of the client's cluster",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "server relaying the key shares between clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the recipient client (its private decryption key)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain is only mentioned as supporting a decentralised variant, where cluster heads aggregate. The paper gives it no specific job or smart contract and names no on-chain data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "The server is trusted to be honest-but-curious and to filter correctly; a PKI is assumed; each cluster needs few privacy attackers; poisoners must stay below k/n. Cluster heads aggregate in the decentralised variant.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central server (including its trusted root dataset)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "public key infrastructure",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cluster members (not too many Type I attackers, fewer than the threshold t)",
+      "for what": "privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "client population (Type II attackers below k/n, so one cluster is fully benign)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cluster heads (decentralised variant)",
+      "for what": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The server filters cluster aggregates, not individual updates, by norm and cosine similarity against a root-data update; clients do this in the decentralised variant. Multi-round marking frequencies identify clients; optional checks verify key shares.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "norm of each cluster aggregate against the trusted update",
+      "who checks": "server",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of each cluster aggregate with the trusted update",
+      "who checks": "server",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cluster aggregates, filtered against each client's local data (decentralised variant)",
+      "who checks": "each client",
+      "sees the update": "partly",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "how often each client was in a flagged cluster (LOF anomaly detection over rounds)",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "accumulated key shares used for unmasking, against commitments (optional public verification)",
+      "who checks": "server (clients also verify received shares)",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims privacy against a curious server colluding with clients, and resistance to poisoning. Tested: DLG and iDLG reconstruction, and label-flipping, noise, sign-flipping, scale, IPM and Min-Max poisoning. Collusion and cluster manipulation are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "server (Type I)",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Type I clients, possibly colluding with each other or the server",
+      "behaviour": "malicious",
+      "how many": "not too many per cluster; security theorem assumes fewer than t clients",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Type II clients (poisoners, fully cooperating)",
+      "behaviour": "malicious",
+      "how many": "proportion less than k/n; 20% in experiments",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "DLG",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "reconstructed images unrecognisable even after 500 iterations (FedAvg: recognisable after 250)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "iDLG",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "reconstructed images unrecognisable even after 500 iterations (FedAvg: recognisable after 250)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label flipping (LF)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "multi-round detection F1 1.000 MNIST, 0.947 Fashion-MNIST, 0.917 CIFAR-10",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Noise Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "multi-round detection F1 1.000 on all three data sets",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Sign flipping (SF)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "multi-round detection F1 0.974 MNIST, 0.974 Fashion-MNIST, 1.000 CIFAR-10",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Scale Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "multi-round detection F1 0.974 MNIST, 1.000 Fashion-MNIST, 1.000 CIFAR-10",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "IPM Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "multi-round detection F1 0.923 MNIST, 1.000 Fashion-MNIST, 1.000 CIFAR-10",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Min-Max Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "multi-round detection F1 1.000 MNIST, 0.930 Fashion-MNIST, 1.000 CIFAR-10",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks (manipulating cluster assignments)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on one Windows laptop-class desktop using MNIST, Fashion-MNIST and CIFAR. Client runtime is over 2× lower than compared schemes; server time and communication were measured. No blockchain was evaluated in the main text.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one Windows desktop (AMD Ryzen 9 5900HX, 32 GB RAM, RTX 3080 Laptop GPU)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (MNIST), 100 (Fashion-MNIST), 60 (CIFAR-10); 100–500 in protocol timing",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (accuracy plots); multi-round detection reported at round 35",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecAgg (Bonawitz et al.)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "EDRAgg (Liu et al.)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CKKS homomorphic encryption aggregation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "Share",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bulyan",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "client running time vs number of clients (30K vector)",
+      "value": "about 330 ms per client, nearly constant for 100–500 clients",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "client running time vs vector size (300 clients)",
+      "value": "about 120 ms to 550 ms for 10,000–50,000 elements",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "server running time without robust aggregation (30K vector)",
+      "value": "about 500–1,500 ms for 100–500 clients",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "server running time with robust aggregation (30K vector)",
+      "value": "about 3,500–18,000 ms for 100–500 clients",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "server communication (30K vector)",
+      "value": "about 25–150 MB for 100–500 clients",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security rests on bounded attackers per cluster and overall; filtering flags clusters, not clients; encoding constrains precision and scale; tests use one desktop and no blockchain. No explicit future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy holds only if each cluster does not contain too many Type I attackers.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Robustness assumes poisoners are below k/n so at least one cluster is wholly benign.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Single-round filtering detects only malicious clusters, not the specific malicious clients.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "The scaling factor limits usable bits as client numbers grow, so aggregation size must be limited.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Vector keys give slightly higher total data transmission than SecAgg and EDRAgg.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All experiments run on a single Windows desktop, not on distributed or IoT devices.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The blockchain variant is only sketched; no on-chain design or data is described.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

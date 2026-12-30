@@ -1,0 +1,345 @@
+{
+ "id": "C2083",
+ "kind": "design",
+ "title": "Swarm Learning for Secure and Effective Industrial Federated Big Data Analytics",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Industrial intelligent systems (multi-factory industrial big data analytics)",
+  "learning arrangement": "decentralised (swarm learning, no central server)",
+  "ledger type": "permissioned (consortium)",
+  "platform": "Hyperledger Fabric v2.2",
+  "consensus": "not stated (crash-tolerant or Byzantine fault-tolerant protocols mentioned generally)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gaussian differential-privacy noise is added to local models before upload. It is not removed by anyone, so updates are only partly hidden from other nodes and the aggregating smart contract. Only channel members can read the ledger.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "other curious nodes with ledger access, and the aggregating contract",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Hyperledger Fabric ledger and smart contracts replace the central server: they store noisy local models, validation results and central models, aggregate parameters, manage node registration and the white list, and record transactions immutably.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "noisy local model parameters uploaded by each node",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "validation results of other nodes' models",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated central model parameters",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not list trusted parties. It claims the blockchain removes the central server. It implicitly relies on authorised, identified members and on a majority of honest validators.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Authorisation of factories joining the chain (validation before admission); Fabric endorsing and ordering nodes",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest majority of validating nodes (more than Q percent of negative results excludes a model)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each node checks other nodes' uploaded local models on its own data against the previous central model. It reads them in full, since only DP noise protects them. Smart-contract endorsement also checks transactions.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy or RMSE degradation of each other node's local model against the last central model, with threshold μ",
+      "who checks": "every other peer node, using its own local data",
+      "sees the update": "with noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transaction proposals are verified and endorsed under the endorsement policy",
+      "who checks": "endorsing peer nodes",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to counter poisoning, reverse inference, a malicious aggregation leader and single points of failure. Experiments test only the effect of DP noise on performance and the cost of contracts. No poisoning or inference attacker is simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "model providers (nodes uploading poisoned parameters)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "receivers (curious nodes running reverse inference)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregation leader",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious leader or central server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one personal computer with Hyperledger Fabric and Caliper. Two data sets (Tennessee Eastman, primary reformer) with 3 to 9 nodes were compared with local and central learning. Costs: contract throughput and latency, and round time.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "one personal computer (AMD R7 5800H, 16 GB, Ubuntu 21.10), simulated nodes; Hyperledger Fabric v2.2, Caliper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3, 6 and 9 nodes (3 for the main comparison)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1 epoch per round, 300 epochs (about 300 rounds)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Tennessee Eastman process (fault classification)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Primary reformer process (KPI prediction)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "local learning and central learning",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Extra time from smart contracts per training round",
+      "value": "measured in minutes; grows with clients and parameters (Fig. 11)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training time saving when raising epochs per round from 1 to 5",
+      "value": "time decreases by 82.63% (IID) and 82.91% (non-IID) for classification",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Contract throughput and average latency vs parameter number",
+      "value": "plotted in Figs. 3 and 4; no numbers in text",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Blockchain overhead grows with clients and model size. The DP noise level hurts accuracy beyond σ=0.005. No attack experiment is run and no future work is stated. Tests are on one PC with few nodes.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "blockchain adds time that grows with the number of clients and model parameters",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "stronger DP noise degrades the model, so privacy and accuracy must be traded off",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no experiment simulates poisoning or inference attackers; security is argued only",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "all experiments run on a single personal computer with simulated nodes",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

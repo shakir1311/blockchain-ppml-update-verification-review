@@ -1,0 +1,340 @@
+{
+ "id": "C3764",
+ "kind": "design",
+ "title": "BDVFL: Blockchain-based Decentralized Vertical Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised (vertical federated learning; blockchain training nodes aggregate)",
+  "ledger type": "not stated",
+  "platform": "FISCO BCOS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Passive parties mask their intermediate results with factors built from pairwise keys, against training nodes and other passive parties. For verification they hand the masks to the training nodes, which can then recover partial sums.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "training nodes and other passive parties",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "passive parties (each pair shares a key)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain replaces the server: training nodes aggregate and verify intermediate results, and nodes store the global model. Public keys, blinded intermediate results, initial model and task requirements also go on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Public keys of passive parties",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Blinded intermediate results",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Trained global model / model parameters",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task requirements and initial models",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hyperparameters",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Training nodes are assumed fully honest: they aggregate, verify and leak nothing. Passive parties are honest-but-curious, trusted to carry out local training properly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Training nodes (blockchain nodes acting as active party)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Passive parties",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Training nodes test each passive party's contribution by comparing the loss with and without it, excluding harmful ones. They work on unblinded sums that leave out the tested party.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether each passive party's intermediate result harms the loss; harmful ones are excluded",
+      "who checks": "training nodes (TNodes)",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims curious passive parties, even colluding, and training nodes cannot infer raw features. This is argued, not tested. Experiments only exclude a party with irrelevant features, which is not an attack.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Passive parties",
+      "behaviour": "follows the rules but curious",
+      "how many": "all passive parties; multiple may collude",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer the raw features",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between multiple semi-honest P",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "PyTorch and FISCO BCOS experiments with MNIST and FMNIST, 10 blockchain nodes, five or six passive parties, 220 epochs. Accuracy and loss are reported; no overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation of VFL; Ubuntu 20.04, Python 3.7.5, conda, PyTorch, FISCO BCOS; hardware not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 passive parties (also 1 and 3); 6 in the detection experiment",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 (5 randomly selected as training nodes)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "220 epochs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST (FMNIST)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local (one passive party with training nodes)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pyvertical",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "C VFL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Non-validation aggregation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The design assumes honest training nodes, privileged communications and pre-aligned data. No overhead is measured and privacy is not tested experimentally. The authors propose no future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Training nodes are assumed honest and non-disclosing.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "External attackers are assumed unable to obtain or detect model data from communications.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy is supported only by theoretical argument; experiments assess accuracy, not inference attacks.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Evaluation reports model accuracy and loss only; no time, communication, storage or blockchain overhead.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Detection is evaluated with only one passive party holding irrelevant features.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Data are assumed already aligned among passive parties and training nodes.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "All training nodes must hold the labels.",
+      "who says so": "the authors: a limitation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy is lower than the centralised C VFL baseline.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

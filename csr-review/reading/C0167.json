@@ -1,0 +1,446 @@
+{
+ "id": "C0167",
+ "kind": "design",
+ "title": "AI-HealthChain: A Blockchain and Artificial Intelligence-Integrated Framework for Secure Healthcare IoT with Enhanced Performance, Energy Efficiency, and Safety",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Smart healthcare IoT (hospitals, patient EHR, consent, insurance claims)",
+  "learning arrangement": "Federated learning with a hospital central server (FedAvg); clients are hospitals; blockchain layer validates updates",
+  "ledger type": "not stated",
+  "platform": "Solidity smart contracts with Web3.py; PySyft; TensorFlow/Keras",
+  "consensus": "Adaptive Proof of Utility (PPO-based, utility node selection)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients add Gaussian differential-privacy noise to local updates before sending, so the server sees noisy updates only. Raw data stay local. Hashes are for integrity, not hiding. No key is involved.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "central server and other parties",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server and blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records hashes of local updates, runs adaptive PoU consensus to validate them, stores the global model and distributes it, and runs NLP smart contracts for consent and claims. Aggregation is done by the central server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash values of local model updates",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model (hash recorded)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "patient consent agreements",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The hospital central server must be trusted to aggregate correctly; it is not protected against. Consensus nodes are assumed honest, since compromised nodes could affect consensus, as the authors admit. No claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "hospital central server (aggregation)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "consensus nodes / validators",
+      "for what": "correctness",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Adaptive PoU consensus validates client updates by their NeuroHash hashes, which checks integrity. The autoencoder detects anomalous transactions. The central server aggregates unverified. Validators see hashes, not full updates, as far as stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "NeuroHash hash of each local update, validated by consensus",
+      "who checks": "adaptive PoU consensus nodes",
+      "sees the update": "partly",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "tampering with model weights detected by hash",
+      "who checks": "blockchain layer",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "reconstruction error of transactions against a threshold to detect attacks",
+      "who checks": "each client's autoencoder",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Attacks on the hash (collision, preimage, length extension) and privacy attacks (inversion, membership inference) are tested; fraud is injected. Malicious clients, compromised nodes and sybil are mentioned but no poisoning test. The adversary model is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "compromised nodes / malicious clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adaptive attackers against hash and FL privacy",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion and membership inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "DP cut reconstruction fidelity by over 90% and attack accuracy from 78% to 52%",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "collision, preimage, second-preimage, length-extension and adversarial perturbation attacks on hash",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "0 collisions in 10^9 trials; no preimage found in 48 h GPU cluster; not vulnerable to length extension",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "fraud / security attacks (anomaly injection)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "precision 94-96%, recall 90-93.2%, F1 91.5-94.6% across datasets",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil resistance",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious updates in FL",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Mostly simulation on a Xeon/V100 server with 10 to 1000 nodes on MIMIC-III, eICU and WISDM, compared with PoW, PBFT, SHA-256/512 and seven published schemes. A small Raspberry Pi 4 and Arduino test is reported. Code not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on Intel Xeon 2.6 GHz, Tesla V100, 128 GB RAM; Raspberry Pi 4 and Arduino prototype profiling",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10, 100, 1000 nodes (up to 10,000 in worst-case)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 FL rounds for DP accounting; convergence 8-12 rounds",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "eICU",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WISDM",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoW and PBFT",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SHA-256 and SHA-512",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BDSDT, FDEIoL, BDLT-IoMT, EFL-LSTM, BSS, BHS-ALOHDL, BSHO-EODL",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "latency of framework",
+      "value": "250 ms",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput",
+      "value": "9733 TPS",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "NeuroHash execution time",
+      "value": "15.6 ms",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "hash computation on Raspberry Pi 4",
+      "value": "2.1-4.5 ms",
+      "measured on": "real device",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "anomaly detection inference on Raspberry Pi 4",
+      "value": "11.3-18.8 ms",
+      "measured on": "real device",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Raspberry Pi memory",
+      "value": "38-212 MB",
+      "measured on": "real device",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "data transfer reduction by FL",
+      "value": "85-90 %",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "energy efficiency at 5000 load",
+      "value": "38-42 %",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name high training cost of NeuroHash and autoencoder, communication overhead, compromised nodes, and scale limited to 1000 nodes. Future work: compression, secure enclaves, larger networks, FHIR integration, regulatory checks, and clinical pilots.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Training NeuroHash and autoencoder is computationally costly",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scalability limited to 1000 nodes; larger networks planned",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Compromised nodes or malicious updates; secure enclaves proposed",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Compress model updates to cut bandwidth",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Pilot deployments in real clinical environments",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Regulatory compliance (HIPAA, GDPR, FDA) and standards integration not yet done",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Proposed framework lacks real-time implementation",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,543 @@
+{
+ "id": "C0572",
+ "kind": "design",
+ "title": "Federated Machine Learning Framework for Secure Blockchain-based Healthcare Data Sharing in Multi-Cloud Environments",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare (IoMT, electronic health records) across multi-cloud hospital nodes",
+  "learning arrangement": "Federated learning with a single aggregator, governed by a blockchain",
+  "ledger type": "Permissioned",
+  "platform": "Hyperledger Fabric 2.5",
+  "consensus": "Raft (crash fault tolerant ordering service)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays at hospitals. Updates get Gaussian differential-privacy noise and Paillier encryption, but the aggregator performs decryption, although the paper claims it cannot access individual updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Parties seeing updates in inter-cloud transmission; claimed also the aggregator",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "The aggregator (it performs decryption); private key holder not explicitly named",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "Aggregator and attackers attempting gradient or membership inference",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "Other nodes, the aggregator and auditors (data stays local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Permissioned Fabric smart contracts register nodes, take gradient submissions, trigger aggregation, enforce policy and keep an audit trail. Encrypted gradients, hashes, privacy budgets, certificate serials and event logs are recorded.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted gradients",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SHA-256 hashes / ciphertext commitments of encrypted gradients",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-node privacy budget consumption per round",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Node certificate serial, credential hash and registration",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Policy enforcement and node suspension event log",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Smart contract state",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A single aggregator that decrypts must be trusted, as must a majority of the 12 peers and the crash-fault-tolerant Raft orderers. The paper does not explicitly state trust in the aggregator.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator (performs Paillier decryption and FedAvg)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "Majority of peer/endorser nodes (at least 7 of 12; at most 3 Byzantine)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "Raft orderer cluster (crash fault tolerant only)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The ledger records hashes and certificate serials to confirm that authenticated nodes submitted encrypted gradients; peers endorse submissions. No check of update quality, correct training or correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of encrypted gradient and node's X.509 certificate serial",
+      "who checks": "Hyperledger Fabric ledger/peers; external auditors can query",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Endorsement of submissions by a majority of peers; failures lead to suspension (criteria not stated)",
+      "who checks": "Peer nodes (committers and endorsers)",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to Byzantine and poisoning attacks, gradient inversion, inference and tampering. Only a shadow-model membership inference attack is tested, with 51.3% success.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine peers",
+      "behaviour": "malicious",
+      "how many": "25% (f = 3 of 12 peers)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator (to be kept from individual updates)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "Membership inference attacker",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "51.3% attack success, versus 55.8–64.2% for the six compared methods",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine gradient attacks / model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine adversary (peers)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "gradient corruption during transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof / immutable audit logs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated 12 to 48 hospital nodes on three ICU datasets with Hyperledger Fabric. A secured round takes 360 s versus 187.3 s plain FedAvg, with 38 MB communication per round at 12 nodes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; simulated AWS m5.xlarge node (4 vCPU, 16 GB RAM)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "12 simulated hospital nodes; scaled to 24, 36 and 48",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 Raft orderers and 12 peers",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "More than 100 (20 rounds for overhead measurement)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PhysioNet 2012",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "eICU",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "[7] Hierarchical FL with local DP",
+      "page": 2,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[8] FL+Ethereum",
+      "page": 2,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[9] FL+Hyperledger with gradient compression",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "[10] Multi-cloud FL with SMPC",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "[11] Krum-based Byzantine-tolerant FL",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "[12] DP-FL for ICU",
+      "page": 2,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FL+DP",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Plain FedAvg (no DP, HE or blockchain)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Secured round duration (K = 12)",
+      "value": "360.1 ± 5.7 s; +92.2% over 187.3 s baseline",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Paillier decryption at aggregator per round",
+      "value": "48.9 ± 1.4 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain submission and finality per round",
+      "value": "38.4 ± 2.1 s (10.7%)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Paillier encryption per node per round",
+      "value": "16.9 ± 0.8 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per round (K = 12)",
+      "value": "38 MB/round",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication and round time at K = 48",
+      "value": "268 MB/round; 1,240 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Mean block finality and peak throughput (12 nodes)",
+      "value": "1.8 s; 1,240 TPS",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ciphertext expansion",
+      "value": "128× (4 bytes to 512 bytes)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors cite synchronous aggregation, encryption cost, stragglers and simulation limited to 48 nodes; they propose asynchronous, post-quantum, personalised learning and real testbeds. A single decrypting aggregator and one tested attack also appear.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Synchronous aggregation and costly homomorphic encryption for large models; asynchronous protocols proposed",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation limited to 48 nodes; real multi-institutional testbeds proposed",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One aggregator performs the decryption",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The attack experiment described is membership inference only; poisoning and Byzantine attacks are not carried out",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Stragglers under sustained high latency or intermittent connectivity are not fully addressed",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Lattice-based post-quantum cryptography proposed",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Overheads measured only for an AWS m5.xlarge configuration",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Gradient hashes and contract state stay permanently on the ledger",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

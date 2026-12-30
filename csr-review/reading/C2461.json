@@ -1,0 +1,286 @@
+{
+ "id": "C2461",
+ "kind": "design",
+ "title": "SAC-based UAV mobile edge computing for energy minimization and secure data transmission",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "UAV-based mobile edge computing for IoT ground users",
+  "learning arrangement": "central (single UAV agent trained with SAC deep reinforcement learning; not federated)",
+  "ledger type": "UAV-ground user blockchain (type not stated)",
+  "platform": "not stated",
+  "consensus": "proof of work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Sensitive data (MsgI) of ground users is Paillier-encrypted before being sent to the UAV. The UAV generates the keys and assigns the private keys to ground users, so it is not clear that the UAV is blind to the data.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "other blockchain nodes and eavesdroppers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "private keys assigned to each ground user by the UAV node (UAV generates them)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records signed data packets, with the sensitive part Paillier-encrypted, in PoW-built blocks, giving tamper-resistant secure transmission. No smart contracts or model updates are involved. On-chain: encrypted sensitive data, public data, hashes and the homomorphic public key.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted sensitive data MsgI of ground users",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public data MsgP",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Homomorphic encryption public key",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block header: Merkle tree, parent hash, timestamp, nonce",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Not discussed as trust assumptions. The design relies on the UAV node, which generates and distributes the keys, and on a majority of nodes approving blocks. The paper does not state what must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "UAV node (generates and distributes node and homomorphic keys)",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of communication nodes (block validation)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No verification of model updates exists. The only integrity checks are signing of data packets with a private key, a hash in the block header and majority consent on blocks.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "data packet signature and hash of the message",
+      "who checks": "blockchain nodes",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Eavesdropping nodes and insecure nodes are assumed. The Paillier and blockchain scheme is claimed to secure transmission, but no attack is tested. Only energy consumption is simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious eavesdropping nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "insert, delete, or modify data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation in PyTorch with 50 users and a UAV over 2000 iterations, compared with random scheduling, DDPG and SAC-only user policy. Only energy and convergence were measured. No blockchain or encryption overhead and no code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in PyTorch; Jetson AGX Xavier on a DJI M300 RTK UAV, plus Crazyflie 2.0 flight trajectory tests",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 ground users",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "2000 iterations, 100 time slots each",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "randomly generated tasks, Dn in 10-100 kb",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Random scheduling scheme",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Joint DDPG based optimization scheme",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SAC-based optimized user computing policy scheme",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "UAV total energy, random scheduling, first 60 time slots",
+      "value": "more than 700 J",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SAC energy consumption with buffer size 10,000",
+      "value": "300-500 J",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Convergence of SAC (iterations)",
+      "value": "about 400 iterations",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors propose multi-UAV scenarios as future work. The evidence shows that no attack or blockchain and encryption overhead is tested, and that the experiments are simulations of energy only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Extend to multi-UAV edge networks with cooperative and competitive strategies",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security of the Paillier and blockchain scheme is not evaluated by any experiment; results concern energy only",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is mainly simulation with randomly generated tasks",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

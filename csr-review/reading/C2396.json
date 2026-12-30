@@ -1,0 +1,402 @@
+{
+ "id": "C2396",
+ "kind": "design",
+ "title": "Efficient and Verifiable Federated Learning Based on Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised (aggregation and recovery committees with smart contracts)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local gradients are double-masked from the aggregation committee. Mask secrets are split by homogeneous-linear-recursion secret sharing; a recovery committee reconstructs them. Some shares and values travel encrypted to each committee.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregation committee",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "recovery committee (reconstructs self-mask seeds and dropped peers' secret keys)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "aggregation committee and others without t shares (protects peers' mask secrets)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "recovery committee (reconstructs from t shares)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties other than the recovery committee (protects shares sent to it)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "recovery committee (skre)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties other than the aggregation committee (protects masked secrets Tu, T′u)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "aggregation committee (skag)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain and smart contracts replace a trusted centre: contracts check recovered secrets and the aggregation result, then return it. They receive homomorphic hashes, peer lists, mask secrets and results.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Peer index, masked value T″u and hash H(r′u), sent to contract SCre",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Vector homomorphic hash of each peer's local gradient VHH(xu)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List U1 of peers that submitted masked inputs",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Recovered secret keys of dropped peers and self-mask seeds of surviving peers",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Recovered sequence values du,n+2 of peers",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation result z",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trusted centre, not that nobody is trusted. It relies on smart contracts to verify results and a recovery committee to remove masks; it evaluates an honest-but-curious version.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Smart contracts (SCre, SCag) on the blockchain",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Recovery committee",
+      "for what": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract verifies the aggregation result against the product of peers' homomorphic hashes, without reading individual updates. Another contract checks recovered secrets by hash. Update quality is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Hash of aggregate z equals the product of peers' gradient hashes",
+      "who checks": "smart contract SCag",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Correctness of values recovered by the recovery committee, via hash of r′u",
+      "who checks": "smart contract SCre",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to protect gradients and secrets against leakage and to detect forged aggregation results. These rest on security arguments only; no attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Adversary forging the aggregation result (aggregation committee may be dishonest)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary trying to obtain peers' shadows or share-encryption keys",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Parties in the evaluated version of the scheme",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage from uploaded gradient vectors",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "obtaining other peers' shadows / cracking share encryption",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "forged aggregation result",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation of running time against SecAgg, VeriFL and VerifyNet. Authors report about 70% improvement per epoch and about 47% over SecAgg and VeriFL across epochs; smart contract verification time is excluded.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation; equipment not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 to 30 users (Fig. 3)",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "one epoch (Fig. 3); multiple epochs, total not stated (Fig. 4)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecAgg (Bonawitz et al.)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VeriFL (Guo et al.)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VerifyNet (Xu et al.)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Running time, one epoch, proposed scheme, 30 users (excluding initialisation)",
+      "value": "about 27,000 ms (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running time, one epoch, proposed scheme, 5 users (excluding initialisation)",
+      "value": "about 4,000 ms (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running time, one epoch, compared schemes, 30 users",
+      "value": "about 103,000 to 113,000 ms (read from plot)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running-time improvement, one epoch, over existing schemes",
+      "value": "about 70%",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Running-time improvement, multiple epochs",
+      "value": "about 47% over SecAgg and VeriFL; about 70% over VerifyNet",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Evaluation omits PKI, contract construction and contract verification costs, and initialisation makes the scheme slower below 15 epochs. Only simulated running time is shown; attacks are untested. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Including initialisation, the scheme is slower than the others when there are fewer than 15 epochs.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Smart contract verification time is left out of the running-time comparison.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only the honest-but-curious version is evaluated.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Results come from simulation that compares running time only; no data set, model or device is named.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

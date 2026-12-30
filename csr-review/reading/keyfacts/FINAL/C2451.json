@@ -1,0 +1,287 @@
+{
+ "id": "C2451",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "the blockchain network",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "secret mask added to the model weights, derived from Shamir-type polynomial secret key sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "hospitals, each holding a share of the secret key; the mask is removed only from the aggregated final model",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Laplace mechanism (Algorithm 2 also names a Gaussian mechanism)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise is added and not removed",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Syft and PyTorch Python libraries on one PC; SHA-256 and 256-bit secret key; no blockchain platform is named",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Committee blockchain consensus mechanism",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "combines the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "hashes of the local models, which are themselves stored in IPFS",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "final aggregated model; each hospital's snapshot of the global model is also recorded in the ledger",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Accuracy of each local model is compared with that of the other collected models; low-accuracy or malicious models are refused.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "A trust value computed from historical trust and model accuracy is compared with a threshold before the model is published.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10,
+   "page": 7,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "BraTS 2020",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "32 h average training runtime (FedBN 29.5 h, FedAvg 30 h, centralized 29 h)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "figure only",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals train a segmentation model locally and conceal its weights with secret-shared masks and noise; a permissioned blockchain averages them after checking each local model's accuracy and trust value.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On the BraTS 2020 test set, enhancing-tumor Dice was 0.818 against 0.802 for FedBN (1.99% higher) and whole-tumor Hausdorff distance 5.09 mm against 6.29 mm for FedAvg (19.08% lower).",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The blockchain process adds computational overhead and latency, giving longer training times.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Ability to handle extreme data heterogeneity among participating clients is limited and needs extensive evaluation.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Investigate more efficient consensus algorithms and parallel processing to reduce computational demands.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Extend experiments to more clients with diverse data distributions and varying heterogeneity.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Explore transfer learning, domain adaptation or personalized federated learning for non-IID data.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and sheet list masking and secret sharing separately; reading 2 lists secret sharing only.",
+   "decision": "One scheme: Shamir-type shares generate the mask added to weights (Eqs. 9, 15-17), so one masking row.",
+   "page": 5
+  },
+  {
+   "field": "methods: concealed_from_combiner and key_holder",
+   "difference": "Reading 1: yes, own share; reading 2: not stated for both.",
+   "decision": "Hospitals upload masked weights with their own shares; the mask is removed only from the aggregated final model (Eq. 17).",
+   "page": 5
+  },
+  {
+   "field": "methods: other encryption",
+   "difference": "Sheet lists other encryption; the readings do not.",
+   "decision": "\"Encrypted parameters\" names no separate scheme; it refers to the masking approach.",
+   "page": 1
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: own implementation; reading 2: not stated.",
+   "decision": "Framework implemented with Syft and PyTorch and a stated blockchain configuration; no platform named, so own implementation.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording the training and replacing the server.",
+   "decision": "Snapshots are recorded in the ledger, and blockchain-based aggregation is set against server-based aggregation; both roles included.",
+   "page": 4
+  },
+  {
+   "field": "on_chain: hashes",
+   "difference": "Reading 2 labels the hashes as those of the global model.",
+   "decision": "Page says IPFS stores the local model and its hashes are on the blockchain, so hash of updates.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: global model",
+   "difference": "Reading 1 and sheet include it; reading 2 omits it.",
+   "decision": "Final results of the updated model are said to be stored in the blockchain network.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: reputation",
+   "difference": "Reading 2 lists trust values and rewards as stored.",
+   "decision": "The paper describes computing them but never says they are written to the blockchain; left out.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: local parameters",
+   "difference": "Sheet lists local model parameters on the ledger.",
+   "decision": "That is a background statement; the design stores local models in IPFS with only hashes on the chain.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 omits the trust-value check.",
+   "decision": "Trust from historical value and accuracy is compared with a threshold before publishing; a separate reputation check.",
+   "page": 6
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 omits latency.",
+   "decision": "Blockchain latency is examined in Fig. 5 without a number in the text; recorded as figure only.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 merges heterogeneity into future work; sheet adds the no-dropout assumption.",
+   "decision": "Authors call heterogeneity a limitation; no-dropout is a training assumption, not a stated limitation.",
+   "page": 10
+  }
+ ]
+}

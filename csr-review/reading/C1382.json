@@ -1,0 +1,352 @@
+{
+ "id": "C1382",
+ "kind": "design",
+ "title": "Smart battery management in EVs using IoT, blockchain, and machine learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Electric vehicle battery management and charging (IoT, smart grid)",
+  "learning arrangement": "central server (cloud XGBoost classifier and GWO scheduler); not federated",
+  "ledger type": "permissioned blockchain",
+  "platform": "Ethereum testnet (Ganache, Remix, Solidity 0.8)",
+  "consensus": "validator node consensus confirmation, master node adds blocks; protocol not named"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Block data (EV ID, location, battery state, schedule, price) is homomorphically encrypted before going on-chain, hidden even from validators. The paper does not say who holds the keys. No model updates exist.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "blockchain validators and unauthorized parties",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "third parties (storage address and data file key exchange)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "holder of the RSA private key",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records charging transactions in tamper-proof blocks, checks data integrity and signatures, and authenticates users. On-chain are homomorphically encrypted EV IDs, locations, battery data, schedules and prices, which are personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "EV ID and location (HE-encrypted)",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Battery parameters SOC, SOH, requested charge (encrypted)",
+      "personal data": "yes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Scheduling results and cost/price of charging session (encrypted)",
+      "personal data": "yes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User/station ID numbers stored on master nodes",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The master node, which adds users, blocks and permissions, and the cloud database and ML server are trusted. The paper does not name them as trusted. It claims no trust-free design.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Master node of the permissioned network",
+      "for what": "both",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Centralized cloud database and ML server",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "IoT sensors (accuracy)",
+      "for what": "correctness",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Transactions are checked by digital signature verification and validator consensus before being committed. Validators see only encrypted data. There is no check of model updates or training.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transaction signatures and integrity before commitment",
+      "who checks": "validator nodes",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims protection against intrusion from energy providers, consumers and third parties, tampering, and malicious nodes. It runs no attack experiments and gives no attacker share.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Intruders: energy providers, energy consumers, third-party members, unauthorized users",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain validators (curious about data)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering / alteration of charging data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized access, malicious nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "disclosure of identity, location, price preferences",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one workstation (Python, MATLAB, Ganache) with ev-database parameters plus a small Raspberry Pi/Arduino prototype. Accuracy was 97.36%, communication overhead 35 ms against 41–65 ms for other blockchains. Code is only available on request.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Workstation Intel i7 11th Gen, 16 GB RAM, RTX 3060, Ganache simulated blockchain; Raspberry Pi 4 IoT prototype",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ev-database.org parameters",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ANN, SVM, RF, DRL, LightGBM",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoS, PoW, Smart Contract, PoD blockchains",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FCFS, equal sharing, power-minimization, power-balanced scheduling",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (available on request)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication overhead",
+      "value": "35 ms (PoS ~55, PoW ~65, smart contract ~48, PoD ~41)",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average waiting time",
+      "value": "< 30 min",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name reliance on sensor accuracy, a simulated blockchain with scalability and latency concerns, HE cost on constrained devices, and single-region scope. Future work: lightweight encryption, faster consensus, edge and federated learning, pilot studies.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain validated only in a simulated permissioned environment; scalability, latency and interoperability may be problems",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "HE adds computational complexity that may not suit constrained devices",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Lightweight encryption for IoT and consensus tuned for low latency",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Dependence on cloud servers; edge computing and federated learning proposed",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Dependence on sensor accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack experiments were run, so security claims rest on argument",
+      "who says so": "the evidence in the paper",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Single-region focus; no heterogeneous charging networks",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

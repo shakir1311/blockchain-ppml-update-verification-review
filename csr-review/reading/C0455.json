@@ -1,0 +1,353 @@
+{
+ "id": "C0455",
+ "kind": "design",
+ "title": "Federated TrustChain: Blockchain-Enhanced LLM Training and Unlearning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "LLM federated fine-tuning (GPT-2, IMDB and Twitter text); not IoT-specific",
+  "learning arrangement": "central server (agent aggregates) with smart contracts coordinating",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric 2.X",
+  "consensus": "not stated (approval from all participating nodes mentioned)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design adds no concealment of updates. Raw data stays on clients. Updates are published to the chain and read by the smart contract and agent in plain form. Secure aggregation is mentioned only generically; no method or key is given.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants and the agent (data stays local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records provenance of training, aggregation and unlearning, authenticates clients by JWT, verifies unlearning updates against a validation set, and stores model parameters and client information on-chain. Training stays off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Global model LLMg and aggregated model LLMn",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client model parameters and client information",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client JWT and client ID",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Unlearning update weights and transaction ID",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not discuss trust assumptions explicitly. The design relies on the agent that aggregates, the smart contract, JWT issuance, and an honest majority of blockchain nodes. It does not claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Agent that aggregates updates into the global model",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest majority of blockchain nodes",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contract and its validation set Dvalidate for verification",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract checks client JWT identity on every submission. It also evaluates unlearning updates on a validation set, so it sees the parameters in full. Aggregation is done by the agent and is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client identity via JWT on each model update",
+      "who checks": "smart contract",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "unlearning update loss and accuracy on Dvalidate against verification criteria",
+      "who checks": "smart contract",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to tampering, unauthorised modification, single points of failure, 51% attacks and malicious data, by argument only. The experiments test none of these attacks and measure unlearning accuracy only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attackers on the blockchain network (51% attack)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "model tampering / unauthorized modifications",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "51% attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious or corrupted data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one server with an A6000 GPU, using GPT-2 on IMDB and Twitter and varying LoRA settings, and compared with retraining from scratch. Blockchain overhead on Hyperledger Fabric was about 42 s setup, 4 s consensus and 3 s per transaction. No attacks tested.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single server: Intel Xeon 6238R, 64 GB RAM, NVIDIA A6000 GPU, Hyperledger Fabric, FATE",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IMDB",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Twitter",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Retrain from Scratch",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "999 iterations (Table V)",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain network setup time",
+      "value": "about 42 s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus time",
+      "value": "about 4 s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction processing time",
+      "value": "3 s average",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time per epoch",
+      "value": "28-30 s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The paper says the system should be extended with regulation-aware policies, forgetting beyond base weights, and more scalability and robustness evaluation. The evidence shows no attack tests, a single-server setup and no stated client count.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Robustness against malicious or low-quality unlearning submissions is left for future evaluation",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "More extensive evaluation of scalability and latency/throughput overhead",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Localising and verifying forgetting beyond base weights, in indexes, caches and modules",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Results come from one server; the specific datasets and settings may have favoured unlearning",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates are published on the chain with no concealment method",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "id": "C3204",
+ "kind": "design",
+ "title": "FedJudge: Blockchain-based full-lifecycle trustworthy federated learning incentive mechanism",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "cross-device and cross-silo federated learning incentive mechanism (generic, not IoT-specific)",
+  "learning arrangement": "central aggregation server with participants plus verifier cluster; blockchain coordinates contribution evaluation",
+  "ledger type": "not stated",
+  "platform": "smart contracts (Market Maker and Scatter Gather contracts) with IPFS; chain platform not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model parameters and the global model are AES-128 encrypted in IPFS with a per-round key. The key goes to verifiers, and the aggregation server aggregates the models. No protection against the server is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "IPFS storage and outsiders",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "task participants/server generate the key; verifiers receive it via the SG contract",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts coordinate the Shapley computation (slicing, trusted distance, aggregation), hold margins, pay rewards and record verifier reputation. Only reputation and meta-information are described on-chain; models sit in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "verifier reputation information",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "crypto-pass margins and payment state",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in the smart contract logic and in an honest majority of verifiers. The aggregation server is only assumed to be disincentivised from attacking. Third-party verifiers are assumed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "honest majority of verifier/worker nodes",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "smart contract / blockchain network as coordinator",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "aggregation server (task initiator)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Verifiers compute Shapley values on decrypted local models and a validation set. The SG contract checks their results with trusted distance and discards outliers. The verifiers see the updates in full.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "verifier Shapley computation results compared with other verifiers (trusted distance)",
+      "who checks": "SG smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "each participant's marginal contribution (Shapley value) to the model on a validation set",
+      "who checks": "verifier cluster",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims resistance to individual fraud, lazy nodes, verifier collusion and single-point failure. Only low-quality, mislabelled participants are tested, for contribution recognition. The fraud and collusion claims rest on argument and a comparison table.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "verifier/worker nodes",
+      "behaviour": "malicious",
+      "how many": "minority (honest majority assumed)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "low-quality participants with mislabelled data",
+      "behaviour": "malicious",
+      "how many": "20% of participants",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "conspiracy fraud",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "individual fraud / lazy",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "mislabeled data / poor-quality participants",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of participants (2 of 10 selected per round)",
+      "result": "RC and DA improved over LOO and LOI; Table I shows gains of several percent to about 28%",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one local Ubuntu machine with an RTX 3070 GPU. It uses MNIST and CIFAR10 with 100 participants. It compares recognition of low-quality participants against LOO and LOI. No cost, gas or latency figures are reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single local machine, Ubuntu 18.04, 64GB memory, NVIDIA RTX 3070 GPU",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 participants",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (MLP)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10 (CNN)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Leave-One-Out (LOO)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Let-One-In (LOI)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The paper states no limitations or future work. The evidence shows no measured blockchain, gas or communication cost, only a single-machine test, and only mislabelling is tested. Model updates are visible to verifiers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments ran on one local machine with no blockchain deployment or measured on-chain cost",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-noise low-quality participants are tested; fraud and collusion claims are untested",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Verifiers decrypt and see every participant's local model parameters",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

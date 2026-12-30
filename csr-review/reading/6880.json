@@ -1,0 +1,340 @@
+{
+ "id": "6880",
+ "kind": "design",
+ "title": "Convergence of Blockchain, k-medoids and homomorphic encryption for privacy preserving biomedical data classification",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things (biomedical data classification)",
+  "learning arrangement": "central analyst training with multiple data owners (secure two-party style k-medoids; no trusted third party)",
+  "ledger type": "Hyperledger (permissioned) blockchain",
+  "platform": "Hyperledger; Python 3 on Google Colab, MacBook Pro",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Owners' data and distances are hidden from the analyst by Paillier encryption and random bias; the analyst's centroids are hidden from owners by encryption under the analyst's key. The analyst holds the decryption key and decrypts distances.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "other data owners and the data analyst",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "data analyst (PK_A/SK_A) for the training protocol; owner's private key for ledger data",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "data owners (analyst's centroids)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "data analyst",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "data analyst",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "data owner (bias δ known only to owner)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Hyperledger ledger records encrypted IoMT data as transactions, giving tamper-proof sharing and ownership auditing. Stored on-chain are owner/analyst addresses, encrypted data and device type. Training itself happens off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted IoMT data instances",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Owner and analyst addresses (32-byte hashes)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Type of IoMT device",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No trusted third party is needed. Participants are assumed semi-honest, following the protocol. The analyst must be honest-but-curious, and the blockchain's PBFT consensus is relied on for tamper-proof records.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Data analyst and owners (semi-honest: follow protocol)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miner nodes / PBFT consensus",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only transaction correctness is verified, by blockchain miner nodes, who see only ciphertext. No check of update quality, training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "correctness of the transaction carrying encrypted data",
+      "who checks": "miner nodes",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Design addresses semi-honest analyst and colluding participants (privacy), argued by security proofs; no attacks were run experimentally. Data tampering is mentioned and addressed via the blockchain, untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data analyst (semi-honest) and participants, possibly colluding with owners",
+      "behaviour": "follows the rules but curious",
+      "how many": "any number of participants can conspire",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Revealed model for Ciphertext",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Revealed model for Background",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampered / unauthorized modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one MacBook Pro acting as all owners and the analyst, with three UCI datasets, compared with secure SVM, k-nn and k-means. Total training time was 1000–1800 s; accuracy was comparable except on DD.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "MacBook Pro 2.5 GHz Core i5, 4 GB, single machine as owner and analyst; Google Colab Python 3",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1 to 5 simulated data owners",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Breast Cancer Wisconsin (699), Heart Disease (303), Diabetes (768) from UCI",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "secure SVM [24]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "secure k-nn [13]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "secure k-means [41]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total training time, BCWD",
+      "value": "1500 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total training time, HDD",
+      "value": "1000 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total training time, DD",
+      "value": "1800 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note secure k-medoids is slower than unsecured, works only on integers, and performed worse on the diabetes data. Future work: lightweight privacy-preserving ML. Tests ran on one laptop, with no attack experiments or blockchain cost measurements.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Secure k-medoids is slower than standard unsecured k-medoids",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Homomorphic method works only on integers, needing format conversion",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Inferior accuracy on the diabetes dataset",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Future work: lightweight privacy-preserving ML model",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security shown only by proofs; no attack experiments",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Owners simulated linearly on one laptop, blockchain not evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

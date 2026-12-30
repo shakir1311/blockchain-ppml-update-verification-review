@@ -1,0 +1,447 @@
+{
+ "id": "C0763",
+ "kind": "design",
+ "title": "Federated Cloud Intelligence: A Privacy-Preserving, Trustworthy and Sustainable Framework for Multi-Cloud AI",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Multi-cloud AI (AWS, Azure, GCP, private cloud); tabular healthcare, credit, manufacturing and marketing data",
+  "learning arrangement": "central server (FedAvg with an aggregator)",
+  "ledger type": "private blockchain",
+  "platform": "Ethereum-like testnet (geth)",
+  "consensus": "Clique Proof of Authority, 4 validators"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays at clients. Updates reach the aggregator apparently unprotected; secure aggregation and differential privacy are named without detail. No keys or key holders are described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; raw data is not shared (kept and trained locally at each provider)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifier of the updates",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "other",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A private Ethereum-like chain anchors update hashes for audit and provenance, and is said to verify proofs, remove poisoned updates and apply penalties. The abstract also says updates are stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes of model updates (hash of update and metadata such as timestamp and client ID)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Model updates (abstract says updates are permanently stored; elsewhere only hashes are anchored)",
+      "personal data": "unclear",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cryptographic (zero-knowledge) proofs of updates",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on an aggregator that verifies proofs and averages updates, and on four proof-of-authority validators. The paper does not claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator (server)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "Four Clique proof-of-authority validators",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Zero-knowledge proofs are verified by the aggregator (the flowchart places this on the blockchain). Hashes give provenance; on-chain validation and anomaly detection target poisoning. What the proof proves is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Validity of each client's zero-knowledge proof for its update; the proven statement is not stated",
+      "who checks": "aggregator (Table I); shown inside the blockchain layer in Fig. 1",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of update and metadata (timestamp, client ID) for tamper-proof provenance",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Poisoned updates are removed by on-chain validation; the test applied is not stated",
+      "who checks": "blockchain (on-chain validation)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Robust aggregation, gradient clipping, anomaly detection and reputation scoring against poisoning and collusion",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: resistance to poisoning, collusion defences and tamper-proof records. Tested: label-flip and poisoning by malicious clients up to 20%; no results for collusion or tampering.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients",
+      "behaviour": "malicious",
+      "how many": "0%, 5% and 20% of clients",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Colluding clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Some cloud providers",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flip and poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0%, 5% and 20% malicious clients",
+      "result": "Secured accuracy about 0.827 under 20% attack (Table IV rounds 1-5: 0.847, 0.553, 0.808, 0.823, 0.827); label-flip and poisoning not reported separately",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "client collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof provenance",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Emulated multi-cloud experiment with 100 clients and four validators on tabular data. ZKP adds about 0.196 s, consensus 0.189 s, and 260–360 MB GPU memory.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Emulated cross-provider deployment (AWS, Azure, GCP, private cloud); Docker, Ubuntu 20.04, PyTorch, V100/T4 GPUs",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 clients, 10 per round",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 validators",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 stated; result tables show 5 rounds",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WEFE Default Data (Kaggle), tabular, about 300 to 10,000 rows, non-IID shards",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL baseline (ablation)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL plus ZKP, and FL plus ZKP plus Blockchain (ablation variants)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/abuzarkhaaan/Federated-Cloud-Intelligence",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZKP proof and validation time",
+      "value": "about 0.196 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain consensus delay",
+      "value": "about 0.189 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "GPU memory increase from ZKP",
+      "value": "260–360 MB",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Per-round overhead, full framework",
+      "value": "0.45 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Per-round overhead, FL plus ZKP plus blockchain",
+      "value": "0.39 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain growth (storage)",
+      "value": "4 blocks per round; 20 blocks after 5 rounds",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Rounds to convergence",
+      "value": "88 rounds (full FCI) vs 82 rounds (FL baseline)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit proofs and ledger do not fully stop poisoning or collusion. They propose larger models and datasets, lighter cryptography and better sustainability strategies. Testing was emulated; added defences show no results.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "ZKPs and blockchain audit trails alone do not fully prevent model poisoning or client collusion",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Large coordinated attacks can still weaken simple outlier-based defences",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Support larger models and datasets",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Improve efficiency with lighter cryptographic tools",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The server aggregates client updates directly; the named secure aggregation is not specified in the method",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Multi-cloud deployment was emulated with data shards",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation of multiple aggregation methods against coordinated attacks is announced but no results are reported",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Secured accuracy under malicious clients fell to 0.553 in round 2",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

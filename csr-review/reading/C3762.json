@@ -1,0 +1,371 @@
+{
+ "id": "C3762",
+ "kind": "design",
+ "title": "A Batch Payment Scheme with Denomination Privacy",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Blockchain batch payments with hidden amounts (no machine learning; IoT data only mentioned as platform test samples)",
+  "learning arrangement": "not stated",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No machine learning updates exist. Payment amounts are encrypted with CL homomorphic encryption and checked by zero-knowledge proofs; the sender and each receiver can decrypt.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "Polynomial-time adversaries holding only public keys and ciphertext (payment amounts)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "The receiver of each payment and the sender; two supervisors' public keys are inputs, their decryption ability not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "Verifiers of the transaction (payment amounts and randomness)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records payment transactions after consensus nodes verify them. Receivers and senders retrieve the encrypted amounts from it. No machine learning role is given.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Payment transactions",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CL ciphertexts of payment amounts, retrieved by the receiver's public key",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Consensus nodes must verify and record transactions correctly; no honest share is stated. The role and trust of the two supervisors are not explained.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus nodes",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No model updates are checked. Transactions are verified during consensus, using zero-knowledge proofs of balance, correct ciphertext and non-negative amounts, without revealing the amounts.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Total payment matches the sender's balance (no overspending), by Sigma proof",
+      "who checks": "Consensus nodes",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Ciphertexts are correctly formed, by batch zero-knowledge proof",
+      "who checks": "Consensus nodes",
+      "sees the update": "no",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Each payment amount lies in a non-negative range, by batch range proof",
+      "who checks": "Consensus nodes",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop overspending, negative amounts, malformed ciphertexts and recovery of amounts (IND-CPA proof). No attack is tested experimentally; only encryption and decryption times are measured.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Sender (malicious entities who may produce deceitful commitments or ciphertexts)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Probabilistic polynomial-time adversary, possibly in the role of sender or receiver",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "chosen-plaintext attack (IND-CPA)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "overspending",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "negative payments (non-negativity check)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "deceitful commitments or ciphertexts",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Timed on one Windows 10 computer (i5-12500, 16 GB), 1000 runs, against Pedersen, ElGamal and Paillier schemes: encryption 0.89 ms, decryption 1.55 ms. Proofs and blockchain were not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Real device: one computer, Intel i5-12500 CPU, 16 GB RAM, Windows 10",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IoT device data from Guangxi Botanical Garden of Medicinal Plants, as platform test samples",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pedersen commitment-based payment scheme (S1)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ElGamal encryption-based payment scheme (S2)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier encryption-based payment scheme (S3)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, proposed scheme",
+      "value": "0.89 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Decryption time, proposed scheme",
+      "value": "1.55/1.57 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ciphertext size, proposed scheme",
+      "value": "512 bits",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption and decryption time, Paillier (S3)",
+      "value": "0.82 ms and 1.53 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ciphertext size, Paillier (S3)",
+      "value": "2048 bits",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption time, ElGamal (S2); decryption reported as long",
+      "value": "0.07 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Commitment time, Pedersen (S1)",
+      "value": "0.03 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations or future work, only security assumptions. The evidence shows no proof-cost or blockchain measurements, no attack tests, one computer, and an unspecified consensus.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Timing covers only encryption/commitment and decryption; no proof generation or verification cost, batch size or blockchain throughput is reported",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs were measured only on a desktop-class computer setup, not on IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Security rests on the hardness of CDH in the class group and on the hash behaving as a random oracle",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The formal security analysis addresses IND-CPA confidentiality of amounts; no attack is carried out experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The consensus mechanism that validates and records transactions is not specified, nor any honest-node assumption",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "id": "C0782",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BFLS-APIA",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 17,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "edge or fog servers",
+   "detail": "Edge servers of the organizations aggregate the encrypted records off-chain; the Decryption Authority Node (DAN) then decrypts the aggregated ciphertext",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Exponential ElGamal over encoded integers, under the round public key",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "The Key Authority Node (KAN) generates the round secret; the Decryption Authority Node (DAN) reconstructs it from at least k shares",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "(k, n)-threshold Shamir Secret Sharing of the round decryption key",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "KAN generates the round secret and gives each active device a share; DAN collects at least k shares and reconstructs the secret",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "ElGamal under the edge server's own public key, for intra-organization screening",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "The organization's edge server holds the private key and removes the blinding factor",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "FISCO BCOS",
+   "detail": "Locally hosted permissioned consortium blockchain; version not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT",
+   "page": 8,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Encrypted encoded local model updates in the local model blocks",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Recovered global model (or its encrypted record) in the global model block; also the initial model of the round",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash kept with the encrypted global model record, as an alternative depending on the storage policy",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public keys of devices, edge servers and authority nodes; signatures and organization identifiers",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Training configuration: model architecture, number of rounds, participant set, aggregation requirements",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Encrypted or authorized auxiliary information (key shares) for threshold recovery",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Euclidean distance of each local update to a geometric weighted center of the current and past rounds; the largest-distance fraction is removed",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Signatures and append-only records bind each submitted encrypted record to its organization or edge server, for traceback after a dispute",
+    "who": "not stated",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "targeted label flipping",
+    "attackers": "Poisoning ratios of 4%, 10%, 20%, 30% and 40%",
+    "result": "At 40% poisoning, accuracy is 89.78% on Fashion-MNIST (FedAvg 88.42%) and 74.26% on CIFAR-10 (FedAvg 72.16%)",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 140,
+   "page": 16,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Fashion-MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Total training time 401 min on CIFAR-10 and 388 min on Fashion-MNIST (full design, 20% poisoning); 243 and 227 min without encryption",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "80.2 s per round on CIFAR-10 and 77.6 s on Fashion-MNIST, per device, end to end",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "Peak device memory 118 MB on CIFAR-10 and 142 MB on Fashion-MNIST",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "253.6 J per device on CIFAR-10 and 241.9 J on Fashion-MNIST over 300 rounds (estimated with a power model)",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Edge servers filter device updates by Euclidean distance to a weighted center; selected updates are aggregated under ElGamal encryption with a Shamir-shared round key, while a permissioned blockchain records encrypted updates and training metadata.",
+   "page": 17,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Under label flipping and non-IID data, the authors report test accuracy 0.47% higher on CIFAR-10 and 0.82% higher on Fashion-MNIST than the strongest evaluated baselines.",
+   "page": 17,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Evaluation covers only image classification, simulated device deployments and label-flipping attacks.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "The distance-based screening is a pre-filter without a complete Byzantine convergence guarantee.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Security depends on the authority nodes behaving as assumed and not colluding.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Adaptive poisoning strategies beyond label flipping are not evaluated.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Evaluate on physical devices, larger models, broader poisoning strategies and adaptive screening rules for highly non-IID clients.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Reduce reliance on authority nodes through distributed threshold protocols and add finer-grained accountability mechanisms.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: hierarchical",
+   "decision": "The edge-level sum serves only as a screening center; selected individual updates are aggregated once by edge servers that maintain the blockchain.",
+   "page": 7
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: edge servers; reading 2: DAN (other)",
+   "decision": "Page 8 says the edge servers aggregate the records; the DAN only decrypts the aggregated ciphertext.",
+   "page": 8
+  },
+  {
+   "field": "methods: concealed_from_combiner",
+   "difference": "Reading 1: yes; reading 2: no",
+   "decision": "Global ciphertexts use the round key, which edge servers do not hold; the DAN is specified to decrypt the aggregate.",
+   "page": 10
+  },
+  {
+   "field": "methods: screening encryption",
+   "difference": "Sheet has a separate row; the readings have none",
+   "decision": "Screening ciphertexts use the edge server's own key, so it can remove the protection; recorded as other encryption, concealed no.",
+   "page": 9
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Reading 1: trusted authority; reading 2: another named party",
+   "decision": "KAN and DAN are called authority nodes; KAN generates the secret and DAN reconstructs it.",
+   "page": 9
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds replaces the server; reading 2 omits identity management",
+   "decision": "The blockchain does not aggregate, so it does not replace the server; permissioned membership and public-key publication support the identity role.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 lists the global model hash; reading 2 omits auxiliary key-share information",
+   "decision": "Page 11 records the hash under one storage policy; page 6 places auxiliary recovery information in local model blocks.",
+   "page": 11
+  },
+  {
+   "field": "checks: integrity",
+   "difference": "Verifier: not stated or blockchain nodes; concealed: yes or does not apply",
+   "decision": "No verifier is named; the signed records are encrypted, so the update stays concealed.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 gives no-poisoning accuracy as the result",
+   "decision": "Table IV gives ratios of 4% to 40% and the accuracy under attack.",
+   "page": 15
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 140; reading 2 and sheet: 100",
+   "decision": "100 is fixed in the organization-size test; Fig. 11 varies the number of devices up to 140.",
+   "page": 16
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 omits latency and memory and gives time as figure only",
+   "decision": "Table V gives total training minutes; Table VII gives latency and peak memory.",
+   "page": 17
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "id": "C0551",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BDFL",
+   "page": 26,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract (final global model); before that, the members of each group compute the group update by SMPC",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "additive secret sharing within groups",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Group members exchange shares and jointly reconstruct only the group model update, never a single update",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 11,
+   "quote": ""
+  },
+  "platform": {
+   "value": "FISCO BCOS",
+   "detail": "FISCO BCOS v2.7.2, consortium blockchain, Solidity smart contracts, on Ubuntu 22.04 LTS",
+   "page": 11,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT (Practical Byzantine Fault Tolerance)",
+   "page": 8,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 24,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "updates in plaintext",
+    "detail": "Group-level aggregated model updates in readable form; individual client updates are not stored",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Initial and newly aggregated global model in the global information block",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Node reputation scores",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Group identifier and member information within each group",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Evaluation scores of the groups by committee nodes; training round number and grouping information",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Committee nodes score the accuracy of each group update on local test data; they read the group sum, not individual updates",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Smart contract takes the median score per group, clusters the scores with K-Means and keeps only the highest-scoring cluster",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "poisoning attacks (training on tampered datasets, submitting poisoned model updates)",
+    "attackers": "20% of the nodes; 20% to 40% in the sensitivity test",
+    "result": "Accuracy about 97.5% at 20% malicious nodes, comparable to BFLC and BFLSP; about 86% at 30% and 52% at 40% (read from Fig. 19)",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "inference attacks: colluding malicious nodes collect gradient updates of normal nodes (observable proportion of attack samples)",
+    "attackers": "10% to 60% malicious nodes",
+    "result": "Observable ratio about 0 at 10–20% and about 0.1 at 60% malicious nodes, against 1.0 for BFLC and about 0.5 for BFLSP (read from figures)",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "malicious committee nodes that manipulate scores",
+    "attackers": "0% to 60% of the committee",
+    "result": "Accuracy about 96.5% at 0–20% malicious committee nodes, about 83% at 50% and about 68% at 60%",
+    "page": 23,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 80,
+   "page": 21,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "Google Speech Commands v0.01",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "Average time per round, 10 to 80 nodes: about 40 s to 81 s on MNIST, about 46 s to 126 s on Google Speech Commands",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Share of round time: local training about 80–90%, SMPC phase about 6–12%, on-chain writing about 3–8%",
+    "page": 21,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Randomly grouped clients combine their updates by additive secret sharing and put only group updates on a blockchain, where a committee scores them on test data and a smart contract clusters the scores and aggregates the best groups.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 20% malicious nodes, accuracy stabilises around 97.5%, comparable to BFLC and BFLSP, while convergence is slower in the early and middle training stages.",
+   "page": 18,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Secure computation, committee scoring and consensus add time and reduce training efficiency, which needs improvement.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Median scoring works only while honest committee members are the majority.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Malicious ratios above roughly 35%–40% and dynamic infiltration are out of scope and left for future research.",
+    "kind": "future work",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "With more malicious nodes, a node's group increments over several rounds can be analysed to infer its gradients.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Scoring could be extended with cross-committee validation, multi-round screening, verifiable commit-and-prove scoring and trusted execution environments.",
+    "kind": "future work",
+    "page": 25,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The blockchain itself remains exposed to 51% and Sybil attacks, contract flaws and future quantum threats.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "on_chain",
+   "difference": "Group updates: other (reading 1) or updates in plaintext (reading 2)",
+   "decision": "Plaintext: the group update is stored readable, and committee nodes download and test it; the detail notes that it is group level.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only the sheet lists member information as an item",
+   "decision": "Added: group update blocks contain the group identifier and member information.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Committee check: update stays concealed (reading 1) or is read (reading 2)",
+   "decision": "Yes: the committee sees only the group sum; individual client updates remain hidden by secret sharing.",
+   "page": 2
+  },
+  {
+   "field": "checks",
+   "difference": "One combined check (reading 2) or two (reading 1, sheet)",
+   "decision": "Two: committee scoring and the contract's median and clustering are separate steps by different parties.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Inference test recorded as privacy attack by both readings and the sheet",
+   "decision": "Collusion: colluding nodes' observable updates are only counted; no inference, inversion or reconstruction is carried out.",
+   "page": 17
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Malicious committee: fake or malicious participants (reading 1), collusion (reading 2), other (sheet)",
+   "decision": "Malicious participants: the test varies the share of malicious committee nodes giving manipulated scores.",
+   "page": 23
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds manages identity or access",
+   "decision": "Omitted: selecting a committee by reputation is not identity or access management.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet adds parameter increments with Adam and local data as hiding methods",
+   "decision": "Omitted: neither is a listed concealing technique; secret sharing is the only one used.",
+   "page": 26
+  },
+  {
+   "field": "costs",
+   "difference": "Round time: latency (reading 1) or computation time (reading 2)",
+   "decision": "Latency: the paper records average per-round execution latency; the stage breakdown is kept as computation time.",
+   "page": 21
+  },
+  {
+   "field": "limits",
+   "difference": "Blockchain vulnerabilities listed by reading 2 and the sheet, not by reading 1",
+   "decision": "Included under other: the authors state these weaknesses in their discussion section.",
+   "page": 24
+  }
+ ]
+}

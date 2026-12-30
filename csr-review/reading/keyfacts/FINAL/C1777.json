@@ -1,0 +1,316 @@
+{
+ "id": "C1777",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 12,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Blockchain nodes sum the received secret shares and upload the sums; the global model is reconstructed on the blockchain from at least t sums",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "single-masking technique with a self-generated random mask Ri",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each participant generates its own mask Ri and subtracts it within its share sum; all masks are eliminated during aggregation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "(t, n) Shamir secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Nodes add the shares they receive; only the sum is reconstructed, once at least t node sums are on the blockchain",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "FISCO BCOS",
+   "detail": "Simulation on one Ubuntu 18.04 system with PythonSDK and 10 blockchain nodes; version not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Part ri,2 of each participant's masked gradient",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Addresses of the participants",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Commitment com(r1,1, r1) sent to the blockchain with r1,2; shown only in the drawing of Fig. 2, step 4",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Initial global model W0, uploaded with the task; aggregation results are also stored",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Total reward and minimum similarity required to receive a reward",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Task description, timestamp, task goal and number of participants per round",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Sums of secret shares computed by the nodes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Values Dsiz and Bsiz computed from each gradient for the cosine similarity",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Privacy-preserving cosine similarity between each participant's gradient and the previous global model, used as the participant's weight for rewards",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "malicious participants uploading low-quality gradients",
+    "attackers": "0%, 10%, 30% and 50% of participants",
+    "result": "Model accuracy stays above that of original FL as the malicious share rises to 50%; values in a figure only",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 30,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR-10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Per iteration, blockchain side: 48s/50s at 0% dropout to 80s/88s at 30%; client side: 14s/18s at 0% and 13s/18s at 30%",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "figure only",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants hide gradients with one self-generated mask and Shamir secret sharing, blockchain nodes sum the shares so that only the aggregate is recovered, and a privacy-preserving cosine similarity computed on the blockchain weights participants for rewards.",
+   "page": 12,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On CIFAR-10 with 30 clients, the scheme reached 90.74% accuracy compared with 90.12% for original federated learning trained in plaintext.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Countermeasures against adversarial attacks are still to be explored.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "A more efficient consensus algorithm is to be designed.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Communication overhead in the aggregation phase rises steeply with the number of participants because each performs Shamir secret sharing.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Runtime is longer than in original federated learning because of gradient verification and blockchain consensus steps.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: IoT in general; reading 2: no particular domain",
+   "decision": "The paper targets consumer electronics such as smartphones and smart homes, meaning connected devices without one place of use.",
+   "page": 1
+  },
+  {
+   "field": "iot",
+   "difference": "Reading 1: yes; reading 2: no",
+   "decision": "The framework is tailored to consumer electronics, and Fig. 2 draws participants with computers and phones.",
+   "page": 1
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: contract or all nodes; reading 2: elected committee",
+   "decision": "Nodes in general sum shares and the blockchain reconstructs; no leader or committee is elected for a round.",
+   "page": 5
+  },
+  {
+   "field": "methods: key_holder of the mask",
+   "difference": "Reading 1 and sheet: each participant; reading 2: nobody",
+   "decision": "All masks are eliminated during aggregation and never disclosed; by the definition this is nobody.",
+   "page": 9
+  },
+  {
+   "field": "methods: other encryption",
+   "difference": "Sheet lists encryption of the global model; readings do not",
+   "decision": "Algorithm 1 blinds the global model for the similarity check, not updates or training data, so no row.",
+   "page": 5
+  },
+  {
+   "field": "methods: secret sharing rows",
+   "difference": "Sheet has two rows; readings have one",
+   "decision": "The split into ri,1 and ri,2 belongs to the same aggregation protocol; one scheme is not split.",
+   "page": 7
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: public; reading 2: not stated",
+   "decision": "The threat model calls the blockchain a public platform; the paper never calls it consortium or private.",
+   "page": 5
+  },
+  {
+   "field": "roles: records the training",
+   "difference": "Missing in reading 2",
+   "decision": "The paper states that the blockchain stores gradients and aggregation results.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits share sums, similarity values and reward parameters, and merges the global model into other",
+   "decision": "The paper says each of these is uploaded to the blockchain, so each is recorded.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: commitment",
+   "difference": "Only the sheet lists it",
+   "decision": "Fig. 2 step 4 shows com(r1,1, r1) sent to the blockchain; recorded, although the text never mentions it.",
+   "page": 6
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 1 gives Table III values; reading 2 gives no numbers",
+   "decision": "Table III confirms the per-iteration values for the design; these are the main values.",
+   "page": 11
+  },
+  {
+   "field": "limits: runtime",
+   "difference": "Reading 1 lists longer runtime; sheet lists dropout recovery; reading 2 neither",
+   "decision": "The authors state extended runtimes compared with original FL and call the sacrifice acceptable; recorded once.",
+   "page": 10
+  }
+ ]
+}

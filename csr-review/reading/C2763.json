@@ -1,0 +1,510 @@
+{
+ "id": "C2763",
+ "kind": "design",
+ "title": "A Secure and Lightweight Aggregation Method for Blockchain-based Distributed Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated (general federated learning; no specific IoT setting)",
+  "learning arrangement": "decentralised",
+  "ledger type": "private",
+  "platform": "Ethereum (private), Solidity smart contracts",
+  "consensus": "improved PoS with reputation-based block creator selection"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates carry Gaussian noise; the noise itself is encrypted with multi-key CKKS. Aggregating trainers and the task publisher see only noisy updates. A threshold of k trainers can jointly decrypt the aggregated noise.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "task publisher and other trainers (and whatever is visible on the blockchain)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody for the noise itself; it is stored encrypted under the trainers' joint HE key",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "task publisher, other trainers and blockchain readers (encrypts each trainer's DP noise, not the model parameters)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "the trainers: each keeps a private key; a threshold number k of trainers decrypts jointly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: it publishes tasks, holds noisy updates and encrypted noise, validates aggregation by majority, and runs contracts for keys, decryption, reputation and rewards. Trainers train and aggregate locally.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Each trainer's noisy local model parameters",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each trainer's HE-encrypted DP noise",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation results (noisy global model wglobal and aggregated encrypted noise Bias), with transactions, in blocks",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task information and initial global model",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task publisher's reward tokens",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Trainers' security deposits",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A majority of trainers must validate honestly; trainers' HE private keys must not be leaked or misused; the task publisher is assumed honest-but-curious and drives decryption and reputation; the blockchain network generates identity keys.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of trainers (validating nodes)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trainers holding HE private keys (decryption threshold k)",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task publisher (assumed honest-but-curious; selects decryptors, computes global accuracy)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network as generator of identity key pairs",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Trainers score each other's noisy models on local test data; a smart contract updates reputation from the accuracy gap to the global model. Other trainers verify block integrity and aggregation results by majority.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of each trainer's model on other trainers' local test data",
+      "who checks": "the other trainers",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether global accuracy minus the trainer's model accuracy reaches a threshold t, then reputation is changed",
+      "who checks": "task publisher and smart contract",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation results wglobal and Bias in the proposed block",
+      "who checks": "other trainers, majority validation",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of the block holding transactions and aggregation results",
+      "who checks": "other trainers",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against inference, data and model poisoning, tampering and malicious aggregation. Only untargeted poisoning (random models, up to 50% of ten trainers) is attacked experimentally; node failures are also simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Task publisher",
+      "behaviour": "follows the rules but curious",
+      "how many": "one (the task publisher)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Some trainers (curious about others' data)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Some trainers (poisoning the aggregation)",
+      "behaviour": "malicious",
+      "how many": "not stated in the threat model; 10% to 50% in tests",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted poisoning attack (random models)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50% of ten trainers",
+      "result": "SLABFL accuracy 96.33% (10%) to 94.11% (50%), from 98.47%; FedAvg falls to 56.33% at 50%",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious trainers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one computer (Xeon, RTX 4090) with a private Ethereum chain, MNIST and ten trainers, against FedAvg, training with added noise, Paillier and CKKS-Model. Encryption time, decryption time and communication size are reported in figures.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one Ubuntu 20.04 machine (16-core Xeon Gold 6430, RTX 4090 24GB), private Ethereum blockchain",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 trainers for accuracy and robustness; 5 to 50 trainers in timing figures",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 communication iterations (malicious-trainer test)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Model training with added noise (DP, ref. [34])",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier [35]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CKKS-Model [33]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, SLABFL, 50 trainers",
+      "value": "about 15 s (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Encryption time, CKKS-Model, 50 trainers",
+      "value": "about 37 s (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Encryption time, Paillier, 50 trainers",
+      "value": "about 1560 s (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption time, SLABFL, 50 trainers",
+      "value": "about 19 s (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption time, CKKS-Model, 50 trainers",
+      "value": "about 35 s (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication, SLABFL, 50×10^4 weights",
+      "value": "about 30×10^6 bytes (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication, Paillier, 50×10^4 weights",
+      "value": "about 300×10^6 bytes (read from plot)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No future work is proposed. Authors note reduced accuracy-scoring precision and assume an honest-but-curious publisher. Evidence shows one dataset, one poisoning type, no privacy-attack test, and no blockchain costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only untargeted poisoning with random models is run; inference and data poisoning named in the threat model are not tested.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Trainer accuracy is scored on only one micro-test sample, which may reduce precision.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes the task publisher is honest-but-curious.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates are disclosed on the blockchain protected by added noise only; the privacy claim is argued, not tested.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "MNIST is the only data set",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Overhead analysis centres on HE; no consensus latency, gas or on-chain storage cost is reported.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "id": "C2405",
+ "kind": "design",
+ "title": "Blockchain-based optimized edge node selection and privacy preserved framework for federated learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT edge nodes / general federated learning (MNIST)",
+  "learning arrangement": "central server (task publisher/server aggregates), with blockchain for selection and payment",
+  "ledger type": "public Ethereum (tested on Ganache), with IPFS off-chain storage",
+  "platform": "Ethereum, Solidity, Truffle/Ganache, web3.py, IPFS via Infura, Pyfhel CKKS, PyTorch",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Edge nodes encrypt local model weights with CKKS homomorphic encryption before sending them to the server, hiding updates from eavesdroppers and inference attackers. The server aggregates ciphertexts but also decrypts with a secret key, so it is not hidden from it.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "adversaries performing inference/gradient leakage attacks on transmitted updates",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "FL server (decrypts with SK)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Ethereum smart contracts register nodes, run the forward-bidding auction to select nodes, hold security deposits, and settle payments and rewards. Only the global model hash is on-chain; the model sits on IPFS and aggregation is off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of the global FL model (model itself on IPFS)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "edge node registration addresses (Ethereum addresses)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "bids and security deposits/payments",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The FL server must be trusted: it holds the secret key, decrypts and aggregates, and the task publisher selects winners. The paper does not discuss trust assumptions explicitly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "FL task publisher/server (aggregates, holds decryption key, selects top X nodes)",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No update-content check exists. Smart contracts verify bid eligibility and registration, and a deposit penalises dropout. Mythril audits the contracts. The server aggregates the updates it decrypts.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "only registered edge nodes may bid/participate (origin by registered address)",
+      "who checks": "registration/bidding smart contract",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to counter single point of failure and gradient-leakage inference attacks; it names poisoning and free riding as FL threats. Only label-flipping by 2 or 3 malicious nodes was run, and only with accuracy results, without a defence.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious edge nodes (label flipping) and inference adversaries",
+      "behaviour": "malicious",
+      "how many": "2 to 3 malicious nodes of 30 in the test",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack / gradient leakage attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point-of-failure (SPoF) attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "2 and 3 malicious nodes of 30",
+      "result": "accuracy fell from 97.23% to 95.14% (2 nodes) and 93.86% (3 nodes)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one i7 laptop-class machine with 30 edge nodes on MNIST (IID), Ganache, up to 50 rounds. It compared optimal and random selection, with and without CKKS, and five baselines by feature table. CKKS roughly doubled run time.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on Intel Core i7-8650U 2.10 GHz, 32 GB RAM, Windows Server 2019; Ganache",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30 edge nodes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 to 50 communication rounds",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, IID",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "random edge node selection",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baselines I-V (FedAvg, data-distribution-aware selection, ElGamal HE FL, reputation aggregation, Lo et al.), feature comparison only",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "execution time with CKKS, 50 rounds",
+      "value": "about 4968 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "execution time without CKKS, 50 rounds",
+      "value": "3168 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "execution time 30 rounds with vs without CKKS",
+      "value": "2893 s vs 1493 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "accuracy loss from CKKS at 50 rounds",
+      "value": "97.23% vs 98.36%",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas cost of add model hash / get rewards",
+      "value": "near 8962515.54 gwei",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan to handle heterogeneous devices with malicious nodes and decentralised FL. Evidence shows CKKS cost and accuracy loss, single-machine simulation, a central server that decrypts, and few attacks tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "future work: heterogeneous edge devices with malicious nodes, separating them from normal ones, and decentralised FL",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "CKKS encryption increases execution time and lowers accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "gas costs are high and the authors suggest reducing them, e.g. by batching transactions",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "the server decrypts with the secret key and aggregates; central server remains",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "only MNIST with IID data on one machine",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

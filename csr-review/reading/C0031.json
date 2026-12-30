@@ -1,0 +1,549 @@
+{
+ "id": "C0031",
+ "kind": "design",
+ "title": "ZK-HybridFL: Zero-Knowledge Proof-Enhanced Hybrid Ledger for Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general decentralised federated learning (image classification and language modelling); edge deployment left to future work",
+  "learning arrangement": "decentralised",
+  "ledger type": "hybrid: DAG ledger with a dedicated sidechain",
+  "platform": "GoShimmer (IOTA) DAG and Substrate sidechain with Wasm smart contracts",
+  "consensus": "modified IOTA Coordicide stake-weighted DAG; oracle committee supermajority for challenges; no separate sidechain consensus"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Private test data is concealed from verifying nodes by zero-knowledge proofs, and raw data stays local. Model updates are not hidden: they are posted readable to the DAG. No decryption key is involved or described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifier nodes (private test batch and internal computations)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants (data kept on the node; only model updates and proofs are shared)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A DAG ledger stores model updates and proofs; a sidechain runs smart contracts that verify proofs, select parents, handle challenges, aggregate the global model and pay rewards, and records commitments, identifiers and stakes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates (DAG blocks)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "proof bundle: proofs, inference outputs, loss and commitments",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "commitments (hashes) of the private test batch and local model",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participant identifiers and stake metadata",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reward distributions and staked-token updates",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global verification key",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "smart contracts (EDSCs)",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An oracle committee is trusted to vet events before contracts run, propose genesis blocks and decide challenges by over two-thirds vote. It also runs the trusted set-up that the Groth16 proofs need.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "oracle committee (more than 2/3 decide disputes)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "trusted set-up (Powers-of-Tau ceremony run by the oracle committee)",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Nodes, via a validation contract, check proofs of inference and loss, update norm and similarity, and rank by loss; oracles vet events and rule on challenges. Updates are readable on the DAG. Aggregation itself is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "inference output and loss were computed from the committed model and private test batch (Groth16 proof)",
+      "who checks": "verifier nodes through validation contract S1",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validated loss: only the lowest-loss verified blocks become parents",
+      "who checks": "validation contract S1",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "norm of the update lies within committee-published bounds (Bulletproof)",
+      "who checks": "validation contract S1",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of embeddings on a fixed probe set stays below a threshold (Groth16 sub-proof)",
+      "who checks": "validation contract S1",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "duplicate or outdated submissions, by comparing committed hashes",
+      "who checks": "sidechain mechanism",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "event structure and consistency with the proofs and metrics recorded on the DAG",
+      "who checks": "oracle committee",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "validity of challenged blocks, re-verified from their proofs and put to a supermajority vote",
+      "who checks": "trusted oracles",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist noisy adversarial updates, lazy resubmission, orphanage and stealth attacks, and data inference. Noise, orphanage and lazy nodes are simulated at up to 30%; stealth results are in the supplement; inference attacks are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "adversarial trainer nodes, possibly colluding",
+      "behaviour": "malicious",
+      "how many": "5% to 30% in tests",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "lazy trainer nodes",
+      "behaviour": "malicious",
+      "how many": "5% to 30% in tests",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "adding noise to the local update (adversarial nodes)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5% to 30% of 15 nodes, with 15% lazy nodes; combined with orphanage attack",
+      "result": "accuracy 0.99 at 5% to 0.88 at 30%; perplexity 117.18 to 120.92",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "orphanage attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "the adversarial nodes, 5% to 30%, combined with noise",
+      "result": "not stated separately (combined with noisy updates)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "lazy nodes",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5% to 30% of 15 nodes, with 15% adversarial nodes",
+      "result": "accuracy 0.99 to 0.94; perplexity 117.18 to 123.55",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "stealth attacks (trivially small or semantically unchanged updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (in supplementary material)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "utility-preserving adversarial strategies",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (in supplementary material)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference or model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "wrong dispute (challenging a valid block)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on MNIST and Penn Treebank against Blade-FL and ChainFL, mostly 15 nodes (varied 5–30), plus proof benchmarks on a Xeon server and A100 GPU. Proving takes up to 665 s on CPU.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (TensorFlow Federated, GoShimmer DAG, Substrate sidechain); proof benchmarks on server: Intel Xeon Gold 6338 and NVIDIA A100",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "15 in main tests; 5 to 30 when varied",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (image classification)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Penn Treebank (next-word prediction)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blade-FL",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ChainFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "proof generation time, CPU (per node, batch 10)",
+      "value": "3.2 to 665 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof generation time, GPU",
+      "value": "0.51 to 76 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proving key memory",
+      "value": "0.16 to 31 GB",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof verification time, CPU",
+      "value": "0.021 to 0.108 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "proof size",
+      "value": "17 to 118 KB",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas per update, base proof and with two extra proofs",
+      "value": "19k to 24k gas base; about 124k gas total with extra proofs",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "extra norm and cosine proof generation time",
+      "value": "norm up to 26 s CPU / 2.6 s GPU; cosine 2.4 s CPU / 0.30 s GPU",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "end-to-end epoch latency",
+      "value": "8 to 52 s",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Proof generation is the main scaling bottleneck, set-up trust rests on oracles, invalid models are detected late, and testing is simulated. Authors propose refining the cryptography and exploring edge deployment.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Proof generation is the principal scaling challenge.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The SNARKs need a trusted set-up, handled by an oracle.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Local model updates are broadcast and stored on the DAG without any concealment.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Invalid models may be revoked only several epochs after being added.",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof costs are measured only on a server CPU and data-centre GPU, not on light or edge devices.",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Deployment in edge computing scenarios is left to explore.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Cryptographic components are to be refined.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

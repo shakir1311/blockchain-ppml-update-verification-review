@@ -1,0 +1,240 @@
+{
+ "id": "6611",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BHDA",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "energy and smart grid",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Aggregation Provider (AP), drawn as aggregation nodes attached to the cloud; the problem formulation speaks of cloud-based servers A and B",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "symmetric homomorphic encryption",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "The Power Center (PC) forwards the symmetric homomorphic key to the authenticated smart meters (SMs); the PC also obtains the clear data",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Aggregated smart meter data as ciphertext, with the transactions, stored in the block",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reliability score, drawn as a field of the block in Fig. 4",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Current hash, previous hash and Merkle root of the block; Fig. 4 also shows a timestamp",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Subarea nodes verify the signed data of a new block; a partition approach locates an illegal signature when verification fails",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "The aggregation provider verifies the reports collected from smart meters, using the time stamp, before it aggregates the ciphertexts",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "A reliability value per user, computed from the distance between its values and the aggregate, weights its contribution to the total",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "smart meter (SM) manipulation",
+    "attackers": "Probability of manipulation from 10% to 100%, with 30 meters per HAN",
+    "result": "80% more effective than the traditional approach in detecting smart meter manipulation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 1000,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "20% to 80% less than existing techniques; absolute values in ms only in Fig. 7",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "figure only",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Smart meters encrypt usage data with symmetric homomorphic encryption, an aggregation provider sums the ciphertexts and records them in blocks, subarea nodes verify signatures, and distance-based reliability weights reduce the effect of low-quality data.",
+   "page": 7,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "In simulation, the scheme was reported 80% more effective than a traditional approach at detecting smart meter manipulation, with computation cost 20% to 80% below existing techniques (compared with LPDA-EC and SEDA).",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Communication overhead is higher than PDAFT and EPPDR because authentication and blockchain are used.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: central server or cloud; reading 2: other.",
+   "decision": "The AP aggregates; Fig. 3 attaches its aggregation nodes to the cloud, and page 4 names cloud-based servers.",
+   "page": 5
+  },
+  {
+   "field": "methods: conceals",
+   "difference": "Reading 1: training data; reading 2: updates.",
+   "decision": "The ciphertext is formed from electricity data collected from smart meters, not from model updates.",
+   "page": 6
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Reading 1: another named party; reading 2: trusted authority; sheet: power center and smart meters.",
+   "decision": "The PC forwards one symmetric key to the SMs, so every participant can decrypt alone; the PC is named in key_detail.",
+   "page": 5
+  },
+  {
+   "field": "methods: garbled circuits",
+   "difference": "Reading 1 has a row; reading 2 and the sheet have none.",
+   "decision": "Left out: one sentence names \"garbed circuits\", but no step uses them or says what they conceal.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists only ciphertext; reading 1 adds reliability score and block hashes.",
+   "decision": "Hashes and Merkle root are stated in the text; Fig. 4 draws the reliability score inside the block.",
+   "page": 7
+  },
+  {
+   "field": "checks: aggregation provider",
+   "difference": "Reading 2 has no row for the AP's verification of reports.",
+   "decision": "Kept: the AP must verify collected data, and time stamps validate reports before aggregation.",
+   "page": 6
+  },
+  {
+   "field": "checks: reliability",
+   "difference": "How: distance or reputation; who: not stated or aggregator.",
+   "decision": "Eq. (4) uses the distance to the aggregate value; the text names no party that computes it.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1: fake or malicious participants; reading 2: other.",
+   "decision": "Attackers manipulate the meters, which are the participants, so they act as malicious participants.",
+   "page": 8
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 1: 20% to 80% less; reading 2: figure only.",
+   "decision": "The text states the relative value; absolute milliseconds appear only in Fig. 7.",
+   "page": 9
+  },
+  {
+   "field": "limits: aspect",
+   "difference": "Reading 1: speed or scale; reading 2: cost on small devices.",
+   "decision": "The overhead concerns communication of the whole scheme, not the load on small devices.",
+   "page": 9
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "C0012",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BC-AWFedAvg",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Non-RT RIC (the coordinator)",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "pairwise-cancelling masks (SecAgg)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "random mask shared between clients k and j; masks cancel out during aggregation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "dual-level Gaussian mechanism with Rényi differential privacy accounting",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Gaussian noise added at client and coordinator; no key",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "encryption before IPFS storage, scheme not named",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "local Ganache Ethereum testnet",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "content identifiers (content hashes) of model updates kept in IPFS",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "CID of the encrypted aggregated model, submitted with submitAggregatedModel (Algorithm 1, page 4)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "reputation scores of the MVNO clients",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "round index",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Clients are weighted by QoS metrics (outage, URLLC residual, action ratio, update variance) and on-chain reputation; weights of low-trust clients fall below an isolation threshold.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hash verification of updates stored in IPFS",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Byzantine attack",
+    "attackers": "20% and 33% of MVNOs",
+    "result": "At 33%: reward -2.94 against -5.04 without defence, eMBB outage 0.0304 against 0.0585 (Table 6)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "gradient poisoning, two intensities (a=5 and a=10)",
+    "attackers": "not stated",
+    "result": "eMBB outage 35% (a=5) and 59% (a=10) lower than without defence; isolation in about 7-10 rounds",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "free riding",
+    "named": "free-rider",
+    "attackers": "20%",
+    "result": "eMBB outage 30% lower than without defence; isolation in fewer than 5 rounds",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "collusion",
+    "attackers": "33%",
+    "result": "eMBB outage 43% and URLLC residual packets 29% lower than without defence",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "other",
+    "named": "replay",
+    "attackers": "20%",
+    "result": "eMBB outage 25% lower than without defence; isolation in fewer than 5 rounds",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "Sybil",
+    "attackers": "20%",
+    "result": "eMBB outage 19% lower than without defence; isolation within 2-3 rounds",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "gradient inversion",
+    "attackers": "not stated",
+    "result": "Reconstruction error (MSE) about 0.98 with secure aggregation against about 0.14 without it (Fig. 4c)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "0.773 s blockchain-related overhead per round for 3, 5 and 10 MVNOs",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "figure only",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/zemzem-svg/BC-AWFedAvg",
+   "page": 13,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Virtual operators train slicing agents federatedly; pairwise masks and Gaussian noise conceal updates, a coordinator weights them by service metrics and on-chain reputation, and encrypted models lie in IPFS with hash identifiers on the blockchain.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Under a simulated 33% Byzantine attack, the design reached reward -2.94, eMBB outage 0.0304 and 0.195 URLLC residual packets, against -3.43, 0.0392 and 0.252 for FLAME, the best of eight baselines.",
+   "page": 13,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Controlled simulation with simplified traffic models, few participants and a short training horizon.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The adversary is static and non-adaptive; long-term adaptive strategies are not modelled.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The privacy evaluation does not cover membership inference and attribute inference attacks.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The blockchain ran only on local Ganache, without consensus latency, propagation delay, gas costs or distributed IPFS availability.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Majority collusion can exceed the robustness threshold, especially in small deployments, and remains open.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Larger deployments, adaptive adversaries and more realistic operating conditions will be considered.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: central server; reading 2: other",
+   "decision": "The Non-RT RIC is the single coordinator that aggregates; Fig. 1 caption says centralized aggregation, so central server.",
+   "page": 2
+  },
+  {
+   "field": "methods",
+   "difference": "Both readings: IPFS encryption concealment from combiner not stated",
+   "decision": "In Algorithm 1 the encrypted model is stored after aggregation, so this encryption does not hide it from the coordinator: no.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Key holder for differential privacy: nobody or not stated; sheet: partly hidden",
+   "decision": "Noise has no key and cannot be removed: nobody. Noise alone is not concealment from the combiner: no.",
+   "page": 5
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: Ethereum; reading 2: other named platform",
+   "decision": "Ganache is a local Ethereum test chain and the paper calls it the Ganache Ethereum testnet.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds checks the updates",
+   "decision": "Hash verification is of updates in IPFS and no verifier is named; not attributed to the blockchain, so left out.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 lists address of the global model",
+   "decision": "Algorithm 1 calls submitAggregatedModel(CID, t), so the aggregated model's CID goes to the contract. Kept.",
+   "page": 4
+  },
+  {
+   "field": "checks",
+   "difference": "Update concealed in quality check: yes or not explained",
+   "decision": "Weights use separately sent QoS metrics and reputation, not raw gradients; the update arrives masked. Yes.",
+   "page": 6
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 omits gradient poisoning and replay",
+   "decision": "Both are among the seven attack scenarios run in Fig. 3 and Fig. 7b. Included.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Byzantine: poisoning or malicious participants; Sybil: other or fake participants",
+   "decision": "Byzantine clients send arbitrary updates (Table 2), hence poisoning; Sybil means fake identities, hence fake participants.",
+   "page": 6
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Attacker shares not stated in reading 2 and sheet",
+   "decision": "Fig. 3 labels give 20% for free-rider, replay and Sybil, 33% for collusion.",
+   "page": 9
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 10; reading 2 and sheet: 5",
+   "decision": "Main tests use 5, but Fig. 6 measures overhead and training time with K = 3, 5 and 10.",
+   "page": 11
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2: latency figure only, no computation time",
+   "decision": "Fig. 6 prints 0.773 s overhead per round and also plots training time; both recorded.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "Aspect of majority collusion: attacks covered or who must be trusted; limitation or future work",
+   "decision": "Authors list it among limitations as an attack beyond the robustness threshold; recorded as limitation on attacks covered.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Aspect of local Ganache test: realistic testing or speed or scale",
+   "decision": "The text says the test does not reflect production conditions, so realistic testing.",
+   "page": 13
+  }
+ ]
+}

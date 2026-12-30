@@ -1,0 +1,486 @@
+{
+ "id": "C1511",
+ "kind": "design",
+ "title": "Blockchain-Enabled Federated Learning for Privacy-Preserving Credit Risk Assessment",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Financial services: credit risk assessment across institutions",
+  "learning arrangement": "Federated learning across financial institutions, described as decentralised, with an aggregator node combining encrypted updates",
+  "ledger type": "Permissioned blockchain",
+  "platform": "Hyperledger Fabric v2.4",
+  "consensus": "Practical Byzantine Fault Tolerance (PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw credit data stay at each institution; model updates are Paillier-encrypted before submission and summed encrypted. The global model is decrypted and published on-chain. Who holds the private key is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "unauthorised parties during transmission; the aggregating server sums without decrypting individual updates",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions and the aggregator (data stay on-premise under federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger with smart contracts receives encrypted updates, verifies them by PBFT consensus, records changes, supports aggregation and rewards, and stores the initial and global models and hashes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local model updates",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Metadata submitted with updates (contents not fully specified)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated global model (decrypted)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cryptographic hash of the update, client ID and timestamp",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Clients are assumed honest. Validators must reach a PBFT quorum, an aggregator node combines updates, and someone holds the decryption key; the paper does not say who.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Participating clients (financial institutions)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Quorum of PBFT validator nodes",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator node",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Holder of the homomorphic private key (identity not stated)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and PBFT validators check signatures, timestamps and schema on encrypted updates. No check of update quality, poisoning or correct training is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Digital signature of each submitted update",
+      "who checks": "smart contract and validator nodes",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Timestamp and schema compliance",
+      "who checks": "smart contract and validator nodes",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Acceptance of the update by validator votes reaching a quorum",
+      "who checks": "PBFT validator nodes",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of update, client ID and timestamp for tamper resistance",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "That the prescribed aggregation logic is followed (method not described)",
+      "who checks": "smart contracts",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover inference, eavesdropping, tampering, illegitimate submissions and malicious actors. Only data reconstruction is reported as tested, without method. Authors admit vulnerability to poisoning because clients are assumed honest.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Unspecified malicious actors resisted through validator consensus",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Unauthorised parties accessing updates in transmission",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks; data reconstruction",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "No data reconstruction in testing; composite Privacy Preservation Score 0.93",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "unauthorized access during transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof tracking; final model cannot be altered",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "updates from unverified sources",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious actors",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning; hostile attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with virtual-machine clients and a server on one credit risk dataset, compared with three models. Reported: 18% less communication, 1.7 s blockchain delay, convergence in 23 rounds.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: client virtual machines (4-core CPU, 8 GB RAM) and a server (8-core CPU, 32 GB RAM); Ubuntu 20.04, TensorFlow 2.x, Docker",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "5 simulated institutions (figures also plot 10 to 100 clients)",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit Risk Benchmark Dataset (Kaggle)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ROGENet",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ABSMPNN",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DeepCreditRisk",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline federated models without blockchain or encryption",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain transaction delay per model update cycle",
+      "value": "1.7 s average",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Reduction in communication burden per client versus conventional FL",
+      "value": "about 18%",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead at 100 clients",
+      "value": "about 240 MB (read from Fig. 3)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Blockchain latency at 100 to 1000 transactions",
+      "value": "about 120 to 250 ms (read from Fig. 5)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication rounds to stabilise",
+      "value": "23 rounds versus 32 in the control",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note honest-client assumption and poisoning vulnerability, costly encryption, consensus latency and open scalability questions. They propose lighter encryption and consensus, defences against hostile clients, fairness, explainability and larger datasets.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Assumes honest clients; vulnerable to hostile attacks or poisoning",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Homomorphic encryption adds computation, limiting use where resources are constrained",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus latency may hinder real-time applications",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Scalability and performance in real-world settings with diverse data need study",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Reduce latency, optimise encryption and study lightweight consensus",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Defend against unfriendly clients and add fairness-aware algorithms",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Global model is decrypted with a private key whose holder is never named",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Stated experimental setup has only five simulated institutions",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

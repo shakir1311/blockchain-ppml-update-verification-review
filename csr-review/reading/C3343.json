@@ -1,0 +1,445 @@
+{
+ "id": "C3343",
+ "kind": "design",
+ "title": "Blockchain-based Secure Client Selection in Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general horizontal federated learning; no specific IoT setting stated",
+  "learning arrangement": "central server",
+  "ledger type": "public blockchain",
+  "platform": "Ethereum-like blockchain with Solidity smart contracts (e.g., Avalanche or Solana)",
+  "consensus": "proof-of-work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model updates are hidden from the central server by an assumed secure aggregation protocol, so it learns only their sum; training data stays on clients. Key holder is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "central server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server (federated learning: data stays on clients' devices)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain supplies randomness for client selection, holds Merkle-root commitments of registered and selected clients, takes disputes, and checks them by smart contract. Disputing clients' public keys and VRF proofs go on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Merkle root of all registered clients' public keys",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial selection: Merkle root of qualified clients' public keys",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Dispute transaction: VRF output, VRF proof, client public key and registration Merkle proof",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final selection: Merkle root of disputing clients' public keys",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An honest majority of mining power must secure the blockchain; the server is assumed to follow the training protocol apart from selection; colluding clients are bounded by a fraction β.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Honest majority of mining power (blockchain miners)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central server (to follow the FL training protocol, including aggregation)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest clients (at least a fraction 1−β not colluding with the server)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No party verifies model updates, training or aggregation. The design only verifies client selection: VRF proofs, Merkle membership proofs and dispute records.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop a server's biased client selection (colluding or not) and key grinding, by security proofs. No attack is run against the protocol; membership inference is demonstrated only without the defence.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Central server (semi-malicious)",
+      "behaviour": "both",
+      "how many": "one (the central server)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients colluding with the server",
+      "behaviour": "malicious",
+      "how many": "at most a fraction β ∈ (0, 1)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Dishonest miners",
+      "behaviour": "malicious",
+      "how many": "less than the majority of mining power",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "Colluding attack (biased selection attack)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Non-colluding attack (biased selection attack)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference attack (run only without the proposed protocol)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Grinding attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Adversary choosing among randomness values (by creating blocks)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Qualified client not properly included in the selection list",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Inconsistent selection proofs to different clients (pool consistency)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil clients",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Costs were benchmarked on a Xeon CentOS machine with 10k to 1000k clients against a baseline protocol: on-chain storage, gas and CPU time. A separate CIFAR-10 experiment demonstrates the attack.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: CentOS machine, Intel Xeon E7-8894 v4 2.40GHz (protocol benchmarks)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10k, 100k, 1000k with 1% selected (attack demonstration: 50 clients, 6 per round)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1,000 assumed (attack demonstration: 100 rounds, then two attack rounds)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (attack demonstration only)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline protocol (insecure, on-chain client selection)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "On-chain storage, 1000k clients, 1,000 rounds (text; Fig. 4a also shows 140.7 KB for one of its series)",
+      "value": "0.1 KB (baseline 70.3 MB)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total gas, 1000k clients",
+      "value": "5.7 × 10^7 gas (baseline 5.9 × 10^10)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Server CPU time, Merkle tree at registration (1000k clients)",
+      "value": "7.5 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Server CPU time per round to verify VRF proofs (1000k clients)",
+      "value": "5.8 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client CPU time per training round",
+      "value": "0.031 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Dispute gas, server (1000k clients, 1,000 rounds)",
+      "value": "4.7 × 10^9 gas",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Dispute gas, average per client",
+      "value": "2.1 × 10^5 gas",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Dispute storage (server: text says 140.7 KB, Table II says 70.35 KB)",
+      "value": "server 140.7 KB; client 0.01 KB",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No future work is proposed. The design assumes secure aggregation, a server dishonest only in selection and an honest mining majority; attacks are not tested against it, and costs come from one machine.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The attack is demonstrated, but the protocol's resistance is shown only by proofs; experiments on the protocol measure performance.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes the server follows the training protocol and misbehaves only in client selection.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Hiding updates depends on a separate secure aggregation protocol that is assumed, not designed here.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Blockchain security assumes honest miners hold most of the mining power.",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The public blockchain is assumed and benchmarks run on one Xeon machine; no real client devices or network.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Each selection spans 2τ block heights; this delay is not measured in time.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Disputing clients put their public keys and VRF proofs on the chain.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

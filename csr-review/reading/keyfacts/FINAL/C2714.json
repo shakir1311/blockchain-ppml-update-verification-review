@@ -1,0 +1,278 @@
+{
+ "id": "C2714",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BSR-FL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 3,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "aggregation servers S: a group of K servers, each of which computes the aggregated model individually",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "non-interactive functional encryption (NIFE) for inner products, based on NDD-FE and the DDH assumption, with SIMD",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "task publisher TP, which derives the functional keys; the servers S share skS and open only inner products; TP and S are assumed not to collude",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 10,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum blockchain on a small-scale local network; Solidity contract deployed via Truffle",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "NIFE-encrypted local model of each client",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "l2-norm of each local model in plaintext, sent with the encrypted update",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "aggregated model uploaded by each server",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "link L of the initial global model, inside the published task",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "list of participants; the published task also holds the task publisher's public key as identity",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "payment contract with the payment policies for the task rewards",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "FL task request: data set requirements, task status, expected iterations, processing time and rewards",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Each server obtains the cosine similarity between the encrypted local model and a baseline model by functional decryption and turns it into an aggregation weight.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "The task publisher compares the aggregated models uploaded by all servers and takes the most common one as correct.",
+    "who": "other",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The task publisher tests the aggregated model on its own private data set to decide whether the task is finished.",
+    "who": "other",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping attack",
+    "attackers": "0% to 50% of the clients (100 clients for MNIST, 20 for CIFAR10)",
+    "result": "With 50% malicious clients on MNIST-non-iid (β = 50): overall accuracy 97.44%, source accuracy 96.26%, attack success rate 0.39 (as printed, without unit).",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR10",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Per epoch without network latency: model training 80.64 s and aggregation 38.88 s (LeNet5, MNIST); 343.44 s and 380.49 s (ResNet18, CIFAR10)",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Consensus per epoch < 1 s (LeNet5, MNIST) and < 1.25 s (ResNet18, CIFAR10)",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/zhhhhhh/BSR-FL",
+   "page": 10,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients encrypt local models with functional encryption and post them on a blockchain; servers learn only cosine similarities to a baseline and similarity-weighted aggregates, and the task publisher accepts the most common aggregated model.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST without attackers, the full task took 40.33 h at 97.9% accuracy, compared with 150.38 h and 95.79% for PBFL, and 25.22 h and 97.8% for plain federated learning.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The encryption does not support floating point numbers and is less efficient with long integers, so parameters are rounded to two decimals.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Total time is about 59% higher than standard federated learning, described as a trade-off for security.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "A larger β neglects useful models with low similarity and lowers the accuracy of the aggregated model.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Use for real-world security-sensitive tasks such as lesion detection and medical image segmentation.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "costs",
+   "difference": "Computation time: reading 1 gives 40.33 h total; reading 2 gives per-epoch times.",
+   "decision": "Per-epoch times kept: Table VII excludes network latency, whereas the 40.33 h includes communication time.",
+   "page": 13
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet says servers share the decryption key; the readings name the task publisher as key holder.",
+   "decision": "Servers open only inner products for which TP derives functional keys; TP therefore controls what can be opened.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds server selection, task publication and verification by clients as further jobs.",
+   "decision": "None matches a listed role; the contract neither examines updates nor manages identity, so two roles remain.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds verification of aggregates by clients and the payment contract's check of the latest model.",
+   "decision": "Client verification is only claimed without a described step; the contract check is a payment condition, not an examination of aggregation.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet adds non-collusion and the public norm as limitations stated by the authors.",
+   "decision": "Authors call non-collusion easily guaranteed and the norm harmless; neither is presented as a limitation.",
+   "page": 7
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 lists times of all frameworks; reading 2 gives percentages and accuracies.",
+   "decision": "Measured times and accuracies from Table IV used, against PBFL and plain federated learning.",
+   "page": 11
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2's quotes for encrypted updates and norms do not show the values.",
+   "decision": "Items confirmed; replaced with passages that name the blockchain.",
+   "page": 7
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "id": "7058",
+ "kind": "design",
+ "title": "Privacy-Preserving Collaborative Computation for Human Activity Recognition",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT human activity recognition with smart-home and wearable devices",
+  "learning arrangement": "decentralised (edge nodes aggregate among themselves; no central server)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated (unnamed; the first node to reconstruct the global model uploads the block)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay at home edge nodes. Updates are secret-shared among edge nodes, which aggregate shares; the paper indicates at least half must collude to recover one. Device-to-edge data travel unencrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "other edge nodes, which also do the aggregating, and adversaries observing shares",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "at least m/2 edge nodes collaborating (d+1 shares); no single key holder",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server and other parties outside the household (local training, data not uploaded)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server, distributes initial settings, records each round and lets nodes verify aggregation. Blocks hold the global model, aggregated updates, signed update commitments and the previous hash.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model of each round",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated updates of all nodes",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "signed commitment to each node's update",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of the previous block",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "initial model state and number of iterations (Genesis Block)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "public keys of each user (Genesis Block)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted institution must create the Genesis Block; household members and devices are assumed non-malicious; and, for update privacy, fewer than about half the edge nodes may collude.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trusted institution that generates the Genesis Block",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "family members and their smart devices within a household",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "at least half of the edge nodes not colluding",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Other nodes can check aggregation using on-chain aggregates and homomorphic commitments, without seeing individual updates. Signatures stop commitment forgery. No check of update quality or correct training is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "whether the global model and aggregate were honestly computed from the nodes' committed updates",
+      "who checks": "other blockchain edge nodes",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature on the commitment to each node's update, so it cannot be forged",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against inference from updates, incorrect aggregation and forged commitments; poisoning is explicitly overlooked. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "adversary or malicious participant observing updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "corrupted edge nodes performing aggregation",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "deduce user information by seeing updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "nodes collaborating to obtain private data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "dishonest behaviors of aggregation nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof; forging commitments",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data and model poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on three virtual machines training an LSTM on a HAR data set, compared with differential privacy. Accuracy reaches 93.24%; one round takes 36.4 s, 72.26% of it secure aggregation.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: virtual machines standing in for PCs, each with 4 GB RAM and a GTX2080TI GPU",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 virtual machines",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UCI Human Activity Recognition Using Smartphones (Anguita et al.)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "algorithm using differential privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "time for one iteration round",
+      "value": "36.4 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "secure aggregation time per round",
+      "value": "26.2808 s (72.26%)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "communication time per round",
+      "value": "1.6104 s (4.43%)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "broadcasting time per round",
+      "value": "2.184 s (6%)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "other time per round",
+      "value": "6.2972 s (17.31%)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Poisoning and in-family data theft are ignored, and consensus scales poorly. Authors propose a consistency-hash and proof-of-stake consensus and anomaly detection. Testing used only three virtual machines.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Data theft and data poisoning are overlooked, although family members could carry out data and model poisoning",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus effectiveness drops quickly as the number of nodes grows",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Apply anomaly detection to identify poisoned data and models",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "New consensus based on consistency hash and proof of stake, to resist poisoning, raise efficiency and cut energy use",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes no malicious attacks among family members, so device-to-edge data are sent in plaintext",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Secure multiparty computation increases training time; secure aggregation dominates each round",
+      "who says so": "the authors: a limitation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation simulates the edge PCs with three GPU-equipped virtual machines, not real home devices",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

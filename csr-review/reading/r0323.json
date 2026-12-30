@@ -1,0 +1,524 @@
+{
+ "id": "r0323",
+ "kind": "design",
+ "title": "FedShard: A Sharding-Based Federated Learning Framework With Layered Incentivization for IoT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT",
+  "learning arrangement": "hierarchical (sharded: shard committees aggregate, then a global aggregator)",
+  "ledger type": "sharding blockchain with a mainchain (Fabric channels)",
+  "platform": "Hyperledger Fabric (peer 2.5.12)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients add Laplace (local differential privacy) noise to data or gradients; hashes go on-chain; Fabric channels exclude non-members. Aggregators still read the noisy updates. No encryption of updates is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "not stated (paper speaks of data leakage and reconstruction)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (the shard aggregator receives the noisy gradient)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "others in the framework: only teacher-model soft labels are said to be shared, not raw data or aggregated updates",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "network participants reading on-chain metadata (hashing)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "non-members of a Fabric channel (transactions and data)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The sharded ledger and smart contracts register clients and assign shards, record model hashes and client IDs, orchestrate aggregation, score updates, and distribute rewards, replacing a single central server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of the aggregated shard model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Clients' identity IDs",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client registration record (MSP ID, certificate, key and certificate paths; Fig. 2)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Reward distribution transactions",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local parameters and global models (named as typical transactions in the problem formulation)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on shard committees or validation nodes, a global aggregator, the Fabric certificate authority and consensus nodes. Only clients are modelled as adversaries; the paper does not claim trustlessness.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Shard committee / validation nodes (aggregate updates, score clients, upload hashes)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Global aggregator (combines the shard models)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric MSP certificate authority (client identity)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Miners / validation nodes reaching global consensus",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and shard committees score gradient alignment for shards and clients, filtering non-positive ones; they see the (LDP-noised) gradients. Consensus verifies transactions and on-chain hashes support integrity. No training or aggregation proofs.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Alignment of each client's gradient with the previous shard gradient, weighted by data volume",
+      "who checks": "shard committee / sharding smart contract",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Alignment of each shard's aggregated gradient with the previous global gradient",
+      "who checks": "global smart contract",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Data integrity through model update hashes recorded on-chain",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Legitimacy of each transaction (e.g. parameter submission) before it takes effect",
+      "who checks": "global consensus of the blockchain nodes",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Byzantine poisoning, backdoors, Sybil, colluding clients, low-quality updates and data reconstruction. Only malicious-client ratios of 15–45% are tested; the attack type used is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine clients, which can collude and submit false updates",
+      "behaviour": "malicious",
+      "how many": "an f fraction of all clients (value not fixed)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Selfish participants submitting low-quality updates to save computation",
+      "behaviour": "malicious",
+      "how many": "not stated (\"many participants\")",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning and Byzantine attacks / malicious clients",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "15%, 30%, 45% of clients",
+      "result": "CIFAR-10 IID accuracy 82.5%, 82.74%, 79.86%; accuracy becomes unstable. Without incentive module, above 30% malicious, accuracy below 20%",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "inserting a specific backdoor",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label ﬂipping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collude (Byzantine Adversaries)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "low-quality updates to save computational resources",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leakage and reconstruction attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Prototype on one 48-vCPU server with Hyperledger Fabric, using CIFAR-10 and Shakespeare against SIFL, PEFL and ChainFL; reports accuracy, aggregation time, throughput (452 TPS maximum) and latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: Intel Xeon Silver 4214R (48 vCPUs), 125 GB, Ubuntu 18.04, Hyperledger Fabric 2.5.12, PyTorch 1.8.1",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "125 communication rounds (accuracy plot axis)",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (image classification)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Shakespeare (text prediction)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SIFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PEFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ChainFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Maximum throughput",
+      "value": "452 TPS",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average aggregation time, IID CIFAR-10",
+      "value": "about 54 s (ChainFL about 73 s; SIFL about 30 s)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Average aggregation time, IID Shakespeare",
+      "value": "about 62 s (ChainFL about 80 s; SIFL about 42 s)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Convergence time reduction versus ChainFL",
+      "value": "26% (CIFAR-10), 22.5% (Shakespeare)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Latency versus number of shards (1 to 8)",
+      "value": "about 90 s to about 245 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Latency at transaction arrival rate 250, IID CIFAR-10",
+      "value": "about 100 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note a throughput and latency bottleneck as shards grow and instability with malicious clients. Testing is on one server, privacy attacks are untested, and committees are not modelled as adversaries. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Throughput growth slows and latency surges at 7–8 shards due to congestion and mainchain aggregation capacity",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Accuracy becomes unstable with malicious clients; only malicious ratios are tested, not Sybil, backdoor or reconstruction attacks",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Protection against leakage and reconstruction is argued from soft-label sharing and noise, with no attack experiment",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The threat model covers Byzantine clients only; committees and aggregators are not considered dishonest",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Training is run on a single high-performance server, not on distributed IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured only on a server-class processor although the target is IoT",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Under non-IID data, accuracy fluctuates and oscillates",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

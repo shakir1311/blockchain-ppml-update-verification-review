@@ -1,0 +1,351 @@
+{
+ "id": "C2178",
+ "kind": "design",
+ "title": "LBFL: A Lightweight Blockchain-Based Federated Learning Framework With Proof-of-Contribution Committee Consensus",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "general / education Big Data platform (MNIST experiments)",
+  "learning arrangement": "decentralised (committee-based, no central server)",
+  "ledger type": "single public blockchain shared by all nodes; erasure-coded storage",
+  "platform": "IBM Blockchain with LevelDB, Python 3.7",
+  "consensus": "Proof-of-Contribution committee consensus (Raft-inspired)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No confidentiality method for updates is described. Workers send signed (RSA) model parameters in the clear to evaluators and the aggregator; signatures give authenticity, not secrecy. Privacy rests only on sharing parameters instead of raw data.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "parameter server / other nodes",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain records each round's operations and outcomes (model updates, votes, aggregation results), holds contribution and reward records, and runs smart contracts for legitimacy and rewards. It replaces the central server. Blocks are erasure-coded across nodes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "model updates, evaluation votes and aggregation results (blocks)",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "rewards / contribution table",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in an honest majority of the evaluation committee and in the aggregator-leader chosen by contribution. Security fails if malicious nodes hold over half the committee seats. No trusted server is claimed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "evaluation committee (honest majority)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "aggregator (committee leader)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Evaluators check each worker's update by comparing local model accuracy with and without it; they read the update in full. The aggregator weights votes by contribution. Signatures are also verified on transactions.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy change of local model with the worker's update; positive if difference greater than −0.08",
+      "who checks": "evaluator committee, aggregator tallies votes",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "RSA signature of the worker's transaction",
+      "who checks": "evaluator",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist malicious workers (Gaussian noise), vote reversal and refusal to serve recovery requests. These were simulated with 3 malicious of 20 nodes. Committee takeover above 50% malicious is analysed by a probability model.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious nodes (workers, evaluators)",
+      "behaviour": "malicious",
+      "how many": "3 of 20 nodes in experiments; committee majority analysed for m up to 0.8",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "injecting Gaussian noise with variance 1 into the model parameters",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 20 nodes",
+      "result": "LBFL stable under malicious nodes; malicious nodes held lower contribution from round 10",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "reversing the voting outcome",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 20 nodes",
+      "result": "Malicious nodes identified; evaluation latency fell 45.2% by round 25",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "refusing to response in data block recovery",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 20 nodes",
+      "result": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "51 percent attack on committee",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "m from 0 to 0.8 of nodes (probability model)",
+      "result": "Attack probability turns sharply when m exceeds 50%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure of the aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one machine with 20 nodes on MNIST, compared with Vanilla FL and VBFL over 100 rounds. Evaluation latency fell 69.2% and storage 72.1% against VBFL. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "One machine, Intel Xeon W-2245 3.90 GHz, 64 GB RAM, RTX3090 GPU, 1 Gbps; IBM Blockchain with LevelDB",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 nodes (storage tests 6 to 3000)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "20 (same nodes)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, IID",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla FL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VBFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "evaluation latency reduction vs VBFL",
+      "value": "69.2% (VBFL 3.24 times LBFL)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "storage consumption at round 100, RSC-(1:1)",
+      "value": "72.1% lower than VBFL",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "overall storage capacity, 32 nodes",
+      "value": "81.2% lower than VBFL",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "block size",
+      "value": "4.6 to 5.2 MB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit extra evaluation time over traditional FL and slower recovery from erasure-coded chunks. Evidence shows tests on one machine, MNIST only, three attacks, and no update confidentiality. No future work is stated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Decentralised evaluation may add time overhead versus traditional FL",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Storage partition increases recovery latency",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Committee consensus is vulnerable when malicious nodes exceed half",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only three malicious behaviours tested",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All nodes run on one machine, MNIST only, IID data",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates are shared as plain parameters; no concealment",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

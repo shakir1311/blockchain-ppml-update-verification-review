@@ -1,0 +1,497 @@
+{
+ "id": "C1015",
+ "kind": "design",
+ "title": "Privacy Integrity-Aware Blockchain Communication in Federated Edge Learning Platform",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Federated edge-server learning in IoT",
+  "learning arrangement": "FL server assigns tasks; multiple computing (edge) nodes aggregate users' local models, linked by a blockchain",
+  "ledger type": "not stated",
+  "platform": "not stated (blockchain simulated with IoTSim-Osmosis and SENSORIA)",
+  "consensus": "Proof-of-Authority (PoA)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data is not shared between users. Noise in the consensus step aims to hide users' states from other users; secure computation and differential privacy are named without detail. Computing nodes collect local models with no stated protection.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "other users (their starting states in the consensus)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "adversaries (secure computation, technique not specified)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other users (no-data-sharing firewall; training is local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain authenticates users, logs task assignments, training progress, aggregation and delivery, and supports trust evaluation. On-chain are hash-verified metadata such as access logs and model update references; bulk data is kept off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "User authentication events",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training status and progress",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task assignments to computing nodes",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Rejections of untrusted computing nodes",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation process record and final model hash",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model delivery events",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access logs",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model update references",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not stated explicitly. The design relies on Proof-of-Authority validators, an FL server assigning tasks, computing nodes that aggregate (screened by trust scores) and off-chain cloud storage.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Proof-of-Authority validators",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "FL server",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Computing nodes that aggregate (selected by trust score)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud repositories holding bulk data off-chain",
+      "for what": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A variance-based statistical test and consensus fusion discard malicious data, comparing original with noised data. On-chain hashes support integrity. Who runs these checks and what they can read is largely unstated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Variance test (Eq. 13) on original versus noised data to flag malicious packets",
+      "who checks": "not stated (users are then marked malicious or normal)",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of data in consensus fusion; unsecured data is discarded",
+      "who checks": "not stated (consensus-based fusion)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash-verified metadata, including model update references",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover Sybil, collusion, backdoor, pollution, inference and tampering. Simulations test only generic attack intensities of 10–40%, reporting detection, misclassification and throughput; no attack type has its own result.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Computing nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Users (seeking other users' starting states)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Senders of malicious packets",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "attack / malicious participants (type unspecified, varied attack percentage)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30%, 40% attack intensity",
+      "result": "Detection 75, 67, 61, 76% (BPPF 65, 50, 50, 63%); misclassification 25, 33, 39, 24% (BPPF 35, 50, 50, 37%)",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor threats",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "pollution attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modifications",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in SENSORIA with IoTSim-Osmosis against BPPF at 10–40% attack intensity. Reports detection, misclassification, throughput, under 5% computation and 7–8% communication overhead. Clients, nodes and rounds are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: C#-based SENSORIA simulator with IoTSim-Osmosis blockchain support; equipment not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC Federated Learning Dataset",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UNSW-NB15 (25 features)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC-IoT2023 (28 features)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BPPF, blockchain-aided privacy-preserving framework [18]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Computational overhead of blockchain integration",
+      "value": "under 5%",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead",
+      "value": "7–8%",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction size",
+      "value": "about 256 bytes",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Normalized throughput at 10/20/30/40% attack (unitless)",
+      "value": "0.555, 0.3685, 0.2501, 0.1672 (BPPF 0.481, 0.275, 0.205, 0.1386)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Time complexity of trust evaluation and fusion (analytical)",
+      "value": "O(n⋅t)",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Energy, real-time latency and real edge hardware were not covered. Authors propose deploying on edge platforms, detecting more complex attacks and optimising the model. Attack types are not evaluated separately.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation only; energy, real-time latency and real edge hardware not covered",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Validate effectiveness and resource efficiency on actual edge computing platforms",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Better detection of more complex attacks with other benchmarks, and further model optimisation",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Results vary only attack size; no separate result for Sybil, collusion, backdoor, pollution or inference",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Algorithm has computing nodes collect local models, with no encryption or noise step stated",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Blockchain relies on Proof-of-Authority consensus, so authority validators are relied upon",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Text says PIABC has higher misclassification than BPPF, contradicting Figure 3, which shows it lower",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

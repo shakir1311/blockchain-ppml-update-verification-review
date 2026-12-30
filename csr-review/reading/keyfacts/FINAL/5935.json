@@ -1,0 +1,268 @@
+{
+ "id": "5935",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Final level: each node of the multi-institution private blockchain BM computes the ensemble weights over the hospitals' output probabilities; first level: each hospital's central server Si averages the local models with FedAVG",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Arithmetic and binary secret sharing with Beaver triples",
+    "conceals": "both",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Shares of hospital models and evaluation data are spread over the hospitals and only output probabilities are decrypted; a TTP supplies Beaver triples. Local models inside a hospital are not concealed from its server",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "updates in plaintext",
+    "detail": "Local models of the edge servers, stored in the hospital's own private blockchain Bi",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash of each local model, with its model ID, in Bi",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Hospital-level global model GMi, stored in the hospital's private blockchain Bi",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of each hospital-level global model, with its model ID, in Bi",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Ensemble weights and the set of global model IDs, in the multi-institution blockchain BM",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Accuracy of hospital models on validation data, computed from output probabilities of the secret-shared inference, determines each model's ensemble weight",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Nodes of the hospital's private blockchain each hash the local or global model with its ID; a block is appended when the majority agree",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Each node of the multi-institution blockchain tunes the ensemble weights and the nodes compare hashes of the weights and model IDs",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 6,
+   "page": 7,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "2-D Colon Pathology (MedMNIST)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Breast Tumor (breast cancer histopathological images)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Read from figures: encrypted inference on 300 images about 660-730 s (AlexNet), 1,320 s (Net), 2,800 s (ResNet18); weight tuning on 1,000 images about 1.28 s (colon), 0.85 s (breast)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Read from figures, 20 blockchain nodes: model deployment about 258 ms, verification about 202 ms; ensemble weights deployment about 157 ms, verification about 138 ms",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Each hospital trains its own model structure by federated learning; secret-shared inference evaluates hospital models on other hospitals' data, while private blockchains compare model hashes and tune and verify accuracy-based ensemble weights.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The mixed-model ensemble reached 91.37% accuracy on colon pathology and 86.32% on breast cancer images, against at most 90.4% and 85.82% for FedAvg and 87.5% and 83.08% for TEE-based federated learning.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "All participants within a hospital are assumed to perform homogeneous tasks with a similar model structure.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Consider heterogeneous tasks and model heterogeneity at the level of participants within a hospital.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Encrypted inference for model evaluation brings an efficiency tradeoff.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Explore methods to increase the efficiency of the encrypted inference process.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: all blockchain nodes; reading 2: elected committee.",
+   "decision": "All nodes: page 4 says each node of BM performs the weight tuning; no node is elected for a round.",
+   "page": 4
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: each participant holds its share; reading 2 and sheet: nobody.",
+   "decision": "Nobody: model shares are never joined; only the output probabilities are decrypted.",
+   "page": 5
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: not stated; reading 2: majority hash agreement.",
+   "decision": "Not stated: the paper describes majority agreement on hashes but names no consensus protocol.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists models and hashes separately; reading 2 lists only hashes and weights.",
+   "decision": "Blocks contain the model itself and its hash, for local and global models, so four rows plus weights.",
+   "page": 6
+  },
+  {
+   "field": "checks.quality.who",
+   "difference": "Reading 1: blockchain nodes; reading 2: participants; sheet: both.",
+   "decision": "Blockchain nodes: hospitals only produce probabilities; BM nodes compute the accuracy score, and page 3 assigns evaluation to them.",
+   "page": 3
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives values from the figures; reading 2 says figure only.",
+   "decision": "Values are legible on the axes of Figs. 6 to 9; approximate readings given and slightly corrected.",
+   "page": 8
+  },
+  {
+   "field": "result",
+   "difference": "Reading 2 says the mixed ensemble surpasses centralized training; reading 1 compares with FedAvg and TEE-based FL.",
+   "decision": "Table II: centralized ResNet18 (96.10%) and Net (86.78%) exceed the mixed ensemble, so the comparison with federated baselines is used.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 records only future work, with aspect realistic testing; reading 1 also records limitations.",
+   "decision": "The authors state the homogeneity assumption and the efficiency tradeoff as limitations; neither concerns realistic testing.",
+   "page": 9
+  }
+ ]
+}

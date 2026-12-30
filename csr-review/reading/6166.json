@@ -1,0 +1,237 @@
+{
+ "id": "6166",
+ "kind": "design",
+ "title": "Hierarchical Blockchain-enabled Federated Learning with Reputation Management for Mobile Internet of Vehicles",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Mobile Internet of Vehicles (autonomous driving)",
+  "learning arrangement": "hierarchical (task publishers aggregate vehicle updates; mainchain plus task sidechains)",
+  "ledger type": "hierarchical consortium blockchain (mainchain plus task sidechains)",
+  "platform": "not stated (Python 3.9 simulation)",
+  "consensus": "Proof of training Quality (PoQ), lightweight, leader node with authentication nodes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No update-confidentiality method is designed. Vehicles upload local updates to the task publisher with no encryption, masking or noise. The paper only claims privacy and security in general terms.",
+   "tables": {
+    "Hidden": []
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores vehicle reputation values in task sidechains, which are anchored to a mainchain. PoQ consensus validates the blocks. Model updates are not stored on-chain. Reputation records are tied to vehicles, so they are probably personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "vehicle reputation values (blocks on task sidechains, anchored to mainchain)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Task publishers must be trusted: they compute reputations, select vehicles and aggregate updates. The leader and authentication nodes must be trusted for block validation. The paper does not discuss trust assumptions explicitly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Task publisher (computes reputation, selects vehicles, updates global model)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Leader and authentication nodes in PoQ consensus",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Task publishers score vehicles by reputation computed from interaction history and select those above a threshold. Authentication nodes check block quality (MAE) in PoQ. Task publishers see the updates, and the verifying nodes' view is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "vehicle reputation from positive/negative interactions, activity, position, freshness; vehicles above threshold selected",
+      "who checks": "task publisher",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "quality of reputation block measured by MAE against threshold Q",
+      "who checks": "authentication nodes in PoQ consensus",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design targets malicious vehicles that damage the global model with tampered training data or false parameters. Only data-tampering by 3 malicious vehicles was simulated, and its effect on accuracy was shown. Privacy attacks and other attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious vehicle clients (tamper with training samples, provide false parameters)",
+      "behaviour": "malicious",
+      "how many": "3 malicious and 7 low-quality vehicles out of 100",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious vehicles attacking the global model / tampered training samples",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 100 vehicles; attack strength is the share of tampered samples",
+      "result": "Accuracy falls as malicious vehicles and attack strength rise; the scheme excludes malicious vehicles at reputation threshold 0.45 and reaches 90% accuracy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data privacy leakage",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on MNIST with 100 vehicles, 3 task publishers, a mainchain and 3 sidechains. It was compared with the SLS and MSLS reputation schemes. Reputation dynamics and accuracy were measured. No overhead (time, gas, communication) was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Python 3.9 simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 vehicles, 10 selected per task",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 iterations",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MSLS (Kang et al.)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SLS (traditional subjective logic)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The paper has no limitations or future work section. The evidence shows only simulation on MNIST, with no overhead measured and no privacy mechanism. It also says reputation calculation is heavy and may be offloaded to the edge.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is a Python simulation on MNIST only",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy leakage from shared models is noted, but no mechanism hides updates",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Reputation calculation workload is heavy for vehicles and is to be offloaded to an edge server",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

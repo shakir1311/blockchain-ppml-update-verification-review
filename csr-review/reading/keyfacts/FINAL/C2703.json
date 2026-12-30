@@ -1,0 +1,247 @@
+{
+ "id": "C2703",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "B2SFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "edge or fog servers",
+   "detail": "DHFA group of edge computing devices (ECs); one randomly chosen EC computes the average",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Partially homomorphic encryption with identity-based keys (HE-IBE), used in DHFA; implemented with the Jspaillier library",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Regional key pair distributed to the participants; edge computing devices hold only partial private keys issued through KAC and REN",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Client-generated random values combined with the encrypted local model vectors in DHFA",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "The client generates the random values and sends them encrypted to one random EC, which removes their average from the aggregate",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 4,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "v2.2 on a virtual machine, four peers and five orderers, measured with Hyperledger Caliper",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft",
+   "page": 9,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "HE-encrypted local model parameters (HDF5 file) in the regional bottom layer blockchain",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "DHFA-protected (encrypted) averaged regional/global model parameters in the top layer blockchain",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "DetectorID of the client in the ModelUpdate structure",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Metadata of the update: FederatedID, LocationID and RoundNumber",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 12,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "DelDOT traffic flow data (I-95, Delaware Department of Transportation)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "226 ms encrypted addition and 230 ms decryption for input size 2^12; 198 ms key generation at 1024 bits",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "about 270 tps maximum",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "0.5 s average transaction latency below a send rate of 300 tps",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Roadside edge nodes record homomorphically encrypted traffic-model updates on regional blockchains; edge devices average them after blinding with random values and record the encrypted result on a top blockchain; no check of update content is described.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "For input size 2^32, encrypted addition took 307 ms and decryption 325 ms, against around 400 ms for Qi's scheme; the Fabric network reached about 270 transactions per second.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "DHFA is computationally expensive compared with a system without encryption.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Prediction accuracy degrades when sensors with differing traffic patterns are grouped in a small regional cluster.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Reducing model parameters to shorten DHFA execution raised the prediction error (MAPE) from 0.14 to 0.20 for one detector.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Offline inference experiments on the remaining 20% of the data are left for the future.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: homomorphic encryption, concealed_from_combiner",
+   "difference": "Reading 1 yes; reading 2 no; sheet partly.",
+   "decision": "Yes: edge devices receive ciphertext, and their partial decryption yields only parameters plus the client's random values, never a readable single update.",
+   "page": 7
+  },
+  {
+   "field": "methods: homomorphic encryption, key_holder",
+   "difference": "Reading 1 participants share one key; reading 2 another named party; sheet edge devices jointly.",
+   "decision": "The regional key pair is distributed to participants, who decrypt themselves; edge devices hold only partial keys and see blinded values.",
+   "page": 7
+  },
+  {
+   "field": "methods: masking",
+   "difference": "Reading 1 and the sheet have a masking row; reading 2 has none.",
+   "decision": "Kept: client-generated random values blind each update during partial decryption and are removed only from the average.",
+   "page": 7
+  },
+  {
+   "field": "roles: manages identity or access",
+   "difference": "Only reading 2 records it.",
+   "decision": "Dropped: the key authority center authenticates the edge devices, not the blockchain or a smart contract.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: identifiers and metadata",
+   "difference": "Reading 1 has identifiers; reading 2 omits them; the sheet lists round, region and process fields too.",
+   "decision": "The ledger structure ModelUpdate contains DetectorID plus FederatedID, LocationID and RoundNumber; recorded as identifiers and other.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: training data",
+   "difference": "The sheet lists local data on the bottom chain; the readings do not.",
+   "decision": "Omitted: one vague sentence on page 9 conflicts with the ledger structure and with training without exchanging collected data.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists peer verification and client signature; both readings have none.",
+   "decision": "Peers verify transaction details only, which is general transaction validity; no verification of the signature or update is described.",
+   "page": 6
+  },
+  {
+   "field": "costs: DHFA execution time",
+   "difference": "The sheet lists the estimated DHFA time; the readings do not.",
+   "decision": "Omitted: it is a formula-based estimate, not a measurement.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 has four, reading 2 one; the sheet adds honest participants and its own observations.",
+   "decision": "Kept drawbacks and future work the authors state; honest participants is a stated assumption, not a limitation.",
+   "page": 13
+  },
+  {
+   "field": "limits: aspect of DHFA cost",
+   "difference": "Reading 1 speed or scale; reading 2 cost on small devices.",
+   "decision": "Speed or scale: the passage concerns execution time growing with weights and participants, not small devices.",
+   "page": 13
+  }
+ ]
+}

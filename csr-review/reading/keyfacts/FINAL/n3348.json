@@ -1,0 +1,378 @@
+{
+ "id": "n3348",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FLARE",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Secure aggregation server",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "(t, n) threshold Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Private key secret-shared among n notary nodes; at least t notaries must collaborate to decrypt",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 11,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ganache, a local Ethereum test blockchain simulator",
+   "page": 16,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Practical Byzantine Fault Tolerance (PBFT)",
+   "page": 11,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "The aggregated gradient ciphertext, not the single encrypted gradients",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash of the aggregated gradient ciphertext",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "zk-SNARK contribution proof of each selected client, submitted with its squared gradient norm",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Registered identities of data nodes; also the Paillier public key and the notaries' public keys",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Micro-rewards, reputation ledger, stake deposits and squared gradient norms as contribution values",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Decrypted aggregation result submitted by the notaries; also the zk-SNARK verification key in the contract",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "zero-knowledge proof",
+    "what": "zk-SNARK shows that the squared L2 norm of the gradient is correct and at least the threshold; gradient direction is not checked",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Server verifies the client's digital signature sent with the encrypted gradient, norm and proof",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Smart contract verifies the hash of the aggregated ciphertext before threshold decryption",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "zero-knowledge proof",
+    "what": "Smart contract verifies that the notaries decrypted the aggregate correctly, for example via NIZK",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "A gradient norm that is an outlier against the client's past contributions may be flagged and lowers its reputation",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 20,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "DLG-based gradient inversion attack",
+    "attackers": "not stated",
+    "result": "Defense success rate 99.4% on CIFAR-10, against 98.2% for Paillier-Base and 12.5% for FedAvg",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Membership inference attack on the sequence of gradient norms",
+    "attackers": "not stated",
+    "result": "Attack accuracy 52%, barely above random guessing",
+    "page": 22,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Byzantine nodes sending random gradients (likely directionally harmful)",
+    "attackers": "10% Byzantine nodes",
+    "result": "Accuracy drop at most 1.5%; median reputation of Byzantine nodes 0.228",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Gradient scaling (gradient amplification attack)",
+    "attackers": "10% Byzantine nodes",
+    "result": "Accuracy drop 0.8% (α = 2) and 1.2% (α = 5); attacker's average reward share 9.1% and 11.3%",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "Sybil attack",
+    "attackers": "10 identities, 20% fake",
+    "result": "Accuracy drop 0.9%; attacker's average reward share 2.4%",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "Collusion among malicious nodes",
+    "attackers": "5 nodes, 5%",
+    "result": "Accuracy drop 1.5%; attackers' average reward share 6.8%",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "free riding",
+    "named": "Lazy/free-rider nodes submitting random noise or zero gradients",
+    "attackers": "20% of 100 clients, each with a 30% probability",
+    "result": "Median reputation of lazy nodes 0.427, against 0.839 for honest nodes",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 15,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "name": "COVID-19-CT",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "End-to-end latency per round 67.8 s to 269.9 s as participating clients rise from 10 to 50",
+    "page": 19,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles encrypt gradients with threshold Paillier for a server to aggregate, while smart contracts verify zk-SNARK proofs of each gradient's norm and use the norms to pay rewards, update reputation and select clients.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On CIFAR-10, FLARE reached 75.8% accuracy, against 76.3% for FedAvg and 76.0% for Paillier-Base, with a 99.4% defense success rate against gradient inversion, against 12.5% and 98.2%.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Encryption and proof generation costs grow linearly with model size and could become a bottleneck for very large models.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Groth16 proofs need a trusted setup; MPC ceremonies mitigate this, but it remains an operational consideration.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "The proof enforces only a minimum gradient norm, not a correct gradient direction.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Tests used a simulated blockchain and 100 nodes, which does not capture city-wide deployments with thousands of entities.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Highly adaptive adversaries who learn the reputation model and exploit it with minimal-cost attacks were not explored.",
+    "kind": "limitation",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Experiments assume synchronous training; asynchronous aggregation with verifiable contribution proofs should be explored.",
+    "kind": "future work",
+    "page": 22,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Both readings and the sheet list the zk-SNARK as a concealing method; the sheet also lists local raw data.",
+   "decision": "Dropped both: the proof accompanies the Paillier-encrypted gradient as evidence, so it is a check; keeping data local is no listed technique.",
+   "page": 10
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1 Ethereum; reading 2 other named platform.",
+   "decision": "Ethereum: Ganache is described as a local Ethereum test blockchain simulator executing EVM contracts.",
+   "page": 16
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits records the training.",
+   "decision": "Included: the aggregated ciphertext and hash are submitted to create a tamper-evident record.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits identities and a separate hash row; reading 1 has two rows \"other\".",
+   "decision": "Identities and hash are written on-chain and get rows; the decrypted result and verification key share one row \"other\".",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 merges the hash check of the aggregate with the decryption check.",
+   "decision": "Split: the hash check concerns integrity, the NIZK concerns correctness of the decrypted aggregate; they are separate protocol steps.",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "Reputation check: concealed \"yes\" in reading 1, \"does not apply\" in reading 2.",
+   "decision": "Yes: it examines individual clients through disclosed norms while the gradients stay encrypted.",
+   "page": 20
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 labels Sybil \"other\" and merges random gradients with gradient scaling.",
+   "decision": "Sybil means fake identities, so fake participants; random gradients and scaling are reported with separate results.",
+   "page": 21
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet lists upload size, upload time, proof size and proof verification latency.",
+   "decision": "Left out: these are calculated estimates; only end-to-end latency was measured.",
+   "page": 20
+  },
+  {
+   "field": "limits",
+   "difference": "Readings differ on the gradient direction limit and on separate Ganache and 100-node rows.",
+   "decision": "Direction limit is stated by the authors and kept; simulated chain and 100 nodes merged as realistic testing to stay within six.",
+   "page": 24
+  }
+ ]
+}

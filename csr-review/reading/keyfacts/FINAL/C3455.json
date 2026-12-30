@@ -1,0 +1,238 @@
+{
+ "id": "C3455",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BPFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Aggregate contract, invoked by a model aggregation node (MA node), a super node of the consortium blockchain",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "Certification Center (CA) stores the key pairs of the virtual verification (VV) nodes; the verification contract obtains the private key from it",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "v1.0, simulated on one computer in one channel; smart contracts in Go v1.10.3",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "practical Byzantine fault tolerance (PBFT)",
+   "page": 3,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global model of each round; ciphertext of the global model in the final block; initial global model in the genesis block",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hashes of the encrypted local updates retained after filtering",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of the current global model, added with the other hash results",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public key of the VV node selected for the round and the MA node's signature on the proposal in the genesis block",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Federated learning proposal (convergence conditions, size threshold) in the genesis block, and the number of local samples of each FL node",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Multi-Krum: differences between encrypted updates are computed on ciphertexts, only the differences are decrypted, and the updates farthest from the others are rejected",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "FL nodes sign the iteration information with the encrypted update; the MA node validates their identity on receipt",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "malicious nodes with tampered data labels, together with unreliable nodes holding mostly one class",
+    "attackers": "1 malicious of 10 nodes (scenario a); 1 malicious and 2 unreliable of 10 nodes (scenario b)",
+    "result": "After 100 iterations BPFL reaches about 97% accuracy in both scenarios, original federated learning about 80% (a) and 78% (b), read from Fig. 3",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "About 1.3 s for the VV node contract on Fabric; verification contract about 3.75 s in total at 100 clients (read from Fig. 4(c))",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants encrypt model updates with Paillier; smart contracts on a consortium blockchain compute differences between ciphertexts, decrypt only these, reject outlying updates by Multi-Krum, and aggregate the remaining encrypted updates.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST with 10 nodes, one to three of them malicious or unreliable, BPFL reached about 97% accuracy after 100 iterations, against about 78–80% for original federated learning (read from the figure).",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": []
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server.",
+   "decision": "The MA nodes that aggregate are super nodes of the consortium blockchain, several in number under PBFT; no separate server exists.",
+   "page": 2
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: elected leader or committee; reading 2: other.",
+   "decision": "The MA node invokes the Aggregate contract, which executes federated averaging; by definition a contract that computes the combination is the smart contract value.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "Only reading 1 has \"replaces the server\".",
+   "decision": "Kept: blockchain is the underlying distributed framework, and its nodes and contracts do the server's aggregation.",
+   "page": 1
+  },
+  {
+   "field": "roles: manages identity or access",
+   "difference": "Reading 2 quotes the VV node contract; reading 1 the access mechanism.",
+   "decision": "The consortium blockchain's admission of authorized nodes only is the supporting passage; the VV contract generates encryption keys.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lacks global model hash, keys and signatures, and proposal data.",
+   "decision": "The paper places the proposal, signature, VV public key and hash results in blocks; sample numbers are read from the chain.",
+   "page": 4
+  },
+  {
+   "field": "attacks_tested result",
+   "difference": "Reading 2: figure only; reading 1 and sheet give values.",
+   "decision": "Fig. 3 shows about 97% for BPFL and about 80% and 78% for original federated learning.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "Verification contract: 3.7 s, figure only, or 3750 ms.",
+   "decision": "Fig. 4(c) shows a total of about 3750 ms at 100 clients; about 3700 ms is decryption alone.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists the single channel; sheet lists four; reading 2 none.",
+   "decision": "Single channel is a setup choice; the sheet's items are assumptions or reader inferences. The authors state no limitation or future work.",
+   "page": 5
+  }
+ ]
+}

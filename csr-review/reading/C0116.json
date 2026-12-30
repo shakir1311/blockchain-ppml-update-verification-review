@@ -1,0 +1,385 @@
+{
+ "id": "C0116",
+ "kind": "design",
+ "title": "TEA-XFEL: trustworthy and energy-aware explainable federated edge learning for secure heterogeneous healthcare intelligence",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things healthcare (MIMIC-III EHR, NIH ChestX-ray14)",
+  "learning arrangement": "central server (federated aggregation server) with 20 clients; edge clients",
+  "ledger type": "permissioned (Hyperledger Fabric audit layer)",
+  "platform": "Hyperledger Fabric 2.5, Flower, PyTorch",
+  "consensus": "Raft ordering service; endorsement by majority of organizations"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Differential-privacy noise is added to client gradients, hiding patient records from the aggregation server only partly. Updates are said to be encrypted, but no scheme or key holder is stated. Hash-only, pseudonymous ledger records.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregation server and others who see updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "ledger readers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric is a tamper-evident audit layer recording participation, reputation events and update hashes. It does not classify updates or aggregate. Stored: pseudonymous client ID, round, update hash, reputation, anomaly decision, status, timestamp.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "pseudonymous client identifier, round, model-update hash, reputation score, anomaly decision, participation status, timestamp",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregation metadata",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not state a trust model. The design depends on the aggregation server running reputation and anomaly checks, and on the Fabric organizations and CA. It never states these as trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "federated aggregation server (reputation filtering and aggregation)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric Certificate Authority / MSP and endorsing organizations (majority)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation server checks updates for integrity and authentication and scores quality and anomaly to set reputation, excluding clients below 0.4. It reads the updates in full. The blockchain does not judge updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "model-quality and anomaly scores give a reputation; clients below 0.4 are excluded",
+      "who checks": "aggregation server",
+      "sees the update": "fully",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity and authentication of submitted model update",
+      "who checks": "aggregation procedure (server)",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, backdoor and membership inference. Tested with 20% malicious clients (scaling poisoning, backdoor) and a black-box MIA. TEA-XFEL had 3.56 pp accuracy drop, 8.7% ASR and 53.1% MIA accuracy.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious federated clients",
+      "behaviour": "malicious",
+      "how many": "20% of clients in tests",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "black-box membership-inference adversary",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (update scaling)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of clients, scaling factor 5",
+      "result": "accuracy 94.56% under poisoning, 3.56 pp degradation (FedAvg 12.78 pp)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of clients, 20% of their samples triggered",
+      "result": "ASR 8.70% (FedAvg 41.90%)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership-inference attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one black-box attacker",
+      "result": "MIA accuracy 53.10%, AUROC 0.548 (FedAvg 68.40%, 0.721)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-evident records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated environment with 20 clients, 150 rounds, on MIMIC-III and ChestX-ray14, compared with FedAvg, DP-FL, Blockchain-FL and Personalized FL. Energy and communication are simulated. Blockchain performance was not benchmarked.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulated federated healthcare edge environment; 20 clients and one aggregation server (hardware not stated)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 peers (one per organization) plus 3 Raft orderers",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "150",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NIH ChestX-ray14",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FL, Blockchain-FL, Personalized FL",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "energy consumption",
+      "value": "578 J (FedAvg 842 J)",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication latency",
+      "value": "184 ms",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication cost",
+      "value": "768 MB (FedAvg 1,245 MB)",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "synchronization delay",
+      "value": "7.4 s",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication delay at 100 clients",
+      "value": "16.7 s (5.2 s at 10 clients)",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "student inference latency, MIMIC-III",
+      "value": "1.16 ms/sample (teacher 2.84)",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note a simulated environment, no clinical validation, no blockchain benchmark, simulation-based energy and communication, and distillation unvalidated on real hardware. Future work covers physical deployment and benchmarking the blockchain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "blockchain throughput, commit latency, chaincode latency and ledger growth not benchmarked",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "federated environment is simulated, not physical institutions",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "energy and communication results simulation-based, not validated on physical IoMT devices",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "evaluate distilled student models on heterogeneous edge hardware",
+      "who says so": "the authors: future work",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "no physician reader study or prospective clinical validation",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "no secure aggregation or encryption scheme for updates is specified; only DP noise",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "id": "4162",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 9,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Blockchain smart contracts (final aggregation), after intermediate aggregation by fog nodes",
+   "page": 12,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Clients that meet the access policies receive the secret key via CP-ABE; the Trusted Authority generates the keys",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "additive secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Fragments go to different fog nodes, which forward only aggregates; no single fog node has the entire model",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 16,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Simulated permissioned blockchain; a designated node adds blocks; no platform named",
+   "page": 16,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "CKKS-encrypted intermediate aggregates sent by the fog nodes",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Global model encrypted with CKKS (CTR), retrieved from the blockchain by the selected clients",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Past update performance of each client, kept as a reputation score",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Participant metadata (dataset size, update frequency, reliability scores, training loss)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Log of the aggregation steps",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Smart contracts score clients from metadata (local loss, update frequency, model impact, contribution history) and exclude those below a quality threshold",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Integrity of the aggregated model is verified before distribution; the method is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 15,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "1050 s total communication time (1000 s upload, 50 s download; 100 clients, 1.2 MB model, simulation)",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients split updates into CKKS-encrypted fragments that fog nodes sum without decryption; smart contracts combine the sums and select clients by metadata-based quality and reputation scores, while CP-ABE controls who can decrypt the global model.",
+   "page": 9,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 100 simulated clients, communication took 1050 s, against 2000 s for SCOTCH and 1100 s for FedShare; MNIST accuracy with 20 clients was 89%, against 88% and 90%.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The computation time added by CKKS and CP-ABE still has to be evaluated in detail and optimised.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "No distributed consensus is used in the experiments; protocols such as RAFT or PBFT are planned.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "A formal security model with threat assumptions, adversarial behaviour and cryptographic proofs is still to be provided.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Real-world testing in healthcare, finance and smart cities is still to be done.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Client selection should become more dynamic, using real-time data quality and adaptive trust.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "CKKS approximations slightly reduce accuracy compared with traditional federated learning.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods (CKKS key_holder)",
+   "difference": "Reading 1: participants share one key; reading 2: trusted authority.",
+   "decision": "The authority generates the keys, but every client meeting the policy receives the same CKKS secret key and can decrypt alone.",
+   "page": 15
+  },
+  {
+   "field": "methods (CP-ABE)",
+   "difference": "Both readings list CP-ABE as concealing updates; the sheet says global model.",
+   "decision": "Left out: CP-ABE protects the CKKS secret key and the distributed model, not the updates, which CKKS encrypts.",
+   "page": 14
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: none, designated node; reading 2: not stated.",
+   "decision": "No consensus name is given for the design; blocks are added by a designated node, and RAFT or PBFT is future work.",
+   "page": 17
+  },
+  {
+   "field": "roles (records the training)",
+   "difference": "Reading 1 and the sheet include it; reading 2 omits it.",
+   "decision": "Included: the paper says the blockchain logs all contributions, aggregation steps and global model updates.",
+   "page": 14
+  },
+  {
+   "field": "roles (checks the updates)",
+   "difference": "Reading 2 rests it on verification of the aggregate; reading 1 on client evaluation.",
+   "decision": "Kept on the basis of smart contracts scoring update quality from metadata; verifying the aggregate is a separate check.",
+   "page": 13
+  },
+  {
+   "field": "on_chain (global model)",
+   "difference": "Reading 1: global model; reading 2: encrypted updates.",
+   "decision": "The encrypted model CTR is the global model; the encrypted fog aggregates form the separate encrypted updates row.",
+   "page": 14
+  },
+  {
+   "field": "on_chain (log)",
+   "difference": "Only the sheet lists logs of aggregation steps.",
+   "decision": "Added: the paper says that smart contracts immutably log all aggregation steps.",
+   "page": 15
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 and the sheet list poisoning with noisy clients; reading 1 has none.",
+   "decision": "Left out: the test concerns noisy or altered data quality; no adversary acts and the paper does not call it an attack.",
+   "page": 19
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 100; reading 2: 20.",
+   "decision": "The communication-time results are described as empirical, from a simulation with 100 clients; 20 is the maximum for accuracy only.",
+   "page": 15
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1: latency; reading 2: communication volume.",
+   "decision": "The measured quantity is time in seconds, not data volume.",
+   "page": 16
+  },
+  {
+   "field": "limits (CKKS and CP-ABE cost)",
+   "difference": "Reading 1: speed or scale; reading 2 and the sheet: cost on small devices.",
+   "decision": "The authors speak of computation time and large-scale adoption, not of small devices.",
+   "page": 20
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 reports accuracy only; reading 2 uses four-client accuracy and communication time.",
+   "decision": "Communication time against SCOTCH and FedShare is the clearest gain; accuracy at 20 clients is added from the same comparison.",
+   "page": 16
+  }
+ ]
+}

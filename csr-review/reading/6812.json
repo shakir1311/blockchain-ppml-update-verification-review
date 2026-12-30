@@ -1,0 +1,586 @@
+{
+ "id": "6812",
+ "kind": "design",
+ "title": "PPSS: A privacy-preserving secure framework using blockchain-enabled federated deep learning for Industrial IoTs",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial IoT intrusion detection across organisations",
+  "learning arrangement": "hierarchical (two-stage: Prover servers aggregate their edge clients, then cross-silo sharing via blockchain)",
+  "ledger type": "permissioned",
+  "platform": "not stated",
+  "consensus": "Proof-of-Federated Deep-Learning (PoFDL), inspired by Proof of Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients add DP-SGD noise to updates and encrypt them with a shared AES key that the combining Prover also holds, so it reads the noisy updates. Raw data stays on devices. Confidential smart contracts shield updates from other nodes.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "an adversary working on the update, including honest-but-curious participants",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers and spyware (symmetric AES with an ephemeral key)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the Prover, which generates and shares the ephemeral key with its Edge-clients",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "parties outside the Prover-Validator channel (second-stage AES communication)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Prover and Validator nodes; the Trust authority establishes the key",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other nodes (confidentiality-preserving smart contracts in first-stage aggregation)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Learning-Chain stores global models, intermediate client updates, proofs and signatures. It supports task publishing, model validation by consensus, smart-contract aggregation, access management, rewards, penalties and model sharing between organisations.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Global models (model-containing blocks)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Intermediate client updates as building transactions, timestamped and hashed with client IDs",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Prover signature containing its ID and block data",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Registered unique IDs of nodes and clients",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial model state, learning parameters and validation data partition",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block header: hash, timestamp, proof and previous block",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A central Trust authority for keys and setup, the Validator nodes (a majority must agree) for correct blocks, and each Prover, which handles its clients' keys and aggregation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trust authority (A)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validator nodes (at least N/2+1 majority)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Prover nodes (organisation servers)",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Provers check client signatures, validate updates on validation data and test the aggregate's accuracy. Validator nodes check block authentication and re-evaluate the model's accuracy. Checkers see the models, built from DP-noised updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signature on each client's encrypted update",
+      "who checks": "Prover",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Computed client updates, using a shared partition of the validation data set",
+      "who checks": "Prover",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Client updates against the ledger to identify malicious clients (method not detailed)",
+      "who checks": "Prover, using the Learning_chain",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of the Prover's aggregated model on TestSet is at least the chain's previous proof",
+      "who checks": "Prover",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Sender is the current Leader, and block signatures are authenticated and valid",
+      "who checks": "Validator nodes",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of the submitted block model on validation data, compared with the previous block's proof",
+      "who checks": "Validator nodes",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to Byzantine, Sybil, inference, inversion, model theft, replay, spoofing, leader misbehaviour and eavesdropping attacks. None is tested experimentally; only detection performance, DP effects, energy and storage are evaluated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine nodes",
+      "behaviour": "malicious",
+      "how many": "up to N/2",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Participants receiving updates or models",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge-clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Provers (and Byzantine nodes) submitting invalid models",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Leader (validator) nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Consensus nodes stealing models",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External eavesdroppers and spyware",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "model theft attacks (replay, block spoofing)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of Service attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "cheating by training on validation data and submitting invalid models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "eavesdroppers and spyware",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on Google Colab (Tesla-T4) with Edge-IIoTset, 20–80 clients, 3–8 Provers and 15 rounds, against centralised FL. Measured detection performance, energy and block storage; latency and throughput only qualitatively.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on Google Colaboratory with PyTorch and Tesla-T4 GPU",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20, 40, 80",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3, 6 and 8 Provers; number of Validators not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "15 global rounds",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Edge-IIoTset",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized federated learning (CFL), with and without DP-SGD",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Learning-Chain storage (Table 4)",
+      "value": "43.48 MB (3 Provers), 50.84 MB (6), 35.48 MB (8)",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average block size",
+      "value": "6.46 MB",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model size",
+      "value": "0.21 MB",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "DFL energy per round without DP (Fig. 9, read from plot)",
+      "value": "about 4.1e-4 to 6.3e-4 kWh (CFL about 1.7e-4 kWh)",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "DFL energy per round with DP-SGD (Fig. 9, read from plot)",
+      "value": "about 1.5e-3 to 1.7e-3 kWh (CFL about 1.9e-3 to 2.0e-3 kWh)",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Energy increase due to DP-SGD",
+      "value": "CFL about 10 times, DFL about 3 times",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PoFDL consensus energy per round (Fig. 9, read from plot)",
+      "value": "about 1.4e-4 kWh",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Consensus communication (analytical, N = Validators)",
+      "value": "2(N/2 + 1) message rounds",
+      "measured on": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note heterogeneous features and DP's accuracy cost, and propose testing on open-source blockchains, homomorphic encryption and unsupervised methods. Attacks are untested, evaluation is Colab-only, and a central authority is trusted.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "DP protects privacy at the cost of accuracy; balancing the two is a major limitation",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Participants with different feature vectors would degrade performance and interrupt model sharing",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security against attacks is argued in text only; no attack is carried out in the experiments",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluate the framework on open-source blockchain platforms",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Evaluate with other privacy measures such as homomorphic encryption, and with unsupervised learning",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single central Trust authority generates the keys for all system nodes",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Time for secure communication and transmission was not considered",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Storage is expected to grow with more tasks, and validation data overhead is not counted",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,612 @@
+{
+ "id": "C2835",
+ "kind": "design",
+ "title": "Blockchain-based fairness-enhanced federated learning scheme against label flipping attack",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning between institutions; hospitals given as the example, Internet of Things named as a possible field",
+  "learning arrangement": "central: one computing platform aggregates together with a task requester, with exchange through a blockchain",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are masked with random numbers and encrypted with public keys. The computing platform that aggregates sees only masked models; other participants and outsiders see ciphertext. The task requester holds the random numbers and reads every local model.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the computing platform (CP), which aggregates the models",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the task requester, who generates the random numbers, and every participant",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "other participants and anyone on the blockchain outside the task",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the computing platform for submitted models; the task requester for the set the platform re-encrypts for it",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "global model",
+      "from whom": "the computing platform (CP)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the task requester and the participants, who hold the random numbers",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "anyone on the blockchain outside the task",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the task requester and each participant, with their own private keys",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records model submission and aggregation, holds the requester's deposit and pays rewards by smart contract. It stores encrypted models and random numbers, test results, public-key lists and test-set information. Aggregation itself is done by the computing platform.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted, masked and signed local models",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted masked global model of each iteration",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "accuracy and loss of each local model and of the global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "public keys of participants who submitted a model and of those who were aggregated",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted random numbers used for masking",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "training task and parameters, including target accuracy, maximum iterations, local epochs and waiting time",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of the test dataset at the start, and information such as its link at the end",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "economic rewards and the reward smart contracts",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The computing platform must compute honestly, the task requester sees all local models, and no parties may collude. Over half of the participants must judge the process honestly, and outside blockchain nodes are assumed not to attack.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "computing platform (CP)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "task requester (TR), who can read every original local model",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "task requester, computing platform and participants together, assumed not to collude",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "more than half of the task participants, who decide whether the requester regains its deposit",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "other blockchain nodes outside the federated learning process",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The task requester tests each unmasked local model for accuracy and loss. The computing platform checks signatures, repeated hashes and distances on masked models, then selects models. Participants audit the requester's reported results after training.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy and loss of each local model on the test dataset",
+      "who checks": "task requester (TR)",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "distance between local models; the platform then selects models by accuracy, loss or distance against average values",
+      "who checks": "computing platform (CP)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature and hash of the masked local model, to confirm who submitted it",
+      "who checks": "computing platform (CP)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "whether a participant resubmits a model from an earlier iteration, by comparing hashes",
+      "who checks": "computing platform (CP)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "whether the accuracy and loss reported by the task requester are right, after training ends",
+      "who checks": "each participant, with a vote of more than half",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist label flipping, model theft, resubmitted models, a cheating task requester, inference by the platform and record tampering. Only label flipping is tested; accuracy holds with up to 50% poisoners but falls beyond that.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "task participants",
+      "behaviour": "malicious",
+      "how many": "30% of 20 participants in the experiments (share also varied)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "computing platform (CP)",
+      "behaviour": "follows the rules but curious",
+      "how many": "1",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "task requester (TR)",
+      "behaviour": "malicious",
+      "how many": "1",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping attack, all labels flipped (intensity 1)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 participants",
+      "result": "Accuracy comparable to the attack-free baseline on MNIST and Fashion-MNIST; total misjudgment rate almost 0",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping attack with varying intensity",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 participants; intensity 0 to 1",
+      "result": "After 10 iterations accuracy stays at about 0.93 on MNIST and about 0.82 to 0.83 on Fashion-MNIST under attack (read from the figure)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping attack with varying proportion of poisoners",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0 to 50% of participants plotted; above half described but not shown",
+      "result": "At 50% poisoners about 0.92 on MNIST and 0.80 on Fashion-MNIST (read from the figure); above half, accuracy seriously reduced",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping attack with exclusion after MT consecutive failures",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 participants; MT = 4",
+      "result": "Poisoners excluded in the first 4 iterations; share of honest participants excluded stays below about 0.1 (read from the figure)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "stealing other participants' models to obtain rewards",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "submitting the same local model as in a previous iteration",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "task requester submits wrong accuracy and loss or changes the test dataset",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "computing platform infers model information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with the submission and aggregation process",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion among TR, CP and participants (assumed away)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "adaptive poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "The design was tested on one PC with 20 participants on MNIST and Fashion-MNIST, against Fed-Avg, SFL and Median. Decrypting the models took longest, 48.11 s, against 17.32 s for training. No blockchain cost is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: one PC with a 4-core I5-6300H at 2.30 GHz and 12 GB RAM; Python, TensorFlow, sklearn",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "up to 40 iterations in the accuracy plots; 10 in the intensity and proportion tests",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fed-Avg (federated average, the baseline)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SFL (aggregation algorithm of ref. 27)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median (median of the models or gradients, cited as ref. 31)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "decryption of the model (RSA, 1024-bit)",
+      "value": "48.11 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "training of one local model",
+      "value": "17.32 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "encryption",
+      "value": "2.28 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "testing",
+      "value": "0.47 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "signature verification",
+      "value": "8.51 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "hashing",
+      "value": "8.07 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "signing",
+      "value": "1.71 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit slow decryption, coverage of label flipping only, and a possibly too strong trust in the computing platform. They propose hybrid encryption, defences against other poisoning attacks, and non-interactive zero-knowledge proofs of correct aggregation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping is considered; backdoor and adaptive poisoning are not. Other poisoning attacks are left for later work.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The assumption that the computing platform computes exactly as required may be too strong.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Use non-interactive zero-knowledge proofs to ensure that the platform aggregates correctly.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Decryption is slow, and the requester spends too long on it when there are many participants; combining public-key and symmetric encryption is proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The task requester can read every participant's original local model.",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Time costs were measured on a PC only, not on an IoT device.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Local datasets are assumed to be independent and identically distributed.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy is seriously reduced when more than half of the participants are poisoners.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

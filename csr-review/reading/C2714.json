@@ -1,0 +1,543 @@
+{
+ "id": "C2714",
+ "kind": "design",
+ "title": "BSR-FL: An Efficient Byzantine-Robust Privacy-Preserving Federated Learning Framework",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "General federated learning for security-sensitive tasks (personalised recommendation, medical image analysis, autonomous driving); clients such as smartphones, vehicles, sensors or hospitals",
+  "learning arrangement": "Group of aggregation servers, each aggregating separately; the most common result is used",
+  "ledger type": "private",
+  "platform": "Ethereum (Solidity, Truffle)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients encrypt local models with functional encryption (NIFE), so servers and the task publisher cannot read individual updates. Servers hold the decryption key but learn only inner products, using functional keys the publisher derives. The aggregated model and update norms are visible.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "Aggregation servers, the task publisher and other unauthorised entities",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "The servers share the decryption key; the task publisher derives the functional keys, which open only inner products (similarity and weighted sum)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain publishes tasks, selects servers, carries encrypted updates and aggregated models, records behaviour and pays rewards by smart contract. On-chain are the task, participant list, encrypted updates, their norms and aggregated models; aggregation itself runs off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local model updates",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "The l2-norm of each local model, in plain form",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated global models from each server",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of participants (selected clients and servers)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "The learning task: publisher's public key, model link, data requirements, status, iterations, time and rewards",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The task publisher must follow the protocol and must not collude with the servers. More than half of the servers and more than half of the clients must be honest for a correct, robust model.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Task publisher (follows the protocol)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task publisher and servers together (no collusion)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of the aggregation servers",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of the clients",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each server checks encrypted updates by cosine similarity to a baseline model, seeing only the norm and inner product, not the update. The task publisher accepts the most common aggregated model and tests its accuracy.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity between each encrypted local model and the baseline model; dissimilar models get lower weight",
+      "who checks": "Each aggregation server",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Which aggregated model most servers uploaded; the most common one is taken as correct",
+      "who checks": "Task publisher",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Correctness of the aggregated results on the blockchain",
+      "who checks": "Clients",
+      "sees the update": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Whether the most common global model reaches the desired accuracy",
+      "who checks": "Task publisher, on its own private data",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Whether the submitted model is the latest global model for the task, before payment",
+      "who checks": "Payment smart contract",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist poisoning by clients, reconstruction of private data, and servers that deny service or return wrong models. Only label flipping was tested, with up to 50% malicious clients; the other claims rest on argument or proof.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Task publisher",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregation servers",
+      "behaviour": "both",
+      "how many": "Malicious servers fewer than half (below K/2)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "Fewer than half (below I/2)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0%, 10%, 20%, 30%, 40% and 50% of clients",
+      "result": "At 50% attackers on MNIST-non-iid (β = 50): overall accuracy 97.44%, source accuracy 96.26%, attack success rate 0.39",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "server deriving model element values by division computations on encrypted elements",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "poisonous aggregated models uploaded by malicious servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "denial of service attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between task publisher and servers (assumed not to happen)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype on Xeon machines with private Ethereum was tested on MNIST (100 clients) and CIFAR10 (20 clients). Full MNIST training took 40.33 h, 73% less than PBFL but about 59% more than plain federated learning.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: small local network of machines with Intel Xeon E5-1650 v4, 64 GB RAM, GTX 1080 Ti, 40 Mbps; private Ethereum",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 for MNIST; 20 for CIFAR10",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 training epochs",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (iid and non-iid), LeNet5",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10 (iid and non-iid), ResNet18",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL (standard federated learning)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ESB-FL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ESFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Biscotti (without differential privacy)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LoMar",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "shieldFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/zhhhhhh/BSR-FL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total time of a full training task (MNIST), including communication",
+      "value": "40.33 h (PBFL 150.38 h, ESB-FL 39.28 h, ESFL 27.18 h, FL 25.22 h)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total time per training epoch, without network latency",
+      "value": "< 2.33 min (LeNet5, MNIST); < 12.81 min (ResNet18, CIFAR10)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model training per epoch, including encryption",
+      "value": "80.64 s (LeNet5); 343.44 s (ResNet18)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model aggregation per epoch, including decryption",
+      "value": "38.88 s (LeNet5); 380.49 s (ResNet18)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption of one LeNet5 model with NIFE",
+      "value": "15.99 s with SIMD; 18.12 s without",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encrypted inner product for one LeNet5 model",
+      "value": "19.41 s with SIMD; 37.61 s without",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Consensus time per epoch",
+      "value": "< 1 s (LeNet5); < 1.25 s (ResNet18)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Extra digital signature time for the blockchain",
+      "value": "0.26 s (LeNet5); 12.74 s (ResNet18)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security assumes no collusion between publisher and servers and an honest majority. Only label flipping was tested, costs were measured on Xeon machines, and training is about 59% slower than plain federated learning. The authors propose real-world uses such as medical imaging.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The task publisher and servers are assumed never to collude",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping by clients is tested",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Training takes about 59% longer than standard federated learning, accepted as a trade-off for security",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "All costs are measured on Xeon machines with a GPU, not on end devices",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The norm of each local model is published unprotected, on the assumption that it reveals too little",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "A larger incentive parameter β neglects useful but dissimilar models and lowers accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The encryption does not support floating-point numbers and slows with long integers, so parameters are rounded to two decimal places",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Use in real-world security-sensitive tasks such as lesion detection and medical image segmentation",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

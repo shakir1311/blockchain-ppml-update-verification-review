@@ -1,0 +1,462 @@
+{
+ "id": "C2451",
+ "kind": "design",
+ "title": "Privacy-preserving blockchain-based federated learning for brain tumor segmentation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Medical IoT / healthcare: brain tumour segmentation across hospitals",
+  "learning arrangement": "decentralised (blockchain-based aggregation among hospitals)",
+  "ledger type": "permissioned",
+  "platform": "not stated",
+  "consensus": "committee blockchain consensus based on model accuracy and trust"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are masked using shared secret keys, noised with differential privacy, and described as encrypted; raw data stay at hospitals. Hospitals hold key shares; descriptions conflict on whether hospitals or the blockchain add the mask.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "blockchain network that aggregates and other parties (not precisely stated)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "hospitals, through secret-key shares",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "hospitals, through shares of the secret",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "other hospitals",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties; data stay at each hospital (federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned blockchain aggregates updates, checks their accuracy, computes trust and rewards, adds masks, records model snapshots and replaces a central server. It holds local model hashes (models in IPFS), parameters and the updated model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes of local models (models held in IPFS)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local model parameters contributed by hospitals",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final updated (aggregated) model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-hospital snapshots of the distributed global model over time",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper says no intermediary or third-party trust is needed, yet relies on a trusted data provider, and on the blockchain network to aggregate, check and mask models correctly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted data provider",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network/nodes (aggregation, quality checks, masking)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The blockchain network checks each local model's accuracy, rejects low-accuracy uploads, and publishes models only above a trust threshold. The paper does not say what it can read when checking.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of the local model; low-accuracy or malicious uploads are denied",
+      "who checks": "blockchain network",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trust value from accuracy relative to other models, against a threshold before publishing",
+      "who checks": "blockchain",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to reject malicious or low-accuracy models and to prevent data or privacy leakage through masking, differential privacy and secret sharing. No attack is tested experimentally; evaluation covers segmentation performance, trust values and time.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating hospitals (untrusted participants, possibly uploading malicious models)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious models / false models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leaks / data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one GPU PC with BraTS 2020, ten clients and 200 rounds, against FedBN, FedAvg and centralized training. Training took 32 h versus 29–30 h for baselines.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one PC (Quad-Core Intel Core i7, 3.2 GHz, NVIDIA RTX 3080), Syft and PyTorch",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 (two local epochs each)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BraTS 2020 (300 training, 69 validation, 95 test cases)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedBN",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sheller et al. [51]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Abiwinanda et al. [52]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sharif et al. [53]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Tedeschini et al. [54]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Isensee et al. [55]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Li et al. [32]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Gong et al. [56]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pati et al. [23]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Yi Liping et al. [57]",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average training runtime, proposed",
+      "value": "32 h",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average training runtime, baselines (FedBN, FedAvg, centralized)",
+      "value": "29.5, 30 and 29 h",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time cost by data size and rounds (Fig. 4b)",
+      "value": "up to about 200 s (8K data size, 40 rounds)",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Learning completion latency by block generation rate and SNR (Fig. 5a)",
+      "value": "about 20 to 1000 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running time by iterations, proposed (Fig. 7)",
+      "value": "about 3100 at 400 iterations (time unit not stated)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors acknowledge blockchain overhead and latency and untested extreme data heterogeneity; they propose efficient consensus, parallel processing and more diverse clients. No attacks are tested, and experiments ran on one PC.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain and consensus add computation and latency, lengthening training",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Handling of extreme data heterogeneity across clients needs extensive evaluation",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack experiment; quantitative results are segmentation metrics",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore transfer learning, domain adaptation or personalised FL for non-IID data",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Investigate more efficient consensus algorithms and parallel processing",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Training assumes no client drops out",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

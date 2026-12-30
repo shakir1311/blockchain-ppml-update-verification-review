@@ -1,0 +1,412 @@
+{
+ "id": "C0629",
+ "kind": "design",
+ "title": "TAWB-SFL: Trust-Aware Blockchain-Orchestrated Split Federated Learning for Intrusion Detection in 6G Healthcare IoT",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "6G healthcare IoT intrusion detection",
+  "learning arrangement": "split federated learning (CNN on devices, BiLSTM on edge servers), decentralised among edge/Fed servers with blockchain",
+  "ledger type": "permissioned-style validator ledger (edge servers as mining nodes); tested on Ethereum test network",
+  "platform": "Ethereum test network, Hardhat, Solidity 0.8.20, MetaMask",
+  "consensus": "PBFT-based voting consensus (TAWB-SFL consensus)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on devices. Smashed data gets clipping, small Gaussian noise, masking and an encrypted device-edge channel. The edge server decrypts and reads activations, so updates are not hidden from it.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "edge server",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "external eavesdroppers on the device-edge channel",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger authenticates devices, logs and verifies update transactions, controls access, and records contribution history for rewards and reputation. It stores a genesis block with device metadata and model, plus update hashes and trust scores.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Genesis block: registered device metadata, model architecture, hyperparameters, initial model",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-device contribution and performance history",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update hashes",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Candidate block with smashed representations and trust scores",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust sits with the edge/Fed servers: a PBFT validator set tolerating f faulty of n≥3f+1, plus a main edge server that sees activations. A PKI is used for identities. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PBFT validator (edge/fog) nodes: at most f faulty of n≥3f+1",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Main edge server that receives and decrypts smashed data",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain-based PKI for node identities",
+      "for what": "correctness",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Edge validators and smart contracts check updates before aggregation: hash/integrity, trust score with accuracy, and PBFT consensus on the block. They see the smashed data and updates in full.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Trust score from validation accuracy, anomaly score or hash consistency and availability, used to weight aggregation",
+      "who checks": "edge/Fed servers via smart contracts",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Device authentication and update validity before block creation",
+      "who checks": "smart contracts on Fed servers",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Validators agree on block validity with 2f+1 commit messages",
+      "who checks": "PBFT validator nodes",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design assumes malicious devices and up to f malicious validators, and claims to resist poisoning, Sybil, inference and single-point failure. Only poisoning and Sybil attacks were simulated, on ToN-IoT against FL: success 15% and 8% versus 78% and 42%.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious validator nodes",
+      "behaviour": "malicious",
+      "how many": "up to f of n ≥ 3f+1",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Untrusted or malicious IoT clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge server, which could infer from smashed data",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Success rate 15% against proposed model vs 78% against FL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Success rate 8% against proposed model vs 42% against FL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion or property inference on smashed data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregating server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A single-PC simulation with emulated clients, using ToN-IoT and IoT Healthcare data, compared with plain FL and PoW/PoS consensus. TAWB-SFL reached about 99.9% accuracy, 250 ms consensus time and 450 blocks/s. No physical devices were used.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation/testbed on a Lenovo Legion PC (i9-13900HX, 32 GB, RTX 4070); Ethereum test network via Hardhat; no physical devices",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5, 10 and 20 edge devices",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 communication rounds",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ToN-IoT",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IoT Healthcare Security dataset",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Conventional federated learning (FL)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoW and PoS consensus",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Consensus time",
+      "value": "250 ms (abstract); below the 500 ms threshold",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Block commit rate (PBFT / PoS / PoW)",
+      "value": "450 / 35 / 6 blocks/s",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Global loss rounds to reach <0.3",
+      "value": "8 rounds vs 10 for FL",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name only meta-learning for devices with different data distributions as future work, and admit no full ablation. The evidence also shows a simulation on one PC, only two attacks tested, a smashed-data server that sees activations, and no numeric device cost or gas results.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Meta-learning to adapt to devices with different data distributions",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Full learning-pipeline ablation not done",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "No physical devices; simulation on one PC",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only data poisoning and Sybil attacks simulated; privacy attacks on smashed data not tested",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Edge server decrypts and reads smashed data; protection is lightweight noise only",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus time degrades beyond 3 faulty nodes",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

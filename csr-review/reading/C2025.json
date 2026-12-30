@@ -1,0 +1,461 @@
+{
+ "id": "C2025",
+ "kind": "design",
+ "title": "Securing Blockchain-Based Distributed Learning for Heterogeneous Clients Through Knowledge Distillation and Zero-Knowledge Proofs",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "distributed learning among heterogeneous clients (e.g., AI agents); no IoT domain stated",
+  "learning arrangement": "decentralised (peer knowledge distillation, no central server)",
+  "ledger type": "not stated",
+  "platform": "Solidity smart contracts on the Sepolia testnet",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Private training data stays local and only soft labels are shared, readable by the receiving student. DP-SGD noise can further protect data from other clients; zero-knowledge proofs keep teacher model parameters private. No encryption of updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other clients (only soft labels on the reference dataset are shared)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "other clients attempting membership inference from soft labels",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifying student client (teacher's model parameters, a private circuit input)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts register client keys, record model hashes, accuracies, signatures and votes, keep maliciousness scores that block flagged clients from publishing, and let clients discover high-performing teachers. Clients verify proofs themselves.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client verifying key",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client public key",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of model parameters",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model accuracy on the reference dataset",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client's votes and the vote matrix on maliciousness",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client signature over the model data",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public inputs of the zk-SNARK circuit (model hash, reference input, soft label)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "At most f clients may be malicious, so voting relies on that bound. The blockchain's consensus is relied on to execute sharing and voting correctly; no honest-majority share is stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Clients: no more than f of them malicious",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network peers and their consensus",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each student client verifies teachers' proofs that soft labels came from the hashed model, recomputes accuracy from them and filters teachers; it sees soft labels fully. The smart contract checks signatures on metadata. Training is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ZK proof that each soft label was produced by the model whose hash is on-chain",
+      "who checks": "student client",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy computed from the soft labels equals the accuracy the teacher reported",
+      "who checks": "student client",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Teacher accuracy is higher than the student's own; up to k teachers are used",
+      "who checks": "student client",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signature over model hash, accuracy and votes (with the sender's maliciousness score) before storing",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to prevent membership, poisoning and collusion attacks by malicious clients, and manipulation by malicious blockchain peers. These are argued analytically only; no experiment includes any attacker.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "at most f, where f < number of clients",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain peers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack (inaccurate/fake soft labels and accuracy)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "manipulation of the sharing or voting procedure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation of 16 clients on a GPU server with MNIST and Fashion-MNIST, contracts on Sepolia testnet, compared with independent training. Measured accuracy, proof setup, generation and verification time, peak memory and gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a server (AMD EPYC 9554, 378 GB RAM, four NVIDIA L40S GPUs); contracts on Sepolia testnet",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "16 (4 per architecture); gas measured for 2 to 16",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Independent training (IDT)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/tuhoag/zkbkd",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time",
+      "value": "245.70 s (ResNet-2); 128.48 s (LeNet-5)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof setup time",
+      "value": "368.07 s (ResNet-2); 126.82 s (LeNet-5)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "6.63 s (ResNet-2); 11.43 s (ResNet-14); 1.47 s (LeNet-5)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Peak memory, proof generation",
+      "value": "2,176.64 MiB (ResNet-2); 1,878.15 MiB (LeNet-5)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Peak memory, verification",
+      "value": "703.33 MiB (ResNet-2); 705.67 MiB (LeNet-5)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, SC_Setup",
+      "value": "50.09 kGas (fixed)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, SC_Share_Performance_And_Vote",
+      "value": "99.86 to 454.52 kGas (2 to 16 clients)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Attacks are untested, DP is optional and unevaluated, training is unverified, proofs are costly and server-measured, gas grows with clients. Authors propose proof aggregation, multi-modal learning and self-sovereign identities.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure accuracy and overhead only; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Optimise proof generation and verification through aggregation",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof costs measured only on a high-end GPU server",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "DP-SGD is an optional extra; no privacy budget or evaluation of it is given",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Proofs cover the correctness of shared outputs, not how the model was trained",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Gas for sharing and voting grows linearly with the number of clients; tested up to 16",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "More teachers is not always better; lightweight models may overfit",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Self-sovereign identities to authorise clients privately, and multi-modal learning",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

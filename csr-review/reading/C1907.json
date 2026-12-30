@@ -1,0 +1,621 @@
+{
+ "id": "C1907",
+ "kind": "design",
+ "title": "A Robust Decentralized Federated Aggregation for Heterogeneous Data via Blockchain System",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT and edge environments; evaluated on image classification",
+  "learning arrangement": "decentralised (workers, verification committee, aggregation committee)",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "not stated",
+  "consensus": "Proof-of-Stake combined with consistent hashing, with stake penalties"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Pairwise Diffie–Hellman masks hide workers' model parameters from verifiers and aggregators and cancel at aggregation. Mask seeds are Shamir-shared to miners, who reconstruct those needed for filtered-out workers.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "Verification committee and aggregation committee",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "The paired workers hold each seed; miners receive Shamir shares that allow seeds to be recovered",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "Anyone holding fewer than t shares of a mask seed",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "At least t share holders together (miners; the threshold value used is not stated)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain replaces the central server's role: it records global models, aggregates, signed verifier records and stakes for later verification, supplies public parameters and keys, and drives stake-based role selection.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Global model G_t",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregate of the workers' updates",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification committee's signed transaction records on workers' updates",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each worker's stake",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Miner's role ID and signature",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Nodes' public keys (initial block)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial model parameters, iteration count and public cryptographic parameters (initial block)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block ID and hash pointer to the previous block",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no central server or trusted third party is needed, but assumes at most half the clients are attackers and relies on the verification and aggregation committees to filter and aggregate.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of clients (no more than half attackers)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Verification committee",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation committee (miners holding secret shares)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verification committee checks signatures and filters masked parameters by norm and sign clustering. Aggregators check verifiers' signatures and secret shares. On-chain records allow later checking of aggregation.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Norm relative to the median, and MeanShift clustering of sign statistics on selected coordinates",
+      "who checks": "Verification committee",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signatures on worker transactions",
+      "who checks": "Verification committee",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Verifier's signature on the forwarded, filtered transaction",
+      "who checks": "Aggregation committee",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Correctness of secret shares used to rebuild mask keys, via polynomial commitments",
+      "who checks": "Aggregation committee",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Verification decisions and the aggregated model, checkable later from on-chain records",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, inference, tampering, single point of failure, Sybil and collusion. Experiments test noise, random, label-flip, sign-flip and Lie poisoning, sudden attacks, gradient inversion and stake penalties; Sybil, collusion and tampering are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine clients",
+      "behaviour": "malicious",
+      "how many": "No more than half of clients",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Inference adversary targeting a user's local dataset",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious verifiers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Sybil adversary forging identities",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Noise attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% by default; 0–50% in ratio test",
+      "result": "Success rate 0.00%; accuracy MNIST 98.98–99.11%, FMNIST 89.79–91.55%, CIFAR-10 46.08–53.59%; holds at 40% attackers, fails at 50%",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Random Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30%",
+      "result": "Success rate 0.00%; accuracy MNIST 98.76–99.16%, FMNIST 89.42–91.39%, CIFAR-10 46.75–54.80%",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label-Flipping Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30%",
+      "result": "Success rate 0.00% MNIST, 0.00–0.72% FMNIST; accuracy MNIST 98.88–99.10%, FMNIST 89.65–91.46%, CIFAR-10 42.38–54.83%",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Sign-Flipping Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30%",
+      "result": "Success rate 0.00%; accuracy MNIST 98.84–99.12%, FMNIST 89.63–91.15%, CIFAR-10 46.52–53.87%",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Lie attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30%",
+      "result": "CIFAR-10 accuracy 44.45–54.28% (no-attack FedAvg 46.92–54.92%); success rate not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sudden noise attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (launched at round 30; FedAvg fails, SraFBS reported to recover training)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Information Inference Attack (gradient inversion)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated numerically; images rebuilt from aggregated gradients are blurred, showing only class-level features",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "monopoly by malicious nodes gaining stake",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated numerically; malicious nodes' stake shares are reduced by penalties",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data Tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on MNIST, Fashion-MNIST and CIFAR-10, with 30 clients and 100 rounds by default, against FedAvg and defence baselines. Per-iteration time rose from 6.02 s (30 peers) to 22.37 s (100 peers).",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; equipment not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30 by default (22 workers); 60, 80 and 100 in timing test",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "30, 60, 80 and 100 nodes in the timing test",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (ResNet-18)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Attack-free FedAvg",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Multi-Krum (with masking)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP (DP-FedSAM [12]), alone and with SignGuard",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFL [8] (DP with multi-krum)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "XMAM [33] (with masking)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BCFL without security protection",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg under attack (no defence)",
+      "page": 11,
+      "quote": "",
+      "source": "audit"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoF consensus without a punishment mechanism",
+      "page": 12,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total time per iteration",
+      "value": "6.02 s (30 peers), 10.08 s (60), 24.99 s (80), 22.37 s (100)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Secure aggregation time per iteration",
+      "value": "0.72 s (30 peers), 3.91 s (60), 16.26 s (80), 11.57 s (100)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Mask addition time per iteration",
+      "value": "1.29 s (30 peers), 2.91 s (60), 4.11 s (80), 5.37 s (100)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Verification (Byzantine detection) time per iteration",
+      "value": "0.71 s (30 peers), 1.63 s (60), 2.90 s (80), 3.93 s (100)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Local training time per iteration",
+      "value": "3.30 s (30 peers), 1.64 s (60), 1.72 s (80), 1.50 s (100)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication cost of key negotiation (analytical, not measured)",
+      "value": "O(N), N = number of users",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Masking computation per parameter vector (analytical, not measured)",
+      "value": "O(c_hash × d), d = gradient dimension",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit time-performance limits, failure at 50% attackers and ignored device heterogeneity and latency. They propose faster, cheaper secure aggregation and smart contracts. Evaluation is simulation only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "The system has limitations in time performance",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attackers cannot be identified when they make up 50% of nodes",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Device heterogeneity and network latency are not considered",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve performance, cut communication cost and develop more efficient secure aggregation",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add lightweight smart contracts for registration, submission, auditing, rewards and consensus records",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The inference experiment reconstructs only from aggregated gradients, not from an individual worker's masked update",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Detection on masked parameters relies on the masks being small",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

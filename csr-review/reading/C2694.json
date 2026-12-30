@@ -1,0 +1,326 @@
+{
+ "id": "C2694",
+ "kind": "design",
+ "title": "A blockchain-orchestrated deep learning approach for secure data transmission in IoT-enabled healthcare system",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT-enabled healthcare, intrusion detection",
+  "learning arrangement": "central (non-federated) deep learning IDS; blockchain among edge servers and a trusted verifier",
+  "ledger type": "private blockchain (Ganache), smart contracts",
+  "platform": "Ethereum (Ganache) with IPFS 0.4.19 off-chain storage",
+  "consensus": "ePoW (smart contract enabled, difficulty level 1)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No update hiding. Sensor data are encrypted with an elliptic-curve scheme and devices prove identity by zero-knowledge proof. No federated updates exist, and no key holder is stated for the encrypted data.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "verifier and network",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "eavesdroppers on the open channel",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers devices, validates signed transactions and runs ePoW consensus via smart contracts. It stores device IDs, public keys, signatures, hashes and timestamps, while the actual data go to IPFS off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Block with device ID, signature, transaction hash, public key, nonce, timestamp",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Actual IoT data (stored off-chain in IPFS)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A fully trusted verifier registers all devices. IoT devices and edge servers are only semi-trusted. Legitimate peer nodes are assumed for the low ePoW difficulty.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Verifier (V)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge peer nodes (all nodes legitimate)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The verifier checks device identity by zero-knowledge proof. Edge peers check signatures and credentials of transactions. No check of model update quality exists, and these checks see transaction data, not updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "device identity via ZKP challenge-response",
+      "who checks": "Verifier V",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transaction signature and device credentials",
+      "who checks": "Edge peer nodes",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "A Dolev-Yao attacker is assumed. Impersonation, insider, MITM, replay and poisoning attacks are claimed prevented by argument only. Experiments test only intrusion-detection accuracy and blockchain overhead, not these attacks.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attacker A (Dolev-Yao) and semi-trusted IoT devices and edge servers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Impersonation attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Insider attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "MITM and replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one Tyrone PC with Ganache, IPFS and Keras. Two public datasets, up to 80 IoT nodes and 300 transactions. Measured registration, mining and block times, gas and IPFS storage. Compared with NB, DT, RF, BiLSTM.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a Tyrone PC with 128 GB RAM, Ganache private blockchain, IPFS 0.4.19",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "up to 80 IoT nodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ToN-IoT (D1)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIDS-2017 (D2)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "NB, DT, RF, BiLSTM and PoW",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas consumption of smart contract access and deployment",
+      "value": "rises steadily with nodes and Tx (no number)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Block mining time ePoW vs PoW",
+      "value": "ePoW lower than PoW (no number)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Registration time of IoT nodes",
+      "value": "increases with number of nodes",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "IPFS storage size",
+      "value": "grows with Tx size (KB)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan a prototype in a real IoT healthcare setting. Security is argued, not tested. A single trusted verifier is required, and costs are simulated only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Deploy a prototype in an IoT healthcare setting to test efficiency",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack resistance is argued only, with no attack experiments",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single trusted verifier registers all devices",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

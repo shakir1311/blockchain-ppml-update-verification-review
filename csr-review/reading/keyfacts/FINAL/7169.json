@@ -1,0 +1,291 @@
+{
+ "id": "7169",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BioBlock-Q",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "elected leader, which combines the partial aggregates of the validator ECUs",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "M-LWE (CRYSTALS-Kyber based) additively homomorphic encryption with threshold decryption",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "M edge validators, each retaining a threshold share of the joint secret, which is never reconstructed",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Differentially private SGD with clipping and Gaussian noise, tracked by Rényi DP",
+    "conceals": "training data",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "each node adds noise during local training; it is not removed",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "v2.5, on a single workstation testbed (Intel Xeon W-2245, RTX 3090) with NS-3 v3.38 network simulation",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Accuracy (PoA), with supermajority endorsement by validators",
+   "page": 4,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "decrypted global model of each round",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Merkle root over SHAKE-256 hashes of the individual updates, bound to node index and round",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Dilithium-3 signature of the elected leader on the block",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "aggregated global ciphertext, previous block hash and timestamp, listed as block fields in Eq. (30)",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "SHA3-256 authentication tag and per-node Dilithium signature on the encrypted update; failing packets are rejected",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Validation loss of the model with each node's update applied, turned into a softmax quality score and compared with a threshold",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "not explained",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Block header and Merkle proofs over the update hashes, checked by each node before it adopts the global model",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "coordinated label flipping and sign flipping attacks",
+    "attackers": "6 of 20 nodes (30%)",
+    "result": "Byzantine resilience score 0.97, against 0.63 for FedAvg, 0.84 for Krum and 0.88 for lattice-FL; accuracy 89.7% PathMNIST, 91.5% CXR, 86.2% MIMIC-IV",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "PathMNIST",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "COVID-19 CXR",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "MIMIC-IV",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "0.23 ms total cryptographic time (Table III); Table I gives 0.42 ms crypto overhead",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "0.98 ms per-round communication latency at 20 nodes; below 5 ms up to 100 nodes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Medical IoT nodes encrypt noise-added updates under a joint lattice key and sign them; validators check signatures and validation loss, an elected leader aggregates ciphertexts, and validators jointly decrypt only the aggregate for the ledger.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 30% malicious nodes, the design reached a Byzantine resilience score of 0.97, compared with 0.63 for FedAvg, 0.84 for Krum, 0.79 for PQS-BFL, 0.81 for AFLChain and 0.88 for lattice-FL.",
+   "page": 6,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Integrate energy harvesting for battery-constrained wearables.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Use semantic communication to compress gradients.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Extend the Proof-of-Accuracy consensus to multimodal sensing fusion.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Deploy over LEO satellite networks for monitoring in remote healthcare regions.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 and the sheet list the aggregated global ciphertext; reading 2 omits it.",
+   "decision": "Kept as other: Eq. (30) names the global ciphertext, previous hash and timestamp as block fields.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Merkle proof check: reading 1 says update stays concealed; reading 2 says does not apply.",
+   "decision": "Yes: the leaves are hashes of individual updates, so the check is not of the aggregate only.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds the validators' supermajority vote on the block.",
+   "decision": "Left out: it is general block endorsement, not an examination of an update, its training or the aggregation.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet adds DTLS transport encryption and key encapsulation for the initial model.",
+   "decision": "Left out: DTLS covers offloaded intermediate computations and encapsulation covers global parameters; neither protects the submitted updates.",
+   "page": 3
+  },
+  {
+   "field": "methods",
+   "difference": "Differential privacy: the sheet says it conceals updates, partly from the combiner; both readings say training data, no.",
+   "decision": "Training data, no: per-sample gradients are clipped and noised in local training, and noise alone counts as no.",
+   "page": 2
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 and the sheet report 0.42 ms besides 0.23 ms; reading 2 gives 0.23 ms only.",
+   "decision": "Both reported: Table III and text give 0.23 ms, Table I gives 0.42 ms; the paper does not reconcile them.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet adds ciphertext size 1088 bytes and signature size 3293 bytes.",
+   "decision": "Left out: these are scheme parameters stated in the design section, not experimental measurements.",
+   "page": 3
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists the one-third Byzantine validator bound as an author limitation.",
+   "decision": "Left out: the authors present it as a guarantee, not as a limitation.",
+   "page": 4
+  }
+ ]
+}

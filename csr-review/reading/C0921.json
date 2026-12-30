@@ -1,0 +1,400 @@
+{
+ "id": "C0921",
+ "kind": "design",
+ "title": "A Secure and Explainable Federated Learning Framework for Human Angiosarcoma Gene Expression Analysis using Blockchain and Differential Privacy",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: multi-institution angiosarcoma gene expression analysis",
+  "learning arrangement": "central server (global aggregator) with blockchain validation",
+  "ledger type": "private",
+  "platform": "Ethereum-compatible (Ganache, Web3.py)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw patient data stay at each institution. Updates are clipped and noised with differential privacy and said to be encrypted, but the encryption scheme, key holder and whether the aggregator can read them are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions and the aggregation side (data stay with each client)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "attackers doing membership inference or gradient inversion",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records hashed model updates for tamper evidence, and smart contracts validate and aggregate them. Blocks hold the client hash, timestamp and previous hash; the text also says the update itself is stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "SHA-256 hash of each client's model update",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "the locally trained model update itself (per the text describing Fig. 3; the block formula lists only its hash)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "timestamp",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "previous block hash",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not state its trust assumptions. The design relies on smart contracts on a private blockchain to validate and aggregate updates, and Fig. 1 also shows a global aggregator server.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "blockchain network running the smart contracts",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "global aggregator server",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check that model updates are valid and authenticated before aggregation, supported by SHA-256 hashes. The paper does not say what validity means or whether the contract reads the update.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity and authentication of each model update, using its SHA-256 hash",
+      "who checks": "smart contracts on the blockchain",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against membership inference, gradient inversion, tampering and poisoning. Only tampered updates are reported as simulated, with none entering the global model; no attacker setup is described.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "unnamed attacker inferring private data from the model or gradients",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "sender of malicious model updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "unnamed party altering past blocks",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampered update",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "no tampered update was implemented into the global model; no number given",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "alteration to a past block",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one workstation with five Docker clients and a private Ganache blockchain, using TCGA-SARC and GEO data, against three baselines. The only overhead quantified is communication: about 1100 MB over 100 rounds.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a workstation (i9 12-core CPU, 64 GB RAM, RTX 4090); Docker containers as clients (8 GB RAM, 2 cores); blockchain node in a virtual machine",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "1",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TCGA-SARC RNA-Seq gene expression",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "angiosarcoma transcriptomic profiles from GEO (combined total 312 samples)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized deep learning without privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "federated learning without blockchain or differential privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "federated learning with differential privacy, without blockchain",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication cost at 100 rounds",
+      "value": "about 1100 MB",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication cost at 50 rounds",
+      "value": "560 MB",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication cost at 10 rounds",
+      "value": "120 MB",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Differential privacy slightly lowers accuracy. The authors propose adaptive privacy, lighter aggregation and blockchain, multi-class and multi-omics work, better explainability and clinical validation. Testing is simulated, with little attack evaluation and no latency results.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "differential privacy costs some accuracy; adaptive differential privacy is proposed to improve the trade-off",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "the only reported security test is a brief statement about tampered updates in simulation; inference and poisoning attacks are not run",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "mass clinical validation and regulatory conformity remain to be considered",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "the only described check admits authenticated updates; no test of update content is described",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "blockchain latency is named as a scalability measure but no latency value is reported",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "lighter secure aggregation and blockchain methods are proposed",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "extend to multi-class cancer subtyping and multi-omics combinations",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

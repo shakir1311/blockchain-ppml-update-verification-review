@@ -1,0 +1,251 @@
+{
+ "id": "C1779",
+ "kind": "design",
+ "title": "Self-Learning Based Dependable Offloading Optimization in Semi-Trusted Vehicular Edge Computing and Networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Vehicular edge computing and networks (Internet of vehicles) task offloading",
+  "learning arrangement": "decentralised (game-theoretic self-learning by vehicles; not federated learning)",
+  "ledger type": "permissioned blockchain run by authorized RSUs",
+  "platform": "Hyperledger Fabric 2.2 (Docker, 50 RSU nodes)",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Security-related tasks are encrypted with CKKS fully homomorphic encryption before offloading, so semi-trusted edge servers compute on ciphertext. These are tasks, not model updates. The key holder is not stated. Weakly related tasks may go unencrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "semi-trusted VES/RES offloading servers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain of authorized RSUs is a PBFT-secured distributed ledger that stores the optimal offloading matrices to prevent tampering and give traceability. It stores offloading decisions, not model updates or personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "optimal offloading matrices (offloading method decisions per task)",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "RSUs are semi-trusted: assumed curious but not colluding with the main parties. The PBFT consensus tolerates up to f faulty nodes of k. The paper does not claim that nobody needs to be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "RSUs (semi-trusted, assumed not to collude)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PBFT consensus nodes (at most f faulty)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No verification of updates exists; there is no federated learning. The only integrity measure is PBFT consensus on signed blocks of offloading matrices.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "blocks of offloading matrices signed and agreed by consensus nodes",
+      "who checks": "RSU consensus nodes (PBFT)",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Only semi-trusted, curious RSUs are assumed. Privacy exposure during offloading is claimed to be mitigated by FHE, and tampering with stored matrices by the blockchain. No attack is simulated; the privacy risk is modelled as a cost.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "RSUs / edge servers (semi-trusted)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy exposure risk",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampered with",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on a GPU server with 200 to 1000 vehicles and 50 RSU Hyperledger Fabric nodes, compared with eight schemes. Delay is at millisecond level and energy at joule level. SDPPO converged at iteration 186 and was stable at 315. Blockchain overhead was not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a server with 4 NVIDIA RTX 3070 Ti GPUs, AMD Ryzen 9 7900X, 64 G memory; Java on Ubuntu 16.04; Hyperledger Fabric 2.2 in Docker",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "n = 200 to 1000 vehicles",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "50 RSU nodes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "No dataset; simulated tasks with Si uniform in [1,10] Mbits",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local processing, VES with FHE, RES with FHE, RES without FHE, GSP, DDPG, PPO, SAC",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "convergence iterations of SDPPO",
+      "value": "first converges at 186th iteration, stable at 315th",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "average per-task delay and energy",
+      "value": "millisecond level delay, joule level energy",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan real-world vehicular traces, partial offloading modelling, joint resource allocation and ablation experiments. Evidence shows only simulation, no blockchain or FHE overhead, no attack tests and a fixed initial offloading method.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Plan experiments with real-world vehicular traces and partial offloading complexity",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Plan joint optimisation of offloading and resource allocation, and ablation experiments",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "FHE cost is only modelled as proportional factors, with no real encryption measured",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is simulated against the design",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

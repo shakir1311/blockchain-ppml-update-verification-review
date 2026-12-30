@@ -1,0 +1,300 @@
+{
+ "id": "4602",
+ "kind": "design",
+ "title": "BSFL: A blockchain-oriented secure federated learning scheme for 5G",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "5G intelligent scheduling, industrial internet",
+  "learning arrangement": "central server with blockchain-based mutual verification among users",
+  "ledger type": "not stated",
+  "platform": "Ethereum smart contracts mentioned generically; experiments simulated in PyCharm/TensorFlow",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are masked with pairwise PRG masks from key agreement; masks are secret-shared so the server recovers them for dropped users. The server removes masks only in aggregate; keys are held by users.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "blockchain nodes and the server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "users (pairwise secrets); shares of dropped users' keys reconstructed by the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "server",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "remaining users hold shares; server reconstructs with t shares",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores masked model data and feature lists, runs incentives and smart-contract verification of user votes, and outputs a legitimate user list. It also holds public keys and encrypted shares.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "masked model updates y_u",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "feature value lists (size, PCA features, hash, user ID)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "users' public keys and encrypted key shares",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Blockchain nodes are assumed highly reliable, and the server must recover masks honestly. Users' verification is relied on via threshold voting.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "blockchain nodes",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "central server, which recovers the masks of users that drop out",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Users check other users' PCA feature lists on the blockchain; a smart contract tallies votes against a threshold. The server checks list-to-update hash consistency. Verifying users see feature values, not the full update.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "feature value lists of other users' models",
+      "who checks": "other users, tallied by smart contract",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "consistency of feature list and model data via hash and size",
+      "who checks": "server",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Dishonest users (poisoning) and dishonest servers are addressed; denial of service is partly claimed. Only label flipping is tested, with 30% malicious of 20 users, and accuracy improved with detection.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious users",
+      "behaviour": "malicious",
+      "how many": "30% of 20 users in tests",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "central server",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of 20 users; m=2,4,8 in comparison",
+      "result": "BSFL MNIST accuracy 88.96% at m=8 vs Krum 19.48%",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "denial-of-service attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a laptop with TensorFlow using MNIST and CIFAR-10, n=20 users, ten rounds, compared with Mean, Krum, Median, Trmean, DSPO. Server overhead measured; no real blockchain or devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on Windows 11 laptop, Intel i7-8750H, PyCharm, TensorFlow",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "ten",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mean, Krum, Median, Trmean, DSPO",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "server runtime during mask recovery with dropouts of 10%, 20%, 30%",
+      "value": "increases significantly with dropout (no number in text)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "server overhead with vs without blockchain",
+      "value": "reduced with smart contracts (no number in text)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors suggest richer attack detection and better user-exit handling. The evidence shows only label flipping tested and laptop simulation only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping is tested; collaborative filtering and deep learning proposed for complex attacks",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve user exit handling with dynamic thresholds and redundancy backups",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

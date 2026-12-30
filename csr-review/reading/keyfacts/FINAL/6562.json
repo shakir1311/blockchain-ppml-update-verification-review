@@ -1,0 +1,208 @@
+{
+ "id": "6562",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "DTPP-DFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract (dropout or non-dropout aggregation algorithm)",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "identity-based homomorphic broadcast encryption, modified from the identity-based encryption of Salimi [16]",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "trusted key generation center (KGC) holds the master private key and generates all training nodes' private keys; each node decrypts only the aggregated global model with its own key",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Delegated Proof of Stake (DPoS)",
+   "page": 2,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "ciphertexts of the local model gradients",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "stored as the ciphertext of the aggregated global model",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "public parameters pp_i for dropout recovery and the values that online training nodes compute from them",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Consensus nodes verify the correctness of received local model ciphertexts and count them to detect dropped nodes; the verification method is not described",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "FEMNIST",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "figure only",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Training nodes encrypt gradients with identity-based homomorphic broadcast encryption, consensus nodes verify and count the ciphertexts, and a smart contract aggregates them on a blockchain, using a separate algorithm when nodes drop out.",
+   "page": 3,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 20% to 60% of nodes dropping out, accuracy on MNIST and FEMNIST over 40 rounds stayed consistent with training without dropout; total computation time grew linearly from 20 to 100 nodes.",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": []
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Sheet says other encryption, with a separate row for the global model; readings say homomorphic encryption, one row.",
+   "decision": "The paper states additive homomorphism and uses one scheme for both, so one homomorphic encryption row.",
+   "page": 2
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Sheet names training nodes and KGC; readings name the trusted authority.",
+   "decision": "Node keys decrypt the aggregate; a single ciphertext stays blinded by h'. Only KGC holds all secrets, so trusted authority.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording and checking; sheet omits checking and replacing the server.",
+   "decision": "Blockchain stores local and global ciphertexts, consensus nodes verify them, and no server exists; all four roles apply.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits the dropout recovery parameters.",
+   "decision": "Page 4 says the contract records public parameters on the blockchain and online nodes upload derived values; row kept.",
+   "page": 4
+  },
+  {
+   "field": "checks.who",
+   "difference": "Reading 1: blockchain nodes; reading 2: selected validators or committee.",
+   "decision": "The paper assigns verification to the consensus nodes generally and describes no selection of validators for this check.",
+   "page": 3
+  },
+  {
+   "field": "checks.update_stays_concealed",
+   "difference": "Reading 1: yes; reading 2: not explained; sheet: not stated.",
+   "decision": "Consensus nodes receive and verify only ciphertexts, so the update stays concealed, though the verification method is not described.",
+   "page": 3
+  },
+  {
+   "field": "costs",
+   "difference": "Sheet gives values read from plots and a separate dropout recovery row; readings say figure only.",
+   "decision": "Both are computation time and the text gives no numbers; one row, figure only.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet lists trust in KGC, non-collusion and undescribed verification; readings list none.",
+   "decision": "These are design assumptions or reviewer inferences; the authors state no limitation or future work.",
+   "page": 6
+  }
+ ]
+}

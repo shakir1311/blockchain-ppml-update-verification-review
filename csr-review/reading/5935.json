@@ -1,0 +1,320 @@
+{
+ "id": "5935",
+ "kind": "design",
+ "title": "Trustworthy Privacy-Preserving Hierarchical Ensemble and Federated Learning in Healthcare 4.0 With Blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare 4.0, IoT medical imaging across hospitals",
+  "learning arrangement": "hierarchical: federated learning within each hospital, ensemble across hospitals",
+  "ledger type": "private blockchain per hospital plus a multi-institution private blockchain",
+  "platform": "not stated (experiments on AWS SageMaker; blockchain platform not named)",
+  "consensus": "majority of nodes producing the same hash"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Between hospitals, SMPC secret sharing hides model parameters and evaluation data from the other hospitals. Within a hospital, local updates go to its own server and blockchain unprotected. A trusted third party supplies the SMPC helper values.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "global model",
+      "from whom": "other hospitals (honest-but-curious)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody; shares are spread across hospitals, with a TTP supplying helper values",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "other hospitals acting as model owner",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody; shares are held by the hospitals",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Private chains verify and record model hashes by node consensus. The multi-institution chain tunes and verifies ensemble weights. They give integrity, auditability and version control. Stored are models with their hashes, model IDs and ensemble weights.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local and global models with their hash and model ID in the hospital's private chain",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ensemble weights and global model IDs in the multi-institution chain",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on a trusted third party for SMPC helper values. Hospitals are assumed honest-but-curious, so they must follow the protocol. A majority of blockchain nodes must be honest for verification.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted third party",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospitals (honest-but-curious, follow the protocol)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of blockchain nodes",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain nodes check model hashes for integrity by consensus. Nodes in the multi-institution chain recompute and verify ensemble weights from output probabilities. Hospitals' models are evaluated on others' data under SMPC, so the evaluation does not expose the model or data.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the local or global model and model ID",
+      "who checks": "nodes of the hospital's private blockchain",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of each hospital's global model on other hospitals' data, used to set ensemble weights",
+      "who checks": "hospitals via SMPC, then multi-institution blockchain nodes",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "ensemble weights hash agreement across nodes",
+      "who checks": "nodes of the multi-institution blockchain",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Hospitals are assumed honest-but-curious. The paper claims resistance to model inversion/membership inference via SMPC and to tampering via the blockchain. No attack is tested; only accuracy and runtime are measured.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "hospitals",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion and membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on AWS SageMaker GPU instances with three hospitals and two datasets. Accuracy is compared with centralized, FL and TEE-based FL. Runtimes of weight tuning, encrypted inference and blockchain execution are shown in figures.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "AWS SageMaker p3.2xlarge, 1 Tesla V100 GPU, 16 GB GPU memory, 61 GB RAM",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 hospitals, 2 participants each",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "varied; number not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "2-D colon pathology (MedMNIST)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Breast tumor (BreakHis)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized CNN",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized FL (FedAvg)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL with TEE-based secure aggregation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encrypted inference runtime",
+      "value": "higher than weight tuning; ResNet18 slowest (figures; no numbers in text)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain deployment and verification time",
+      "value": "grows with node count; described as near real time",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Encrypted inference is costly, and the authors call for more efficient methods. They assume hospitals share one structure and task, and call for study of heterogeneity. Attacks are not tested, and evaluation runs only on cloud servers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "encrypted inference is a costly step; more efficiency needed",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "assumes homogeneous tasks and model structure within a hospital",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "a trusted third party supplies SMPC helper values",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no attack experiments; only accuracy and runtime evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

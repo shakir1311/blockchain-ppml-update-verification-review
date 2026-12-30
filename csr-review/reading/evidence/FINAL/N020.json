@@ -1,0 +1,92 @@
+{
+ "id": "N020",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "confidentiality": {
+   "value": "informal argument",
+   "what": "Local models are encrypted and aggregated only inside an SGX enclave assumed trustworthy; claimed in words, no proof.",
+   "page": 4,
+   "quote": ""
+  },
+  "robustness_theorem": {
+   "value": "no",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "directed acyclic graph",
+   "name": "Asynchronous DAG protocol with gossip and accuracy-sensitive leaf selection; Fabric redaction layer with committee Byzantine fault-tolerant voting for redactions",
+   "page": 6,
+   "quote": ""
+  },
+  "poisoning": [],
+  "overheads": [
+   {
+    "kind": "computation time",
+    "what": "secure aggregation of 30 LSTM local models in SGX, aggregator",
+    "value": "13.04 s",
+    "parameters": "",
+    "clients": 30,
+    "equipment": "Azure DCsv3, Intel Xeon Platinum 8370C 2.80 GHz, SGX",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "computation time",
+    "what": "secure aggregation of 30 GRU local models in SGX, aggregator",
+    "value": "10.71 s",
+    "parameters": "",
+    "clients": 30,
+    "equipment": "Azure DCsv3, Intel Xeon Platinum 8370C 2.80 GHz, SGX",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "computation time",
+    "what": "symmetric encryption of 35 LSTM local models (hidden size 64)",
+    "value": "0.03 s (0.01 s for five models)",
+    "parameters": "",
+    "clients": 35,
+    "equipment": "Azure DCsv3, Intel Xeon Platinum 8370C 2.80 GHz, SGX",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "computation time",
+    "what": "aggregation of 35 local models in the TEE, decryption of the symmetric keys included",
+    "value": "1.6 s (0.07 s for five models)",
+    "parameters": "",
+    "clients": 35,
+    "equipment": "Azure DCsv3, Intel Xeon Platinum 8370C 2.80 GHz, SGX",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "communication volume",
+    "what": "encrypted symmetric key sent with each local model, per client",
+    "value": "256 bytes",
+    "parameters": "",
+    "clients": 0,
+    "equipment": "",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "computation time",
+    "what": "TEECH chameleon hash of one 1 KB message; verification",
+    "value": "10.407 ms (Hash); 2.852 ms (HVer)",
+    "parameters": "",
+    "clients": 0,
+    "equipment": "12th Gen Intel Core i7-1260P 2.10 GHz, 8 GB RAM",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "changes": [
+  "LSTM aggregation row: removed 9.21 s from value; it is the baseline without SGX, not the proposed design.",
+  "GRU aggregation row: removed 7.66 s from value; it is the baseline without SGX, not the proposed design."
+ ]
+}

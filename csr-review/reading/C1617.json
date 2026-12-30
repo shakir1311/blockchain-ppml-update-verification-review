@@ -1,0 +1,412 @@
+{
+ "id": "C1617",
+ "kind": "design",
+ "title": "Auditable Homomorphic-Based Decentralized Collaborative AI With Attribute-Based Differential Privacy",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "generic federated learning (IoT mentioned only as an application); benchmarks MNIST, CIFAR-10, CIFAR-100",
+  "learning arrangement": "decentralised (smart contract replaces central server)",
+  "ledger type": "consortium (permissioned) blockchain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Byzantine fault-tolerant (BFT) protocol"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients add Gaussian noise to gradients and encrypt them with a shared Paillier key, so the smart contract aggregates ciphertexts. Noise is encrypted under the oracle's key. Clients share the client key, so other clients can decrypt the aggregated model.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "smart contract/blockchain, oracle, outsiders",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "clients share the key pair (PPKc, SKc), issued by the trusted authority",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "other clients and observers of the ledger",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "clients and smart contract (noise encrypted for the oracle)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "oracle holds SKo",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "non-authorised clients (aggregated noise and session key broadcast)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "clients with attributes satisfying the policy; trusted authority holds the CP-ABE master key",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger and smart contract replace the central server: they store the encrypted gradients and global model, aggregate encrypted updates homomorphically, and give auditability. Stored items are encrypted updates and model, which may relate to personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted perturbed gradients uploaded by clients",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted noise (individual and aggregated)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted authority must generate Paillier and CP-ABE keys. The oracle is assumed honest-but-curious and decrypts the aggregated noise. The BFT consortium chain assumes fewer than one third malicious. Clients are assumed honest-but-curious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trusted authority (key generation for Paillier and CP-ABE)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "oracle (honest-but-curious, decrypts aggregated noise)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain consensus nodes (fewer than one third malicious)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "clients (follow protocol)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No explicit update verification is described. The smart contract aggregates without checking updates. Ledger records give auditability, and correct aggregation is shown by matching SAFL accuracy, not by a proof.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transactions are recorded and auditable by clients; hard to tamper with",
+      "who checks": "all clients via the ledger",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Honest-but-curious clients, colluding clients, the oracle and outside adversaries are covered. Claims rest on proofs (Paillier decryption, CP-ABE collusion resistance, oracle). Gradient leakage was tested (accuracy up to 0.21); poisoning is not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "oracle",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "colluding clients and outside adversaries",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "adversary using leaked gradients; share not stated",
+      "result": "adversary model accuracy at most 0.21 on CIFAR-10",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "honest-but-curious oracle",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one server with Hyperledger Fabric over MNIST, CIFAR-10 and CIFAR-100, 5–15 clients, 50 rounds, against local, SAFL, centralised and SPDL. Accuracy matches SAFL; a round takes 43–166 s on CIFAR-10 depending on key length.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single server, AMD Ryzen 9 5900X, NVIDIA 3080 Ti, 48GB memory, Hyperledger Fabric",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5, 10, 15 (default 15)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local Training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SAFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized Training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SPDL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "round time on CIFAR-10, 15 clients, 128/256/512-bit keys",
+      "value": "43 / 78 / 152 s",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "round time on CIFAR-100, 15 clients, 128/256/512-bit keys",
+      "value": "46 / 87 / 166 s",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "transaction size (encrypted parameters and noises)",
+      "value": "about 98 MB per transaction",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "one-time decryption time",
+      "value": "a few seconds",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Model size is limited by the Hyperledger block limit, so a small SqueezeNet is used. Only gradient leakage is tested, on one server. Trust in an authority and oracle remains. The paper gives no future-work section.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "transaction size near the 100 MB block limit forces a lightweight model",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "a trusted authority generates all keys, and the oracle is assumed honest-but-curious",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only gradient leakage is tested; no poisoning or malicious-client tests",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "all experiments run on one server; no real IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "updates are not verified for quality or correctness before aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

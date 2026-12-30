@@ -1,0 +1,515 @@
+{
+ "id": "C0035",
+ "kind": "design",
+ "title": "PrivChain-AI leveraging blockchain and federated learning for private financial reporting and access control",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Financial institutions (fraud detection, financial reporting, compliance)",
+  "learning arrangement": "Decentralised/hierarchical: institutions train locally, validators in three tiers verify and aggregate",
+  "ledger type": "Permissioned (consortium)",
+  "platform": "Hyperledger Fabric v2.5 (Go chaincode); Flower+Ganache used in simulation",
+  "consensus": "PoS-Reputation validator selection (Raft ordering service in Fabric deployment)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local DP noise is added to gradients, which are then encrypted with homomorphic encryption (Paillier/CKKS). Validators aggregate ciphertexts without plaintext; a quorum holds joint key shares for decryption. DP also covers a curious aggregator.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "curious aggregator and other institutions",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "validators performing aggregation; compromised peers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "a quorum of validated nodes via jointly generated key shares",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "external parties",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records and validates updates, enforces access and compliance via smart contracts, tracks privacy budgets and keeps audit logs. On-chain: hashes, proof hashes, anomaly scores and attention weights, audit metadata. Raw data and model weights stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "proof hashes of verified transactions (audit ledger)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "anomaly scores and attention weights",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "commit hashes, validation outcomes, audit identifiers",
+      "personal data": "yes",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "non-sensitive metadata and pointers, procedural logs",
+      "personal data": "unclear",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in a permissioned set of verified institutions, a quorum of validators for decryption and finality, and certificate authorities. The paper does not claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validator quorum (joint decryption key shares)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Verified institutions in permissioned network and certificate authorities",
+      "for what": "both",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Centralised Raft ordering service cluster",
+      "for what": "correctness",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest validator majority (f < N/3)",
+      "for what": "correctness",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Tiered validators check ZKP validity, re-validate and weight updates; ZKP range-style proofs check well-formedness; anomaly scoring and Krum or trimmed mean filter poisoning. Validators handle only encrypted updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ZKP validity of encrypted updates; anomalies flagged",
+      "who checks": "Tier-1 compliance validators",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "each encrypted update is well-formed (range-proof-style)",
+      "who checks": "validators via ZKP verification",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient anomalies and poisoning",
+      "who checks": "Byzantine-resilient aggregation (Krum, Trimmed Mean) and anomaly scoring",
+      "sees the update": "not stated",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "updates re-validated and weighted",
+      "who checks": "Tier-2 standard validators",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Adversaries: curious institutions, Byzantine updaters, colluding validators. Tested: membership/property inference, inversion, gradient leakage, reconstruction, gradient poisoning (93.2% detection). Collusion and ledger tampering are argued or analysed, not attacked experimentally; future work lists poisoning and collusion stress tests.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Honest-but-curious institutions",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine institutions",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Colluding validators",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate 0.523",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model inversion / gradient leakage / reconstruction",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success 0.356 / 0.298 / 0.234",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gradient-based poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate 93.2% vs FedAvg 81.4%",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malformed or tampered gradient submissions",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "100% blocked",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Colluding validators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Ledger-manipulation attackers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "targeted backdoors",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on five Kaggle datasets with 10 institutions, 50 rounds, on Xeon/V100 servers with Flower and Ganache emulation. Compared with ten-plus baselines. PrivChain-AI: 94.7% accuracy, 35.8 MB per round, 203.7 s training. Code not yet released.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Intel Xeon, 64GB RAM, NVIDIA Tesla V100 servers; Flower and Ganache emulated environment",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 financial institutions",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "12 validators (Fabric: 16 endorsing peers)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global rounds",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit Card Fraud, Loan Default, AML, Transaction Risk, Regulatory Compliance",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, SCAFFOLD, FedProx, BlockFL, SecAgg, DPFedAvg, HybridAlpha, CryptoNets, PPFL-BC, RegChain",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FHE-DP (Sébert), Split-n-Chain, SMPC, HE-FedGuard, TrustFed-SCA",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "AML-CaseSet (41,000 reports) and RiskAudit-2024 (63,500 records), both internal",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAsync, FedBuff",
+      "page": 23,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time per run (PrivChain-AI)",
+      "value": "203.7 s",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per round",
+      "value": "35.8 MB",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "HE encryption/decryption latency per gradient vector",
+      "value": "162 ms / 148 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP generation/verification",
+      "value": "91 ms / 47 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total computation time increase per round",
+      "value": "9.2%",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction latency / throughput",
+      "value": "<120 ms per transaction; 245 TPS",
+      "measured on": "emulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas per TASC transaction",
+      "value": "87,000–104,000 gas units",
+      "measured on": "emulation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Memory per round",
+      "value": "3.4 GB",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit cryptographic cost limits scaling and upkeep is costly. Future work: encryption-compatible model scaling, asynchronous training, regulator simulation, and robustness tests for poisoning and collusion. Tests ran on servers only, with synthetic data.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Cryptographic cost may hinder scaling in large networks; system complex and costly to run",
+      "who says so": "the authors: a limitation",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Model scaling under HE: ciphertext growth for large models",
+      "who says so": "the authors: future work",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Systematic robustness evaluation for poisoning and collusion not yet done",
+      "who says so": "the authors: future work",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Extend evaluation to larger networks, heterogeneous infrastructure, real-time pipelines",
+      "who says so": "the authors: future work",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Asynchronous optimisation layer not fully supported",
+      "who says so": "the authors: future work",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Larger scale results are extrapolated or simulated, not run",
+      "who says so": "the evidence in the paper",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

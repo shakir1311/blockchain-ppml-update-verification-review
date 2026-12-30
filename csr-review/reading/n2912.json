@@ -1,0 +1,665 @@
+{
+ "id": "n2912",
+ "kind": "design",
+ "title": "A privacy-preserving scheme for space-air-ground integrated vehicular networks empowered by blockchain and federated learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Space-air-ground integrated vehicular networks (vehicles, roadside units, UAVs, satellites)",
+  "learning arrangement": "hierarchical (vehicles to roadside units to satellites, with UAVs auditing and relaying)",
+  "ledger type": "permissioned, dual chain (model data chain and node reputation chain)",
+  "platform": "not stated",
+  "consensus": "Byzantine fault tolerant consensus with a satellite committee; specific protocol not named"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Vehicles add Gaussian noise to updates and mask regional-aggregation inputs; roadside units noise regional models; raw data stay local. Noisy individual updates remain readable by UAVs. The secure aggregation protocol and its key holder are not specified.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "UAVs, cross-tier link attackers and others who see the vehicle's released update copy (the paper also says this copy is forwarded to the RSU)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the RSU (regional aggregator) and UAVs",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "satellite nodes and other cross-domain recipients of the regional model",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data are kept on the vehicle)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "verifiers and eavesdroppers (the satellite node's private key)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the satellite node that owns the private key",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two chains (model data and node reputation) record task settings, model digests, identities, audit and reputation data; smart contracts screen vehicles, update reputation and allocate rewards. Full models and raw data stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task request, task configuration and initial model digest",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Version identifier and hash of the public validation dataset",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Vehicle screening results",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "UAV verification results and hash digests (including of vehicle updates)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Anonymous identities and cross-domain handover records",
+      "personal data": "yes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Audit results, aggregation digests and satellite coordination states",
+      "personal data": "yes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Satellite node identity and public key binding",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Satellite node authentication results",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the final global model and validation digest",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust remains in roadside units (aggregation, noise), UAV auditors, satellite aggregators, the task requester, ledger consensus nodes within Byzantine limits, and a secure-aggregation collusion threshold.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Roadside units (RSUs), regional aggregators",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "RSU and vehicles in secure aggregation: colluders below the protocol's threshold",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "UAV auditors and relays",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Satellite nodes (global aggregation and consensus committee)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Permissioned ledger and satellite consensus nodes (within Byzantine fault tolerance)",
+      "for what": "correctness",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task requester (provides initial model and validation data)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "UAVs check timestamps, identity, integrity, accuracy and deviation on each vehicle's noisy update copy, not the masked aggregation input. Satellites validate and score noisy regional models. No check of correct training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Timestamp freshness, identity legitimacy, message integrity and hash commitment consistency",
+      "who checks": "UAVs",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy (or normalised error) of the candidate model on public validation data",
+      "who checks": "UAVs",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Output deviation of the candidate model from the current global model",
+      "who checks": "UAVs",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Regional submissions against on-chain authorisation states and validity",
+      "who checks": "Satellite nodes",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Public validation quality (with freshness) of regional models, used as aggregation weight",
+      "who checks": "Satellite nodes",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Task identifier, time state, digest and signature of each forwarded data shard",
+      "who checks": "Satellite node receiving the shards",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover inference, poisoning, collusion, impersonation, replay, compromised nodes and record forgery. Experiments test malicious participants (up to 60%) and an unspecified attack-success rate; inference, impersonation and collusion attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External attackers eavesdropping on links or observing releases",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious vehicles (OBUs)",
+      "behaviour": "malicious",
+      "how many": "not stated in the threat model; experiments use up to 60%",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious or fully compromised RSU",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised UAV",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "RSU colluding with a subset of vehicles",
+      "behaviour": "not stated",
+      "how many": "not above the secure aggregation protocol's security threshold",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker impersonating a satellite node",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning; abnormal model updates from malicious nodes",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 60% malicious nodes",
+      "result": "F1-score about 88.40% at 60% malicious nodes",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "privacy attack (Fig. 7 caption); malicious participants or abnormal updates (text); attack type not specified",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Attack success rate 51.89% (Car-Hacking), 52.22% (CIFAR-10), 51.58% (PeMSD4)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion, membership inference, attribute inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between an RSU and a subset of OBUs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "fully compromised RSU submitting a distorted regional model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "compromised UAV manipulating audit results or forwarding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "forging submissions or replacing confirmed message content",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one PC with Car-Hacking, PeMSD4 and CIFAR-10, five seeds, against several FL baselines. SF-FLBC needs 1.21 MB per round, 146.26 ms computation latency and 24.60 on-chain events.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Parameterised system-level simulation on a PC (Intel Core i7-14650, 32 GB RAM, RTX 5070 GPU), Python and PyTorch",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 by default (Table 2); 20 to 100 in the scalability test",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Car-Hacking 30, PeMSD4 30, CIFAR-10 50",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Car-Hacking (5% stratified sample)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PeMSD4",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, PPeFL, PPFL, BIT-FL, BFA3C (adapted)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fixed-DP",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed-Mean and Krum",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HFL",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FATChain",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication overhead per round",
+      "value": "1.21 MB (FedAvg 0.99 MB, FATChain 1.41 MB)",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Computation latency",
+      "value": "146.26 ms (FedAvg 116.84 ms, FATChain 178.60 ms)",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain events",
+      "value": "24.60 events (FATChain 39.87)",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain state update latency at 160 events/round",
+      "value": "about 22 ms dual-chain (single chain about 34 ms)",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP signing and verification latency",
+      "value": "0.35 ms signing, 0.52 ms verification (without ZKP 0.29 ms and 0.41 ms)",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead with 100 clients",
+      "value": "about 126 MB (FedAvg about 111 MB, BIT-FL about 158 MB)",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verification latency at 30 domains",
+      "value": "about 165 ms (BIT-FL about 201 ms, FedAvg 185 ms)",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Satellite coordination latency at low availability",
+      "value": "about 12400 ms (Adaptive SN)",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note resource limits on airborne and vehicle nodes; they propose joint computation, communication and privacy-budget optimisation and more realistic validation. The paper also shows audits examine a different copy from the one aggregated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Airborne and vehicle nodes remain limited in computation, storage and communication, which constrains large-scale deployment",
+      "who says so": "the authors: a limitation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "System-level validation closer to practical deployment is still to be done",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "UAVs audit a noisy copy, while a separately built masked payload is what gets aggregated",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Secure aggregation protects individual updates only while colluders stay within the adopted protocol's threshold",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Malicious-node experiments simulate only abnormal updates from vehicles, not malicious RSUs, UAVs or collusion",
+      "who says so": "the evidence in the paper",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Joint cross-tier optimisation of computation, communication and privacy budgets for multimodal sensing tasks",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

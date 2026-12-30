@@ -1,0 +1,316 @@
+{
+ "id": "4872",
+ "kind": "design",
+ "title": "Trust-Based Consensus and ABAC for Blockchain Using Deep Learning to Secure Internet of Things",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT access control (smart home example, smart factories, healthcare mentioned)",
+  "learning arrangement": "Not federated learning; a DRL agent (D3P) tunes blockchain parameters; decentralised consortium of attribute authorities",
+  "ledger type": "consortium blockchain",
+  "platform": "not stated (PyTorch simulation)",
+  "consensus": "Trust-based delegated PBFT (TD-PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Design is not federated learning, so there are no model updates. FHE is said to encrypt transaction data, attributes and DRL replay transitions; the secret key is used by the system to decrypt for authorised requesters. No key holder is named.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "parties reading the blockchain",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "not stated (DRL replay memory)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records attribute transactions and encrypted IoT transactions, and runs delegated PBFT consensus with trust values. Stored items are encrypted transaction data and signed attribute transactions with device addresses.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "FHE-encrypted transaction data from IoT devices",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "attribute transactions with device addresses, AA signatures and timestamps",
+      "personal data": "yes",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Attribute authorities act as key generation centres and consortium nodes and must be trusted. A trust authority computes node trust values. At most (n-1)/3 of authorities may be Byzantine, and the FHE key holder is unspecified.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Attribute authorities (key generation centres, consortium nodes)",
+      "for what": "both",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trust authority (DRL agent) computing trust values",
+      "for what": "correctness",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Delegated node majority (more than two-thirds honest)",
+      "for what": "correctness",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No model updates are checked. Delegated nodes verify blocks by hash and signature, and trust values are computed from votes. The ABAC policy checks access requests.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "new blocks: transaction list and header hash",
+      "who checks": "delegated validator nodes",
+      "sees the update": "not stated",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "node commit votes, giving trust scores that penalise falsified reports",
+      "who checks": "trust authority (DRL agent)",
+      "sees the update": "not stated",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Malicious consensus nodes are assumed. Naive malicious and collusive rumour attacks are claimed and simulated at 20–40% malicious nodes. A ProVerif analysis covers confidentiality of the message and key.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious blockchain/delegated nodes",
+      "behaviour": "malicious",
+      "how many": "20%-40% of nodes in tests; (n-1)/3 of AA Byzantine",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Naive Malicious Attack (NMA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20-40% malicious nodes",
+      "result": "CSP 0.91 at 30% malicious nodes",
+      "page": 38,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusive Rumour Attack (CRA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20-40% malicious nodes",
+      "result": "CSP 0.86 at 30% malicious nodes",
+      "page": 38,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "attacker obtaining message or key",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation in PyTorch on a laptop with 100–1000 nodes, compared with TDCB-D3P and C-ABAC. Computing cost was 13.01% lower than TDCB-D3P at 500 nodes, and TPS was also reported. No real devices or code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation, Intel Core i5-1135G7, 16GB RAM, Windows 10, PyTorch 2.1",
+      "page": 36,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100-1000",
+      "page": 36,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "about 1,000 episodes to convergence",
+      "page": 36,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TDCB-D3P",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "C-ABAC",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "none; simulated parameters only",
+      "page": 45,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total computing cost at 500 nodes, delegation ratio 0.5, vs TDCB-D3P",
+      "value": "13.01% lower",
+      "measured on": "simulation",
+      "page": 44,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "computing cost 500 nodes, delegation 0.5",
+      "value": "165 GHz cycles",
+      "measured on": "simulation",
+      "page": 41,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput decrease from 500 to 1000 nodes",
+      "value": "45% average",
+      "measured on": "simulation",
+      "page": 41,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors suggest adding IDS with federated learning, quantum-resistant algorithms and edge computing. Evidence shows simulation-only evaluation, no FHE cost measured, only two attack types tested, and no key holder named.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Integrate with IDS and federated learning; quantum-resistant algorithms and edge computing",
+      "who says so": "the authors: future work",
+      "page": 45,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is simulation only on one laptop; no real IoT devices or data",
+      "who says so": "the evidence in the paper",
+      "page": 36,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only NMA and CRA consensus attacks tested",
+      "who says so": "the evidence in the paper",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Real-world adoption needs pilots and simpler models; no cost on constrained devices",
+      "who says so": "the authors: future work",
+      "page": 44,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

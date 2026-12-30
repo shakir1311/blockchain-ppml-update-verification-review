@@ -1,0 +1,331 @@
+{
+ "id": "C0441",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SIFL (Secure Interpretable Federated Learning)",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central (federated) server",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Secure Aggregation (SA) with pairwise masks and dropout tolerance",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "No holder named; the server obtains only the sum of pairwise-masked updates. Key exchange, PRG masking and secret sharing are mentioned without detail.",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "mTLS",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "Not stated; mTLS secures the channel between client and server.",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Simulated permissioned ledger with 5 validators and 8 simulated PoW miners; Python hashlib (SHA-256), Google Colab Pro",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft (CFT) for ordering; Proof of Work simulated for latency analysis",
+   "page": 8,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "SHA-256 hashes of the client updates of each round",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "SHA-256 hash of the global model of each round",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "SHA-256 hashes of the server and client datasets",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Round metadata: round index and timestamps",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Provenance event when a fairness or stability review is triggered",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Before local training, each client compares its dataset hash with the hash on the blockchain; only clients that pass may train.",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hashes and signatures of the round metadata, which include the client update hashes, are verified in the blockchain step of each round.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "membership inference",
+    "attackers": "not stated; a loss-based logistic classifier",
+    "result": "Attack AUC 0.510 ± 0.01 with FedNova, the lowest of five optimizers (highest: FedOpt, 0.570 ± 0.02)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "client-side data poisoning (label flipping)",
+    "attackers": "10% of clients",
+    "result": "Accuracy drop of 5.7 ± 0.9% with FedNova, against 6.4% FedProx, 11.2% FedAvg, 12.9% Q-FedAvg and 13.8% FedOpt",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 1,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Diabetes Prediction Dataset (DPD)",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "name": "Diabetes Health Indicators Dataset (DHID)",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "54.77 s (DPD) and 54.78 s (DHID) per round with simulated PoW and smart contracts; 1.00 s and 1.01 s without them",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Per round, FedNova with adaptive epochs: training 0.48 s (DPD) and 0.49 s (DHID), secure aggregation 0.04 s, explainable AI 0.06 s",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "7.7 J (DPD) and 7.4 J (DHID) per client and round, FedNova with adaptive epochs and 100 clients; PoW energy excluded",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients train a diabetes prediction model and send masked updates to a central server for secure aggregation, while a permissioned blockchain stores hashes of datasets, updates and global models for integrity checks; SHAP and LIME explain predictions.",
+   "page": 3,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With a 50/50 split and 100 clients, FedNova reached 92.24% accuracy on DPD and 91.73% on DHID, against 87.95–92.13% and 86.71–91.54% for four other optimizers; simulated PoW and contracts raised round latency to about 54.8 s.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The blockchain simulation leaves out Byzantine reconfiguration and adversarial consensus behaviour.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The 50/50 split is partially centralized and gives only moderate privacy.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The energy used by Proof of Work is left out of the client energy budget.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Add formal privacy mechanisms such as differential privacy and homomorphic encryption.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Integrate the framework with electronic health record systems for real-time access to explanations.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Extend the framework to multimodal and cross-silo learning.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "iot",
+   "difference": "Reading 1 yes, reading 2 no.",
+   "decision": "Yes: page 7 says clients emulate heterogeneous edge computing nodes in cross-device learning, although page 14 also names hospitals and clinics.",
+   "page": 7
+  },
+  {
+   "field": "methods: key_holder of secure aggregation",
+   "difference": "Reading 1 and sheet not stated, reading 2 nobody.",
+   "decision": "Nobody: masks are pairwise and the server obtains only the sum; the definition assigns this to cancelling masks.",
+   "page": 5
+  },
+  {
+   "field": "methods: mTLS",
+   "difference": "Reading 1 and sheet list mTLS, reading 2 omits it.",
+   "decision": "Kept: it protects updates in transit between client and server, so it gets a row marked not concealed.",
+   "page": 8
+  },
+  {
+   "field": "methods: data split",
+   "difference": "The sheet lists keeping raw data local as a hiding method.",
+   "decision": "Left out: data partitioning is ordinary federated learning, not a concealing technique.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds identity or access management.",
+   "decision": "Left out: clients are admitted by a dataset hash check, which concerns integrity, not identity.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: global model hash",
+   "difference": "Reading 2 puts it under hashes of updates; reading 1 separates it.",
+   "decision": "Separate row: the global model hash is its own category.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: dataset hashes",
+   "difference": "Reading 2 records them as hashes of updates, reading 1 as other.",
+   "decision": "Other: these are hashes of datasets, not of updates.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: provenance event",
+   "difference": "Only the sheet lists it.",
+   "decision": "Added: the paper says the event is recorded on the permissioned ledger.",
+   "page": 6
+  },
+  {
+   "field": "checks: hash and signature verification",
+   "difference": "Reading 2 omits it; reading 1 and sheet list it.",
+   "decision": "Kept: verification of hashes and signatures is a step of every round; the contract verifies round-level metadata.",
+   "page": 7
+  },
+  {
+   "field": "checks: fairness and stability monitoring",
+   "difference": "Only the sheet lists it.",
+   "decision": "Left out: it monitors the global model's fairness and explanations, not an update, its training or the aggregation's correctness.",
+   "page": 6
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 1 gives 0.48/0.49 s training, reading 2 under 0.007 s execution time.",
+   "decision": "Component times used; the under 0.007 s figure is said to include training and communication, which conflicts with Table XIII.",
+   "page": 14
+  },
+  {
+   "field": "limits: latency",
+   "difference": "Reading 1 and sheet list 54 s latency as a limitation.",
+   "decision": "Left out: authors report it as a result and call it a practical balance, not a limitation.",
+   "page": 12
+  },
+  {
+   "field": "limits: PoW energy",
+   "difference": "Only the sheet lists it, as evidence in the paper.",
+   "decision": "Added as the authors' limitation: it stands under 'Scope and Limitations' in Table VI.",
+   "page": 8
+  }
+ ]
+}

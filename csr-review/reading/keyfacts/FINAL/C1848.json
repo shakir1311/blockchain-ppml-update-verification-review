@@ -1,0 +1,183 @@
+{
+ "id": "C1848",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "Verifiable DA-MKHE-based FL",
+   "page": 6,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 6,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 6,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Central Server (a cloud server), also called the aggregator",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "DA-MKHE (designated aggregator multikey homomorphic encryption with single-key decryption)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Each participant holds its own private key and can finish decryption alone after the aggregator's partial decryption with its private key; the trusted KGC generates all keys",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Only clients and one central server are simulated on one computer (Python, Pypbc, PyTorch); no blockchain platform is named",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Vector homomorphic hash of each participant's local model, used as the proof for verifying the aggregate",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Each participant decrypts the aggregate and checks it by a bilinear pairing equation against the product of all local models' homomorphic hashes stored on the blockchain",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 20,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Encryption 35.781 s (10.058 s with precomputation) and decryption 60.781 s at about 20 × 10^4 gradients; aggregation 0.0827 s and proof generation 8.291 s with 20 participants (MNIST model)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "0 KB for decryption shares; verification proofs figure only",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants encrypt gradients with multikey homomorphic encryption; the server aggregates and partially decrypts, each participant finishes decryption with its own key and checks the aggregate against homomorphic hashes of local models stored on a blockchain.",
+   "page": 12,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Accuracy was about 95%, equal to plain federated learning, against at most 90% with differential privacy; decryption shares needed 0 KB, against 23,348 KB for MK-CKKS and 49,608 KB for xMK-CKKS with 20 participants.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Encryption takes longer than in the compared lattice-based schemes because of modular exponentiation.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists slow encryption; reading 2 lists none; the sheet adds trusted KGC, no collusion and slow decryption.",
+   "decision": "Authors admit only the higher encryption cost. KGC trust and non-collusion are assumptions, not stated limitations; decryption is presented as an advantage.",
+   "page": 11
+  },
+  {
+   "field": "limits aspect",
+   "difference": "Reading 1 says speed or scale; the sheet says cost on small devices.",
+   "decision": "Speed or scale: the authors discuss encryption time and say participants are institutions with powerful computation resources.",
+   "page": 11
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet has two homomorphic encryption rows, for updates and global model; the readings have one.",
+   "decision": "One row: it is a single scheme, and one scheme is not split.",
+   "page": 7
+  },
+  {
+   "field": "methods key_holder",
+   "difference": "Readings agree on own keys, although any one participant can finish decryption alone.",
+   "decision": "Kept: private keys are distinct per participant, not one shared key; the server's partial decryption is also needed.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet records the job as other; the readings record it as records the training.",
+   "decision": "The blockchain only stores the proofs of the local models; participants do the checking.",
+   "page": 6
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives encryption time only; reading 2 and the sheet give further times.",
+   "decision": "One row per kind of cost, with the main times included; all are confirmed in the text.",
+   "page": 11
+  }
+ ]
+}

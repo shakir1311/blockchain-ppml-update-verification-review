@@ -1,0 +1,617 @@
+{
+ "id": "C1397",
+ "kind": "design",
+ "title": "PoFQ: a blockchain consensus protocol for decentralized federated learning-based threat hunting approach in a trustless computing landscape",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Security operations centres and cyber threat hunting; intrusion detection on IoT traffic (CICIoT2023)",
+  "learning arrangement": "decentralised (dynamic aggregator elected as block proposer, committees by data category)",
+  "ledger type": "permissioned blockchain",
+  "platform": "custom prototype written from scratch in NodeJS, nodes in Docker",
+  "consensus": "PoFQ (proof-of-federated-learning-quality)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local. Participants add differential-privacy noise to local weights before sending them; the aggregating proposer still reads the noisy weights. No encryption or key is used to hide updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "the aggregator (block proposer) and others who receive the noised weights; aimed at inference about individuals",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other nodes, including the aggregator: data are trained on locally and not shared",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned chain runs the PoFQ consensus: registers nodes, records training messages and results, picks the proposer who aggregates, has a committee verify blocks, and supports trust scoring. Blocks hold messages, aggregated model, keys and signatures.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregated global model",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Training messages (dataSharingReq, dataSharingRes, dataRegis), including committee members' models sent in responses",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Model accuracy and test-data URL",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Public keys of the proposer and registering nodes (participants may be people)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Node access token in dataRegis messages",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Signatures of committee nodes and proposer",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Registration center public key and other information",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is still placed in the registration center, the temporarily trusted block proposer (aggregation and filtering), committee nodes (block verification), a majority holding the chain, and a centralised test-data store.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Registration center",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Block proposer (dynamic aggregator)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Committee nodes",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "At least 50% of network nodes (chain selection)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Centralised test-data database",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The block proposer filters models by cosine similarity, committee nodes re-evaluate accuracy and validate signatures and hashes, and the trust system scores nodes. Models checked carry differential-privacy noise. No aggregation recomputation or training proof is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of each local model to the previous global model; models below the mean are dropped",
+      "who checks": "block proposer (aggregator)",
+      "sees the update": "with noise",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "evaluation results of all models are re-computed and the proposer's is confirmed as best",
+      "who checks": "committee nodes",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "model accuracy and cosine similarity against thresholds, to score node trust",
+      "who checks": "trust management system (operator not stated)",
+      "sees the update": "with noise",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "pre-hash, signatures, proposer, model accuracy and alive nodes of the block carrying the training messages",
+      "who checks": "committee nodes, then every node before commit",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, backdoor, Byzantine, inference and chain attacks. Experiments test only label flipping (cosine similarity) and simulated low-scoring malicious node (trust system); privacy and blockchain attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attacker participating as a legitimate FL node (poisons, and tries to infer data)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker acting as block proposer",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker acting as requested committee node",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label Poisoning Attack (label-flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 malicious node added to 3 benign (1 of 4); holds 50% of FL training data, all labels flipped",
+      "result": "Accuracy 0.99 (Benign) and 1.00 (Attack); Benign F1 0.87 in rounds 1, 3, 5, 7",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious node (simulated low accuracy and CS)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 10 nodes, 1000 blocks, simulated data",
+      "result": "Malicious vs benign trust scores about: case 1 -1000 vs 1000; case 2 -950 vs -50; case 3 -450 vs 550; case 4 -450 vs -25",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine attack (adding noise or randomly adjusting weights)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage and model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "longer chain built by continuously becoming proposer (longest chain rule)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious block proposer / committee node accepting malicious blocks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on PCs and a server: a NodeJS/Docker blockchain prototype (5 and 10 nodes, one machine, no FL), FL on CICIoT2023, and simulated trust data. Block time was 21.57 s and 157.86 s; memory about 90-120 MiB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Emulation and simulation: PoFQ nodes in Docker on Windows 10 (Core i5, 16 GB); FL on Ubuntu 20.04 (Xeon E5-2660, 70 GB, TensorFlow); TMS on Windows 10 with simulated data",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 FL nodes (data ratio 5:3:2); plus 1 malicious node in the poisoning test",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 and 10, all in one committee (TMS simulation uses 10 nodes)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "12 without DP; 21 with DP; poisoning results reported to round 7",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIoT2023 (50% used), relabelled Benign/Attack, 80:20 split",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated accuracy and CS data for TMS: 10 nodes, 1000 blocks",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized training of the DNN",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bitcoin (proof of work), 10 min block time",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Slimcoin (proof of burn), 90 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Waves (leased proof of stake), 59.84 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Chia (proof of space and time), 18.75 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ethereum (proof of stake), 12.06 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Tezos (liquid proof of stake), 10 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "VeChain (proof of authority), 10 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Binance Smart Chain, 3.1 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TRON chain (delegated proof of stake), 3 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "NEAR protocol (proof of stake), 1.2 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Solana (proof of history and stake), 0.4 s",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT (communication complexity, analytical)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoQ (qualitative feature comparison)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Block generation time, 5 nodes",
+      "value": "21.57 s average",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Block generation time, 10 nodes",
+      "value": "157.86 s average",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Memory usage, 5 nodes",
+      "value": "about 90 MiB",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Memory usage, 10 nodes",
+      "value": "about 120 MiB",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication complexity (analytical; K committee nodes, N total)",
+      "value": "O(K^2 + N) messages",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Block generation is slow and scales poorly; cosine filtering may miss attacks; the prototype is limited; DP lowers benign-class detection. Authors propose sharding, trust-aware FedAvg and a more sophisticated trust system.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Block generation is slow and rises sharply with node count",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Cosine similarity ignores data distribution and magnitude, is unreliable in high dimensions and against sophisticated attacks",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Among FL attacks on the real data set, only label flipping is run; model poisoning, backdoor and privacy attacks are not",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain was timed without any FL model, with empty models and random accuracies",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "DP noise reduces the model's ability to identify benign instances",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Test data for scoring models sits in a centralised database, for the time being",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Build trust-based sharding to raise throughput, and adjust FedAvg to account for node trust",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "A more intricate trust management system for real-world use",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

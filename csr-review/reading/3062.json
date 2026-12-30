@@ -1,0 +1,363 @@
+{
+ "id": "3062",
+ "kind": "design",
+ "title": "A trust-aware privacy-preserving federated learning framework for secure threat intelligence sharing using blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Threat intelligence sharing / intrusion detection for enterprise and smart city IoT (ToN-IoT)",
+  "learning arrangement": "central server (trust-aware aggregation server) with federated clients",
+  "ledger type": "permissioned blockchain",
+  "platform": "Ganache (private Ethereum-compatible), Solidity smart contracts, Python Web3",
+  "consensus": "not stated for prototype; PoA or PBFT suggested for practice"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Nothing is concealed from the aggregation server: it receives plain updates and is assumed honest-but-curious. Raw data stays local; only hashes and trust scores go on-chain. Gradient inversion and similar privacy attacks are not mitigated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other organizations and the server (data stays local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned blockchain anchors global-model hashes and client trust scores via smart contracts, giving auditability, non-repudiation and tamper detection. Only round id, hash and trust vector are stored; no model parameters.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "round identifier",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model hash",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "per-client trust scores",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregation server must be trusted to follow the protocol, and blockchain nodes to follow the rules. A majority of clients must be honest, and the hash function must be collision-resistant.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "aggregation server (honest-but-curious)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain nodes / validators",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "majority of participating clients",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The server checks every client update against a coordinate-median reference and sees updates in full. It sets trust-based weights. Global-model hashes are checked against the blockchain for integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "deviation of each update from a coordinate-wise median reference, giving a trust score",
+      "who checks": "aggregation server",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the global model compared with the on-chain value",
+      "who checks": "clients/participants via smart contract verifyModelHash",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims resistance to poisoning, label flipping, gradient scaling, Byzantine updates and tampering. Tests cover label flipping, gradient scaling and Byzantine attacks at 20% and 40% malicious clients. Privacy attacks are not mitigated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients",
+      "behaviour": "malicious",
+      "how many": "up to 40% of clients",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregation server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "gradient scaling",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "Trust 0.94 accuracy vs FedAvg 0.93",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "Trust 0.59 accuracy, 0.47 F1 vs FedAvg 0.56, 0.41; only partly mitigated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine attack (20%)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "Trust 0.95 accuracy vs FedAvg 0.89",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine attack (40%)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "40%",
+      "result": "Trust 0.95 accuracy vs FedAvg 0.78",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "update tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion, membership inference",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation of 5 clients over 20 rounds on ToN-IoT, with a Ganache prototype, compared only with FedAvg. Accuracy and F1 were measured. No blockchain latency, gas or storage was measured. Overhead is argued by complexity analysis.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "federated learning simulation; Ganache local blockchain",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ToN-IoT, non-IID partition",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "server-side computational complexity per round",
+      "value": "O(N|θ|), analytical, not measured",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain storage",
+      "value": "grows linearly with rounds and clients, analytical",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Privacy attacks on updates are not mitigated, with secure aggregation and differential privacy left as future work. Evaluation is small and simulated and compared only with FedAvg. Trust relies on statistical deviation, and adaptive adversaries may need stronger defences.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Gradient inversion and membership inference are not mitigated; secure aggregation and differential privacy planned",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is simulated; large-scale real deployments need validation",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Trust model relies only on statistical deviation",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Adaptive adversaries may need stronger defences",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Only 5 clients and 20 rounds; larger-scale tests planned",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only FedAvg baseline; robust aggregation comparisons planned",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Central aggregation server does the checking and aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

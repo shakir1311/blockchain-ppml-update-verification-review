@@ -1,0 +1,328 @@
+{
+ "id": "C4061",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PS-DFL",
+   "page": 6,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 14,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Aggregation Committee, selected each round by a VRF over a stake-proportional ring (3 members in the experiments)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir Secret Sharing (SSS)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "The aggregation committee holds the shares but reconstructs only the sum, without accessing individual gradients",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Pre-committed DP noise vectors from noising peers for verification; light DP (DP-SGD: L2 clipping and Gaussian noise) before aggregation",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "Verification noise is supplied by the noising peers; light DP noise is added locally by each participant",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "No blockchain platform is named; run on one workstation in Docker v28.4.0",
+   "page": 11,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global model of the iteration and the aggregate of the updates (block layout in Fig. 5)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Per-peer cryptographic commitments COMM(Δwi) to the updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Signatures of the verification committee members on the commitments",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Updated stake of each peer, a field of the block in Fig. 5",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "K-means (k = 3) on masked updates, Multi-Krum within each cluster, then selection from the lowest-variance cluster; approved updates are signed",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Peers use the per-peer commitments and committee signatures in the block to verify that the aggregation was computed honestly",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping",
+    "attackers": "10%",
+    "result": "Accuracy at round 100: 0.886 on Wearables_dataset (Biscotti 0.892, baseline 0.731) and 0.792 on MNIST (Biscotti 0.779, baseline 0.660)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "adversarial noise injection",
+    "attackers": "10% to 50% poisoners",
+    "result": "Attack success rate 0.03–0.75 on Wearables_dataset (Biscotti 0.10–0.80) and 0.07–0.68 on MNIST (Biscotti 0.08–0.75); reported as 1–15% lower than Biscotti",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 12,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Wearables_dataset",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "71,995.57 ms (Wearables_dataset) and 238,245.92 ms (MNIST) per iteration with 50 clients",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "A stake-selected committee filters noise-masked client updates with K-means and per-cluster Multi-Krum; approved updates receive light differential privacy noise and are secret-shared so that a second committee reconstructs only their sum for the blockchain.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 10% label-flipping, final accuracy was 0.886 (wearables) and 0.792 (MNIST), against 0.892 and 0.779 for Biscotti; under noise injection, the reported attack success rate was 1–15% lower than Biscotti's.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "System-level scalability saturates under the current configuration.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Modest speed in the scenario without attack is traded for robustness against adversaries.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The accounting of differential privacy is still to be formalized.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "On-chain verifiable aggregation commitments are still to be integrated.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Resistance to backdoor attacks is still to be assessed.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Hierarchical aggregation is to be developed for large-scale deployments.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 2 lists verification-time masking as separate secure aggregation, concealed from the combiner; reading 1 puts it under differential privacy.",
+   "decision": "The mask is DP noise shown to the verification committee, not cancelling masks for aggregation; it belongs in the single differential privacy row.",
+   "page": 7
+  },
+  {
+   "field": "methods: key_holder of secret sharing",
+   "difference": "Both readings say nobody; the sheet says committee members jointly.",
+   "decision": "The committee reconstructs only the sum; shares of a single update are never joined, so nobody.",
+   "page": 10
+  },
+  {
+   "field": "methods: key_holder of differential privacy",
+   "difference": "Reading 1 says not stated; reading 2 and the sheet say nobody for light DP.",
+   "decision": "The paper does not say who could remove the noise; noising peers know theirs and participants add their own. Not stated.",
+   "page": 9
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 2 gives stake-based VRF committee selection with gossip; reading 1 says not stated.",
+   "decision": "The paper describes committee selection and gossip but names no consensus protocol for the design.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits combining, checking and replacing the server; reading 1 includes them; the sheet omits combining.",
+   "decision": "Committees drawn from the blockchain nodes check and combine updates, and there is no server; all three roles are recorded.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits signatures and stake as separate items.",
+   "decision": "The block layout in Fig. 5 shows committee signatures and updated stake for each peer as fields.",
+   "page": 10
+  },
+  {
+   "field": "checks: update_stays_concealed",
+   "difference": "Reading 2 says yes; reading 1 says noise only.",
+   "decision": "The committee clusters updates masked by added DP noise, so the update carries noise only.",
+   "page": 8
+  },
+  {
+   "field": "checks: correct aggregation",
+   "difference": "Reading 2 omits it; reading 1 and the sheet include it.",
+   "decision": "Fig. 5 caption says commitments and signatures let clients verify the aggregation; peers also verify the computations on receiving a block.",
+   "page": 10
+  },
+  {
+   "field": "checks: integrity or origin",
+   "difference": "The sheet records a signature check of approved updates; neither reading does.",
+   "decision": "Signatures record the committee's approval; no separate step examining an update's integrity or origin is described. No row.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges label-flipping and noise injection; reading 1 separates them.",
+   "decision": "They are two experiments with different attacker shares and metrics (Table 1 and Fig. 6), so two rows.",
+   "page": 11
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 says latency; reading 2 says computation time.",
+   "decision": "The value is the full time per iteration, including flooding, noise retrieval, verification and aggregation, so latency.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists lower accuracy without poisoning; the sheet lists traded speed; reading 2 lists neither.",
+   "decision": "The authors explicitly state the trade of clean-scenario speed for robustness; this is recorded as the limitation.",
+   "page": 11
+  },
+  {
+   "field": "limits: aspect of DP accounting",
+   "difference": "Reading 1 and the sheet say hiding the updates; reading 2 says other.",
+   "decision": "Differential privacy is applied to protect the updates, so the aspect is hiding the updates.",
+   "page": 14
+  }
+ ]
+}

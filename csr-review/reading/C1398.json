@@ -1,0 +1,301 @@
+{
+ "id": "C1398",
+ "kind": "design",
+ "title": "Blockchain-based node authentication algorithm for securing electronic health record data transmission",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT healthcare, electronic health records (EHR)",
+  "learning arrangement": "central cloud server trains an RNN classifier on decrypted data; not federated learning",
+  "ledger type": "permissioned (Hyperledger Fabric), simulated",
+  "platform": "Hyperledger Fabric (simulated by a custom Python class), Keras RNN, Fernet and RSA",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Homomorphic encryption is said to keep EHR data encrypted during transmission and processing. Yet the decrypted data go to the cloud server for RNN classification, so the server sees plaintext. No model updates are shared. Key holder is not clearly stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "eavesdroppers and unauthorised parties during transmission and processing",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "network attackers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Hyperledger Fabric ledger gives an immutable record of transactions and tamper detection, and it holds EHR data. It is only simulated by a custom class. No smart-contract jobs for training are described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Homomorphically encrypted EHR data",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transactions in blocks",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A centralized server runs authentication and challenge generation, so it must be trusted. The cloud server sees decrypted data for classification. The certificate authority grants access. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Centralized authentication server",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud server (classifier)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Certificate Authority",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "There is no check of model updates. The server verifies node identity with hash and signature, then a challenge-response. These are origin checks on requests, and the server sees the decoded request.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "node identity via hash and digital signature of the request",
+      "who checks": "receiving server",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "challenge-response with node credentials",
+      "who checks": "server",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The adversary holds encrypted data and observes traffic without keys. Claimed defences are against brute force, replay, tampering and interception. None is tested by an experiment. Only accuracy, timing and a security rate are reported.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External attacker with encrypted data and network traffic, no keys",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "brute-force attacks and data interception",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Blockchain interactions were simulated with a custom class on a GPU, using the MIMIC-III DIAGNOSES_ICD data. Accuracy was 99.01%. Encryption of 25 MB took 3750 ms. Comparisons were against MKP-ABE, KP-ABE, ECC, RSA and AES.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation with a custom Hyperledger class on a GPU",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5000",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "DIAGNOSES_ICD (MIMIC-III)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MKP-ABE, KP-ABE, ECC, RSA, AES",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, 5 MB file",
+      "value": "330 ms",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption time, 20 MB",
+      "value": "2254 ms (decryption 2603 ms)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors name scalability to large IoT networks, legacy-system integration and adapting to changing environments as open. They also propose studying regulatory compliance and advanced encryption. The evidence shows no attack tests and a simulated chain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Scalability to large IoT networks",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Integration with legacy systems and regulatory compliance in deployment",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain interactions are simulated, not a real network",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Decrypted data go to the cloud server",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

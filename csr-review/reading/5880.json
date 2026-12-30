@@ -1,0 +1,532 @@
+{
+ "id": "5880",
+ "kind": "design",
+ "title": "Data Protection: Privacy-Preserving Data Collection with Validation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Privacy-preserving data collection from smart/mobile devices (motion sensor time series and facial images) for ML services",
+  "learning arrangement": "central: each data collector trains its own models centrally; not federated learning",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data are transformed to hide private attributes and identity from the data collector. Detection-model noise and true labels are encrypted and opened only inside the verifier's SGX enclave. No model updates are combined.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "data collector (private attributes and user identity; autoencoder-based sanitisation run by the data owner)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "data collector (original detection model hidden by random noise on weights)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "verifier's secure enclave, which decrypts the noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "data collectors and verifier outside the enclave (test data, true labels and added noise on the blockchain)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "secure enclave (decrypts within it)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "other",
+      "from whom": "untrusted verifier host (noise, true labels, validation computation)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "secure enclave",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain is a trusted shared ledger through which parties interact. It holds the transformation-model hash, thresholds, encrypted validation data (test data, labels, noise), intermediate results and validation results.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of transformation model parameters",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Accuracy degradation thresholds claimed by the data collector",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted test data and true labels",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted noise added to the detection model",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Modified detection model",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Intermediate results and layer inputs computed on test data",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Validation results",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data owner's privacy requirements (attributes, thresholds, target-service labels), exchanged via the blockchain",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The secure enclave, the blockchain and the organisation supplying detection models must be trusted. The verifier is semi-honest (follows the protocol but curious), and data owners are assumed honest.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Secure enclave (Intel SGX) on the verifier",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain (shared ledger)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted third party providing the detection models (e.g. non-profit organisation or government)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Verifier (to follow the validation steps)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Data owners",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No training updates are verified. The collector and an enclave-equipped verifier test the finished sanitisation model against privacy thresholds; data owners check its hash. The verifier corrects the collector's intermediate results inside the enclave.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Sanitisation performance of the transformation model: detection-model accuracy and accuracy degradation against thresholds",
+      "who checks": "verifier (secure enclave) together with the data collector",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Hash of the received transformation model matches the hash on the blockchain",
+      "who checks": "data owners",
+      "sees the update": "fully",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Forged intermediate results from the data collector, revealed by near-random accuracy after noise correction",
+      "who checks": "verifier with secure enclave",
+      "sees the update": "fully",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It targets private-attribute and identity inference, useless or unverified sanitisation models, forged results and verifier collusion. Experiments test attribute inference, identity inference and forged inputs; collusion and ledger tampering are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data collector (may supply a non-protective model, infer attributes, forge results)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Verifier",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "private attribute inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "MotionSense, ours: gender 47.4% (about 7% with attribute modification; original 92.3%); age 3.8% (original 78.3%)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "user identity re-identification",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "MotionSense: identity accuracy 1.3% (original 84.3%)",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forged inputs / forged IRs",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "after correction: gender accuracy 47.92% to 56.91%; identity accuracy 3.06% to 4.13%",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "useless autoencoder model that does not reduce inference risk",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "veriﬁer colludes with the data collector",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "learning the modified detection model over multiple validations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper resistance of transactions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks or membership inference attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on an SGX desktop verifier and a GPU collector with MotionSense and RAF-DB, against ObscureNet and Zhang et al. Enclave latency and transformation time and size were measured; no blockchain cost is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Real machines: verifier Intel i7-8700, 16 GB RAM, Ubuntu 18.04 with SGX; collector Tesla P100 16 GB GPU; no blockchain deployment described",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MotionSense (accelerometer and gyroscope data, 24 subjects)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "RAF-DB (about 30 K facial images)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ObscureNet [23] (ObscureNetCNN for images)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Zhang et al. [36]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Native GPU inference without SGX",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Enclave time, two convolutional layers (512×512×3×3)",
+      "value": "0.1 s",
+      "measured on": "real device",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Same block outside the enclave",
+      "value": "0.003 s",
+      "measured on": "real device",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Enclave time per hidden layer, L1 to L5",
+      "value": "about 0.015 to 0.40 s",
+      "measured on": "real device",
+      "page": 15,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running the data transformation",
+      "value": "about 1.6 s",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training the data transformation model",
+      "value": "several hours",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transformation model size",
+      "value": "about 69 MB (images); 2 MB (time series)",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Leaked secret data on the blockchain could let collectors forge validation; defending against this is future work. Inference attacks on models are out of scope, the ledger is assumed trusted, and no blockchain overhead is reported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Disclosure of secret on-chain data would let collectors forge and pass validation",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Study defences against leakage of the secret data",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The blockchain ledger is assumed trusted",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Model inversion and membership inference are outside the scope",
+      "who says so": "the authors: a limitation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "SGX protected memory is limited; larger models need paging, so few computations can run in the enclave",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Latency is measured only for model layers in the enclave; no blockchain cost is reported",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Suitability for mobile devices is argued from model size; no mobile device appears in the setup",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

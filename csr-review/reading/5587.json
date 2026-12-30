@@ -1,0 +1,483 @@
+{
+ "id": "5587",
+ "kind": "design",
+ "title": "A Lightweight and Secure Deep Learning Model for Privacy-Preserving Federated Learning in Intelligent Enterprises",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Intelligent enterprises using IoT data",
+  "learning arrangement": "Decentralised: clustered federated learning, with a leader miner on the blockchain acting as aggregation server",
+  "ledger type": "Consortium blockchain",
+  "platform": "not stated",
+  "consensus": "not stated; the simple miner with the highest reward becomes leader miner"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Cluster-head gradient values are encrypted with CKKS homomorphic encryption and aggregated without decryption, hiding them from the honest-but-curious server. The index vector is only compressed and the leader miner decodes it. Selected enterprises get the secret key through the blockchain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "The honest-but-curious server (leader miner) and outside intruders; only the cluster-head gradient vector is encrypted, while the index vector is merely encoded",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "Selected local enterprises; the public and secret keys are registered in the blockchain for them to download",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain distributes models and keys, records updates and the global model, and its miners select enterprises, check local models and aggregate. On-chain are initial models, CKKS keys, encoded index vectors, encrypted gradient vectors and global models.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Three initial models",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CKKS-FHE parameters with the public and secret keys",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Index vector of each enterprise's update, encoded with adaptive Huffman coding",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cluster-head gradient vector of each enterprise, encrypted with CKKS-FHE",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Averaged global model of each round",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The server (leader miner) is assumed honest but curious, so it is trusted to aggregate correctly. Normal enterprises must outnumber intruders. The simple miner is relied on to select enterprises randomly and check integrity.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Server, a role played by the leader miner, assumed honest but curious",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of the enterprises",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Simple miner, which selects enterprises at random and checks integrity",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The server side compares each local model with the previous global model by cosine similarity and drops outliers; the similarity is written over encrypted models. A simple miner also evaluates integrity. No check of training or aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether the cosine similarity between the local model and the previous global model lies between -0.7 and +0.7; five consecutive failures exclude the enterprise",
+      "who checks": "The server side",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of the models; the method is not stated",
+      "who checks": "The simple miner, on the server side",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist data and model poisoning, collusion, membership inference and reconstruction. Experiments cover poisoning with 20% malicious enterprises, without naming the type, and gradient-matching leakage. Collusion and membership inference are only argued.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Local enterprises (intruder enterprises)",
+      "behaviour": "malicious",
+      "how many": "Fewer than the normal enterprises; 20% in the experiments",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks (data or model poisoning not specified in the test)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of enterprises",
+      "result": "Accuracy on CIFAR-10 about 75% with 100 enterprises, against about 53% to 67% for the six baselines (read from the graph)",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack, measured as gradient matching loss (reconstruction of samples)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of enterprises",
+      "result": "Gradient matching loss 0.17 from round 20 to 100, above the 0.15 leak threshold; baselines 0.015 to 0.13",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack (MIA)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collude attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "PyTorch simulations on macOS with 20 to 100 enterprises, four data sets and six baselines measured accuracy, communication and computation. Communication costs fell by 17% to 25% and computation by 7% to 11%. Blockchain costs are not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python 3.10.9 and PyTorch on macOS Ventura; hardware not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 to 100 enterprises",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 communication rounds; 100 for the inference attack test",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Sent140",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FEMNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAdam",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "STC (sparse ternary compression)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CFL (clustered federated learning)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RFA (robust federated aggregation)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/rezafotohi/FedAnilPlus",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication reduction over existing approaches",
+      "value": "17%, 21% and 25%",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Computation reduction over existing approaches",
+      "value": "7%, 9% and 11%",
+      "measured on": "server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total communication, Sent140, 100 enterprises",
+      "value": "about 2,950 Kb (read from the graph)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Total communication, CIFAR-10, 100 enterprises",
+      "value": "about 3,300 Kb (read from the graph)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Computation time, Sent140, 100 enterprises",
+      "value": "about 330 min (read from the graph)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Computation time, CIFAR-10, 100 enterprises",
+      "value": "about 350 min (read from the graph)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design assumes an honest-but-curious server and a normal majority, and homomorphic encryption makes it costlier than FedAvg. The secret key is put on-chain and the index vector stays unencrypted. Future work covers feature, label and data type skew.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The index vector of each update is not encrypted, so the server can decode it and learn how often each index occurs",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The secret key of the homomorphic encryption is registered in the blockchain together with the public key",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The server is assumed to be honest but curious, and normal enterprises must outnumber intruders",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Computation costs more than FedAvg because of quantization and homomorphic encryption",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Homomorphic encryption is the heaviest computation on the client side, of order N squared",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack tests use a single share of malicious enterprises, 20%",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend the model to three non-IID skews: feature, label and data type",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

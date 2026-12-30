@@ -1,0 +1,352 @@
+{
+ "id": "C3528",
+ "kind": "design",
+ "title": "Machine Learning on Cloud with Blockchain: A Secure, Verifiable and Fair Approach to Outsource the Linear Regression",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Cyber-physical social systems; resource-constrained devices outsourcing linear regression",
+  "learning arrangement": "Central: one client outsources training to one cloud server; not federated",
+  "ledger type": "Public ledger in the design; private local Ethereum chain (Ganache) in the prototype",
+  "platform": "Ethereum (Solidity smart contract, simulated with Ganache)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "There are no model updates. The client blinds its training matrix, and so the computed result, with secret random elementary transformation matrices before outsourcing. The cloud server cannot read either; only the client holds the key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "raw data",
+      "from whom": "the cloud server that performs the training computation; the result is also returned in blinded form",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the client",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum smart contract acts as middleman: it holds fee and deposit, settles payment on the verification outcome, and stores tasks. On-chain are blinded matrices, blinded results, fees, task status and account addresses. The prototype verifies off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Blinded training matrices of the task (task parameters)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Blinded computation result R'",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Service fee and deposits",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task ID and task status",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Ethereum addresses of client and cloud server",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The cloud server is untrusted. The fair payment platform must verify and pay correctly; in the prototype this depends on an off-chain verification result whose operator is not named. No trust is needed in it for privacy.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Fair payment platform (blockchain verification and payment system)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Off-chain verifier in the prototype (operator not stated), whose result the smart contract accepts",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The fair payment platform checks the cloud's returned result with a random-vector matrix equation. It sees only blinded inputs and the blinded result, not the client's real data or model. In the prototype the multiplication runs off-chain.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "whether the blinded matrix result R' returned by the cloud is correct, by testing V1 = V2R' with a random vector",
+      "who checks": "fair payment platform on the blockchain; off-chain multiplication in the prototype",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to stop a cloud server from learning inputs or outputs, returning false results, or being paid for them, and a client from withholding payment. These claims are argued or proved only; no attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Cloud server",
+      "behaviour": "both",
+      "how many": "one cloud server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Client (outsourcer) who may refuse to pay",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious behavior of the cloud server: returning invalid results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "cloud server guessing or revealing the inputs or outputs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "outsourcer not paying after receiving the results (unfair payment)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "All phases were run in Python on one Windows desktop, averaged over 20 runs. For a 5500 × 5000 matrix, client time fell from about 760 s to about 95 s. Gas, latency and energy were not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: one Windows 10 computer, i5-6500 at 3.20 GHz, 8 GB memory, Python; the authors call it a simulation of all phases",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "no named data set; matrices X from 2000 × 1500 to 5500 × 5000",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "linear regression run by the client without outsourcing (experiment)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Client time with the scheme against without outsourcing, 5500 × 5000 matrix",
+      "value": "about 95 s against about 760 s (read from the graph)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Client time with the scheme against without outsourcing, 2000 × 1500 matrix",
+      "value": "about 11 s against about 22 s (read from the graph)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Blinding (ProbGen) time, 5500 × 5000 matrix",
+      "value": "about 55 s (read from the graph)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Recovery time, 5500 × 5000 matrix",
+      "value": "about 40 s (read from the graph)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Verification time, 5500 × 5000 matrix",
+      "value": "about 8.5 s (read from the graph)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication",
+      "value": "two blinded matrices (m × n and n × m) sent and one n × m result returned; no size in bytes given",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Verification is too heavy for current Ethereum, so it runs off-chain; secure on-chain randomness is hard; and the scheme covers only linear regression. The authors plan private, verifiable and fair outsourcing for other machine learning algorithms.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Matrix-vector verification exceeds Ethereum's current capacity for large matrices, so the prototype does it off-chain",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verification needs a random vector, but secure random number generation on a blockchain is very challenging",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend private, verifiable and fairly paid outsourcing to other specific machine learning algorithms; this work covers only linear regression",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The ledger is public, so on-chain verification must not involve sensitive data and outsourcing algorithms must be publicly verifiable",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure efficiency only; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Client costs are measured on a desktop computer, not on a resource-constrained device",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

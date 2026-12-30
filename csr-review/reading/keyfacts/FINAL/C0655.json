@@ -1,0 +1,437 @@
+{
+ "id": "C0655",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "industry and manufacturing",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 11,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 12,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "enclave",
+   "detail": "Intel SGX enclaves (Blockchain-Assisted TEE Aggregation), run by blockchain nodes in Algorithm 2",
+   "page": 18,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "trusted execution environment",
+    "scheme": "Intel SGX",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Updates are decrypted and processed only inside the Intel SGX enclaves, isolated from the host",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "Encryption with a Diffie-Hellman key; cipher not named",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "The enclave decrypts each local model with its key K_i before aggregation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian mechanism (σ = 1.51, ε = 1.0, δ = 10−5) with gradient clipping",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Noise is added inside the enclave after decryption and is not removed",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Private Ethereum network (PoS), 5 validators, 2 s blocks",
+   "page": 18,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of Stake (PoS), with agreement of at least 2/3 of validators on the Merkle root",
+   "page": 18,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "Merkle root of the global model shards and the IPFS content identifier (CID)",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Merkle roots of model updates",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Signature of the aggregator on the Merkle root",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Token incentive transactions",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Merkle roots of learner credentials",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "attestation of an enclave",
+    "what": "The attestation report of each encrypted local update is verified before the update is decrypted",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "At least 2/3 of validator nodes must agree on the Merkle root of the global model, otherwise it is discarded and aggregated again",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "attestation of an enclave",
+    "what": "A remote attestation signature over the hash of the global model proves enclave integrity to clients",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "The aggregated model is rejected unless cosine similarity across its text, vision and sensor embeddings is at least 0.85",
+    "who": "enclave",
+    "update_stays_concealed": "does not apply",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "Sybil attack",
+    "attackers": "not stated",
+    "result": "Accuracy 78.9% with the blockchain layer versus 68.2% without",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "Byzantine failures",
+    "attackers": "not stated",
+    "result": "The enclave prevents a 12% accuracy drop",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "membership inference",
+    "attackers": "not stated",
+    "result": "Membership inference accuracy falls from 85% to 12% on Edge-IIoTset with differential privacy",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "attack": "free riding",
+    "named": "free-riding",
+    "attackers": "not stated",
+    "result": "Free-riding 3.1% with weighted token incentives versus 52.7% without incentives",
+    "page": 19,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 25,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "UMA-SAR",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "name": "ModBand",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "name": "OpenMMLA",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "name": "Edge-IIoTset",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "OpenPack",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "name": "Industrial IoT Data Collection with AGVs",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "MIAM",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Aggregation time 5.2 s at 50 devices, 8.9 s at 100 devices",
+    "page": 25,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "End-to-end latency 1.4 s at 50 devices, 2.3 s at 100 devices",
+    "page": 25,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "Power of 12 W with Intel SGX versus 8 W baseline",
+    "page": 27,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Edge devices train multimodal models and send encrypted updates to Intel SGX enclaves, which decrypt, clip, add noise and average them; attestation and validator agreement on a Merkle root verify the result on a consortium Ethereum blockchain.",
+   "page": 12,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 50 devices, aggregation took 5.2 s against 7.8 s for blockchain with SGX and 6.9 s for multimodal federated learning, and multimodal accuracy was 78.9% against 72.5% and 74.2%.",
+   "page": 23,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Learners are simulated by edge nodes; human learning outcomes were not measured and need user studies.",
+    "kind": "limitation",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Operation with more than 100 nodes was not tested.",
+    "kind": "limitation",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "SGX enclaves raise power from 8 W to 12 W.",
+    "kind": "limitation",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Build energy-efficient consensus protocols and lightweight cryptography to reduce the load on edge devices.",
+    "kind": "future work",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Healthcare use would need stronger differential privacy than the ε = 1.0 used.",
+    "kind": "limitation",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Edge hardware is only semi-trusted because SGX is vulnerable to side channels and cache attacks.",
+    "kind": "limitation",
+    "page": 18,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "TEE concealed from combiner: yes (reading 1, sheet) or no (reading 2)",
+   "decision": "Yes: updates are decrypted only in isolated enclave memory, so the operator running the aggregation cannot read them.",
+   "page": 18
+  },
+  {
+   "field": "methods",
+   "difference": "TEE key holder: combining party, each participant, or not stated",
+   "decision": "Nobody: by the definitions this applies when an enclave alone processes the plaintext.",
+   "page": 12
+  },
+  {
+   "field": "methods",
+   "difference": "Separate encryption row in reading 1 and sheet, absent in reading 2",
+   "decision": "Kept: updates are encrypted with a Diffie-Hellman key before transmission and decrypted by the combining enclave, hence not concealed from it.",
+   "page": 12
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet lists zero-knowledge proof as a hiding method",
+   "decision": "Left out: the proofs protect credentials and identity attributes, not updates or training data.",
+   "page": 9
+  },
+  {
+   "field": "methods",
+   "difference": "Differential privacy key holder: nobody or not stated",
+   "decision": "Nobody: the Gaussian noise is added permanently and no party removes it.",
+   "page": 12
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits combining updates and checking proofs",
+   "decision": "Both kept: Algorithm 2 aggregates on blockchain nodes, and Table 4 states Groth16 proofs via smart contracts.",
+   "page": 17
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 records the model's Merkle root and CID as hash of updates and omits credentials",
+   "decision": "Root and CID belong to the global model; the paper separately names Merkle roots of model updates and credentials.",
+   "page": 17
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 lists reputation weighting as a check",
+   "decision": "Left out: reputation comes from label accuracy, peer review and task completion, not from the updates.",
+   "page": 16
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet lists gradient clipping and label voting as checks",
+   "decision": "Left out: clipping bounds sensitivity for differential privacy; voting examines data labels, not updates.",
+   "page": 12
+  },
+  {
+   "field": "checks",
+   "difference": "Client-side attestation of the global model only in reading 1",
+   "decision": "Kept: the signature over the hash of the global model proves enclave integrity to clients.",
+   "page": 18
+  },
+  {
+   "field": "checks",
+   "difference": "Merkle root agreement by blockchain nodes or by a selected committee",
+   "decision": "Blockchain nodes: the root is broadcast to all validator nodes, with no selection per round.",
+   "page": 17
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Byzantine failures and free-riding missing in reading 2",
+   "decision": "Kept: the ablation reports the Byzantine accuracy effect, and Table 6 measures free-riding under four incentive strategies.",
+   "page": 19
+  },
+  {
+   "field": "data_sets",
+   "difference": "AGV data set missing in reading 2",
+   "decision": "Kept: it is among the seven data sets gathered for testing, though no separate result is reported for it.",
+   "page": 7
+  },
+  {
+   "field": "clients",
+   "difference": "Sheet gives 50 nodes, readings give 100",
+   "decision": "100: the scalability analysis in Table 9 reports results for 100 devices.",
+   "page": 25
+  },
+  {
+   "field": "limits",
+   "difference": "Sixth limit: SGX side channels (reading 1) or deployment complexity (reading 2)",
+   "decision": "Side channels kept because the authors name SGX attacks as a limitation and trust matters more here; the list allows six.",
+   "page": 18
+  }
+ ]
+}

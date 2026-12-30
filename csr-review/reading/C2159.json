@@ -1,0 +1,490 @@
+{
+ "id": "C2159",
+ "kind": "design",
+ "title": "Blockchain-Enabled Secure Federated Learning for Electronic Medical Records: A Scalable and Privacy-Preserving Framework",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare: electronic medical records across multiple hospitals (simulated)",
+  "learning arrangement": "central server (FedAvg aggregation by an off-chain listener service, coordinated through the ledger)",
+  "ledger type": "permissioned (consortium)",
+  "platform": "Hyperledger Fabric v2.x",
+  "consensus": "Raft (ordering service)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates get differential-privacy noise, AES-256 encryption and pairwise masking (so the aggregator cannot read individual ones); channels use TLS. Homomorphic encryption is mentioned only in the abstract. Who holds decryption keys is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "membership inference and model inversion attackers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "outsiders on the communication channels (not stated explicitly)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; data stay at each hospital under federated learning",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Hyperledger Fabric ledger handles update exchange, verification, authentication, access control and audit. It takes encrypted client updates, metadata and global model states; aggregation runs off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted client model updates",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Log metadata (content not specified)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model states, including the off-chain aggregation result",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not stated explicitly. The design relies on the off-chain aggregation service, the Fabric organisations' endorsing peers, the Raft ordering service and the certificate-based membership service.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Off-chain aggregation listener service",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Endorsing organisations/peers (2 of 3 organisations)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Raft ordering service (one orderer per organisation)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric MSP certificate authority",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Updates are screened by cosine-distance outlier scoring and trimmed-mean aggregation, and submissions are tied to identities through ledger audit and endorsement. Who runs the screening, and how it reads masked updates, is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Outlier score of each update: cosine distance to a robust centre",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Robust aggregation by trimmed mean (CNN only)",
+      "who checks": "not stated (aggregation step)",
+      "sees the update": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Identity-bound submission of updates, via ledger audit and endorsement policy",
+      "who checks": "Fabric network (endorsing organisations)",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning (label flipping, backdoor), Sybil clients, membership inference and model inversion. Poisoning, backdoor, Sybil and membership inference are said to be tested; no Sybil result is reported, and model inversion is untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients (Sybil, data poisoning)",
+      "behaviour": "malicious",
+      "how many": "≤30% of clients",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Inference attacker with auxiliary non-overlapping data",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator (prevented from reading individual updates)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (\"a subset of clients\")",
+      "result": "Anomalous updates detected with 87% ±3.1 success under poisoning",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–40% malicious clients (Fig. 3.a)",
+      "result": "ASR about 62% on unprotected FL, about 18% under FL+BC with anomaly detection and DP",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil clients",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "≤30% malicious (stated in threat model)",
+      "result": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "MI-AUC about 0.51 ±0.02 with DP (ε≈2.0) versus 0.64 ±0.03 for vanilla FL",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "aggregator reconstructing individual client updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on MIMIC-III with 20 virtual hospitals, against centralised learning and FL without blockchain. Reported for FL+BC: 210 ms median round latency, 9.8 MB per round, 47 TPS.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Controlled simulation; containerized tooling; hardware not specified",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 virtual hospitals, half sampled per round; scaled from 5 to 50",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3 organisations, each with 4 peers and 1 orderer",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200, or early stopping on global validation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III v1.4",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized learning",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning without blockchain (vanilla FL)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Median round latency (p50)",
+      "value": "210 ±18 ms (FL: 240 ±20 ms)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "95th percentile round latency (p95)",
+      "value": "310 ±25 ms (FL: 360 ±30 ms)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Bandwidth per round",
+      "value": "9.8 ±0.5 MB (FL: 12.0 ±0.6 MB)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average training time per round",
+      "value": "2.1 ±0.1 s (FL: 2.0 ±0.1 s)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total time to convergence",
+      "value": "44 ±3 min (FL: 42 ±3; centralized: 38 ±3)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ledger throughput",
+      "value": "47 ±4 TPS",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "p95 latency growth from 5 to 50 clients",
+      "value": "about 24%",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note simulation-only testing and incomplete attack coverage, and propose real deployment, more datasets, Byzantine-robust aggregation, adaptive consensus, reputation weighting, zero-knowledge verification and fairness audits.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Simulation only; does not capture live hospital bandwidth fluctuation, device heterogeneity or delays",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Large-scale Sybil, model inversion and complex backdoor triggers still need assessment",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Byzantine-robust aggregation, reputation-based weighting and zero-knowledge verification proposed",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregation runs off-chain in a listener service; no check of its correctness is described",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reported latency conflicts with Fig. 2.a, which plots about 2,050 ms median at 20 clients",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Homomorphic encryption is claimed in the abstract, but the method describes only AES-256, DP and masking",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Validation on more EMR datasets, real facility pilots, clinical utility analysis and fairness audits proposed",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

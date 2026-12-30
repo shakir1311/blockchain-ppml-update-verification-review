@@ -1,0 +1,552 @@
+{
+ "id": "C2852",
+ "kind": "design",
+ "title": "Blockchain-Based Trusted Federated Learning with Pre-Trained Models for COVID-19 Detection",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Medical: COVID-19 detection from CT images across medical institutions",
+  "learning arrangement": "Horizontal federated learning with two central servers (resolver and validator) plus blockchain storage",
+  "ledger type": "Permissioned blockchain",
+  "platform": "Hyperledger Fabric 2.3",
+  "consensus": "SmartBFT (Byzantine fault tolerant)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "CKKS encryption hides local updates from the resolver (validator holds that key); all clients share the key to on-chain copies and the global model. Differential-privacy noise perturbs gradients; a random vector masks the global model from the validator.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Resolver (combining server), which receives updates encrypted under the validator's key pkv",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Validator (holds skv); issued by the Key Management Center",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Anyone without skx who reads the on-chain copies (all clients hold skx)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "All clients (shared skx); issued by the Key Management Center",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "Resolver and others without skx; the global model is stored encrypted under the client key pkx",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "All clients (shared skx); issued by the Key Management Center",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "global model",
+      "from whom": "Validator, which decrypts and re-encrypts the masked global model",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Resolver (generates the random vector)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "Untrusted clients and servers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "Users without permission on the permissioned blockchain",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Permissioned Hyperledger Fabric records the training and stores encrypted local and global models, the initial model and server intermediate results, controls membership and access, and orders and verifies transactions for traceability.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Original (initial) global model",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Clients' local models, CKKS-encrypted under pkx and under pkv",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted global model of each round",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of selected (trusted) clients C*",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Intermediate results of the resolver and validator",
+      "personal data": "unclear",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A key management authority, two honest-but-curious, non-colluding servers (resolver, validator), a sufficiently honest client majority, at most f Byzantine consensus nodes among 3f+1, and the Fabric certificate authority.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Management Center (third-party authority)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Resolver (central server)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validator (second central server, not colluding with the resolver)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Client majority (malicious clients must satisfy 2f + 2 < n)",
+      "for what": "correctness",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consensus (orderer) nodes: at most f Byzantine",
+      "for what": "correctness",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hyperledger Fabric CA (certificate authority)",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The resolver computes encrypted distances between updates and the validator decrypts only the distances to run Multi-Krum. Peers verify transactions; recorded intermediate results are meant to help expose dishonest servers.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Squared Euclidean distances between local models; Multi-Krum selects those closest to the majority",
+      "who checks": "Resolver (computes on ciphertext) and validator (decrypts distances and selects)",
+      "sees the update": "partly",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Each transaction in a block, for ledger consistency and legitimacy",
+      "who checks": "Peer nodes in the channel",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Behaviour of the central servers, from intermediate results recorded on chain (procedure not specified)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, inference, model extraction, unauthorised sharing, dishonest servers, tampering and Byzantine nodes. Only poisoning (label inversion, up to 50% malicious clients) is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients (participants)",
+      "behaviour": "malicious",
+      "how many": "f of n; robustness requires 2f + 2 < n",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Resolver",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server, not colluding with the validator",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Validator",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server, not colluding with the resolver",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain consensus nodes",
+      "behaviour": "malicious",
+      "how many": "at most f Byzantine of 3f + 1 = n",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack (label inversion)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "f = 0, 1, 3, 5 of 10 clients (0%, 10%, 30%, 50%)",
+      "result": "Multi-Krum hardly changes up to 30%, drops at 50%; read from Figure 12 at epoch 100: about 0.81 at 30%, 0.75 at 50% (Mean about 0.60 at 50%)",
+      "page": 31,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "model extraction attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "permission control (sharing of models with unauthorized entities)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious behavior of the server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof (models cannot be deleted or modified)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious attacks on the blockchain (Byzantine nodes)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Docker-simulated setup on one GPU server using 2000 STOIC CT scans, 10 clients, 100 epochs and 4–16 consensus nodes. CKKS encrypts 1024 values in 0.17 s; blockchain latency is about 36–55 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: Docker virtual distributed environment on a server (Ubuntu 20.04, Intel Core i7, Nvidia 3080ti, 64 GB RAM, 4 TB HDD)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (robustness experiment)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4, 7, 10, 13, 16 consensus nodes",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 global epochs",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "STOIC public training set: 2000 CT images, split 6:2:2",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VGG-16 and ResNet-50 (with and without pre-trained weights)",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum and Mean aggregation rules",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier and BFV homomorphic encryption",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "CKKS encryption time (1024 values, 8 KB)",
+      "value": "0.17 s",
+      "measured on": "server",
+      "page": 32,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "CKKS decryption time (1024 values)",
+      "value": "0.06 s",
+      "measured on": "server",
+      "page": 32,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "CKKS aggregation time (1024 values)",
+      "value": "0.24 s",
+      "measured on": "server",
+      "page": 32,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "CKKS ciphertext size for 8 KB plaintext",
+      "value": "1 MB",
+      "measured on": "server",
+      "page": 32,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain consensus latency, 4 to 16 nodes",
+      "value": "about 36 to 55 ms",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Blockchain throughput, 4 to 16 nodes",
+      "value": "about 370 to 328 tps",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Paillier encryption time (comparison, 1024 values)",
+      "value": "43.08 s",
+      "measured on": "server",
+      "page": 32,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Limits include trusted key authority and non-colluding servers, failure at 50% malicious clients, one tested attack, heavy server load and simulated testing. Future work: efficiency, accuracy, robustness, privacy and other medical fields.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Relies on two honest-but-curious servers assumed not to collude",
+      "who says so": "the authors: a limitation",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Every client receives the same secret key skx, which decrypts the pkx-encrypted local models stored on chain",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Multi-Krum cannot stop poisoning when 2f + 2 < n is not met, e.g. 50% malicious clients",
+      "who says so": "the authors: a limitation",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning test uses data perturbation such as label inversion; inference and extraction attacks are not run",
+      "who says so": "the evidence in the paper",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Servers, especially the resolver, carry most of the computation and storage overhead",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated in a Docker virtual environment on a server, not across real institutions",
+      "who says so": "the evidence in the paper",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Further experiments to improve efficiency, accuracy, robustness and privacy",
+      "who says so": "the authors: future work",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend the scheme to other medical fields",
+      "who says so": "the authors: future work",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

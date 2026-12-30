@@ -1,0 +1,342 @@
+{
+ "id": "6569",
+ "kind": "design",
+ "title": "Privacy-Preserving Deep Learning Model for Decentralized VANETs Using Fully Homomorphic Encryption and Blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Vehicular ad-hoc networks (VANETs), intelligent transportation, edge computing",
+  "learning arrangement": "decentralised (EC nodes train local models and share weights via blockchain, no central server)",
+  "ledger type": "two blockchains (TCI and WPS), permissioned-like among EC nodes",
+  "platform": "not stated (own blockchain; NS-3, SUMO, Python simulation)",
+  "consensus": "Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Traffic data are FHE-encrypted so EC nodes train on ciphertext and cannot read data, labels or results; clients with the private key decrypt. Weight sets are said to be encrypted on the WPS chain, with no scheme or key holder stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "EC nodes and DPDL model providers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "authenticated client (vehicle/RSU) holding the private key",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other vehicles and adversaries",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "LEA",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two blockchains: the TCI chain shares encrypted traffic data among EC nodes, and the WPS chain shares encrypted local weight sets for asynchronous model update. Both hold data derived from vehicles; no smart contracts are described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted VSM and TCI traffic data blocks (Merkle root, hashes)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted local weight parameter sets (WPS blocks)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "LEA and CA must be trusted to register vehicles, issue and revoke certificates and track malicious vehicles. EC nodes are assumed to follow Raft consensus. Clients holding the FHE private key are trusted for decryption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Law Enforcement Authority (LEA) and Certificate Authority (CA)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "EC nodes (Raft leader and majority)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of model updates for poisoning or training correctness is described. Only vehicle messages are checked by signature and certificate, with the LEA tracking forged messages; the blockchain gives hash integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature and certificate of vehicle safety messages",
+      "who checks": "receiving vehicles, with LEA and CA revoking certificates",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "block consistency via Merkle tree and hash chain",
+      "who checks": "EC nodes via Raft consensus",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against model extraction, model inversion, membership inference and identity attacks. Experiments test only model inversion and membership inference; extraction and identity privacy are argued. Poisoning of updates is not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Black-box adversary querying the DPDL model",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious vehicles",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "EC nodes / model providers (curious about plaintext)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model inversion attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Attack accuracy fell from 0.58 (full confidence output) as fewer confidences were output; training 0.86 and test 0.74 accuracy at full output, slight decline otherwise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Attack accuracy fell from 0.62 to 0.34 as λ rose from 2e-4 to 8e-3; test accuracy 0.78 to 0.67",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model extraction attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Identity privacy (identity revealing)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Forged message / identity theft by malicious vehicle",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on 10 edge nodes with NS-3, SUMO and Python, using a CNN for congestion classification. Compared with cloud VANET, DeepChain, DPGAN and DSPA on communication, execution time, latency and throughput. FHE cost is not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on 10 distributed computing nodes (Intel Core i5-6400, 6 GB DRAM) with NS-3 and SUMO",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 to 400 vehicles (25 to 150 in the throughput test)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 EC nodes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated traffic data for congestion classification (10 categories), CNN model",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DeepChain, DPGAN, DSPA, cloud-based VANET, non-blockchain DVANET",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average latency (non-blockchain DPDL DVANET)",
+      "value": "287.28 ms to 823.69 ms for 25 to 150 vehicles",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput of cloud-based VANET",
+      "value": "1.89 Mbps to 4.25 Mbps for 25 to 150 vehicles",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations or future work. The paper shows blockchain writing adds execution time, evaluation is simulation only, and few attacks are tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Writing weight sets to the blockchain increases training and update time",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is by simulation on 10 nodes, no real vehicles",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Transmission security is not analysed and only two attacks are tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "LEA and CA are central authorities for identity and revocation",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

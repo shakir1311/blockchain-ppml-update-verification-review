@@ -1,0 +1,440 @@
+{
+ "id": "3123",
+ "kind": "design",
+ "title": "Enhancing C-V2X With Blockchain and Zero-Knowledge Proofs for Improved Privacy and Trustworthiness",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "C-V2X / Intelligent Transportation Systems (traffic condition data sharing)",
+  "learning arrangement": "decentralised; no federated model training. Vehicles send zk-SNARK proofs to trust nodes, which aggregate them for the blockchain. ML nodes run an LSTM reputation model.",
+  "ledger type": "consortium (permissioned, semi-private) blockchain",
+  "platform": "Ethereum, simulated with OMNeT++ and SUMO",
+  "consensus": "permissioned Proof-of-Stake"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Vehicles' raw data (location, speed) are hidden by zk-SNARK proofs from verifiers and the chain. There are no model updates. A noise offset is added to honest GPS data. The key holder for the setup is the authorities.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifiers, smart contract and other nodes",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody; the witness stays with the vehicle (setup overseen by authorities)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "observers of the reported GPS data",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger verifies aggregated zk-SNARK proofs through smart contracts, records them immutably, enforces access control, and keeps reputation scores. On-chain: aggregated proofs, verification contracts, reputation and roles. Raw data are not stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "aggregated ZKP and verification smart contract",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "vehicle reputation scores",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "user roles and addresses",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Authorities who run the trusted setup and register vehicles, trust nodes, trusted consortium members and ML nodes must be trusted. The design does not claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "authorities (trusted setup, registration, contract deployment)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "consortium of trusted nodes (validators)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "ML nodes",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "trust nodes (aggregators)",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check the zk-SNARK proofs without seeing the raw data. Trust nodes check the individual proofs when aggregating them. ML nodes see on-chain data and score data quality with an LSTM.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "aggregated ZKP validity on-chain",
+      "who checks": "verification smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "individual proofs valid before aggregating",
+      "who checks": "trust node",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "data classified real or fake, reputation updated",
+      "who checks": "authorised ML nodes (LSTM)",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature on reputation updates",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist false-data (GPS spoofing) vehicles, data poisoning of the reputation model, and consensus attacks. Only normal and on/off false-data attacks were simulated, with 20% malicious vehicles. Poisoning and consensus attacks are argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious vehicles sending fabricated data",
+      "behaviour": "malicious",
+      "how many": "20% of vehicles initially",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious trust node",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attacker on the consensus",
+      "behaviour": "malicious",
+      "how many": "majority of consortium members",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "normal attack (GPS spoofing, 50% fake data)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of vehicles",
+      "result": "malicious share reduced to near zero in about 20 rounds",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "on/off attack (10% fake data)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of vehicles",
+      "result": "detection improves gradually over 50 rounds, slower than normal attack",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attack on the reputation model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious Trust Node censorship",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "majority stake / consensus attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in OMNeT++ and SUMO with Ethereum on Manhattan, Ningbo urban and highway maps, plus a real highway dataset. Aggregation cut on-chain gas and storage by 90% versus individual ZKPs. No real devices were used and no code link was given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: OMNeT++ with SUMO traffic, Ethereum consortium chain",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 50 vehicle inputs; 100, 300, 500 vehicles for CBR",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 rounds of 2 minutes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SUMO-generated dataset for the LSTM",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "real highway data, 490,512 records from Huhangyong Expressway",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Individual ZKP, Plain Message, Non-blockchain",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZKP verification time, aggregated vs individual (10 to 50 inputs)",
+      "value": "13.3 to 70.2 ms vs 129.1 to 696.7 ms",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "on-chain gas for 10 vehicles",
+      "value": "1.233 million vs 12.325 million gas (about 90% lower)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "on-chain storage for 1,000 vehicles",
+      "value": "16 kB vs 160 kB",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "network delay",
+      "value": "reduced by up to 31.7%",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "channel busy ratio",
+      "value": "below 70%",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "LSTM static accuracy, FPR and FNR",
+      "value": "83.5%, 20.8%, 5.4%",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note a small delay increase, limited real-world data for validating the reputation model, unsuitability for safety-critical use, and the need for hardware acceleration. Future work is broader ITS applications. Trust rests on authorities and trusted nodes.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "limited real-world data prevents full validation of the reputation model",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "aggregation adds a small network delay",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "block confirmation latency makes it unsuitable for safety-critical applications",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "ZKP generation is heavy for OBUs; hardware accelerators suggested; no real device measurement",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "future work on adaptability in broader ITS applications",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "trust nodes introduce a potential point of centralisation",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only false-data attacks are tested; poisoning and consensus attacks are argued only",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

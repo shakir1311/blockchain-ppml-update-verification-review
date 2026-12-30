@@ -1,0 +1,478 @@
+{
+ "id": "C0923",
+ "kind": "design",
+ "title": "Implementing Blockchain Technology for Enhanced Privacy and Security in Federated Learning Health",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: federated learning across 18 hospitals in six countries",
+  "learning arrangement": "decentralised: aggregation by smart contract (text also mentions a server computing a trust gradient)",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric 2.5",
+  "consensus": "Raft (ordering service)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients add differential-privacy noise to gradients before sending; no encryption of updates. Raw data stay at hospitals, institutional metadata go to private data collections, and the trust gradient is access-controlled.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "whoever sees the shared gradients, including the server and gradient inversion attackers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "parties outside the owning institution (data stay local under federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "not stated; institutional metadata is kept in institution-specific private data collections",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "adversarial clients (the server's trust gradient, hidden by blockchain access control)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric chaincode verifies identity, stores gradients, scores and aggregates them, versions the model and keeps an audit trail. Gradient updates are on a shared channel; institutional metadata sit in private data collections.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "gradient updates (model update transactions)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "audit trail of model update transactions",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "institutional metadata (patient counts, data composition) in private data collections",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model versions",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust remains in the server and anchor client supplying the trust gradient, the endorsing hospital majority (12 of 18), the Raft ordering nodes, the Fabric certificate authority, and non-collusion over the trust gradient.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "server that computes the trust gradient",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "designated anchor client holding the reference dataset (one per task, rotated quarterly)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "endorsing hospital nodes (12 of 18)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "three Raft ordering nodes",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric certificate authority (identity and access control)",
+      "for what": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "party": "parties with access to the trust gradient (assumed not to collude with attackers)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation smart contract scores each noisy gradient by cosine similarity to a server trust gradient and down-weights outliers. Endorsing nodes endorse contract execution (12/18), and PKI signatures verify client identity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of each gradient to the trust gradient; below-threshold updates get no weight",
+      "who checks": "aggregation smart contract (on-chain)",
+      "sees the update": "with noise",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "smart contract endorsement by 12 of 18 nodes, described as Byzantine fault tolerance",
+      "who checks": "endorsing hospital nodes",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "PKI signature verifying client identity",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to gradient inversion, model poisoning and Byzantine clients (up to 5 of 18), plus tamper-evident records. Gradient inversion and scaled-gradient poisoning are tested; collusion is left open.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine (malicious or corrupted) federated clients",
+      "behaviour": "malicious",
+      "how many": "up to 5 of 18 (27.8%)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "gradient inversion attacker with access to shared gradients",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion (R-GAP)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate 84.3% (FedAvg) reduced to 3.1%",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (scaled gradient attack)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 18 clients (16.7%)",
+      "result": "accuracy degradation 18.7 pp reduced to 0.9 pp",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "gradient masking (adaptive attack variant)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one of the 3 adversarial clients (of 18)",
+      "result": "passed the similarity threshold in 1.6% of rounds (54 rounds)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper evident audit trails",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion resistance",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Reported 28-month deployment across 18 hospitals, three clinical tasks, against FedAvg and centralised training. Blockchain added 340 ms per update and cut throughput 12.4%; hardware and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "reported deployment in 18 hospitals in six countries, January 2023–April 2025; equipment not stated; attacks from the FLSim library",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "18 hospitals",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "18 hospital nodes, 3 Raft ordering nodes, 2 regulatory observer nodes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "120 per clinical task; 3,360 also reported across all three tasks",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "hospital patient records (1,132k) for DRD, CVD-RS and SEW tasks; data set names not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "standard FedAvg without security",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralised training on pooled data",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "blockchain transaction latency per model update",
+      "value": "340 ms",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training throughput",
+      "value": "36.8 vs 42.0 rounds/hour (12.4% overhead)",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total training time per task (120 rounds)",
+      "value": "3.3 h vs 2.9 h",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Raft consensus latency",
+      "value": "218 ms",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "chaincode time for cosine similarity scoring",
+      "value": "94 ms",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PKI signature verification",
+      "value": "28 ms",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Residual inversion leakage, reliance on non-collusion, noise-utility loss, adaptive poisoning sometimes passing and latency remain. Authors propose collusion resistance, continual-learning privacy budgets and homomorphic encryption.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "collusion resistance is to be addressed; protection of the trust gradient assumes non-collusion",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "residual inversion success using auxiliary public data is outside the framework's scope",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "add homomorphic encryption for gradient aggregation to reduce the DP noise-utility trade-off",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "an adaptive adversarial client passed the cosine similarity check in 54 rounds",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "real-time online training would need lower latency",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "DP-only and BFT-only results shown in Fig. 4 are estimates, not measurements",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "gradient updates derived from patient data go to a channel shared across the network",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "extend the privacy budget framework to continual learning across sequential clinical tasks",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

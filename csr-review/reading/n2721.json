@@ -1,0 +1,439 @@
+{
+ "id": "n2721",
+ "kind": "design",
+ "title": "Zero-knowledge machine learning models for blockchain peer-to-peer energy trading",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT smart grid: peer-to-peer energy trading with household electricity demand forecasting",
+  "learning arrangement": "Clustered federated learning with central server aggregation (FedAvg); centralized and decentralized variants also studied",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw energy data stays at each site and is a private input to zero-knowledge proofs. Model weight updates go to the central server with no stated protection. Clustering shares only downsampled trend and seasonality components.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifier (everyone but the prover)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the central server and other parties during training (federated learning keeps data local)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the central clustering server (only downsampled trend and seasonality components are sent)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "global model",
+      "from whom": "adversaries reverse engineering the published model (weighted averaging)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A smart contract verifies the zero-knowledge proofs of model inference, and the blockchain records them. The flow diagram also stores predicted energy data on-chain, which is then used for trading.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Cryptographic proofs of model inference (aggregated final proof), containing the model output",
+      "personal data": "yes",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Predicted energy data",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Verifier smart contract (compiled bytecode)",
+      "personal data": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper wants no trust among market participants, yet it assumes the obtained model is correct and relies on a public reference string from a trusted setup ceremony.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Whoever produces the model (the central aggregation server in federated ZKML)",
+      "for what": "correctness",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted set-up (powers-of-tau ceremony participants)",
+      "for what": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of model updates, training or aggregation is described. A verifier smart contract checks zero-knowledge proofs that the published model's inference was run correctly, without seeing the private input.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Correct inference of the published model on private local data (aggregated proof)",
+      "who checks": "Verifier smart contract on-chain",
+      "sees the update": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover privacy attacks (linking, reverse engineering), altered prover input and cheaper substitute models. No attack is tested; experiments measure proving performance and accuracy only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Adversary mining on-chain data",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversaries with access to published models",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Prover (site or aggregator)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Model provider (for example an energy AI company)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linking attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse engineering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "adversaries attack when decrypting the data on the server side (centralized variant)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "prover changing the input data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "using a cheaper model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on one cloud server with EZKL and hourly electricity data from 321 sites. Proving time, CPU, memory, sizes and accuracy were measured; no gas or on-chain verification cost is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Cloud server: 8 vCPUs (Intel Xeon E5-2650 v4 @ 2.20 GHz), 16 GB RAM",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "321 sites; federated proving profiled on a cluster of 65 sites",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Real-world hourly electricity consumption of 321 residents, 2012–2014",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized ZKML",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Decentralized ZKML",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Federated ZKML proof generation time (mean, with aggregation settings)",
+      "value": "about 8.15 s",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Federated ZKML proving maximum RAM (mean)",
+      "value": "about 1050.25 MB",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Centralized ZKML proving time and memory, 10 to 40 sites",
+      "value": "47 s and 2.21 GB to 310 s and 14.30 GB",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Single-site proof time, Linear model, L=192",
+      "value": "0.670 s",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Single-site proving memory, Linear model, L=192",
+      "value": "36.46 MB",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "about 22 KB",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verifier contract size (source / compiled bytecode)",
+      "value": "58.141 KB / 13.741 KB",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SRS file size for aggregate proof",
+      "value": "1.1 GB",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Proving is slow and limits model size; the model is assumed correct; only inference is proved. Authors propose decentralised clustering, faster ML-specific proof systems and other application domains.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Proof generation still takes seconds; GPU acceleration is expected to help",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Circuit-based ZKML is computationally expensive, so models must be small, limiting practicality and accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Proofs cover only inference, not model training",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Sites upload model weights to the central server with no protection described",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Proofs assume the obtained model is correct",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All experiments run on a single cloud server, not on site devices",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Explore decentralised time-series clustering to improve communication overload and scalability",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Apply the framework to other domains such as supply chain and inventory management",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

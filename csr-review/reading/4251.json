@@ -1,0 +1,457 @@
+{
+ "id": "4251",
+ "kind": "design",
+ "title": "AI-driven blockchain for secure and scalable federated learning in 6G-NTN-enabled UAV networks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "UAV networks in 6G non-terrestrial networks (urban traffic-state classification)",
+  "learning arrangement": "hierarchical: sharded, shard leaders aggregate, then a global model",
+  "ledger type": "permissioned, hierarchical sharded blockchain",
+  "platform": "Hyperledger Fabric v2.5",
+  "consensus": "Proof of Adaptive Trust (PoAT) with trust-weighted PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are CKKS-encrypted before reaching shard leaders, who add them encrypted; a quorum of shard leaders jointly decrypts only the aggregate. Trust-proportional differential-privacy noise is also added. Raw data stay on UAVs.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the aggregating shard leader",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "a quorum of shard leaders (threshold decryption)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single shard leader (threshold decryption of the aggregate only)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "a quorum of L shard leaders",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; datasets are retained on the UAVs (federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A sharded Hyperledger Fabric ledger runs smart contracts that score node trust, select validators, quarantine or blacklist nodes, and validate and record each shard's aggregated model by PBFT. Only that aggregate is explicitly stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "aggregated shard model/update w_shard(t)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A quorum of shard leaders must be trusted for decryption privacy and correct aggregation; trust-selected PBFT validators must be trusted to validate and record results correctly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "shard leaders (quorum of L)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PBFT validators (high-trust nodes)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Shard leaders score each node with an LSTM from latency, packet loss and history, quarantining low scorers; PBFT validators then validate the shard aggregate. How encrypted updates yield gradient statistics is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "node behaviour (latency, packet loss, history including previous scores and gradient statistics) to detect poisoning and Sybil anomalies",
+      "who checks": "shard leaders, using the PoAT LSTM (in chaincode)",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "the shard aggregate is validated by PBFT consensus before recording; the validation criterion is not stated",
+      "who checks": "trust-selected PBFT validators",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims defence against gradient poisoning, Sybil, inference and jamming attacks with up to 10% malicious UAVs; all four were simulated (model inversion for inference). Large-scale collusion is out of scope.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "compromised or malicious UAVs (Byzantine), possibly colluding",
+      "behaviour": "malicious",
+      "how many": "fraction f up to 0.1",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "semi-honest nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "gradient poisoning (Gaussian noise injection and label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% malicious nodes",
+      "result": "99.2% accuracy in identifying malicious updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks (identity forging, behavioral mimicry)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% malicious nodes",
+      "result": "97.3% true positive rate, 2.1% false positive rate",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "feature leakage limited to 14%, versus 88% in non-private FL",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "jamming and misalignment attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% of nodes",
+      "result": "link dropout reduced by 31%; alignment restored within 120 ms",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion (large-scale)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation only (MATLAB, TensorFlow Federated, Fabric, SUMO on an A100 cluster) with 1000 UAVs and synthetic traffic data. Reports 142 ms cryptographic overhead, 110 ms latency, 480 TPS and energy use.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on an HPC cluster with NVIDIA A100 GPUs and 256 GB memory (MATLAB, TensorFlow Federated, Hyperledger Fabric v2.5, SUMO); no physical UAVs",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1000 UAVs: 800 mobile sensors, 150 static relays, 50 shard leaders",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "1000-node UAV network in 10 shards",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global rounds, 5 local epochs each",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "synthetic SUMO traffic data set, 10 000 samples, four classes, non-IID",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedBeam",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "De-Trust-FL",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TrustFed",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline FL",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Static codebooks",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kalman-based control",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Monolithic PBFT",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (said to be open-source, no link)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "CKKS encryption time per update",
+      "value": "~58 ms per UAV",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SMPC decryption time",
+      "value": "84 ms per FL round",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total cryptographic overhead",
+      "value": "142 ms per round (6.2% of round time)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "consensus latency",
+      "value": "110 ms end-to-end round; ~65 ms intra-shard",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain throughput",
+      "value": "480 TPS (95 TPS per shard)",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "beam realignment energy",
+      "value": "0.18 Wh",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total energy use",
+      "value": "350 Wh",
+      "measured on": "simulation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "DRL inference latency",
+      "value": "under 50 ms",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Results are simulation-only. Authors propose field trials with real data, dynamic shard reconfiguration, post-quantum cryptography and consensus provably robust to large-scale collusion. Decryption assumes trusted shard leaders.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Results come only from simulations; field deployments and real-world data collection are proposed",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Consensus with provable robustness against large-scale adversarial collusion is still needed",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Decryption assumes a quorum of trusted shard leaders",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Dynamic reconfiguration of blockchain shards and learning clusters for hyper-dense deployments",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Post-quantum cryptography is not yet integrated",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs come from simulations on a GPU cluster, not UAV hardware",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The conclusion cites real-world field trials, but the paper also states no physical UAVs were deployed",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

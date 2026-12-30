@@ -1,0 +1,294 @@
+{
+ "id": "C2763",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SLABFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "trainers (co-trainers), each aggregating locally; a trainer chosen by PoS packages the result into a block",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "MK-CKKS (multi-key CKKS), applied to the added noise, not to the model parameters",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "private key kept in the trainer's own hands; a threshold number of trainers decrypts",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian noise added to the local model parameters",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "the noise is stored encrypted; the HE private keys that open it are in the hands of the trainers",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum blockchain; smart contracts in Solidity; version not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PoS (improved; selection probability related to reputation)",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "updates with noise only",
+    "detail": "each trainer's local model parameters with added Gaussian noise",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "each trainer's noise encrypted with MK-CKKS",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "noisy aggregated global model with the aggregated encrypted noise (Bias), packaged in a block; also the initial global model",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "reward tokens of the task publisher and security deposits of the trainers",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "FL task information: training goal and required data type, issued through smart contracts",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Each trainer measures the accuracy of every other trainer's model parameters on its local test data; results are averaged",
+    "who": "the participants",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "The gap between global and local model accuracy is compared with a threshold and changes the trainer's reputation, which governs deposits and selection",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "The other trainers verify the block and the aggregation results; a majority must validate; the method is not explained",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "untargeted poisoning attack (random models uploaded)",
+    "attackers": "10% to 50% of ten trainers",
+    "result": "With 50% malicious trainers accuracy fell from 98.47% to 94.11%, against 56.33% for FedAvg",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "figure only (decryption about 19 s with 50 trainers, read from Fig. 5; encryption in Fig. 4)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "figure only (about 30 × 10^6 bytes at 50 × 10^4 weights, read from Fig. 6)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Trainers post noisy model parameters and multi-key CKKS-encrypted noise on a blockchain, aggregate both locally, validate the aggregate through PoS, remove the summed noise by threshold decryption, and score each other's models by accuracy for reputation.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST, SLABFL reached about 98% accuracy, similar to FedAvg and about 10% above training with noise; with 50% malicious trainers it kept 94.11%, against 56.33% for FedAvg.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Using only one micro-test sample to calculate each trainer's accuracy may slightly reduce the precision of that accuracy.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: MK-CKKS concealed_from_combiner",
+   "difference": "Reading 1 no, reading 2 yes, sheet partly",
+   "decision": "No: only the noise is encrypted; aggregating trainers read the noisy parameters in plaintext, and noise alone does not count as concealed.",
+   "page": 5
+  },
+  {
+   "field": "methods: differential privacy key_holder",
+   "difference": "Reading 1 each participant, reading 2 not stated, sheet nobody",
+   "decision": "Each participant: the paper says the noise can be decrypted with HE private keys, which the trainers hold.",
+   "page": 8
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1 permissioned, reading 2 not stated",
+   "decision": "Permissioned: the design is implemented on a private Ethereum blockchain, and private counts as permissioned.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "Records only in reading 1 and sheet; combines only in reading 2; checks missing in reading 1",
+   "decision": "All kept: trainers are the blockchain nodes, and they aggregate and test the updates; on-chain parameters serve as evidence.",
+   "page": 3
+  },
+  {
+   "field": "on_chain: encrypted noise",
+   "difference": "Reading 1 other, reading 2 encrypted updates",
+   "decision": "Other: the ciphertext holds only the noise, not the update.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: global model and task information",
+   "difference": "Missing in reading 2",
+   "decision": "Included: the block with aggregation results is permanently stored, and tasks are issued through smart contracts on the chain.",
+   "page": 7
+  },
+  {
+   "field": "checks: update_stays_concealed",
+   "difference": "Reading 1 noise only; reading 2 verifier reads the update, or does not apply",
+   "decision": "Noise only: trainers receive other trainers' parameters only with added noise, and accuracy is computed on these.",
+   "page": 7
+  },
+  {
+   "field": "checks: integrity of the block",
+   "difference": "Sheet has a separate integrity row; the readings do not",
+   "decision": "No row: it concerns the block's integrity, not the origin or integrity of an update; covered under correct aggregation.",
+   "page": 7
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1 50, reading 2 10",
+   "decision": "50: the axes of Figs. 4 and 5 run from 5 to 50 trainers; ten were used only for accuracy and robustness.",
+   "page": 9
+  },
+  {
+   "field": "limits: aspect",
+   "difference": "Reading 1 checking the updates, reading 2 realistic testing",
+   "decision": "Checking the updates: the single micro-test sample is used to calculate trainer accuracy Acci in the design, not in the experiment.",
+   "page": 8
+  },
+  {
+   "field": "limits: honest-but-curious publisher",
+   "difference": "Sheet lists it as an authors' limitation",
+   "decision": "Left out: it is a threat model assumption, not stated as a limitation.",
+   "page": 4
+  }
+ ]
+}

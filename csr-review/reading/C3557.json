@@ -1,0 +1,300 @@
+{
+ "id": "C3557",
+ "kind": "design",
+ "title": "Face Detection using Deep Learning to ensure a Coercion Resistant Blockchain-based Electronic Voting",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Remote electronic voting (mobile app, India)",
+  "learning arrangement": "not stated (no federated learning; MTCNN face detector pre-trained, used on device)",
+  "ledger type": "permissioned blockchain (validators are regional election officers)",
+  "platform": "Ethereum mentioned as example; Android app",
+  "consensus": "Proof of Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Votes are encrypted on the client with a threshold Paillier public key, then wrapped with a data-centre public key. Decryption needs a threshold of election officers' key shares, dealt by the Election Commissioner. No federated updates exist.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "single data centers / validator nodes (REO)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "threshold of regional election officers (key shares dealt by Election Commissioner)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "eavesdroppers in transit",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the regional data center (private key PrKi)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores hashes of encrypted votes for integrity checks at tally, with regional election officers as validators. Encrypted votes stay in regional data centers off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Threshold-Paillier-encrypted hash of each encrypted vote (CH1), with transaction id",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The Election Commissioner generates and distributes all keys. A threshold of regional election officers, who are also validators, must not collude. Aadhaar database and smart card issuer are relied on.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Election Commissioner (key generation and distribution)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Threshold of regional election officers / validator nodes",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aadhaar database / gateway (fingerprint verification)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Data centers check each vote's hash for integrity on receipt, and at tally compare it with the hash on the chain. Data centers see only the ciphertext. No poisoning checks apply.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of received encrypted vote equals H1 sent by the client",
+      "who checks": "regional data center",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "stored vote hash versus hash stored on blockchain before decryption",
+      "who checks": "tallying data centers / validator nodes",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims, by qualitative argument only, resistance to single point of failure, DDoS, coercion and tampering. Nothing is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Compromised validator nodes / data centers (key share holders)",
+      "behaviour": "not stated",
+      "how many": "fewer than the secret threshold",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Coercer observing the voter",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure (SPoF)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DDoS",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "coercion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "vote tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "There is no experiment. A UI prototype on Android shows face detection, and the evaluation is a qualitative comparison. The only figure is a cited 60 s decryption time for 100 shares.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Android app UI prototype; no experiment; blockchain integration underway",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Existing EVM system, and works [5],[6],[7],[12] qualitatively",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (only third-party MTCNN code links cited)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Threshold Paillier decryption time for 100 shares (cited from other work)",
+      "value": "60 seconds",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security is argued qualitatively with no experiments or measured overhead. Blockchain integration is unfinished, and the Aadhaar dependence is a limit. Authors propose face recognition, emotion analysis and other mobile OSs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Only a UI prototype; no experiments; blockchain integration not complete",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security only analysed qualitatively; no attack tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Fingerprint authentication needs access to the Aadhaar database for real use",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add face emotion analysis and tracking for better coercion detection",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to other mobile operating systems and to face recognition",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

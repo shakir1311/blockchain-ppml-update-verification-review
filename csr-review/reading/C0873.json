@@ -1,0 +1,577 @@
+{
+ "id": "C0873",
+ "kind": "design",
+ "title": "A Blockchain-Assisted Verifiable and Privacy-Preserving Heterogeneous Federated Learning Framework for Women-Centric Consumer Electronics",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Women-centric consumer health electronics (wearables, smartphones, community-clinic gateways)",
+  "learning arrangement": "Central coordinator aggregating proxy-model updates off-chain (model-heterogeneous FL)",
+  "ledger type": "not stated",
+  "platform": "EVM verifier contract on Sepolia; IPFS storage; Halo2 proofs",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data, private models and training witnesses stay hidden (local storage, zero-knowledge proofs, encrypted IPFS witnesses). The coordinator reads proxy updates directly. The delegated prover sees witnesses.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "coordinator and other federation parties (raw records and private model kept local)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "coordinator, verifier contract, other participants (raw data, private models, witnesses)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "coordinator, verifier contract, other clients (training witness stored in IPFS)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "delegated prover (keys released to it for time-bounded proof jobs); original key holder not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "not stated (fine-grained local sample counts, via bucketed aggregation weights)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain verifies the root proof by smart contract and keeps a tamper-evident audit record of metadata, digests and outcomes. Raw data, models, witnesses and aggregation stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Verification and round metadata records",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment digests",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS content-identifier digest of the encrypted witness",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification outcomes",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Admitted-update digests",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Exported root proof, calldata and public digests of the accepted batch",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The delegated prover (witness privacy and leaf replay), deployment key management and access control, and the coordinator (off-chain aggregation) must be relied on. A trusted-setup file is also used.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Delegated prover",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Deployment-level key management and access control",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Coordinator (performs the off-chain aggregation)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted set-up (parameter file used for proving)",
+      "for what": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The delegated prover replays each training trace and sees it fully; the verifier contract checks only a root proof over commitments; admission logic checks hashes, metadata and freshness. Update quality is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Strict replay of committed trace: weights, gradients, optimizer transitions, mutual-learning record, optional clipping/perturbation",
+      "who checks": "delegated prover (off-chain leaf verifier)",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Accepted leaf commitments aggregate into the exported Poseidon root (not the numerical aggregation of updates)",
+      "who checks": "verifier contract (on-chain)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Update hash, round metadata, client commitment, public-input binding and freshness",
+      "who checks": "admission logic outside the root circuit",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Recomputed step and round commitments against submitted metadata",
+      "who checks": "delegated prover",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to reject forged, stale or post-commitment tampered updates, tested with 25% and 50% malicious clients. Label flipping and backdoor applied before training pass verification.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "not stated (tests use 25% and 50%)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Coordinator, health platform, community gateway or participating institution",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "post-commitment tampering (noisy, sign-flipped, scaled, zero updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "25% and 50% malicious clients",
+      "result": "0.00% false-admit and 0.00% false-reject rates",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-rider-style updates",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "25% and 50% malicious clients",
+      "result": "0.00% false-admit and 0.00% false-reject rates (joint result)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "mismatched update record, update hash or metadata",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "25% and 50% malicious clients",
+      "result": "0.00% false-admit and 0.00% false-reject rates (joint result)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay of stale update; duplicate submissions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "1 of 4 clients",
+      "result": "Passed root-proof verification; all 4 updates admitted; the statistical screen also retained it",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor trigger",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "1 of 4 clients",
+      "result": "Admitted; proxy ASR 2.48% for target class 0",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference, gradient leakage, GAN-based reconstruction",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on a CPU workstation with four health data sets, plus a front-end test on an Android phone. Reports utility, rejection rates, proving time, memory, sizes, simulated energy and archived Sepolia gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Workstation: Intel Core i5-12400, 32 GB RAM, Ubuntu 20.04, no GPU (stands for delegated edge prover)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "Real Android smartphone (REDMI Turbo 4 Pro, Termux) for front-end operations only",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "8 (NInFEA, CTU-UHB, PPG-DaLiA-F); 4 (Maternal Health Risk)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 (50 for updated PPG-DaLiA-F)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NInFEA",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "CTU-UHB CTG",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Maternal Health Risk",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "PPG-DaLiA-F",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "ProxyFL-style baseline",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hash-only baseline",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ungated aggregation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Direct per-leaf verification",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median/MAD norm plus cosine-deviation screen",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ProxyZKP (asymptotic costs only)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "zkFL (asymptotic costs only)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federify (asymptotic costs only)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Delegated proving time per client",
+      "value": "21.97–23.04 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Sepolia root verification gas (archived historical value)",
+      "value": "782863 gas (calldata 4352 bytes)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Root aggregation proving time (2–8 leaves)",
+      "value": "11.46–13.03 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Root proving peak memory",
+      "value": "3.14–3.16 GB",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Local training time per round",
+      "value": "3.0534–29.10 s",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Smartphone total on-device runtime (Maternal Health Risk)",
+      "value": "0.0700 ± 0.0104 s",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Update bundle size",
+      "value": "318.12–1686.97 KB",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Simulated energy for update generation (excludes proving)",
+      "value": "2.0425–41.77 J",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Poisoning that satisfies the verified relation passes; the delegated prover and keys remain risks; no clinical or full real-time validation. Future work: verifiable replay and multi-prover architectures.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoning that satisfies the verified relation is not blocked and needs complementary defences",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Key compromise, excessive prover privilege and replay of decrypted witnesses remain risks",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The coordinator sees proxy updates in the clear",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Verifiable replay and multi-prover architectures",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "No clinical validation or full real-time wearable deployment",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Phone test covers one workload and a small model, not complete real-device performance",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Consent, erasure, residency and retention are not handled by the protocol",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Client-throughput scaling is not established; only 2, 4 and 8 leaves measured",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

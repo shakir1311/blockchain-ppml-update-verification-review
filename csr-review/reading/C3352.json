@@ -1,0 +1,331 @@
+{
+ "id": "C3352",
+ "kind": "design",
+ "title": "BVFB: TRAINING BEHAVIOR VERIFICATION MECHANISM FOR SECURE BLOCKCHAIN-BASED FEDERATED LEARNING",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised (blockchain replaces the parameter server)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "Proof of Work (PoW)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Only raw training data stays on each node. Local models and behaviour models are uploaded and checked with no encryption, noise or masking described; no key holder exists.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "not stated (data stay local to each participant node)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the parameter server: it publishes the task, verifies behaviour models by smart contract, aggregates honest local models, and stores the task, global model and honest local models.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "FL task (convergence and data requirements, initial model, hyperparameters)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model (block header)",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Honest nodes' local models (block body)",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training behaviour models (uploaded to the blockchain network; on-chain storage not stated)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Correctness relies on at least one honest node that also has the highest accuracy, used as the reference, and on miners and the smart contract to verify and aggregate. No privacy trust is stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "At least one honest participant node, which has the highest local model accuracy (reference for verification)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miners (run the verification)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain miners, via smart contract, test each local model's accuracy to pick a reference node, then compare every node's behaviour model with it by Pearson correlation against threshold 0.6. They read both fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of each local model on a global test dataset; the most accurate node is taken as the honest reference",
+      "who checks": "the blockchain (miners / smart contract)",
+      "sees the update": "fully",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Pearson similarity of each node's training behaviour pace and direction to the reference node's, against threshold θ (0.6)",
+      "who checks": "the blockchain (miners / smart contract)",
+      "sees the update": "fully",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist label-flipping and backdoor poisoning, even with over half the nodes malicious, and tests both at 0–90% poisoners. The third-party server trust problem is claimed solved but untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participant nodes that are attacked and poison their local data",
+      "behaviour": "malicious",
+      "how many": "M of N; at least one honest node per iteration (may exceed half), though the paper also says most participants are honest",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0% to 90% (poisoning rate)",
+      "result": "BVFB accuracy 87.47% at 0%, 85.94% at 90% (Krum 58.51% at 90%)",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0% to 90% (poisoning rate)",
+      "result": "BVFB accuracy 87.47% at 0%, 85.92% at 90% (Krum 59.05% at 90%)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "third-party trust problem",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on four servers running 20 participant processes, using MNIST and an MLP over 20 rounds, against Krum, Trimmed Mean and Median. Only accuracy and honesty scores are reported; no overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on four servers (8 GB RAM, Intel i5-1135G7 2.40 GHz), 5 processes each",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "20 participant nodes in the blockchain; number of miners not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 global iterations",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed Mean",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors note the most accurate node may not be honest and will study that case. The paper also shows no update protection, no overhead measurement, simulation only, one dataset and two attacks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "The honest reference is chosen by highest accuracy, which may not hold in practice",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Future work: handle cases where an honest node cannot be identified by highest accuracy",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Assumes same-label data have a consistent distribution across participants",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Local models and behaviour models are uploaded to the blockchain with no protection described",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping and backdoor poisoning are tested",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Participants are simulated as processes on four servers",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Evaluation uses only 20 participants and reports no time, communication or storage overhead",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

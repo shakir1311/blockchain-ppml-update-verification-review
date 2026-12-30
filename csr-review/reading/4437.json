@@ -1,0 +1,395 @@
+{
+ "id": "4437",
+ "kind": "design",
+ "title": "EdgeGuard: Decentralized Medical Resource Orchestration via Blockchain-Secured Federated Learning in IoMT Networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things (healthcare, MIMIC-III)",
+  "learning arrangement": "central server with edge servers (hierarchical), blockchain-based exchange of updates",
+  "ledger type": "private Ethereum network (simulated with Ganache)",
+  "platform": "Ethereum Ganache v2.5.4, Solidity v0.8.0, Web3.py, PyTorch",
+  "consensus": "Proof of Work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Differential-privacy noise is added to updates, and the paper also names secure multi-party computation and AES encryption. The central server retrieves and aggregates the noisy updates in plain form. No key holder is stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "central server and other participants",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "not stated (secure aggregation via multi-party computation)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain records model updates and global aggregations immutably, runs PoW consensus, and its smart contracts handle device access control and update validation. Local updates with quality and reliability scores are stored on it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates (noised) with quality and reliability scores",
+      "personal data": "yes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model updates with local computation times",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model update",
+      "personal data": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server aggregates and orchestrates the rounds, so it must be trusted. PoW miners must be mostly honest. Participants are assumed semi-honest. The paper does not discuss these assumptions explicitly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central server",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "miners (PoW consensus)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participants (assumed semi-honest)",
+      "for what": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Miners cross-verify updates before blocks are finalised. A smart contract validates devices and commitments. The central server weights updates by quality, reliability and similarity to the mean. The server sees updates in plain form.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity of updates and transactions in blocks",
+      "who checks": "miners",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "device validity and commitment of update",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "weight by data quality, device reliability and closeness to average update",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims resistance to data poisoning, privacy breaches and integrity or authentication attacks. Experiments test data poisoning, model poisoning and Sybil attacks with 0–50% malicious nodes. Accuracy stays above 90% up to 40%. Privacy attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participants (edge devices)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious clients or nodes",
+      "behaviour": "malicious",
+      "how many": "10%–50% in experiments",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–50% malicious nodes",
+      "result": "accuracy over 90% with up to 40% malicious nodes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–50% malicious nodes",
+      "result": "accuracy over 90% with up to 40% malicious nodes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–50% malicious nodes",
+      "result": "accuracy over 90% with up to 40% malicious nodes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy breaches",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "integrity and authentication attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one server with PyTorch and Ganache, using MIMIC-III and 50–500 simulated edge devices. It was compared with FedAvg and a centralised model. Communication fell about 30% and energy rose about 15%.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one server (2 Xeon Silver 4114, 128 GB, Tesla V100), PyTorch and Ganache",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50–500 edge devices",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1–300 communication rounds",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized approach",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication data transferred reduction vs FedAvg",
+      "value": "up to 30% less (30.67% in conclusion)",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy increase vs FedAvg",
+      "value": "average 15% increase",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy per device type E1/E2/E3",
+      "value": "12.6 / 20.1 / 28.5 Wh",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The paper gives no limitations or future work section. The evidence shows a simulation on one server only, a central aggregator, no tests of privacy attacks, and no stated blockchain node count or code.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Everything is simulated on a single server, not on real IoMT devices",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A central server does the aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only poisoning and Sybil attacks are tested, not privacy attacks",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Blockchain adds about 15% energy use",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

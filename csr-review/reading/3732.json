@@ -1,0 +1,436 @@
+{
+ "id": "3732",
+ "kind": "design",
+ "title": "X-BDFL: Explainable Blockchain-Enabled Distributed Federated Learning Against Poisoning Attack in Healthcare",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare (medical IoT, hospitals, COVID-QU-Ex chest X-ray, MNIST)",
+  "learning arrangement": "hierarchical (edge hospitals, fog medical experts, cloud global server), decentralised",
+  "ledger type": "permissioned (Hyperledger Fabric)",
+  "platform": "Hyperledger Fabric v2.0 with smart contracts (chaincode), private data collections",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No cryptographic concealment of updates. Updates go as Fabric private data only to authorised peers (fog nodes, global server) via channels; the ledger holds only hashes. Fog and server read updates in plain form. No DP, HE or masking.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other hospitals and unauthorised channel members",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "unauthorised organisations; ledger holds only hash",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records local-model hashes and anomaly outcomes, runs smart contracts for SHAP attribution, malicious-client detection and benign aggregation, and manages registration. Model updates stay in private data collections; the chain holds hashes, attributions and lists.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of local model update (private data collection hash on ledger)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SHAP feature attributions per client at fog node address",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "malicious client list",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model with timestamp and GS ID",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on the fog medical-expert committee, the global server and its committee, hospital medical practitioners and the per-hospital certificate authorities. It does not claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Fog medical expert committee (MEC) and its randomly chosen ME running detection",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Global server and global aggregation committee (GAC)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospital certificate authorities",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospital medical practitioners (MP) running edge anomaly check",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Hospital practitioners check cosine similarity of their own update to history; fog experts compute SHAP and JS divergence on the plain updates; the global server checks hashes; a committee verifies aggregation. The fog and server see updates fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of current update vs historic average; rejected if below 0",
+      "who checks": "hospital medical practitioner (MP) in-premise contract",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "JS divergence of SHAP attribution distribution vs reference; above threshold is malicious",
+      "who checks": "fog medical experts (MEC), endorsed by committee",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "SHA-256 hash of received update vs hash on chain",
+      "who checks": "global server",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "aggregated global model",
+      "who checks": "global aggregation committee (GAC)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Targeted label-flipping and backdoor poisoning are claimed and tested at 20/60/90% attackers on MNIST and COVID-QU-Ex (ASR 4% and 9%). Inference attack and server collusion are claimed but not tested. Attackers are assumed to be any number of clients.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (hospitals) poisoning local data",
+      "behaviour": "malicious",
+      "how many": "any number; tested at 20%, 60%, 90%",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "global server (collusion)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 60%, 90% of 30 clients",
+      "result": "ASR limited to 4%; accuracy 91.8% at 90% attackers; detection accuracy 100% (MNIST) and 93.5% (COVID-QU-Ex) at 90%",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 60%, 90% of 30 clients",
+      "result": "ASR limited to 9%; accuracy 91.3% at 90% attackers vs 92% baseline",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "alteration of model transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one GPU server with 30 clients and 50 rounds on MNIST and COVID-QU-Ex, compared with MOAT, Krum and FoolsGold. Hyperledger Caliper measured throughput, latency and CPU. SHAP attribution is the costliest step. No code link is given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single server: NVIDIA Tesla P100 GPU, Xeon 2.20 GHz 20 cores, 64 GB RAM; Hyperledger Fabric with Caliper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "COVID-QU-Ex (33,920 chest X-rays)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MOAT (also Krum, FoolsGold in detection tables)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BPFL [17] for resource usage",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Time overhead of detection vs conventional FL, 50 clients",
+      "value": "under 200 s",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU use of feature_attribution() transaction",
+      "value": "approaching 100%",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU use of update() transaction",
+      "value": "below 10%",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU use compared with BPFL [17]",
+      "value": "BPFL 30% higher",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Caliper send rate and block size",
+      "value": "50 TPS, 25 transactions per block",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors say Fabric and AI need substantial computing power, and plan lightweight blockchain and XAI for constrained settings. The evidence shows no cryptographic hiding, tests on one server only, and only two attack types tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Fabric and AI need specific computing power, limiting the model",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "lightweight blockchain and explainable AI for constrained environments",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "updates are readable by fog nodes and server; protection relies on channels, not encryption",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "all experiments on a single server instance, not real edge devices",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "SHAP feature attribution is computationally expensive and cannot run on edge devices",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "precision falls on COVID-QU-Ex, raising false alarms",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

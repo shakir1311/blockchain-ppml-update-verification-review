@@ -1,0 +1,397 @@
+{
+ "id": "C0112",
+ "kind": "design",
+ "title": "Bio-inspired reinforcement federated optimization for energy-aware and privacy-preserving healthcare systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare / medical IoT across hospital nodes",
+  "learning arrangement": "central server (global aggregator with hospital nodes)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Differential-privacy noise on node gradients, zero-knowledge proofs hiding gradients from the verifier, hybrid encryption of medical data, and encryption of the returned global model. Nothing is stated to make updates unreadable to the aggregator.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (noise added to each node's gradients before sharing)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "the verifier (raw gradients and patient data)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "global model",
+      "from whom": "parties other than the receiving hospitals, until receipt",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "participating hospitals (they decrypt)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain verifies zero-knowledge proofs about node updates and immutably records validated transactions for auditing. The exact on-chain content is not clearly stated.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Validated transactions across hospital nodes (content not specified)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-node audit record, shown as an equation not legible in the text (in the ZKP auditing step)",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no trust assumptions and does not claim trust is unnecessary. It relies on a global aggregator and on node-reported scores, with no described check of either.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Global aggregator (Energy-Sensitive Tunicate Swarm Aggregator)",
+      "for what": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospital nodes, which report their own energy, data quality and reliability scores",
+      "for what": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "On-chain verification of zero-knowledge proofs checks training, clipping, noising and integrity without seeing raw gradients. Aggregation also weights updates by quality and reliability scores. No check of the aggregation itself is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Update was produced by the prescribed training process and clipped and noised correctly",
+      "who checks": "on-chain verification (verifier)",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of the committed update and protocol compliance",
+      "who checks": "on-chain verification (verifier)",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Data quality and update reliability (e.g. inverse variance), used with energy to weight updates",
+      "who checks": "Tunicate Swarm aggregator, using scores reported by nodes",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "No adversary model is given. The paper claims protection against privacy leakage, model tampering and unauthorised access. No attack is carried out; only an unexplained privacy leakage score is reported.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering of models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Python-based simulation on the MIMIC-IV demo data compared accuracy, rounds, energy, privacy leakage and bandwidth with federated and privacy baselines. Client and blockchain node numbers, equipment and proof costs are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Python-based implementation; energy from a Python EPL simulation; equipment not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "27 global rounds to converge for Bio-RL-FedOpt (baselines 30–41 in Table 2); total rounds run not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-IV Clinical Database Demo v2.2 (100 patients)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDyn",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedOPT",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scaffold",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard DP",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDP",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hybrid Noise Models",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Energy usage, Bio-RL-FedOpt",
+      "value": "8.65 J (32.4% improvement claimed)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total bandwidth usage, Bio-RL-FedOpt",
+      "value": "368 MB (28.1% reduction)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Global rounds to converge, Bio-RL-FedOpt",
+      "value": "27 rounds",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Energy usage, FedAvg baseline",
+      "value": "12.8 J",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total bandwidth usage, FedAvg baseline",
+      "value": "512 MB",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations; they say work on real-world data is under way. The paper shows a 100-patient demo dataset, simulation only, no attack tests, and no proof or blockchain costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Implementation on real-world data, with permissions, is still being worked on",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation data is a small demo set of 100 patients",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Energy is obtained from a Python simulation, not measured on devices",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy is reported only as a leakage score; no attack or definition of the score is described",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "No proof time, latency or blockchain cost is among the evaluation criteria",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregation weights rest on scores that the nodes report themselves",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

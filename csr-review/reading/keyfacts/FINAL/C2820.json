@@ -1,0 +1,258 @@
+{
+ "id": "C2820",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "LSBlocFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "decentralized secure gradient aggregation smart contract (Safety Aggregation Contracts)",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS fully homomorphic encryption (Microsoft SEAL), applied to the Bias layer",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "the locally generated user key; how ciphertexts of different users become compatible is not explained",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Laplacian noise on the Weight layer, removed after aggregation",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "the blockchain network, which reads the random noise cached by each participant through the smart contract",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "The platform is not named; only the benchmark tool Hyperledger Caliper 0.4.0 is.",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Homomorphically encrypted Bias layer of each user's model parameters",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "updates with noise only",
+    "detail": "Weight layer of each user's model parameters, uploaded with differential privacy noise",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated global model parameters in protected form",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Records of the federated learning interactions for traceability and audit",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "recomputation or comparison of results",
+    "what": "Participants compare their copies of the blockchain data for consistency and reject tampered data.",
+    "who": "the participants",
+    "update_stays_concealed": "not explained",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 3,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR-10",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Encryption about 189 to 200 ms, decryption 112 to 133 ms, key generation 42 to 52 ms, aggregation 10 to 13 ms per iteration",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Transaction delay about 80 to 179 ms, stated as about 20% of the total time",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Users encrypt the bias layer homomorphically and add removable noise to the weight layer; a smart contract aggregates both in place of a server, and replicated ledger copies let participants detect tampered data.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On CIFAR-10 with three users, AlexNet and VGG11 accuracy differed very little from federated learning without protection; transaction delay was 80 to 179 ms per iteration, stated as about 20% of total time.",
+   "page": 13,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The overall communication overhead is to be reduced.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The accuracy of the model is to be improved.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: Hyperledger Fabric.",
+   "decision": "Not stated. Only the benchmark tool Hyperledger Caliper is named, which supports several platforms; Fabric never appears.",
+   "page": 12
+  },
+  {
+   "field": "methods: key_holder of differential privacy",
+   "difference": "Reading 1: combining party; reading 2: another named party; sheet: each user generates the noise.",
+   "decision": "Combining party: the blockchain network itself reads the cached noise through the smart contract and removes the perturbations.",
+   "page": 6
+  },
+  {
+   "field": "methods: concealed_from_combiner of differential privacy",
+   "difference": "Sheet: partly; readings: no.",
+   "decision": "No. Noise alone does not count as concealment, and the network can read the noise.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording of the training; the sheet adds a role 'other'.",
+   "decision": "Recording is stated explicitly for traceability and audit. Reuse of cached information after drop-outs fits no listed role.",
+   "page": 7
+  },
+  {
+   "field": "on_chain: updates with noise only",
+   "difference": "Reading 1 lists it; reading 2 records only encrypted updates.",
+   "decision": "Included. The uploaded parameters join a noise-protected Weight layer with an encrypted Bias layer.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: random noise",
+   "difference": "Reading 1 and the sheet list it; reading 2 does not.",
+   "decision": "Left out. Noise is cached by each participant and read through the contract; the paper does not say it is written on-chain.",
+   "page": 6
+  },
+  {
+   "field": "on_chain: training interactions",
+   "difference": "Missing in both readings and the sheet.",
+   "decision": "Added as other: the paper says federated learning interactions are recorded on the blockchain.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1: consistency check by participants; reading 2: none; sheet adds an identity check.",
+   "decision": "Consistency check kept as the stated tampering defence, though absent from the workflow. Identity verification is a log-in and gets no row.",
+   "page": 8
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 gives totals of 441-550 ms as computation time; reading 1 gives components.",
+   "decision": "Components used, because totals include transaction delay and one printed total (325.97 ms) contradicts its own components.",
+   "page": 12
+  },
+  {
+   "field": "limits: aspect of communication overhead",
+   "difference": "Reading 1: speed or scale; reading 2: cost on small devices.",
+   "decision": "Speed or scale, since the paper does not speak of small devices.",
+   "page": 13
+  },
+  {
+   "field": "limits: IID data and three users",
+   "difference": "The sheet lists this as an authors' limitation; the readings do not.",
+   "decision": "Left out. The authors present IID data as an assumption, not a limitation.",
+   "page": 4
+  }
+ ]
+}

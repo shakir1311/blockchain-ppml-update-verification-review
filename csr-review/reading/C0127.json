@@ -1,0 +1,301 @@
+{
+ "id": "C0127",
+ "kind": "design",
+ "title": "BlockFedZTA: a trust-aware federated learning framework for secure multi-organizational intrusion detection",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Multi-organizational intrusion detection for supply chain networks (IoT datasets)",
+  "learning arrangement": "central server (horizontal federated learning, 3 organisations, XGBoost)",
+  "ledger type": "no real blockchain; centralized append-only hash-chain audit log on server",
+  "platform": "Python, XGBoost, Scikit-learn on Google Colab (simulated FL)",
+  "consensus": "none"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local. Clients send salted SHA-256 commitments plus model updates to the central server, which sees the updates in the clear. No encryption, masking or noise protects the updates from the server.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other organisations and the server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger is only a centralized append-only hash-chained audit log on the server, not a blockchain. It records commitments, trust scores and metrics for traceability and tamper detection. No consensus or smart contracts.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client IDs (organisation names)",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SHA-256 commitments of client model updates",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Trust scores",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global performance metrics",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central aggregation server must be trusted, for aggregation, integrity checks and the audit log. The paper says trust still partly rests on it. No claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central aggregation server (aggregation and audit log)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The central server checks updates: it recomputes the SHA-256 commitment and weights clients by validation accuracy. It sees the updates fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "salted SHA-256 commitment recomputed and compared with the received one",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "client validation accuracy used as trust score for weighting",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to unreliable or poisoned clients and audit-log tampering. Tested only label-flipping at 0–60% poisoning and noise/masking degradation. Backdoor attacks are future work. Server is not treated as dishonest.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious or low-quality clients",
+      "behaviour": "malicious",
+      "how many": "up to 60% poisoning rate tested",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "poisoning rate 0–60%",
+      "result": "accuracy 0.96470 to 0.96206 at 60% vs FedAvg 0.944",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with audit logs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated federated learning on CPU in Google Colab with 3 clients on a merged NSL-KDD, CICIDS2017 and ToN-IoT set. Compared with FedAvg and six robust aggregators. Overhead: 0.48 s per round for integrity, communication to 20451.89 KB, audit log 174 KB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulated FL, CPU-based Google Colab",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 (scaled to 50)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NSL-KDD, CICIDS2017, ToN-IoT merged",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, Krum, Multi-Krum, Median, Trimmed Mean, FLTrust, FoolsGold",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/shailinsta/BlockFedZTA.git",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Integrity overhead per round",
+      "value": "0.48 s vs 13.2 s training",
+      "measured on": "simulation",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per round",
+      "value": "1640.74 KB (3 clients) to 20451.89 KB (50 clients)",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Audit log storage",
+      "value": "3.40 KB (10 rounds) to 174.02 KB (500 rounds)",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design relies on a central server and audit log, and was tested only in simulation with synthetic data and few organisations. Future work covers decentralised aggregation and auditing, and defence against backdoors via update similarity and reputation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "No full blockchain; relies on central server and audit log",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulated environment; latency and bandwidth not examined",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Backdoor attacks and reputation-based trust to be explored",
+      "who says so": "the authors: future work",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Decentralised aggregation and auditing planned",
+      "who says so": "the authors: future work",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates are sent unprotected; no update confidentiality",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

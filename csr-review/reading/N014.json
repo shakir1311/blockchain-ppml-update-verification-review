@@ -1,0 +1,533 @@
+{
+ "id": "N014",
+ "kind": "design",
+ "title": "Privacy-preserving and Byzantine-robust Federated Learning Framework using Permissioned Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Smart and IoT devices; hybrid of cross-device and cross-silo FL, with resource-constrained participants tied to resource-intensive ones",
+  "learning arrangement": "decentralised: blockchain peers of several organisations replace the central server, aggregating partitions and then combining them",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric",
+  "consensus": "ordering service using Apache Kafka"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Vertical partitioning and Fabric private data collections give other organisations' peers only parts of each update. The client's own organisation peer receives the whole update. No encryption key is described. Query data is secret-shared.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "peers of other organisations, which each get only a vertical partition of the update",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody (no key); the client's own organisation peer receives the whole update and partitions it",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "unauthorized peers on the channel (private data collections) and the orderer, which gets transactions without private data",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "peers of the training organisations, during secure prediction on a third party's querying data",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "global model",
+      "from whom": "third-party querying organisations, which receive only prediction results through the inference channel",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric replaces the central server: chaincode checks and aggregates updates, controls access, records transactions and serves predictions. Peers hold updates in private data collections, with hashes and aggregated results on the ledger.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Local model updates in each organisation's private data collection (held by peers, not sent to the orderer)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Vertically partitioned update shares in private data collections of other organisations' peers",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of private data (model updates)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of an organisation's locally aggregated model, in the endorsed transaction response",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Aggregated partition distributions in the channel world state",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Secret shares of third-party querying data in private data collections",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Genesis block with channel policies and member configuration",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The client's own organisation peer sees the full update and must be trusted. The design also relies on peers running chaincode, certificate authorities and membership services, the ordering service, and the querying peer for prediction.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Endorsing peer of the client's own organisation (receives the full update and partitions it)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "party": "Peers of the participating organisations that validate and aggregate the partitions",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Certificate authorities and membership service providers",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Ordering service (orderer, Apache Kafka)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authorized peer of the third-party organisation (shares the querying data and collects the logits)",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Peers running the aggregation chaincode check update quality by cosine similarity and coordinate-wise range filtering, on vertical partitions of the updates. No signature or hash check of updates is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity of each partitioned update to the current global model, used as its weight",
+      "who checks": "every peer holding partitions (VPSA chaincode)",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Coordinate-wise range filtering that gives outlier values zero weight",
+      "who checks": "every peer holding partitions (VPSA chaincode)",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Fair execution of the defined aggregation rules",
+      "who checks": "smart contracts (chaincode) on the peers",
+      "sees the update": "partly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, inference, collusion and biased aggregation. Only backdoor and Fang poisoning are tested (5–20% attackers). Inference and collusion resistance rest on theoretical argument only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "FL clients (participants)",
+      "behaviour": "both",
+      "how many": "β malicious participants (approximate); 5%, 10% and 20% in experiments",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Central server (in the threat model; replaced by the blockchain)",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised peers that exchange their shares",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to n−1 peers",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor (data poisoning) attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5%, 10%, 20% of 20 participants",
+      "result": "VPSA backdoor success rate: MNIST 0.16–0.22%, Fashion-MNIST 0.21–0.25%, CIFAR-10 1.41–1.92%; non-IID CIFAR-10 (20%) 0.18–0.24",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Fang attack (local model poisoning)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5%, 10%, 20% of 20 participants",
+      "result": "VPSA accuracy loss up to 1.42% MNIST, 1.48% Fashion-MNIST, 1.98% CIFAR-10 (Table 4; text says 1.81%); non-IID CIFAR-10 1.16–1.48%",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "n−1 peers compromise and exchange shares",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "biased aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Hyperledger Fabric prototype with Kafka on a server, 20 participants, 20 rounds, on MNIST, Fashion-MNIST and CIFAR-10. VPSA aggregation took 1.32 s; Fabric added 0.2 s over vanilla FL.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: Fabric prototype with Python (Flask, PyTorch) clients; Kafka in Docker on Intel Xeon E5-2650 v4 @ 2.20 GHz, 256 GB RAM",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed-Mean",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTrust",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier homomorphic encryption approaches (time only)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla FL (time difference with Fabric)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Aggregation time, VPSA",
+      "value": "1.32 s",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Aggregation time, baselines",
+      "value": "FedAvg 1.06 s; TMean 5.4 s; FLTrust 27 s",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Extra latency of Fabric over vanilla FL",
+      "value": "0.2 s",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Kafka producer throughput",
+      "value": "about 16–17.5 KB/s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Kafka consumer throughput",
+      "value": "about 12–17.5 KB/s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Kafka producer request latency (95th percentile)",
+      "value": "mostly about 1–4 ms, peak about 9 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Kafka consumer request latency (95th percentile)",
+      "value": "about 500 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no explicit limitations or future work. The paper shows that one own-organisation peer sees full updates, privacy attacks are untested, and tests are small and server-based.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The client's own organisation peer receives the whole local update before it is partitioned",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only backdoor and Fang poisoning are tested; inference resistance is argued theoretically, not attacked in experiments",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The security proof rests on an assumption that layer weights are independent and identically distributed",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The prototype's ordering service runs on one large server machine; no constrained devices are used",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Evaluation uses only 20 participants and 20 rounds",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consumer throughput spikes often and consumer request latency is high",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

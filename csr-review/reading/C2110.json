@@ -1,0 +1,413 @@
+{
+ "id": "C2110",
+ "kind": "design",
+ "title": "Securing Agricultural IoT Networks: Adapting SAFE-CAST Framework for LoRa-Based Smart Farming Applications",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Agricultural IoT / smart farming (LoRa/LoRaWAN M2M)",
+  "learning arrangement": "hierarchical (federated clustering with cluster heads and edge/backend)",
+  "ledger type": "permissioned blockchain (Merkle-tree backed trust ledger)",
+  "platform": "not stated (NS-3.26 simulation per abstract; discrete-event simulation)",
+  "consensus": "PBFT-like BFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Payloads travel under additively homomorphic encryption so relays and cluster heads aggregate ciphertexts; devices send encoded statistics, not raw features. Key holder is not stated; keys rotate at cluster reselection. The edge controller is honest-but-curious about content.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "relays and intermediaries (cluster head aggregators)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "edge clustering server",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned ledger logs trust events and gives Merkle proofs for audit; it provides finality for trust evaluations. Stored items are trust events and records tied to device identities, so they count as personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Per-device trust evaluations as transactions",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device join, credential updates, delivery attestations, CH elections, software update receipts",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is needed in a validator quorum (fewer than a third Byzantine), secure identity bootstrapping at commissioning, and a cluster controller that is honest-but-curious about content. Not claimed trustless.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validator quorum (n ≥ 3f+1)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Device commissioning / identity bootstrapping roots of trust",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge/cluster controller",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Monitoring agents compute trust scores, cluster heads and the backend fuse them, and anyone can verify trust values by Merkle proof. A controller screens for anomalies. Whether checkers read the content is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "per-device trust from behaviour, endorsements and delivery statistics",
+      "who checks": "monitoring agents, CH and backend",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "inclusion of trust value against Merkle root",
+      "who checks": "any client or light client",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "traffic anomalies and suspicious flows",
+      "who checks": "persistent control loop controller",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims resistance to injection, replay, spoofing, Sybil, selective forwarding, collusion and tampering. Replay/spoofing and control-plane manipulation are simulated, plus actuator misuse and firmware lag. Collusion is not tested and only partly mitigated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Compromised devices and cluster heads (PPT adversary)",
+      "behaviour": "malicious",
+      "how many": "a minority of devices and a bounded fraction of cluster heads",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge/cluster controller",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Replay/Spoofing of device traffic (E1)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "False accepts 0.8% vs 12.4% LoRaWAN, 3.2% auth-only (E1-E2)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Control-plane manipulation (E2)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "contained; FA/FR combined with E1, no separate number",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Irrigation/actuator misuse (E3)",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Firmware update lag (E4)",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding misreports to bias trust scores",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Spoofing and Sybil",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Selective forwarding and gray-hole",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "retroactively rewriting trust histories",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Discrete-event simulation (abstract says NS-3.26) of three farm scenarios with 250–2000 devices, compared with LoRaWAN+ADR, auth-only and ledger-only baselines. Table VI is labelled an illustrative template. Overhead is small: control and ledger share is 3.6–6.2% of airtime.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "discrete-event simulation of LoRa/LPWAN PHY/MAC (NS-3.26 per abstract); no real devices",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "250, 500, 1000, 2000 end devices",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "24 h logical time per run; 30 seeds per point",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "simulated traffic for S1 Field Crop, S2 Greenhouse, S3 Livestock/Aquaculture",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "B1 LoRaWAN+ADR, B2 Auth-only, B3 Ledger-only",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Energy per delivered payload, S1",
+      "value": "66.8 mJ vs 85.2 mJ B1",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Audit delay",
+      "value": "5.8 s (B3 7.2 s)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Control/ledger airtime share",
+      "value": "4.2% S1, 6.2% S2, 3.6% S3",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "P95 latency S1 at N=1000",
+      "value": "2.8 s vs 4.2 s B1",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit ledger commit latency and storage, residual collusion risk, tuning HE parameters and reliance on trusted bootstrapping. Future work is hardware-in-the-loop validation, dynamic sharding and collusion defences. Only simulation was used.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Dense adversarial subgraph can still manipulate endorsements",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Needs secure identity bootstrapping and validator quorum",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Metadata such as timing and cluster membership may reveal patterns",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Ledger adds commit latency and storage overhead",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Hardware-in-the-loop validation is future work",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Results come from simulation; Table VI is marked an illustrative template with placeholders",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Better defences against sophisticated collusion",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,553 @@
+{
+ "id": "N020",
+ "kind": "design",
+ "title": "RBPFL: Redactable Blockchain for Privacy-Preserving Federated Learning in IoV",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles (traffic prediction)",
+  "learning arrangement": "Asynchronous FL; vehicles train, TEE-equipped RSUs/MBSs aggregate (vehicle–RSU–MBS, no single central server)",
+  "ledger type": "Dual-layer redactable: DAG blockchain for model storage plus Fabric redaction layer",
+  "platform": "Hyperledger Fabric and a DAG blockchain; Intel SGX with Gramine",
+  "consensus": "DAG asynchronous gossip-based protocol; committee Byzantine fault-tolerant voting for modifications; Fabric consensus not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are encrypted with a client's symmetric key, wrapped under a public key whose private key stays in SGX enclaves, and aggregated inside the TEE. Test data is encrypted likewise. Raw training data stays on vehicles.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "other nodes and outsiders reading the DAG; client encrypts with symmetric key Ki, wrapped under public key PK",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "private key SK held inside the committee's enclave; each client holds its own Ki",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "the host running the aggregation (RSU); models are decrypted and averaged only inside SGX",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the enclave (SK)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "readers of the chain; the requester's test dataset is decrypted only in the TEE",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the requester (Ki) and the enclave holding SK",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the aggregator and others; training data is kept on the vehicle for local training",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "anyone outside the enclave; the chameleon hash trapdoor is split into encrypted threshold shares",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "t committee members' shares, combined only inside the TEE",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A DAG ledger stores encrypted local models, global models and tasks; a Fabric ledger's chaincode in TEEs aggregates, manages identities, creates chameleon hash keys and redacts DAG data, logging each redaction.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local models (DAG)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted symmetric keys of clients",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global models (initial, intermediate and final)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "FL task: hash key, target accuracy, initial model",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted test dataset in the task transaction (DataSet field)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Transaction header with sender identifier and timestamp",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Chameleon hash field: hash key, hash value and proof",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Redaction log with requester identity and timestamp (Fabric)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Intel SGX hardware, root keys and remote attestation must be trustworthy; at least two-thirds of the regulatory committee must be honest; Fabric is relied on to execute chaincode correctly and stay available.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Intel SGX hardware, root keys and remote attestation",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Regulatory committee (at least two-thirds honest)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hyperledger Fabric network",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "DAG nodes verify chameleon hash proofs on ciphertext; the TEE aggregator tests the global model on held-out data; clients favour higher-accuracy blocks. The authors admit individual local models cannot be objectively validated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "chameleon hash and proof in the transaction's CH field",
+      "who checks": "other DAG nodes receiving the transaction",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of the aggregated global model on a held-out test set (Algorithm 2 also mentions testing local models)",
+      "who checks": "aggregator (FLCC in the TEE)",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of leaf blocks, used to choose which ones to build on",
+      "who checks": "clients",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "integrity of enclave computation through remote attestation",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against model-parameter leakage, malicious hosts, SGX side channels, unauthorised redaction and, partly, poisoning. No attack is carried out experimentally; evaluation measures only performance.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External parties reading shared model parameters on the chain",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Host running the chaincode",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Vehicles (clients)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Regulatory committee members",
+      "behaviour": "malicious",
+      "how many": "at most one third",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage of model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious host attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "side-channel attacks (cache leakage, speculative execution)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized redactions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Performance experiments on an i7 compute node and Azure SGX virtual machines, using two traffic datasets, compared chameleon hash and FL schemes. SGX raised aggregation of 30 LSTM models from 9.21 to 13.04 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server/cloud: Azure DCsv3 SGX VMs (1 vCPU, 8 GB, Xeon 8370C); chameleon hash tests on an i7-1260P node with 8 GB",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Client count not stated; 5 to 35 local models aggregated or encrypted",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "DelDOT traffic flow data",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "METR-LA (speed data from 207 sensors, four months)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CHCT, DTTCH and NITCH chameleon hash schemes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HE-based FL (Mahato et al. [13])",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEE-based FL (Kalapaaking et al. [19])",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Unencrypted scheme (Meese et al. [29])",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Aggregation time, 30 LSTM models, DelDOT",
+      "value": "13.04 s with SGX; 9.21 s without",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Aggregation time, GRU models (same test)",
+      "value": "10.71 s with SGX; 7.66 s without",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Processing time, 5 to 35 LSTM models",
+      "value": "0.07 s to 1.6 s as stated in text (Fig. 7(b) plots about 2.5 to 16 s for total aggregation)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Local model encryption time",
+      "value": "0.01 s (5 models) to 0.03 s (35 models)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encrypted LSTM model size, about 512 hidden neurons",
+      "value": "about 24 MB (HE-based about 350 MB), read from Fig. 6(a)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication: encrypted symmetric key size",
+      "value": "256 bytes",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Chameleon hash collision and key generation time at threshold 8 of 15",
+      "value": "TEECH about 0.1 s (DTTCH about 13 s), read from Fig. 4",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "DH key exchange time (baseline [19], for comparison)",
+      "value": "about 0.28 s per exchange",
+      "measured on": "network link",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "TEE memory limits scalability, SGX has side-channel weaknesses, and individual local models cannot be validated. Authors propose multi-enclave parallelism, better local aggregation and formal contract verification. No attacks were tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Individual local models cannot be objectively validated, leaving potential poisoning",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Large-scale FL limited by security requirements and TEE memory; multi-enclave parallel designs proposed as future work",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "SGX is vulnerable to side-channel attacks",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure efficiency only; no attack is carried out against the design",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes SGX hardware, root keys and attestation are trustworthy",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Modular chaincode for safer upgrades and formal verification of contract logic",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

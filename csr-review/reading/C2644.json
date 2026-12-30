@@ -1,0 +1,551 @@
+{
+ "id": "C2644",
+ "kind": "design",
+ "title": "FLEDGE: Ledger-based Federated Learning Resilient to Inference and Backdoor Attacks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "General federated learning (word prediction and image classification); no IoT setting stated for the design",
+  "learning arrangement": "decentralised",
+  "ledger type": "private (permissioned)",
+  "platform": "Hyperledger Fabric (simulated)",
+  "consensus": "Raft (stated for Hyperledger Fabric; consensus abstracted away in the experiments)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients encrypt local updates with CKKS homomorphic encryption and add a random offset; the Gateway contract cannot decrypt them, but the Defender contract holds the secret key. The new global model is also written to the ledger unencrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Gateway contract (aggregator) and an attacker controlling it",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Defender contract (secret key kept in storage oracle B)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "Whoever decrypts a local model, e.g. a direct decryption request to the Defender",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Defender contract (it can decrypt the encrypted offsets and remove them)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "Attacker observing decrypted chunks in a partly compromised Defender (random cipher order)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts aggregate encrypted models, filter poisoned ones, decrypt results and assign rewards or penalties; the ledger records keys, client and model IDs, encrypted offsets, scores, classifications, rewards and global models. Local encrypted models are kept off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task setup (TT1): task owner",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task setup (TT1): HE public key, number of rounds, reward amount",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client ID (wallet address), model ID and encrypted offset (TT2)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cosine distance score per model (TT3)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation contract reward after a privacy anomaly (TT4)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Lists of benign and malicious client IDs (TT5)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round reward for benign clients (TT6)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model ID, decrypted and encrypted global weights (TT7)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Consensus must be uncompromised; the Gateway and Defender contracts must behave semi-honestly and never both be controlled by an adversary (including their storage); and fewer than half the clients may be malicious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain consensus nodes",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Gateway and Defender contracts with their storage oracles (not both controlled)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Gateway and Defender contracts (semi-honest, follow the protocol)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The Defender contract filters poisoned updates by clustering cosine distances with Gaussian KDE, seeing scores and decrypted summaries. It also inspects decrypted arrays to block attempts to expose a single model. No proof of training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine distance between each local and the global model, clustered with G-KDE to exclude malicious models",
+      "who checks": "Defender contract (distances computed by Gateway with Defender decryption)",
+      "sees the update": "partly",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Whether a decryption request is a summation or a model operation, and whether at least two models are being aggregated",
+      "who checks": "Defender contract (secure decryption)",
+      "sees the update": "partly",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against white-box inference by a curious aggregator, untargeted and backdoor poisoning, and ledger tampering. Poisoning (untargeted, constrain-and-scale, DBA) and simulated single-model access attempts were tested; inference resistance is mainly argued from 1/m!.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Curious aggregator (aggregation server / one of the two contracts)",
+      "behaviour": "follows the rules but curious",
+      "how many": "at most one of the two contracts at a time",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised training clients (poisoning adversary)",
+      "behaviour": "malicious",
+      "how many": "fewer than half of the clients (f < n/2)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "White-box inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Attempts to access private models (K ≤ 1)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "Adversary controlling the Gateway contract; three simulated attempts",
+      "result": "Contract reward RC cut from 100% to about 71% at the first attempt, about 65% after the third (read from Fig. 3a)",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Direct decryption request / reverse engineering from computations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Untargeted poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "50% of clients (PMR = 0.5)",
+      "result": "MA with FLEDGE: Reddit 22.7%, MNIST 98.3%, Fashion 90.0%, CIFAR-10 83.0% (no defence: 15.8, 91.5, 41.1, 28.9%)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Constrain-and-scale",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "Baseline 50% of clients (PMR = 0.5); also 10% and 30%",
+      "result": "Backdoor accuracy with FLEDGE: Reddit 0.0%, MNIST 0.4%, Fashion 2.4%, CIFAR-10 0.0% (Table 2)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "DBA (distributed backdoor attack)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "50% of clients (PMR = 0.5)",
+      "result": "Backdoor accuracy with FLEDGE: Reddit 0.0%, MNIST 0.1%, Fashion 1.0%, CIFAR-10 2.1% (Table 2)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data alterations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated Hyperledger Fabric network in Docker on a PC, with model evaluation on a GPU server, four datasets and five baseline defences. A training round with 50 clients took 15.86–76.6 s, dominated by private aggregation and model upload.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: Docker containers on a Windows PC (i7-9750H, 32 GB); model evaluation on Ubuntu server (2 AMD EPYC 7302, 480 GB, 6 NVIDIA A100)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30 (Reddit backdoor tests), 50 (CIFAR-10 backdoor and latency tests); 10, 30, 50 for aggregation latency",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "One ordering node and two peers, one organisation, one channel",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 for Reddit backdoor analysis (5 for multi-round injection); single round for image tasks",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Reddit",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, Fashion-MNIST, CIFAR-10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FoolsGold",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Auror",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AFA",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP (differential privacy defence)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/jacastillo8/FLEDGE",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total training round latency, 50 clients",
+      "value": "15.86 s (MNIST), 17.7 s (Fashion), 76.6 s (CIFAR-10)",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Private model aggregation time",
+      "value": "8.44 s, 9.73 s, 56.09 s (MNIST, Fashion, CIFAR-10)",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model upload and distance analysis latency",
+      "value": "5.23 s, 5.85 s, 17.57 s",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model encryption time",
+      "value": "0.12 s (MNIST), 0.14 s (Fashion), 1.03 s (CIFAR-10) per Table 4",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption time for a ~20.4M-parameter model",
+      "value": "~110 s (~10K ciphers)",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model filtering (poison defence) time",
+      "value": "2.07 s, 1.98 s, 1.91 s",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ciphertexts per model (PolyDeg 4096)",
+      "value": "12 (MNIST), 15 (Fashion), 115 (CIFAR-10), ~10.1K (Reddit) ciphers",
+      "measured on": "emulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Latency growth with model size",
+      "value": "4.82 times higher latency for a 10.17 times larger model",
+      "measured on": "emulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note rising computation cost, limited scalability and rewards to attackers who evade the filter; they propose a formal scalability and cost analysis across blockchain platforms. The evaluation is a small simulation with consensus abstracted away.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "HE and blockchain raise computation cost; rounds slow as model size and client numbers grow",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "An attacker evading the G-KDE defence may still be rewarded",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy assumes the two contracts and their storage are not both controlled",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Clients are assumed able to perform encryption",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Formal analysis of scalability, transaction fees, storage, computation and communication costs across blockchain platforms",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulated blockchain with one ordering node and two peers; consensus overhead left out",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "White-box inference resistance is derived from a cipher-ordering probability, not from running an inference attack",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The new global model is written to the ledger with decrypted weights",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

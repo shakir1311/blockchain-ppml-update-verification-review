@@ -1,0 +1,466 @@
+{
+ "id": "C1995",
+ "kind": "design",
+ "title": "BPS-FL: Blockchain-Based Privacy-Preserving and Secure Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-silo federated learning, image classification benchmarks; no specific IoT domain stated",
+  "learning arrangement": "central server (cloud aggregator) with a decryption committee, data exchanged over a blockchain",
+  "ledger type": "private (local private Ethereum network in the tests)",
+  "platform": "Ethereum (Ganache, Solidity smart contracts)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local gradients are threshold-Paillier encrypted against the cloud server; committee key shares can decrypt. Global models are Paillier encrypted under the clients' shared key. Random noise masks intermediate values from the committee. Distance values are public.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "cloud server (aggregator) and others reading the blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "committee members (at least T secret shares together); KGC generates the keys",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties other than authorized clients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "all authorized clients (shared Paillier private key); KGC generates it",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "other",
+      "from whom": "committee, when it decrypts distance vectors and the updated global model",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "cloud server (chooses the random values)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records the training, passes encrypted gradients, models and intermediate values between cloud server, committee and clients, and holds smart-contract deposits forfeited for misbehaviour. Plaintext distance values are also stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted local gradients",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted global model",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "obfuscated encrypted distance vectors per client",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted sums of squares per client",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted distance values per client",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "plaintext distance values per client",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "obfuscated and re-encrypted updated global model",
+      "personal data": "unclear",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "evidence of misbehaviour",
+      "personal data": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted key generation centre; a curious-but-honest cloud server and committee that follow the protocol and do not collude; and a threshold of committee members for decryption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Generation Center (KGC)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cloud server (CS), honest-but-curious and not colluding with the committee",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "committee (COMM), threshold of members, not colluding with CS",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The cloud server and committee jointly score each encrypted gradient by its distance from the average; the committee decrypts only masked differences. The blockchain is said to detect tampering. Aggregation and training correctness are not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "distance of each local gradient from the average gradient, used with the median to weight it",
+      "who checks": "cloud server with the committee (SecDist protocol)",
+      "sees the update": "with noise",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "tampering with stored data and denial of submitted updates",
+      "who checks": "blockchain",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against poisoning, gradient leakage, inference from intermediate results and tampering. Only untargeted random relabelling and targeted label flipping (1 to 7) are tested, with 10%, 30% and 50% malicious clients.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "cloud server (CS)",
+      "behaviour": "follows the rules but curious",
+      "how many": "one; assumed not to collude with the committee",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "committee members (COMM)",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious clients, possibly colluding",
+      "behaviour": "malicious",
+      "how many": "not stated (10%, 30%, 50% in the tests)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50% of clients",
+      "result": "accuracy MNIST 93.11/91.83/89.40%; FashionMNIST 82.21/81.97/80.62%",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted attack (class 1 mislabelled as class 7)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50% of clients",
+      "result": "attack success rate MNIST 0.09/0.88/1.94%; FashionMNIST 0.10/0.10/0.20%",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "malicious tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious behavior of a single committee member",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "malicious clients may collude",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Xeon/RTX 3090 machine with a Ganache Ethereum network, 10 clients, 50 rounds, four image data sets. Encryption, decryption and aggregation times are reported; gas, communication and storage are not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one machine: Ubuntu 20.04, Intel Xeon Platinum 8338C 2.60 GHz, NVIDIA RTX 3090; Ganache local private Ethereum network",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (2 to 10 in the timing test)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion MNIST",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 and CIFAR-100",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSGD",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum, Trimmed-mean, ChainFL, PEFL, PBFL, Biscotti",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encryption and decryption time, MLP",
+      "value": "254.24 s encryption; 117.54 s decryption",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption and decryption time, CNN",
+      "value": "22.69 s encryption; 10.44 s decryption",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "distance and weight computation per iteration, CNN",
+      "value": "86.25 s (2 clients) to 431.26 s (10 clients)",
+      "measured on": "server",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "model update time per iteration, CNN",
+      "value": "76.24 s (2 clients) to 102.13 s (10 clients)",
+      "measured on": "server",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations section or future work. The design assumes non-colluding server and committee and a trusted key centre; clients share one key; testing used one machine, few attacks and at most 10 clients.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes the cloud server and committee do not collude",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "All authorized clients hold the same key pair",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Distance and weight computation grows linearly with clients; up to ten were timed",
+      "who says so": "the evidence in the paper",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Client-side encryption of the MLP takes hundreds of seconds",
+      "who says so": "the evidence in the paper",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only two label-manipulation poisoning attacks are tested",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Per-client distance values are left unprotected and stored on the chain",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "id": "4965",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "VBFL (verifiable blockchain-empowered federated learning)",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader node elected from the consensus committee of base station servers; base stations first compute partial aggregates",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "additive homomorphic encryption (no specific scheme named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "The hospital decrypts the global gradient \"with a key\"; who generates, holds or shares the key is not described",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "used for the consensus experiments; version and network not stated",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of Contribution (PoC)",
+   "page": 2,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "Retrieval link to the encrypted global gradient or model held on a cloud server",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated global model in the leader's block, although page 5 says the encrypted global model is not stored directly in blocks; initial model parameters are also uploaded",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "training data or records",
+    "detail": "Volume of local data and training duration reported with updates; training time and MAE in blocks",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Registration records and access logs of hospitals",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Clustered (partially aggregated) models with verification tasks, packaged into blocks during pretraining; whether encrypted is not stated",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "In pretraining, base station servers test models on local data; hospitals consistently below 50% of mean accuracy are flagged malicious, and base stations discard poor models before partial aggregation",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Committee nodes compute each participant's contribution from MAE, data similarity and training time, and vote for the leader accordingly",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "not explained",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Committee nodes verify that the leader's candidate block with the aggregated global model meets required criteria, which are not specified",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hospital verifies the base station's digital signature on the downloaded global model before decrypting it",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping and poisoning attacks",
+    "attackers": "10% and 30% of 20 clients",
+    "result": "On TissueMNIST with 30% malicious clients, VBFL ends at about 0.88 accuracy versus about 0.10 for BFL (read from Fig. 6)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "malicious nodes in the PoC consensus and reward experiment",
+    "attackers": "3 of 20 nodes",
+    "result": "Malicious clients' total rewards stop at about 30k to 60k, while legitimate clients end at about 195k or more (read from Fig. 8)",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "TissueMNIST (MedMNIST)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "OCTMNIST (MedMNIST)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "Cumulative block generation time of about 2,200 s after 100 rounds, versus about 9,300 s for BFL-PoW (read from Fig. 7)",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals send normalised, homomorphically encrypted gradients to base stations, which discard poor models using pretraining accuracy and aggregate partially; a leader elected by contribution computes the weighted global gradient, which committee nodes verify.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "VBFL exceeded 95% accuracy on OCTMNIST, close to FedAvg and above BFL; with 30% malicious clients on TissueMNIST it ended near 0.88 against about 0.10 for BFL (read from figure).",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "VBFL needs considerable computational power from participants for each learning and collaborative task.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Performance and security deteriorate markedly once the share of malicious clients exceeds a certain threshold.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "More malicious clients slow convergence, and in some cases the system does not converge at all.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Reduce unnecessary task repetition and optimise the use of computational resources.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Implement dynamic resource management with allocation strategies that adjust to the current system load.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "The sheet adds \"other encryption\" of the global model on the cloud server; both readings omit it.",
+   "decision": "Omitted: it protects the stored global model, not participants' updates or training data.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 records \"replaces the server\"; reading 2 and the sheet do not.",
+   "decision": "Included: the paper says blockchain replaced centralized server management and no central server aggregates gradients.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists global model, training records, identifiers and clustered models; reading 2 only link and other.",
+   "decision": "Separate rows kept, since each is said to be written to blocks; the page 5 contradiction on the global model is noted.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 splits pretraining evaluation and base station filtering into two rows.",
+   "decision": "Merged: the filtering only applies the pretraining results and is not a separate examination.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Pretraining verifier: blockchain nodes (reading 1) or committee (reading 2).",
+   "decision": "Blockchain nodes: the procedure has base station servers evaluate without selection, although the abstract speaks of a validation committee.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 lists gradient normalisation as a check.",
+   "decision": "Omitted: hospitals normalise their own gradients before encryption; no party examines an update.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 omits contribution evaluation and candidate block verification.",
+   "decision": "Both included: committee nodes compute contributions from MAE and verify the block containing the aggregated model.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 adds the experiment with 3 malicious nodes of 20; reading 2 omits it.",
+   "decision": "Included: adversarial nodes act in the consensus experiment and their rewards are measured in Fig. 8.",
+   "page": 11
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 puts malicious rewards below about 100k.",
+   "decision": "Fig. 8B shows malicious curves ending at about 30k to 60k, so the value was made more precise.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "Block generation time: latency with values (reading 1) or computation time, figure only (reading 2).",
+   "decision": "Latency: it is time to reach consensus on blocks; Fig. 7 axes allow approximate values.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits degradation and non-convergence with many malicious clients.",
+   "decision": "Included: the authors state both about their system in the results.",
+   "page": 10
+  }
+ ]
+}

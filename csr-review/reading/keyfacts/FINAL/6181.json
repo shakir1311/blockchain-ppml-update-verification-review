@@ -1,0 +1,327 @@
+{
+ "id": "6181",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "smart home or city",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "edge or fog servers",
+   "detail": "one voluntary edge server per round; the edge servers also act as blockchain miners",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "each satellite gets the keypair (pk, sk) from the trusted authority (TA) and decrypts the global model",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 9,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "a private blockchain on a local server; the platform is not named",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "CKKS-encrypted local models, contained in the PoAs",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "encrypted initial model and encrypted aggregated model of each round",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "trust score of each local model, contained in the published PoA and used as aggregation weight",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "training data or records",
+    "detail": "less sensitive satellite images used as shared validation data",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "satellite signatures on the validation images and TEE signatures on the installed program",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "the evaluation and encryption program prog that runs in the TEE",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "A program in the client's TEE measures accuracy and loss of the local model on validation data and outputs a trust score used as aggregation weight.",
+    "who": "enclave",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "attestation of an enclave",
+    "what": "Edge servers verify the TEE signature over inputs, outputs and counter, which binds the encrypted model to its trust score and to the installed program.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "The aggregation result is published on the blockchain and verified by edge servers (Fig. 2); the procedure is not detailed.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "targeted attack (label-flipping)",
+    "attackers": "20%, 40%, 60% and 80% of 20 clients",
+    "result": "F-score 0.922, 0.902, 0.870 and 0.810 at 20%, 40%, 60% and 80% attackers; curves roughly coincide with benign-only FedAvg",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "untargeted attack (arbitrary local models)",
+    "attackers": "20%, 40%, 60% and 80% of 20 clients",
+    "result": "F-score 0.920, 0.896, 0.873 and 0.815 at 20%, 40%, 60% and 80% attackers",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "EuroSAT",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "per epoch: aggregation 22.578 s, local training 7.346 s, homomorphic algorithm 1.261 s, model evaluation 1.253 s (Fig. 10)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "about 600 MB peak memory for CKKS encryption and decryption of a 1000-float vector",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Satellites score their local models on validation data and encrypt them with CKKS inside a trusted execution environment; edge servers verify the signed output, record it on a blockchain and aggregate the ciphertexts weighted by score.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On EuroSAT with 20 clients, accuracy was 92.5%, 90.61%, 87.48% and 81.84% with 20%, 40%, 60% and 80% attackers, consistent with FedAvg trained only on benign clients with the corresponding data share.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Time and gas consumption of the blockchain are not evaluated and are left for future exploration.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Only a private blockchain was used; in real life, uploading data takes time and gas.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Side-channel attacks on the trusted execution environment are set aside, at the expense of enclave confidentiality.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The scheme may reduce the efficiency of federated learning, an impact the authors call relatively minor.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Smart city versus satellite networks",
+   "decision": "Abstract, introduction and Fig. 1 place the use in smart cities; satellites are the clients, not the place of use.",
+   "page": 2
+  },
+  {
+   "field": "iot",
+   "difference": "Yes versus no",
+   "decision": "Clients are satellites that sense images and work with edge servers, so they are sensing devices, not organisations.",
+   "page": 5
+  },
+  {
+   "field": "combiner",
+   "difference": "Readings agree; miner option considered",
+   "decision": "Paper names the combiner as an edge server that volunteers; no election or committee is described. Miner role kept in detail.",
+   "page": 8
+  },
+  {
+   "field": "methods key_holder",
+   "difference": "Participants share one key versus trusted authority",
+   "decision": "TA only generates keys; each satellite holds sk and decrypts the global model alone.",
+   "page": 7
+  },
+  {
+   "field": "methods concealed_from_combiner",
+   "difference": "Page 5 says keys go to edge servers; page 7 says satellites",
+   "decision": "Detailed scheme gives keys to satellites, and edge servers aggregate ciphertext they are not meant to read; yes kept.",
+   "page": 7
+  },
+  {
+   "field": "methods TEE",
+   "difference": "Whether Intel SGX conceals updates",
+   "decision": "No row: the transparent enclave is used only for integrity, and its host can inspect all code and data.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 and sheet list checks proofs; reading 2 lists neither check nor combination",
+   "decision": "PoA is a TEE-signed score, not a zero-knowledge proof, so checks the updates; miners also combine.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits separate trust score and signature rows",
+   "decision": "Trust scores are inside published PoAs, and signed tuples are published, so both kinds are recorded.",
+   "page": 7
+  },
+  {
+   "field": "checks quality who",
+   "difference": "Enclave versus the participants",
+   "decision": "Prog inside the TEE computes the score precisely because clients are not trusted to evaluate; plaintext stays on the client's device.",
+   "page": 6
+  },
+  {
+   "field": "checks integrity how",
+   "difference": "Enclave attestation versus hash or signature",
+   "decision": "The signature is made with the TEE key and shows that the installed program produced the output.",
+   "page": 4
+  },
+  {
+   "field": "checks correct aggregation",
+   "difference": "Missing in reading 2; verifier differs",
+   "decision": "Fig. 2 shows edge servers, which are miners, verifying the published aggregation result; method is not detailed.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "One combined row versus two rows",
+   "decision": "Two separate experiments with separate F-score tables, so two rows.",
+   "page": 11
+  },
+  {
+   "field": "costs computation time",
+   "difference": "Readings omit aggregation time",
+   "decision": "Fig. 10 shows 22.578 s for aggregation, the largest measured time, so it is included.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Aspect labels and number of rows differ",
+   "decision": "Side-channel exclusion and efficiency impact are stated by the authors; blockchain time and gas concern speed. Trust assumptions are not stated as limitations.",
+   "page": 13
+  }
+ ]
+}

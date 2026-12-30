@@ -1,0 +1,360 @@
+{
+ "id": "C2843",
+ "kind": "design",
+ "title": "Blockchain-Enabled Secure and Trusted Federated Data Sharing in IIoT",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Industrial IoT (IIoT) data sharing and trading",
+  "learning arrangement": "decentralised (autonomous group of clients, rotating group administrator, no dedicated server)",
+  "ledger type": "permissioned blockchain (Ethereum private chain in the experiment)",
+  "platform": "Ethereum private chain, Solidity smart contract, web3.py",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients mask their gradient and hessian sums with secret-sharing-based masks, so the group administrator who combines them sees only masked values. The trained model is encrypted and re-encrypted for buyers. The administrator holds the group key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "group administrator and other clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "administrator holds sa, the sum of the shares; each client holds its own share; the KGC generated them",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "cloud server and users without access rights",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "group administrator uv holds the key; the buyer decrypts with its private key",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain stores the ownership signature transaction, I(0), a model hash, the reward and a timestamp. Smart contracts handle retrieval, automated payment and authorization. Model ciphertext is kept off-chain on a cloud server. Nodes also evaluate the model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Threshold aggregate signature, index I(0), model hash, reward, timestamp",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The KGC is fully trusted to set parameters and generate keys. Other entities are honest-but-curious. The group administrator aggregates, the cloud server does re-encryption, and the smart contract holds a private key. A trusted account holds fees.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key generation center (KGC)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted account holding transaction fees",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Other entities (clients, cloud server, blockchain nodes) assumed to follow the rules",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The group administrator checks each client's signature and commitment proofs on the masked sums, so it sees only masked values. Blockchain nodes score the model on their own data, and the cloud server and the user check the re-encrypted model.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client signature on masked values",
+      "who checks": "group administrator uv",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "aggregated sums H and G against client proofs",
+      "who checks": "group administrator uv",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "model accuracy (AUC) on node datasets",
+      "who checks": "permissioned blockchain nodes",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper assumes honest-but-curious entities and two active adversaries, one doing inference and data forgery and one colluding with the cloud server. It proves security by UC proofs. The experiments test only accuracy and cost, not any attack.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "All entities except the KGC (clients, cloud server, blockchain nodes)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "A1: any client, blockchain node or cloud server, running inference attacks and forging data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "A2: cloud server colluding with compromised users to steal the model",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks between the cloud server and users",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "GAN-based reconstruction attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering by man-in-the-middle",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one i7 PC with 3 clients on the Mushroom dataset, plus an Ethereum private chain for the smart contract. FedXGBoost accuracy is about 1.5% below XGBoost, and a run takes 43.5 min. TSS operations take about 1 s. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single PC, i7-6700 3.2 GHz, 16 GB, Python simulation; Ethereum private chain",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Mushroom Classification (6513 samples used)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional XGBoost",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Overall FedXGBoost running time, 6513 samples, depth 10",
+      "value": "43.5 min",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Concurrent encryption, re-encryption, decryption of 10 models",
+      "value": "1383 ms, 187 ms, 191 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average retrieval response time",
+      "value": "about 1 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Accuracy loss versus XGBoost",
+      "value": "about 1.5%",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The experiments are a small single-PC simulation with three clients and no attack tests. Security rests on proofs under honest-but-curious assumptions and a trusted KGC. Costs on IIoT devices are not measured. The authors name only fairer FL as future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security is argued by UC proofs; no attack is run in the experiments",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only three clients and a single data set",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The KGC is trusted and other parties are assumed honest-but-curious",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "FedXGBoost takes 43.5 minutes for 6513 samples",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Future work on fairer FL balancing participant rights",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

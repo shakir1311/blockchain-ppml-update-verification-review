@@ -1,0 +1,330 @@
+{
+ "id": "2871",
+ "kind": "design",
+ "title": "Advancing Federated Learning in 6G: A Trusted Architecture with Graph-Based Analysis",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "6G mobile networks; clients such as user equipment or IoT devices (smartphones, cars)",
+  "learning arrangement": "hierarchical: clients, pre-processing nodes, then an aggregator selected by smart contract from several candidates",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Paillier encryption hides local updates from pre-processing nodes; clients and aggregator candidates hold the private key. The selected aggregator decrypts group sums and low-dimensional projections of individual models.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "pre-processing nodes; the selected aggregator can decrypt group sums and projected individual vectors",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "clients and aggregator candidates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "selected aggregator, which sees only a projected low-dimensional vector of each individual model (random linear projection)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The DLT records data access and exchanges, authorises uploads and downloads, and selects the aggregator by smart contract. Raw data sit off-chain in a distributed storage entity; individual models are not stored directly on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "data access and exchange records (transactions)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "pointers to off-chain data held in the DDSE",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Pre-processing nodes, ledger/storage peers and aggregator candidates are assumed honest-but-curious: they must follow the rules. Aggregator candidates also hold the decryption key.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "pre-processing layer nodes",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "selected aggregator / aggregator candidates (hold the private key, analyse and aggregate)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "DLT-DDSE peers",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The selected aggregator tests decrypted group-aggregated models and runs a graph neural network on projected client vectors to detect anomalous models. The storage entity confirms data consistency with the ledger.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "anomalous local models, via GNN on projected vectors, client selection history, group performance and graph connections",
+      "who checks": "selected aggregator",
+      "sees the update": "partly",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "performance of each decrypted semi-aggregated model on a test dataset",
+      "who checks": "selected aggregator",
+      "sees the update": "partly",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to counter untargeted poisoning, update privacy leakage and centralisation failure. Only label-manipulation poisoning is simulated; privacy protection is not attacked experimentally. Targeted and evasion attacks are excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (untargeted poisoning)",
+      "behaviour": "malicious",
+      "how many": "evaluated in experiments at a perturbation ratio of 0.5 by default, varied from 0.2 to 0.8",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "all other components (pre-processing nodes, DLT-DDSE peers, aggregator candidates)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted poisoning attacks (training on incorrect labels)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "perturbation ratio 0.5 by default, varied 0.2 to 0.8",
+      "result": "detection about 98% as ratio rises (baseline drops to 86%); global accuracy at least 8% above perturbed case at higher ratio or step",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "information leakage through observation of shared model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one laptop with MNIST: 100 clients, 20 selected per round, compared with an MLP detector. Detection of abnormal models, global accuracy and time were measured, including the Paillier overhead; blockchain performance was not evaluated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a laptop, Intel Core i7-10510U CPU, 16 GB RAM, PyTorch 1.13.1",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (600 images each); 20 selected per global epoch by default, varied 10 to 50",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 global epochs (0 to 19 on the Fig. 3 axis)",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MLP anomaly detection model",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "client time per global epoch (training plus encryption)",
+      "value": "7.45 to 7.55 s for 10 to 50 selected clients",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "pre-processing layer time per global epoch (projection plus semi-aggregation)",
+      "value": "2.23 to 2.32 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "aggregator time per global epoch (decryption plus analysis)",
+      "value": "3.39 to 3.41 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "share of total time by component",
+      "value": "training ~40%, encryption ~16%, projection ~12%, decryption ~26%, semi-aggregation 5%, analysis 0.002%",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Assumes honest-but-curious infrastructure and only untargeted poisoning; tested by laptop simulation on MNIST with Paillier time overhead. Authors propose adding location and signal-strength features to the graph network.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "All components other than clients are assumed to follow the rules (honest but curious).",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only untargeted poisoning is addressed; targeted model update attacks and inference-time evasion attacks are outside scope.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The aggregator decrypts projected vectors of individual models and the group semi-aggregates.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Paillier encryption adds overhead; server-side pre-processing and decryption take longer than client encryption.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The ledger and storage layer is not evaluated in this paper; the authors refer to prior work.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Add geographical location and network characteristics, such as signal strength, to the GNN for better prediction.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

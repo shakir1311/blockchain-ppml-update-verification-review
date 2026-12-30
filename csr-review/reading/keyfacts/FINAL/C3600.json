@@ -1,0 +1,292 @@
+{
+ "id": "C3600",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "order nodes of Hyperledger Fabric; the leader node joins at least t partial decryptions of the aggregate",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Threshold Paillier, with the secret key shared by Shamir secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the combining party",
+    "key_detail": "order nodes jointly, each holding a share si of the secret key that the TA generates and distributes; at least t partial decryptions are needed",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "(ε, δ)-differential privacy with noise from a normal distribution, used for the verification copy of the update",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "TA, which generates the noise ξ and returns it to the user",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Fabric v2.0.0, run on a laptop with Ubuntu 20.04.1 LTS",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT",
+   "page": 3,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Paillier ciphertext of each local update, in the local update transaction",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial parameters in the genesis block and the updated global model in each new block",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "user address, endorsements and user signature within the local update transaction",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Endorsing nodes apply the noised update to the global model, measure accuracy on a small test set and discard it below a preset threshold.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "recomputation or comparison of results",
+    "what": "Endorsing nodes confirm through the homomorphic property that the noised and the original ciphertext hold the same update apart from the noise.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Endorsing nodes check the user's signature on the update proposal and the authorization to submit it.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Before aggregation, the order node verifies the user's identity and the endorsements attached to the encrypted update.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Breast cancer dataset (UCI)",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "At 10 iterations about 35 ms for encryption and about 265 ms for decryption (read from Fig. 4)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Execution time at 1000 transactions about 7800 ms (invoke) and about 3700 ms (query) (read from Fig. 5)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "At 1000 transactions about 128 tps (invoke) and about 268 tps (query) (read from Fig. 5)",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Users submit Paillier-encrypted updates to Hyperledger Fabric; endorsing nodes test noise-masked copies for accuracy, and order nodes holding Shamir key shares aggregate the ciphertexts and jointly decrypt the combined update.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On breast cancer data, accuracy with encryption reaches about 97%, nearly equal to federated learning without it; decryption at 10 iterations takes about 265 ms against about 605 ms for the Poster scheme (read from figures).",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": []
+ },
+ "decisions": [
+  {
+   "field": "domain and iot",
+   "difference": "Readings agree on the value but cite pages 2 and 3.",
+   "decision": "The passage on data collected from IoT devices is on page 2; no place of use is named.",
+   "page": 2
+  },
+  {
+   "field": "methods: secret sharing",
+   "difference": "Both readings and the sheet give Shamir sharing its own row.",
+   "decision": "Shamir shares only the Paillier key, not updates; it is part of the threshold scheme, so one row.",
+   "page": 2
+  },
+  {
+   "field": "methods: key_holder of homomorphic encryption",
+   "difference": "Reading 1: combining party; reading 2: another named party.",
+   "decision": "Order nodes hold the key shares and also aggregate, so the combining party holds the key jointly.",
+   "page": 3
+  },
+  {
+   "field": "methods: key_holder of differential privacy",
+   "difference": "Reading 1: trusted authority; reading 2 and sheet: not stated.",
+   "decision": "TA generates the noise and returns it to the user, so TA knows what would remove it.",
+   "page": 3
+  },
+  {
+   "field": "methods: differential privacy concealed from combiner",
+   "difference": "Readings: no; sheet: partly.",
+   "decision": "Noise alone counts as no by definition; the noised copy serves the endorsing nodes' check.",
+   "page": 3
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Reading 1 and sheet record it; reading 2 omits it.",
+   "decision": "Paper says blockchain replaces the central coordinator, and order nodes do the aggregation.",
+   "page": 1
+  },
+  {
+   "field": "roles: combines the updates",
+   "difference": "Both readings record it; the sheet omits it.",
+   "decision": "Order nodes multiply the ciphertexts, decrypt the aggregate and update the global model.",
+   "page": 3
+  },
+  {
+   "field": "on_chain: identifiers and signatures",
+   "difference": "Reading 1 records it; reading 2 omits it.",
+   "decision": "The update transaction, with address, endorsements and signature, is placed in the block.",
+   "page": 3
+  },
+  {
+   "field": "checks: who",
+   "difference": "Reading 1: selected validators; reading 2: blockchain nodes.",
+   "decision": "The endorsement policy specifies a set of nodes to endorse, so endorsing nodes are selected validators.",
+   "page": 2
+  },
+  {
+   "field": "checks: number of integrity rows",
+   "difference": "Reading 2 merges signature and consistency and omits the order node's check; reading 1 separates three.",
+   "decision": "Three distinct steps with different methods or verifiers are described, so three rows.",
+   "page": 3
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2: figure only and no latency; reading 1 gives values and latency.",
+   "decision": "Figs. 4 and 5 have readable axes and confirm the approximate values; Fig. 5 plots execution time.",
+   "page": 5
+  },
+  {
+   "field": "result",
+   "difference": "Reading 2 says encryption and decryption were both faster than Poster.",
+   "decision": "Fig. 4 shows nearly equal encryption times; only decryption is clearly faster.",
+   "page": 5
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet lists the fully trusted TA as an author limitation; readings list none.",
+   "decision": "The paper states it as an assumption, not a limitation, and names no future work.",
+   "page": 2
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "3160",
+ "kind": "design",
+ "title": "A federated blockchain framework for secure and intelligent smart farming in sustainable industrial agriculture",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "smart farming / agricultural IoT",
+  "learning arrangement": "federated learning with a central federated aggregator server, blockchain coordination layer",
+  "ledger type": "permissioned consortium ledger",
+  "platform": "Hyperledger Fabric v2.5",
+  "consensus": "hybrid PBFT-PoA"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Farm nodes add differential-privacy noise, apply orthogonal masking and Paillier homomorphic encryption to gradients. The aggregator adds ciphertexts and decrypts only the sum. Key holder is not stated; the aggregator seems to decrypt the aggregate.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "adversaries and aggregator",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "validators and ledger readers; aggregator sees only aggregate",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "eavesdroppers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregator (applies the inverse transform)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records encrypted updates, validates them by consensus and smart contracts, handles node registration, reputation, rewards and audits. It stores update hashes, signatures, block hashes and model metadata.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted gradient transactions (update, timestamp, signature)",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "block hash, validator signatures, model metadata",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "node ID and keypair",
+      "personal data": "no",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not list trusted parties explicitly. The design depends on fewer than a third of validators being Byzantine, the federated aggregator (which decrypts and aggregates), and the Paillier/DCRP assumption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validator set (PBFT Byzantine bound)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "federated aggregator",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and validators check signatures, norm bounds and an L2/MAD deviation score on updates, which are encrypted or masked; whether they can read them is unclear. The aggregator does not check.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "deviation score (L2 distance to weighted mean) with MAD-based threshold",
+      "who checks": "smart contract / validators",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature and hash of the update",
+      "who checks": "validators / smart contract",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "parameter-norm bounds and training-round identity",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The threat model covers Byzantine farm nodes, validators and the aggregator. Poisoning, inference and Sybil/replay attacks are claimed. Tested: sign-flip poisoning with 20% Byzantine clients, plus model inversion and membership inference.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "farm nodes, validators and aggregator",
+      "behaviour": "malicious",
+      "how many": "20% Byzantine clients in the test; validators below one third (PBFT)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign-flip attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% Byzantine clients",
+      "result": "accuracy 91.8% with MAD versus 81.3% plain FedAvg",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "inversion accuracy lowered by up to 72% versus classic FL",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attack success below 12%",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "fact test"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a 10-farm-node, 4-validator Hyperledger Fabric testbed with A100 GPUs, using the SmartFarm dataset. It reached 95.84% accuracy, about 2,385 TPS and 91 ms latency. Energy was 8.5 J per round. Code is on GitHub.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "distributed testbed, Xeon Silver 4314, NVIDIA A100 40 GB, 64 GB RAM, 1 Gbps LAN",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 validators",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "45 rounds to converge",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SmartFarm Sensor Dataset, 1.2 million samples",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoA, PBFT, PoS, RAFT, centralized baseline, FedAvg, Blockchain-FL, and literature frameworks",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/Ayjaafar/AgriChain_FL_Complete_Code",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum and coordinate-wise trimmed mean",
+      "page": 6,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "throughput",
+      "value": "2385 TPS",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "latency",
+      "value": "91 ms",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "energy per round",
+      "value": "8.5 J",
+      "measured on": "simulation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "added latency from encryption depth",
+      "value": "about 0.15 s per update",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose edge aggregation, post-quantum cryptography, adaptive client selection, digital twins and multimodal sensing. The evidence shows testing only on servers with a few nodes, and that the aggregator handles the updates.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Energy and communication cost could be cut by edge aggregation in gateway devices",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Post-quantum primitives for long-term resilience",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Adaptive client selection and personalization for non-IID data",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

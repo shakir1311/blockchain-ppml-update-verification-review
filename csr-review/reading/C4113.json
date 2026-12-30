@@ -1,0 +1,745 @@
+{
+ "id": "C4113",
+ "kind": "design",
+ "title": "An Integrated Consumer-Enterprise Federated Intelligence Framework With Post-Quantum Security for Healthcare IoMT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Consumer Internet of medical things and healthcare enterprise systems",
+  "learning arrangement": "hierarchical (IoMT devices, fog/edge aggregators, enterprise layer)",
+  "ledger type": "permissioned blockchain",
+  "platform": "not stated",
+  "consensus": "BFT-based (specific protocol not stated)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on the device. Updates are noised, masked and homomorphically encrypted, so fog aggregators cannot read them; the enterprise holds the decryption key. Pseudonyms hide identities, and models are encrypted in transit.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "trusted execution environment",
+      "what": "raw data",
+      "from whom": "external software, wireless channels, middleware, rogue applications",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "adversaries attempting gradient leakage (Gaussian noise, ε = 2.8)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "parties before the enterprise layer; only the aggregate mask is removed there",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the enterprise (reconstructs the aggregate mask from seed metadata) and each device",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "fog aggregation nodes and blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the enterprise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "colluding or compromised fog nodes and observers of inter-fog traffic (optional MPC layer)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "ledger readers, committee nodes and fog aggregators",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "protected enterprise identity service",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "global model",
+      "from whom": "parties other than the recipient device or cohort",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the enterprise and the recipient device or cohort",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "global model",
+      "from whom": "devices validating the model receipt",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "other",
+      "from whom": "consumers of published analytics (dashboards, auditors, research)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain authenticates devices, screens update metadata, releases aggregation key context and records an audit trail. On-chain: update hashes, pseudonymous references, timestamps, receipts, aggregation proofs, model-version hashes and distribution receipts.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash (fingerprint) of each accepted encrypted update",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Timestamp and device trust vector / metadata",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Pseudonymous references, transaction hashes, timestamps, validation receipts",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation proof: contributing device IDs, update block hashes, aggregate ciphertext, attestation",
+      "personal data": "yes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model-version hash commitment",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Forwarding receipt (model hash, recipient public key, time)",
+      "personal data": "yes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is still placed in enterprise servers (sole decryption key, governance), the blockchain committee (consensus), honest-but-curious fog nodes (follow protocol), the enterprise identity service (pseudonym mapping) and device trusted hardware.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Enterprise governance servers (hold the homomorphic secret key)",
+      "for what": "both",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain committee nodes",
+      "for what": "correctness",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fog aggregation nodes (honest-but-curious)",
+      "for what": "correctness",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Enterprise identity service",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Device trusted execution environment (hardware)",
+      "for what": "privacy",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and fog nodes check tokens, signatures, freshness and metadata anomalies without reading updates. The enterprise checks the aggregation proof, then tests the decrypted, noisy aggregate for quality. No proof of correct training is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Device validation token against the committee public key",
+      "who checks": "smart contract on blockchain nodes",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Post-quantum signature over the encrypted gradient",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Round ID freshness and replay",
+      "who checks": "blockchain",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Anomaly score from metadata consistency, history, replay and policy compliance",
+      "who checks": "smart contracts / blockchain committee",
+      "sees the update": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Filtering of abnormal updates using validated metadata and aggregate-level statistics",
+      "who checks": "fog node",
+      "sees the update": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation proof against on-chain commitments",
+      "who checks": "enterprise layer",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Aggregated gradient: magnitude, directional consistency, covariance deviation, clipping thresholds",
+      "who checks": "enterprise layer",
+      "sees the update": "with noise",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Authenticity and currency of the downloaded model",
+      "who checks": "IoMT devices",
+      "sees the update": "no",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, inversion, replay, unauthorised access, tampering and quantum threats. Experiments cover random-gradient and sign-flipping poisoning, gradient reconstruction, replay and fog collusion; attacker shares are not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Client devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain committee nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "some",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Fog aggregation nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External entities on the network",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "random-gradient perturbation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated separately; overall ASR < 5%, Byzantine detection accuracy 97.4%",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated separately; overall ASR < 5%, Byzantine detection accuracy 97.4%",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient reconstruction / model inversion attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "privacy leakage rate < 3%",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of malicious fog participants",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "multiple fog participants; share not stated",
+      "result": "not stated (said to remain unable to access encrypted gradient contents)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "forged gradients by rogue IoMT devices or simulators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with the ledger",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "fog-level tampering, partial aggregation, distorted weighting",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "raw data exfiltration, interception, Bluetooth sniffing, rogue application access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access to aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "quantum adversaries",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "re-identification attacks on published analytics",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulations and measurements with ARM Cortex-A53 devices and x86 servers on a Kaggle IoMT alert dataset. Reported: 2.15–6.15 J per round, 22–43 ms anchoring, 620 KB communication, 63–77% CPU; code not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Hybrid setup: consumer-side simulations in Python/PyTorch; ARM Cortex-A53 IoMT devices (2–4 GB RAM); x86 fog and enterprise servers with secure enclaves; blockchain simulated on servers",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20, 50 and 100 devices in the aggregation latency test; number for training not stated",
+      "page": 21,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Converges in 22 rounds; total rounds run not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Kaggle IoMT alert dataset (IoMT–PCMH): 50,000 records, 1200+ patients, 2019–2023",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fused FL (reproduced)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "QRCF (values from original publication)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CPDPM (values from original publication)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AFCP (values from original publication)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MQKD (values from original publication)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier-Lite",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFV-Lite",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CKKS-Lite",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kyber-512, Saber, FrodoKEM (post-quantum key exchange)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline FL and progressive ablation configurations",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Energy per FL round",
+      "value": "2.15–6.15 J",
+      "measured on": "real device",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Phase-1 latency per round",
+      "value": "2.7–85.0 s",
+      "measured on": "real device",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average end-to-end latency (full framework)",
+      "value": "6.0 s (baseline FL 1.2 s)",
+      "measured on": "not stated",
+      "page": 31,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per round",
+      "value": "620 KB (Fused FL 580 KB)",
+      "measured on": "not stated",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "CPU utilisation on device",
+      "value": "63–77%",
+      "measured on": "real device",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain anchoring latency",
+      "value": "22–43 ms",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus latency",
+      "value": "15–28 ms",
+      "measured on": "simulation",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage per entry",
+      "value": "about 100–150 bytes",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note added device cost, fixed committee and consensus, supervised learning only and limited validation. They propose adaptive security, hardware cryptography, dynamic consensus, foundation and multimodal models, formal verification and clinical trials.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Added computation and energy load on IoMT devices; adaptive policies and hardware-assisted cryptography may help",
+      "who says so": "the authors: a limitation",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Findings rest on one dataset and configuration; clinical and large-scale validation is needed",
+      "who says so": "the authors: a limitation",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Fixed committee size and consensus setup; dynamic adjustment proposed",
+      "who says so": "the authors: a limitation",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Individual encrypted updates are never inspected; anomaly scores rely on metadata and aggregate statistics",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The enterprise alone holds the decryption key",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Only supervised federated learning studied; unsupervised and multimodal foundation models proposed",
+      "who says so": "the authors: a limitation",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Formal verification of smart contracts, cross-institution interoperability and real-world clinical deployments",
+      "who says so": "the authors: future work",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning tests use two strategies, with no share of compromised clients given",
+      "who says so": "the evidence in the paper",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

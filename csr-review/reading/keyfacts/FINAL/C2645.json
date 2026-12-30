@@ -1,0 +1,267 @@
+{
+ "id": "C2645",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "GAIN",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract AggSC",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "pairwise masking, masks derived by a pseudorandom generator from Diffie–Hellman shared keys",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each pair of participants creates the same private masks, which cancel in the sum",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (1024-bit modulus)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "participant P1 produces the key pair and securely distributes the secret key SK to the other participants",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "local chain emulated with ganache-cli v7.9.1; Solidity v0.5.16, Truffle v5.11.3; aggregation contract of the off-chain test written in Python",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof-of-work (of Ethereum)",
+   "page": 3,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Paillier ciphertexts of each participant's blinded gradients, in transactions and the contract's DataList",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "ciphertext of the aggregated gradients, in transaction receipts",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "participant address list, with the training identifier (hash of identities and public keys) and the public encryption key, as contract state variables",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "whether the aggregated ciphertext matches the publicly recorded gradient ciphertexts",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 40,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "per iteration: protection 75.98 s, aggregation 0.37 s, decryption 22.51 s",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "about 32.01 MB per participant per iteration",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "32454 gas to upload one gradient; 44605 gas per homomorphic addition; about 198 400 gas to create the aggregation contract",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants blind gradients with pairwise masks derived from one key agreement and encrypt them with Paillier; an Ethereum smart contract adds the ciphertexts, and anyone can check the aggregate against the public records.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 10 participants training a CNN on MNIST, one iteration took 75.98 s for protection, 0.37 s for aggregation and 22.51 s for decryption, converging after 30 iterations; no other scheme was measured.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Collusion between a participant and an external adversary is ignored; one compromised participant can leak aggregated gradients.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Information leakage from the trained model is outside the scope; differential privacy is named as a possible remedy.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The aggregation contract ran in a normal operating system instead of a trusted execution environment because of hardware constraints.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Participant dropouts are not considered, since participating organisations are assumed to have ample computation and communication capability.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Computation cost per participant is slightly higher than that of the masking-only scheme PPML.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: healthcare.",
+   "decision": "No particular domain: title, abstract and contributions name none; healthcare appears only as an example of a scenario and of participants.",
+   "page": 2
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: proof-of-work; reading 2: not stated.",
+   "decision": "Proof-of-work: the design is deployed on Ethereum with miners, and the paper names proof-of-work as Ethereum's consensus.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 gives 'checks the updates'; reading 1 and the sheet give 'manages identity or access'.",
+   "decision": "Manages access: ColData checks the caller's authority, not the content or integrity of the update.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 and the sheet add an origin check by the contract; reading 1 does not.",
+   "decision": "No row: the paper describes it as checking the authority to call the contract, which is access control like a log-in.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Aggregated ciphertext: reading 1 'other'; reading 2 a second row of encrypted updates.",
+   "decision": "Other: it is the encrypted aggregate, not a participant's update; stored in transaction receipts.",
+   "page": 7
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet splits homomorphic encryption into two rows and gives pairs of participants as mask key holders.",
+   "decision": "One Paillier row, as one scheme; masks cancel in the sum, so key holder is nobody.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "Contract creation gas is given by reading 2 and the sheet, not by reading 1.",
+   "decision": "Included: about 198 400 gas is reported in the experimental results.",
+   "page": 10
+  },
+  {
+   "field": "clients",
+   "difference": "The sheet gives 10 for MNIST and 40 for timing; both readings give 40.",
+   "decision": "40: Fig. 6(a) uses n = 40 and the axis of Fig. 6(b) ends at 40.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Readings differ on dropouts and on the higher cost than PPML.",
+   "decision": "Both kept, since the authors state them; dropouts filed under 'other' because small devices are not discussed.",
+   "page": 4
+  }
+ ]
+}

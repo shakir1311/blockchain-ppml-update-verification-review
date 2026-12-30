@@ -1,0 +1,627 @@
+{
+ "id": "C0359",
+ "kind": "design",
+ "title": "ZK-FedMDD: Zero-knowledge facility authentication for blockchain-coordinated federated depression detection",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: multi-hospital multimodal depression detection (simulated with public vlog data)",
+  "learning arrangement": "central off-chain aggregator (task creator) coordinated through smart contracts",
+  "ledger type": "public blockchain (testnet)",
+  "platform": "Ethereum Sepolia testnet with IPFS/Filecoin storage",
+  "consensus": "Ethereum proof of stake"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw recordings stay local. Updates and global model are AES-256 encrypted on IPFS, but the aggregator holds the key and reads them. Facility real identity hides behind a zero-knowledge-proven pseudonym from everyone except the registrar.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "observers of the IPFS/Filecoin storage network (AES-256 envelope; also applied to the global model)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the authorized aggregator (task creator) and authorized retrievers",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all parties outside the facility (federated learning keeps recordings and features local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "on-chain observers and every party except the registrar (identifier id and salt s are not revealed)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the registrar (master key K_M)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "every party except the registrar; actions under one pseudonym remain linkable",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the registrar (can recompute any salt)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ethereum smart contracts run the round lifecycle, verify Groth16 facility proofs, control access and record weight hashes and IPFS identifiers, keyed by facility pseudonym. Aggregation runs off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "SHA-256 hashes of facility model-weight updates",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS/Filecoin Content Identifiers of weights",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model Content Identifier and SHA-256 hash",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Facility pseudonym hashID (derived from a practitioner identifier), in calldata and events",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Link from hashID to sponsoring relayer wallet",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Authorization (isDoctor) flag and registration status",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Groth16 proofs (calldata)",
+      "personal data": "unclear",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The registrar (identity secrecy, registration) and the task creator/aggregator (correct aggregation, plaintext updates, liveness) must be trusted, as must the trusted-setup contributors. No poisoning defence protects against authenticated facilities.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Registrar (holds master key K_M, registers facilities)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task creator acting as off-chain aggregator (holds decryption key)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Phase-2 trusted set-up contributor (the authors)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Phase-1 powers-of-tau ceremony contributors (at least one honest)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authenticated facilities (no defence against poisoned updates)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The contract verifies who submitted (proof, sponsor wallet, role, one per round) without seeing the update; the aggregator checks retrieved updates against hashes. Nobody checks update quality, training or aggregation correctness.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Groth16 proof of a registered facility secret, bound to task, round and weight commitment",
+      "who checks": "smart contract (on-chain Groth16 verifier)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "sender is the relayer wallet registered as the facility's sponsor",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "at most one submission per facility per task and round",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "retrieved update matches the committed plaintext SHA-256 (designed; not exercised in experiments)",
+      "who checks": "aggregator (task creator)",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims: unauthorized submissions, replay, double submission and identity recovery are blocked; these are mostly tested with ten contract cases. Poisoning, inversion by the aggregator and linkability are not defended; aggregation cheating is only auditable.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "PPT adversary observing all on-chain state",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Relayer wallet",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "replay (proof reused across rounds or tasks)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "round-1 proof in round 2 and join proof for another task rejected (cases 4 and 8)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "double submission",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "second fresh proof in same round rejected (case 5)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "perturbed proof",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "proof with one perturbed group element rejected (case 6)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "swapped weights hash",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "rejected (case 7)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized submission (non-sponsoring wallet)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "valid proof from a non-sponsor wallet rejected (case 9)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "identity registration by a non-registrar address",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "registration refused (case 2)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "identity recovery (inverting Poseidon and SHA-256)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linking all actions of one facility",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient- or model-inversion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned updates",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "maliciously aggregated model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "relayer withholding a submission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "master-key compromise (de-anonymization of candidate identifiers)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated federation of 2–6 shards of D-vlog on one laptop, with contracts on Sepolia and a local EVM. Measured: gas (about 5×10⁵ per update, Prague), 1.66 s proof generation, ≈924 KB uploads, wall-clock time.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a single laptop (14-core Intel CPU, RTX 3050 Ti), Ethereum Sepolia testnet and local EVM/Hardhat",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 to 6 simulated facilities (reference K=3)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "up to 30, early-stop patience 15",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "D-vlog (961 participants)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg + CL (EWC + replay)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SMT-Model 1 and SMT-Model 2",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Xception",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "EfficientNet",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/ViettrunG664/ZK-FedMDD",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "submitUpdate gas per facility",
+      "value": "5.09×10^5 gas Prague (1.42×10^6 Sepolia), K=3",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "gas per federated round",
+      "value": "1.65×10^6 gas Prague (4.49×10^6 Sepolia), K=3",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "submitAggregation gas (any K)",
+      "value": "6.5×10^4 gas Prague (8.7×10^4 Sepolia)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "proof generation time per action",
+      "value": "1.66 s median (95th percentile 1.89 s)",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof generation peak memory",
+      "value": "475 MB",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "weight upload per facility per round",
+      "value": "≈924 KB",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZK proof calldata",
+      "value": "≈256 B",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "full-federation training wall-clock time",
+      "value": "114.6 s (K=3), 141.0 s (K=6); centralized 23.8 s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Updates are exposed to a trusted, unverified aggregator; no poisoning defence; simulated federation; pseudonymity only; trusted registrar and set-up. Proposed: verifiable aggregation, differential privacy or secure aggregation, robust aggregation, Layer-2, multi-site evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Aggregator can read updates; no differential privacy or secure aggregation (proposed as future work).",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Off-chain aggregation is trusted and unverified; verifiable aggregation is proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Add Byzantine-robust aggregation against poisoned updates.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Shards of one public corpus with shared validation and test sets; multi-site evaluation needed.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Pseudonymity only: a facility's on-chain actions are linkable to each other and to its relayer.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Master-key compromise breaks identity hiding and there is no revocation.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "No on-chain deadline, liveness depends on the task creator; Layer-2 porting is proposed to cut gas.",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs were measured on a laptop only, not on edge or IoT devices.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

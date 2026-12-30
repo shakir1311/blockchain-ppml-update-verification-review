@@ -1,0 +1,278 @@
+{
+ "id": "C0355",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "Blockchain-Governed DP-FL",
+   "page": 7,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "the server (FL orchestration on AWS cloud instances)",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "secure aggregation of encrypted, tier-weighted updates (scheme not named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "DP-SGD with gradient clipping and Gaussian noise",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise is added at each node during local training",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "20 healthcare nodes as peers in four logical organizations, three-node ordering service; version not stated",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "SHA-256 hash of the encrypted local update",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "node identity and the node's signature over the transaction metadata",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "privacy budget used, round, deployment tier, and summarized training statistics (loss, sample count)",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The node's signature and the SHA-256 commitment of the encrypted update are checked before endorsement.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "The node's TrustScore, built from signature, hash, privacy-budget and model-update validation in past rounds, must reach a minimum threshold.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 20,
+   "page": 1,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "90.1 ms for secure aggregation (28.6 ms encryption, 41.8 ms aggregation, 19.7 ms verification); average training time 29.4 s with five local epochs",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "189.8 ms end to end",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "48.5 MB per communication round",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 10,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals train locally with DP-SGD and send encrypted updates to a server for secure aggregation, while smart contracts on a permissioned blockchain check signatures, update hashes, privacy budgets and trust scores before inclusion.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 20 nodes the design reached 97.12% accuracy and 0.991 AUC-ROC, converging in 12 rounds, against 95.84%, 0.982 and 18 rounds for FedAvg; end-to-end latency was 189.8 ms against 150.1 ms.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "hiding the updates",
+    "what": "Adaptation of the privacy budget is a possible extension and was not tested.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Scale-out deployment on a wider range of data sets was not tested.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Implementation on IoMT devices was not tested.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Privacy and blockchain governance add latency compared with FedAvg.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Privacy preservation and blockchain information sharing raise communication to 48.5 MB per round.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "DP-SGD lowers predictive accuracy through gradient clipping and perturbation.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Key holder for differential privacy: nobody (reading 1, sheet) or not stated (reading 2).",
+   "decision": "Nobody: random Gaussian noise is added locally and no party can remove it.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists TLS and de-identification as concealing methods; the readings do not.",
+   "decision": "Left out: TLS is described for node and peer links, not as update protection; de-identification is not a listed technique.",
+   "page": 5
+  },
+  {
+   "field": "combiner",
+   "difference": "Page of the quote: 5 (reading 1) or 4 (reading 2).",
+   "decision": "The sentence stands on page 5.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 and the sheet add identity or access management; reading 1 does not.",
+   "decision": "Left out: the paper only calls nodes authenticated peers and never assigns the blockchain an identity-management task.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists identities and signatures separately; reading 2 puts the signature under other.",
+   "decision": "Separate row: node identity and signature are part of the transaction that is put in the block.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists trust scores as stored on the chain; the readings do not.",
+   "decision": "Left out: the transaction metadata in Eq. 14 has no TrustScore, and storage on the ledger is not stated.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 records the privacy-budget check as correct training; reading 2 merges it into the quality check.",
+   "decision": "No row: comparing a reported budget with a limit is policy compliance, not a proof or test of training.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Update concealed during the TrustScore check: not explained (reading 1) or yes (reading 2).",
+   "decision": "Not explained: the score includes model-update validation, whose method and access to the update are not described.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists anomaly filtering and a secure-aggregation verification stage; the readings do not.",
+   "decision": "Left out: both are only named, without saying what is examined or by whom.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 gives six items including overhead and accuracy loss; reading 2 gives one combined item.",
+   "decision": "Separate items kept: the authors themselves state the added latency, communication overhead and accuracy cost.",
+   "page": 8
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "id": "C1522",
+ "kind": "design",
+ "title": "Secure Federated Learning for Healthcare: Blockchain-based Model Verification Against Poisoning Attacks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare (hospitals, clinics, research labs; medical data)",
+  "learning arrangement": "Decentralised: FL clients with a blockchain-based aggregation layer",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "SMPC is said to verify updates without exposing model parameters; differential privacy is mentioned; raw data stay local. The SMPC protocol, key holders and whether the aggregator can read updates are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "not stated (the nodes verifying the updates, by implication of joint computation)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "parties outside the client; only model updates (gradients) are sent",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records model updates immutably, and smart contracts validate them and govern aggregation and which updates reach the global model. Model updates and certified or verified models are stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Model updates (every update; verified updates)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Certified models",
+      "personal data": "unclear",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No trust assumption is stated. The design relies on the nodes jointly computing SMPC trust values; the paper claims hostile actors cannot control verification, without giving an honest share or threshold.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Nodes that jointly run the SMPC verification",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "SMPC nodes compute trust values without seeing model parameters; smart contracts reject hostile or unauthenticated updates; Krum, Trimmed Mean and median filtering exclude suspicious ones. Test criteria and protocol details are not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Trust values of models, to detect hostile updates and poisoning",
+      "who checks": "Multiple nodes using SMPC",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether a change is authorised; hostile contributions are rejected (criterion not stated)",
+      "who checks": "Smart contract-based validation system",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Authentication of updates (mechanism not stated)",
+      "who checks": "Smart contracts",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Outlying or suspicious contributions, filtered by Krum, Trimmed Mean and median-based filtering",
+      "who checks": "Byzantine-resilient aggregation (party not stated)",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims defence against poisoning, backdoor, Sybil, tampering and adversarial inputs. Only poisoning is evaluated, with 10% adversarial participants simulated; accuracy recovers close to the no-attack level.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "FL clients (participants) sending poisoned updates",
+      "behaviour": "malicious",
+      "how many": "10% in the simulation; no assumed bound stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks (poisoned model updates; data poisoning)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% of FL participants",
+      "result": "Accuracy under attack 65.4-80.2% across seven models; after SMPC and blockchain verification 81.8-93.8% (no attack 82.9-94.1%)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor manipulations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering and illegal changes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial inputs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated healthcare institutions, four medical data types, seven classifiers, 10% attackers, compared with traditional FL. Reported per round: training 150 s versus 120 s, verification 15 s, storage 5 MB, aggregation latency 18 s versus 10 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation of multiple healthcare institutions; equipment not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Electronic health records (EHRs)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Chest X-ray images",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Electrocardiogram (ECG) signals",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Thyroid disease datasets",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional FL",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time per round",
+      "value": "150 s versus 120 s for traditional FL (+25%)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model verification time",
+      "value": "15 s",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain storage overhead",
+      "value": "5 MB per round",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model aggregation latency",
+      "value": "18 s versus 10 s for traditional FL (+8 s)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note blockchain scalability and processing overhead; they propose lightweight cryptography, hybrid systems, better Byzantine-resilient aggregation, multi-modal data, homomorphic encryption and reinforcement learning. Testing is simulated, with one attacker share.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain scalability and processing overhead still need improvement",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Investigate lightweight cryptography and hybrid federated-blockchain systems for efficiency and scalability",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Enhance Byzantine-resilient aggregation procedures",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Add homomorphic encryption to the framework",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only poisoning is tested, with a single share of 10% adversarial participants",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation uses simulated institutions, not real deployments",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to multi-modal medical data and adaptive security through reinforcement learning",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "System flow charts show a cyber threat hunting application on IIoT network data, not the healthcare design described",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  }
+ }
+}

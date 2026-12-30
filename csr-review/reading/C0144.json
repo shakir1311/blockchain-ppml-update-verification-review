@@ -1,0 +1,632 @@
+{
+ "id": "C0144",
+ "kind": "design",
+ "title": "GP-AdaFL: Neural gradient forecasting guided adaptive DP with bilevel noise-weight optimization for heterogeneous FL",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Heterogeneous (non-IID) federated learning for sensitive applications such as healthcare and finance",
+  "learning arrangement": "central server",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "Hyperledger Fabric v2.4",
+  "consensus": "Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local. Updates get Gaussian differential-privacy noise against the curious server, and zero-knowledge proofs hide true gradients. Raw gradient norms reach the server. An appendix mentions encrypted gradients, naming no key holder.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "server and other participants (data stay on the client)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "honest-but-curious server and other clients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "smart contract (verifier of the proof); true gradient is a private witness",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the on-chain Pedersen commitment",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "the client (chooses the random blinding factor)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "outsiders on the communication channels",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Hyperledger Fabric chain verifies proofs and signatures, records accepted noisy gradients, commitments and privacy consumption, allocates and enforces privacy budgets, and can freeze clients. The central server still aggregates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Noisy (perturbed) client gradients; appendix calls them encrypted",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client noise scale, zero-knowledge proof and digital signature",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Pedersen commitments to client gradients",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Privacy-budget consumption logs per round and client",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Window budget allocations",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Window audit reports",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Proving and verification keys of the proof circuit",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Smart contract bytecode",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The consortium blockchain, its consensus and smart contracts are the root of trust. The central server is trusted to follow the protocol, though not for privacy. Malicious clients are assumed to be fewer than half.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Permissioned consortium blockchain, its consensus and smart contracts",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central parameter server (honest-but-curious)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify proofs of clipping and noise, signatures and budget use, seeing noisy gradients. The server weighs noisy updates by similarity and data quality. No check of the server's aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "ZK proof that clipping and noise addition followed the privacy rules",
+      "who checks": "smart contract",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "authenticity of the client's digital signature",
+      "who checks": "smart contract",
+      "sees the update": "with noise",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "true gradient matches the commitment locked on-chain before training (inside the proof)",
+      "who checks": "smart contract",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "cumulative privacy consumption stays within the window budget",
+      "who checks": "smart contract (SCPB)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity to average gradient (with threshold filter) and client data quality, used as aggregation weight",
+      "who checks": "central server",
+      "sees the update": "with noise",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims: resists inference and inversion by a curious server, poisoning, backdoors, privacy cheating and record tampering. Tested: gradient inversion and, by simulated audits, abnormal budget records. Poisoning and backdoors are untested; Sybil attacks are excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Central parameter server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious clients",
+      "behaviour": "malicious",
+      "how many": "fewer than 0.5K (under half of clients)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Other clients (as inference attackers)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "white-box attacker knowing model, loss and client raw gradients; share not stated",
+      "result": "CheXpert success 28.9% vs 92.1% FedAvg, 63.4% Edge-DP; ablation on CIFAR-10: 1.2% full, 23.7% without zk-SNARKs",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "inject backdoors",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Privacy Cheating",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1000 simulated random audits of abnormal budget records; share not stated",
+      "result": "100% detection of deviations above 0.1; false positive rate below 1%",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "single-point tampering and log forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on GPUs, servers and edge devices with several data sets and 20–100 clients. Reported: 12.3 ms coordination latency (FedAvg 9.1), 320 ms audit latency, 150 MB proof memory, proofs under 1 kB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "NVIDIA V100 GPUs (training); 8-core Xeon 2.4 GHz servers (proofs, blockchain); i7-12700K coordination server; Raspberry Pi 4B; Jetson Nano",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 to 100 (scalability); 20, 30 and 50 in other studies",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "variable; T = 200 in the privacy accounting test",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Medical MNIST",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FEMNIST",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CheXpert",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Shakespeare",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FedAvg",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Edge-DP",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FedSAM",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fed+",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ADPFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecAgg",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/webzhou-lrzmy/GPAdaFL.git",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Per-round coordination latency (excluding local training)",
+      "value": "12.3 ms vs 9.1 ms for FedAvg",
+      "measured on": "real device",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZK proof generation time (client)",
+      "value": "2.4 ms",
+      "measured on": "real device",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain ZKP verification latency per transaction",
+      "value": "1.8 ms",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "End-to-end audit verification latency per round",
+      "value": "320 ms",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Peak memory for proof generation",
+      "value": "150 MB",
+      "measured on": "real device",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Compressed update size (CIFAR-10, ResNet-34)",
+      "value": "3.7 MB from 85.9 MB (95.7%)",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication per round",
+      "value": "about 1.2 MB",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "less than 1 kB",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limited scalability for very large models, heavier server load and untested architectures, and propose broader tasks, lighter proofs and federated predictor updates. Poisoning is untested, and raw gradient norms reach the server.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Reliance on gradient statistics limits scaling to extremely high-dimensional models such as LLMs",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Extra server computation for prediction and verification may limit use on constrained servers",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security evaluation attacks only by gradient inversion; poisoning and backdoors are not run",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The norm of the raw, un-noised gradient is uploaded to the server",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Consensus is assumed secure against Sybil and similar attacks, which are left out of scope",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Extension to NLP, regression or other architectures such as Transformers still needs validation",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Develop lighter-weight zero-knowledge proofs",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore federated updates for the gradient predictor itself",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "id": "C2700",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "ABFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "aggregation server",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Pedersen commitment scheme (PCS), additively homomorphic",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "No common private key; clients (receivers) produce opening values from the split gradients they hold",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Random additive splitting of the gradient among clients (divide and conquer), with verifiable secret sharing (VSS) of seeds for dropout",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Each receiver (another client) holds one split gradient; the sender keeps one split locally",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum in a local area network; version not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Merkle root of each client's encrypted local gradient; also commitments of baseline gradients and opening values",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Server's commitment of the aggregated gradient, together with the client weights",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Coin deposits of clients and servers, claimed by the first client that proves misbehaviour",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Commitments of the local root datasets and of the normalization zk-proof; audit results published by clients",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity between each encrypted client gradient and the baseline gradient; negative ones are discarded, others become weights",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "zero-knowledge proof",
+    "what": "Proof that the local gradient is normalized to unit length and matches the committed encryption; other parties can verify it too",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The commitment of each client's encrypted gradient is verified",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Receivers' opening values must open the encrypted similarities and the encrypted aggregated gradient",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Clients repeat the server's homomorphic computation and compare the commitments with those on the blockchain",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct training",
+    "how": "recomputation or comparison of results",
+    "what": "After training, local baseline gradients are recomputed from the revealed root datasets and compared with the commitments",
+    "who": "the participants",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "targeted label-flipping attack",
+    "attackers": "20%, 40% and 50% of clients on MNIST; 20%, 30% and 40% on chest X-ray",
+    "result": "MNIST attack success rate below about 0.01 at 50% attackers, against about 0.77 for Krum (read from Fig. 5)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "untargeted attack with arbitrary gradients",
+    "attackers": "20%, 40% and 50% of clients on MNIST; 20%, 30% and 40% on chest X-ray",
+    "result": "MNIST accuracy about 0.96 at 50% attackers, against about 0.1 for Krum (read from Fig. 3)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "NIH chest X-ray",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "About 590 s per iteration with 10 clients (Fig. 11); about 52 min with 1,400,000 parameters (Fig. 10)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients encrypt gradients with Pedersen commitments and share random splits to open only similarities and aggregates; the server weights gradients by cosine similarity to a baseline, and clients audit against blockchain commitments.",
+   "page": 3,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 50% untargeted attackers on MNIST, accuracy was about 0.96, close to attack-free FedSGD, against about 0.1 for Krum; a threshold Paillier variant was about 26,000 times slower.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Processing time grows linearly with model size; multiple threads could reduce it.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The server takes longer than the client; multiple servers could balance the load.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The implementation code can be improved.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "More than half of the clients are assumed to be honest.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The server is assumed to be available during training, although it may be malicious.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "All clients are assumed to be available during training, as in the cross-silo setting.",
+    "kind": "limitation",
+    "page": 2,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 2 says PCS is not concealed from the combiner; reading 1 and the sheet say it is.",
+   "decision": "Yes: the server receives encrypted gradients and opens only similarities and the aggregate.",
+   "page": 3
+  },
+  {
+   "field": "methods",
+   "difference": "Secret sharing: two rows in reading 1 and the sheet, none in reading 2.",
+   "decision": "One row: random splitting conceals the gradient; VSS only backs up the same splits for dropout.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists the zero-knowledge proof and root dataset commitment as hiding methods.",
+   "decision": "Excluded: the proof only accompanies the encrypted update as evidence, and the root dataset is later revealed.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits the payment role.",
+   "decision": "Included: the incentive mechanism places deposits on the blockchain, which a client proving misbehaviour takes away.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 merges the aggregated gradient with updates; reading 1 separates it and splits 'other'.",
+   "decision": "The commitment of the aggregated gradient gets its own row; remaining items are one 'other' row.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Normalization proof: quality check by server (reading 1) or correct training by participants (reading 2).",
+   "decision": "Quality: it stops magnitude amplification and does not prove training. The server verifies it; others can too.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Baseline gradient recomputation: correct training (reading 1, sheet) or integrity (reading 2).",
+   "decision": "Correct training: the auditor recomputes the gradient from the revealed root dataset.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and the sheet list the signature check of disputed split gradients.",
+   "decision": "Excluded: it runs only after misbehaviour is detected, so not every update undergoes it.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 omits the commitment check and the opening-value check by the server.",
+   "decision": "Included: the server verifies each gradient's commitment and asserts that opening values match the ciphertext.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges the attacks; reading 1 and the sheet separate them.",
+   "decision": "Two rows: targeted label flipping and untargeted arbitrary gradients are tested and reported separately.",
+   "page": 8
+  },
+  {
+   "field": "clients",
+   "difference": "The sheet gives 10 as the main number; the readings give 100.",
+   "decision": "100: the split-gradient timing experiment sets |C| = 100; accuracy tests use 10.",
+   "page": 10
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet adds communication and commitment size; reading 2 gives the Paillier ratio.",
+   "decision": "Only processing time is measured; communication and commitment sizes are called negligible without measured values.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists the unrecoverable local split of a crashed client.",
+   "decision": "Excluded: the authors resolve it by applying VSS to the local split gradient.",
+   "page": 6
+  }
+ ]
+}

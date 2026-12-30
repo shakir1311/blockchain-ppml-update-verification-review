@@ -1,0 +1,506 @@
+{
+ "id": "n0207",
+ "kind": "design",
+ "title": "Privacy-Preserved Federated Learning for Autonomous Driving",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Autonomous driving in vehicular edge computing (Internet of Vehicles)",
+  "learning arrangement": "Federated learning with a roadside MEC server as aggregator, plus a central macro base station",
+  "ledger type": "permissioned blockchain (traceable scheme only; none in the anonymous scheme)",
+  "platform": "not stated",
+  "consensus": "Proof of Authority (the latency model also mentions Proof-of-Work difficulty)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on vehicles. Traceable scheme: updates and global model are homomorphically encrypted against the MEC server; the base station generates the key, vehicles receive it. Anonymous scheme: zero-knowledge proof hides identity, but updates are not encrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "MEC server and others (data kept local by federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "honest-but-curious MEC server (traceable scheme, improved DGHV)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "MBS, which picks the prime p, and the vehicles it sends p to",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "MEC server (traceable scheme)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "MBS and the vehicles it sends p to",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "semi-honest MEC server (anonymous scheme)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the vehicle, which keeps its ID message s secret",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain, used only in the traceable scheme, records each time slot's training information, supports reputation and incentives, and lets vehicles and the base station detect tampering and trace malicious vehicles.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Information on autonomous driving improvements in the time slot",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Information uploaded by vehicles (checked by them for tampering)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reputation records of vehicles, based on the accuracy of their results",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The base station (MBS) is a trusted third party for keys and supervision. The MEC server is assumed to aggregate (and, anonymously, authenticate) correctly, though curious or semi-honest about privacy.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Macro base station (MBS)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "MEC server (aggregator and blockchain miner)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The MEC server scores each update's accuracy by distance to the previous model and authenticates vehicles by zero-knowledge proof (anonymous scheme). Vehicles and the base station check blockchain records for tampering. How encrypted updates are scored is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of the local model, from its earth mover's distance to the previous global model; sets reputation and aggregation weight",
+      "who checks": "MEC server",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Whether the MEC server tampered with the uploaded information recorded on the blockchain",
+      "who checks": "Vehicles, which report to the MBS",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Illegal actions of the MEC server or wrong records on the blockchain",
+      "who checks": "MBS",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Zero-knowledge proof that the vehicle is a legal user before it may send its parameter (anonymous scheme)",
+      "who checks": "MEC server",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover malicious vehicles' false updates, curious MEC servers inferring data or identity, tampering and impostors. No attack is carried out experimentally; only the impostor guessing probability is computed from a formula.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "MEC server in the traceable scheme",
+      "behaviour": "follows the rules but curious",
+      "how many": "one in the road section studied",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "MEC server in the anonymous scheme",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious vehicles",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "MEC servers that act illegally or record wrongly (supervised by the MBS)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "wrong data attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "fake information to get without any labor",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "information collection of MEC server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer external privacy information (identity, routine)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "cheater or attacker guessing the identity",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "MEC servers tampered the information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on about 63,000 real road images, five vehicles. Compared training loss and accuracy with single-vehicle and centralised learning, and latency with Paillier, RSA and federated variants. Total latency about 9–19 s for the proposed schemes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python with real-world road data; equipment not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 vehicles per simulation round (latency plot varies 1 to 15)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 consecutive training and experience-sharing processes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Road images recorded around Rancho Palos Verdes and San Pedro, about 63,000 images, 3.1GB (a 2,100-image road subset for pixel tests)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Single vehicle training system",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized learning system",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier and RSA encryption",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Plain federated learning and federated learning with blockchain (latency)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption and decryption latency, improved DGHV (key size about 200–1000 bits)",
+      "value": "about 1–1.5 ms",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Encryption and decryption latency, Paillier and RSA baselines at about 1024 bits",
+      "value": "about 5,200 ms (Paillier), about 1,300 ms (RSA)",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Whole-process latency, traceable scheme (FL with blockchain and DGHV), 1–15 vehicles",
+      "value": "about 17–19 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Whole-process latency, anonymous scheme (FL with ZKP)",
+      "value": "about 9 s",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Whole-process latency, plain federated learning baseline",
+      "value": "about 6 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Whole-process latency, centralized learning baseline, 1–15 vehicles",
+      "value": "about 3 s to 45 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Reduction in transmission file size (communication)",
+      "value": "'108 orders of magnitude' as extracted (probably 10^8)",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Traceable scheme cannot hide identity; anonymous scheme loses traceability, adds latency and only partly protects messages. Attacks are not experimentally tested, and evaluation is a small simulation. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "The anonymous scheme gives up traceability (and some latency), so blockchain tracing of malicious vehicles is not used",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The anonymous scheme protects message privacy only partly, through federated learning",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The traceable scheme does not hide vehicle identity",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security evaluation is only the probability of guessing the identity; no malicious vehicle or server is carried out in the experiments",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Keys and supervision rest on one trusted base station",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only five vehicles on a road section of 1500 m",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy can only approach, not exceed, centralized training because of non-IID data",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Training with lower image resolution brings some uncertainty in driving behaviour",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

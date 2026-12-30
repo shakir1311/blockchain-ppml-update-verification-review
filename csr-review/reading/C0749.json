@@ -1,0 +1,521 @@
+{
+ "id": "C0749",
+ "kind": "design",
+ "title": "A privacy-preserving distributed credit evaluation model based on blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-organisational financial credit evaluation (not IoT-specific)",
+  "learning arrangement": "central: the data consumer trains on providers' transformed, vertically partitioned data",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw features are matrix-transformed before reaching the data consumer, who trains on them; each provider holds the secret matrices. TEEs run encryption and decryption; secure channels carry data. Recovered coefficients reach the consumer unprotected.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "data consumer, including when colluding with up to K-1 other providers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each data provider (its matrices A and B)",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "raw data",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "not stated (secure channel for transformed data and model parameters)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric records registrations, authorisations, code measurements, TEE public keys, hashes and attestation reports, supporting access control and audit. Training, combining and verification happen off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "On-chain identity registration and identifier of each participating party",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "TEE public keys and code measurement values",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data metadata (description, authorisation scope) and data registry certificate",
+      "personal data": "yes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash values of the raw credit data",
+      "personal data": "yes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Authorisation statements (authorised party, data identifier, validity period)",
+      "personal data": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of the encrypted data matrix and encryption parameters, with attestation report",
+      "personal data": "yes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of model parameters trained on transformed data",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of decrypted parameters and intermediate results, with attestation report",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on TEE attestation and blockchain consensus; the regulator checks data legitimacy, Fabric CA issues identities, participants are assumed semi-honest for privacy, and providers' input data is not verified for truthfulness.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "TEE hardware and its remote attestation",
+      "for what": "both",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain consensus (node majority or ordering nodes not specified)",
+      "for what": "correctness",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Regulatory authority",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric CA (certificate authority)",
+      "for what": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "All participants, including the data consumer (semi-honest assumption)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Data providers (to supply genuine, unpoisoned data)",
+      "for what": "correctness",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The data consumer verifies providers' TEE attestation reports and matches data hashes against the chain, for data transformation and parameter recovery. No check of data quality or of the consumer's training is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Attestation report: the agreed encryption program ran in a trusted TEE to produce the transformed data",
+      "who checks": "data consumer",
+      "sees the update": "partly",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of the received transformed data matches the on-chain hash",
+      "who checks": "data consumer",
+      "sees the update": "partly",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Correctness of decrypted coefficients and intermediate results, via the attestation report",
+      "who checks": "data consumer",
+      "sees the update": "fully",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against inference and collusion by the consumer with up to K-1 providers, and detection of tampered computations. No attack is actually run; poisoned data is acknowledged as undetected.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "data consumer",
+      "behaviour": "follows the rules but curious",
+      "how many": "one (the single data consumer)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "data providers colluding with the consumer",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to K-1",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "data providers submitting wrong off-chain results",
+      "behaviour": "malicious",
+      "how many": "not stated (\"some\")",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer the sensitive private data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampering with computation outcomes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "non-agreed-upon programs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampered input parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forgery (of attestation reports)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned data",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Software experiments on one Windows desktop using Give Me Some Credit and simulated data, versus plaintext and federated learning. Accuracy, time and communications measured; no blockchain or TEE overhead reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "One desktop computer: Intel Core i7-9700F 3.00 GHz, 8 cores, 16 GB RAM, Windows 10, Python 3.11",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 data providers (varied from 2 to 10), plus the data consumer",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Federated learning: maximum 1000 training rounds; proposed method: twice the number of providers in communications",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Give Me Some Credit (150,000 samples; 120,269 after preprocessing; 10 features)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated data (varying sample size, features and providers)",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Plaintext centralized training",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training duration, proposed method (Table 6)",
+      "value": "0.394 (unit not stated in table)",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training duration, federated learning (Table 6)",
+      "value": "4.47 (unit not stated in table)",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training duration, plaintext (Table 6)",
+      "value": "0.054 (unit not stated in table)",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Number of communications, proposed vs federated learning",
+      "value": "6 vs 1146 communications",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Matrix encryption time, 160 features and 200,000 samples",
+      "value": "below 0.35 s",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training time at 30 features, 100,000 samples, 3 providers",
+      "value": "about 4.7 s proposed vs about 1.4 s federated learning (read from Fig. 7)",
+      "measured on": "server",
+      "page": 23,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Limited to vertical logistic regression, relies on TEE and consensus assumptions, cannot detect false or poisoned data, and computation grows with features. Authors propose nonlinear and horizontal settings, robust learning and data-quality evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "TEE cannot identify false or poisoned data at collection",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Trust depends on TEE attestation and blockchain consensus security assumptions",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Applies mainly to logistic regression with the same samples and different features",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Local computation overhead rises with feature dimension, with training time growing faster than federated learning",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy argument requires each provider to hold more than one feature",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments cover the matrix transformation method; no blockchain or TEE measurements are reported",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Add robust learning and data-quality evaluation against low-quality and malicious data",
+      "who says so": "the authors: future work",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to nonlinear models and horizontal collaborative modelling",
+      "who says so": "the authors: future work",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

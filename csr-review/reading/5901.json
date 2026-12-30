@@ -1,0 +1,469 @@
+{
+ "id": "5901",
+ "kind": "design",
+ "title": "Trusted Secret Sharing Scheme with Verifiable Computation Based on On-Chain and Off-Chain Collaboration for IoT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT data sharing with federated learning",
+  "learning arrangement": "decentralised (aggregation by smart contract on blockchain)",
+  "ledger type": "consortium blockchain",
+  "platform": "FISCO BCOS 2.9.1",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are CKKS-encrypted before upload and aggregated as ciphertext; the private key is Shamir-shared among users, who decrypt jointly. Raw data stays local. The key is generated within the system-settings contract process.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain and the aggregation contract; the public seeing on-chain models",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "federated users: private key split into shares, a threshold jointly decrypts; key generated in the SSSC system-setting step",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any single user or group below the threshold (CKKS private key)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "threshold of federated users holding Shamir shares",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "verifier of the proof; training is off-chain and local data is stored separately from the random vector",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain records parameters, local and global models and contract behaviour. Smart contracts generate parameters, verify proofs, aggregate encrypted models and coordinate collaborative decryption, replacing a third-party aggregation server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "System parameter settings (random seed, encryption parameters)",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted local models",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "VeriProof (training verification proof)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User signatures on the upload",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global models (including the initial model)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Behaviour records of the smart contracts",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The task publisher is declared trusted; a TPM embedded by a trusted third party monitors device training. Implicitly, the key-generating contract, a sub-threshold of colluding users and the contract-running blockchain must also behave.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Task publisher",
+      "for what": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "TPM on each IoT device and the trusted third party that embeds it",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "System-settings contract (SSSC), which generates and splits the private key",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Federated users holding key shares (fewer than a threshold colluding)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain and aggregation contract (AGSC)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation contract verifies each user's signature, then the VeriProof by recomputing it from the seed and previous global model, without reading the local model. A TPM also monitors off-chain training. Aggregation itself is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "User's signature over the encrypted model and VeriProof",
+      "who checks": "aggregation smart contract on-chain",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Hash of the submitted VeriProof against one recomputed from seed and global model; error point located",
+      "who checks": "aggregation smart contract (AGSC)",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Behaviour of the IoT device during off-chain training",
+      "who checks": "trusted platform module (TPM) on the device",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist rule-breaking trainers, inference from shared parameters, tampering and single-point attacks. Only gradient-flipping poisoning is tested, with 10%, 30% and 50% malicious users among 30 or 50.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Off-chain IoT devices/users that do not train according to the rules",
+      "behaviour": "malicious",
+      "how many": "10%, 30% and 50% in experiments",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Users who obtain the on-chain intermediate parameters and infer training data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "flip their gradients (malicious users)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50% of 30 or 50 users",
+      "result": "With scheme, accuracy curves match no-attack (about 97% at epoch 50, read from figure); without it, about 10% at 30% and 50% attackers (CNN plot)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer the original training data from parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one desktop PC with FISCO BCOS and PyTorch, using MNIST, CNN and MLP, 30 or 50 users. Measured accuracy under attack, CKKS and threshold-encryption times, and smart-contract gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one computer: i5-12400F 2.50GHz, 32 GB, Windows 11; FISCO BCOS 2.9.1, PyTorch 2.2.0",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30 and 50 federated users (10–50 for threshold-encryption timing)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 epochs (figure axis)",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Training without the proposed scheme (and with no malicious nodes)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Time of each CKKS operation",
+      "value": "within 0.025 s per text (Fig. 3 axis is labelled ms)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Threshold HE share decode time, N=50, t=n",
+      "value": "3.877 (unit not stated)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Threshold HE share encode time, N=50, t=n",
+      "value": "0.300 (unit not stated)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Threshold HE share decode time, N=50, t=n/2+1",
+      "value": "1.045 (unit not stated)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas to generate primes p and q",
+      "value": "about 9000 gas (read from Fig. 4), highest of regular interfaces",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Gas for model aggregation",
+      "value": "rises with number of users; values not stated in text",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas for collaborative decryption",
+      "value": "rises with number of users and threshold ratio; values not stated in text",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note added threshold-encryption time and prime generation beyond smart contracts; no future work. Evidence shows testing only in simulation, one attack and data set, trusted parties, and costs rising with users.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is simulation on a single desktop computer",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only gradient flipping by malicious trainers is tested; privacy attacks are not",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes a trusted task publisher (and a TPM embedded by a trusted third party)",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verification takes seed, initial model and proof as inputs, not the submitted local model",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Threshold homomorphic encryption adds time over CKKS alone",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Large prime generation cannot run in the smart contract and is called off-chain",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Times are measured on a desktop PC, not on IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

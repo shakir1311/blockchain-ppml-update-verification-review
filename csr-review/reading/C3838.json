@@ -1,0 +1,392 @@
+{
+ "id": "C3838",
+ "kind": "design",
+ "title": "HEBFL: Privacy-Preserving Blockchain-Based Federated Learning via Homomorphic Encryption",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "Decentralised: blockchain replaces the central server; verifying nodes aggregate; training nodes in asynchronous layers (synchronous within a layer)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Geth 1.8.26) with smart contracts; IPFS for off-chain storage",
+  "consensus": "Proof of Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Paillier encryption hides model weights and IPFS hash addresses from outside attackers, but not from the verifying nodes, which decrypt them before aggregating, despite the paper also describing ciphertext aggregation. Training nodes hold private keys for aggregated results.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Outside attackers on the blockchain network or storage; not the verifying nodes, which decrypt the weights",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Verifying nodes (they decrypt); key generation and distribution not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "Attackers without the private key (IPFS hash address of model weights, encrypted with a second Paillier key pair)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Verifying nodes (they decrypt the hash index)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "Attackers without the private key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Training nodes (private keys)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server; smart contracts exchange information, control node permissions, update node information and replace stale layer models. Encrypted IPFS hash indexes are submitted on-chain, while encrypted model weights are stored in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted IPFS hash index of each training node's local model upload (encrypted weights and weight change frequency matrix)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted IPFS hash index of the aggregated model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node information and permissions managed by the smart contract",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Verifying nodes, vetted offline under Proof of Authority, must be trusted for privacy (they decrypt models) and for detection and aggregation. Training nodes are also assumed not to leak private information.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Verifying nodes (Proof of Authority, vetted offline)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Training nodes (data owners holding private keys)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Verifying nodes check decrypted updates: Manhattan distance on weight change frequency matrices to find lazy nodes, and Euclidean distance to the layer's global model to find poisoning, judged by K-Means. Aggregation itself is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Lazy (untrained) updates: Manhattan distance between weight change frequency matrices, abnormality judged by binary K-Means",
+      "who checks": "Verifying nodes",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance between a node's model and the layer's global model; abnormal models are dropped and the node invalidated",
+      "who checks": "Verifying nodes",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, lazy nodes, membership inference and model inversion. Only poisoning (2 or 4 malicious of 9 training nodes) and one lazy node are tested; privacy attacks are argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious training nodes (poisoned local data)",
+      "behaviour": "malicious",
+      "how many": "not stated (experiments use 2 and 4 of 9 training nodes)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Lazy training nodes (upload untrained parameters for reward)",
+      "behaviour": "malicious",
+      "how many": "not stated (experiments use 1 of 9 training nodes)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Outside attackers on the blockchain network",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "slightly poisoned models / malicious nodes",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 9 training nodes, then 4 of 9; 2% malicious samples",
+      "result": "Final accuracy vs IoT mechanism: 2 attackers 88.3-95.991 range, ours 93.237-95.991% vs 88.293-91.691%; 4 attackers ours 86.960-92.885% vs 78.293-85.326%",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "lazy nodes",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 9 training nodes (node No.6) from round 2",
+      "result": "Paper says its framework remains unaffected (Fig. 4); no separate number stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "member inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Emulated on 12 computers (9 training, 3 verifying nodes) with Ethereum, using image data sets, compared on accuracy with an IoT mechanism and FedAT. No time, communication, storage, energy or gas overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Emulation on 12 computers (AMD Ryzen 7 4800U, 8 GB RAM, Windows 10); Python 3.9.6, PyTorch 1.11.0, Ethereum via Geth 1.8.26, Remix",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "9 training nodes in three asynchronous layers (plus 3 verifying nodes)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated in the text; figure axes show about 14 to 21 communication rounds",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "Chest X-ray (5,863 images, 2 classes)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Flowers (2040 images, 2 classes, Kaggle)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FashionMNIST",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST and Cat and Dog (used to construct malicious data)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "IoT mechanism of Yang Zhao et al. [12] (anomaly detection)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAT, Chai Z et al. [18] (asynchronous mechanism)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors note high computing requirements and no anomaly detection on ciphertexts, and suggest blockchain-ledger reward distribution. The paper also shows trusted decrypting verifiers, no overhead measurements, untested privacy attacks and only a 12-computer emulation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Anomalous node detection cannot be performed on ciphertexts; left to future work",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "The framework requires high computing conditions",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Verifying nodes decrypt model parameters before aggregation, so privacy rests on their trustworthiness",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Membership inference and model inversion are only argued in a privacy analysis, not run in experiments",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Evaluation reports accuracy only, with 12 emulated participants; no encryption, communication or blockchain overhead is reported",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Stragglers are simulated by adding fixed time delays to layers",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Use the blockchain ledger to distribute rewards and repayment to participants",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

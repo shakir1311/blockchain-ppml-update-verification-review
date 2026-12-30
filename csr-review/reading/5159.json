@@ -1,0 +1,603 @@
+{
+ "id": "5159",
+ "kind": "design",
+ "title": "Empowering AI-Driven Healthcare With Secure, Decentralized, and Privacy-Enhancing Adaptive Intelligence",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things: wearable health monitoring (human activity recognition) with concept drift detection",
+  "learning arrangement": "No federated updates: each medical centre trains and retrains the model on its patients' encrypted data; several centres approve the result by vote",
+  "ledger type": "consortium, with three ledgers (model-update, data, patient)",
+  "platform": "custom implementation from scratch in Python, with the Charm-Crypto library",
+  "consensus": "customised PBFT, after a pre-consensus vote of more than 50% of medical centres"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Patients' health records, not model updates, are hidden by functional encryption from medical centres, other patients and eavesdroppers; each patient holds the secret key. Group signatures hide identity, but one cycle leader can reveal signers.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "medical centres, other patients and eavesdroppers (functional encryption for dot products)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each patient holds an own secret key; the medical centre holds only the derived drift detection key",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "medical centres and others on the network (group signatures and random identifiers)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "cycle leader MCL2 holds the parameters that reveal a signer; cycle leader MCL1 keeps the list of identities and private keys",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "eavesdroppers (the drift detection key, by public-key encryption such as RSA)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the medical centre",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain approves and records drift events and retrained models, shares first-layer weights and handles patient keys. It stores encrypted patient records with signatures and random identifiers, updated models, and weights.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "patient health records that caused the drift, encrypted and signed (data ledger)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "list of patients' random identifiers (patient ledger)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "updated model (model-update ledger)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "first-layer weights of the model (patient ledger)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "patient identifiers with their private group-signature keys, in the smart contract's mapping",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "block number, timestamp, previous block hash and signature",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No central key authority is needed, but a majority of medical centres and two thirds in PBFT must be honest. The randomly chosen cycle leaders hold patients' keys and identities, and patients are assumed to report honestly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of medical centres (pre-consensus vote)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "at least two thirds of the medical centres in PBFT consensus",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cycle leader MCL1, which computes and lists patients' identities and private keys",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cycle leader MCL2, which can reveal any signer",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "patients and medical centres, assumed honest in reporting data and delivering care",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Medical centres verify by majority vote: first that the submitted encrypted batches cause drift, then the retrained model, which is shared with them openly. The paper does not state the voting criterion for the model. Signatures authenticate patients' data.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "the retrained model, before adoption; the criterion for the vote is not stated",
+      "who checks": "all other medical centres, by a vote of over 50%",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "whether the submitted data batches really cause a drift, before retraining",
+      "who checks": "all medical centres except cycle leaders MCL1 and MCL2",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "group signature on each patient's encrypted data: group membership and data integrity",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist false drift claims, data injection, impersonation, replay, cryptanalysis, inference, record tampering and resource exhaustion. These claims rest on argument only; no attack is carried out in the experiments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "external adversaries (attackers, insurance companies, competitors)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "medical centres",
+      "behaviour": "both",
+      "how many": "up to ⌊(M−1)/3⌋ (33%) malicious in PBFT; less than a majority in the pre-consensus vote",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "patients",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "false data drift attack; falsely claiming drift",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "resource exhaustion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data injection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "manipulation of previously recorded data by a compromised medical centre",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linear and inference attacks; ciphertext correlation across epochs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "brute force, cryptanalysis, and replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "medical centre retrieving a patient's secret key to decrypt health data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point-of-failure, compromised CA",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a Raspberry Pi 4 as patient device and a laptop as medical centre, with two activity data sets. Encrypting a record took 34 ms, encrypted evaluation 0.31 s per patient; each record needs 1,400 bytes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "real device: Raspberry Pi 4 Model B (quad-core 1.5 GHz, 2 GB RAM) as the patient's IoMT device",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "server: laptop simulating a medical centre (Core i7, 16 GB RAM)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PAMAP2 (9 participants; 942,872 samples with 25 features after preprocessing)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WISDM (36 participants; 262,136 records with 99 features after preprocessing)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier homomorphic encryption (PHE)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Wasserstein distance drift detection",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "GRU",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN-GRU",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PredSim",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "GRU-INC",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hybrid-CNN-LSTM",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN-MHA",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TACO",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN-TSFDU-LW",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "DKInception",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encryption of one health record by the patient",
+      "value": "34 ms (PHE: 6.28 s)",
+      "measured on": "real device",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "generation of the drift detection key by the patient",
+      "value": "32.68 ms",
+      "measured on": "real device",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "evaluation of the model on encrypted data at the medical centre",
+      "value": "about 0.31 s per patient (PHE: 5.4 s)",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per health record of 25 features",
+      "value": "1,400 bytes; 725 bytes with point compression (PHE: 12,800 bytes)",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "drift detection time",
+      "value": "1.47 s for 225 batches, 0.0065 s per batch (Wasserstein distance: 3.087 s)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "storage per block, model-update and patient ledgers",
+      "value": "about 0.22 MB and 0.03 MB",
+      "measured on": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "storage per block, data ledger",
+      "value": "0.30 GB for 50 batches to 1.68 GB for 300 batches",
+      "measured on": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors name few limits: data blocks grow linearly with batches, and existing blockchain platforms did not suit their design. Attacks and block time were not tested, and patients are assumed honest. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security of the drift voting and blockchain is argued, not tested by an attack",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Block generation time is not measured but taken as negligible from another paper's PBFT result with 20 validators",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The data block grows linearly with the number of batches, so storage must be managed or cleared periodically",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Patients are assumed to report their medical data honestly, and medical centres to deliver services honestly",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "One cycle leader holds a list linking each patient's identity to the private signing key",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Existing blockchain platforms could not run the design, so it was built from scratch in Python on a laptop",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "id": "3570",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "MediChain-FSL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "aggregation server",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "homomorphic encryption in a threshold cryptosystem (scheme not named), presented as secure multi-party computation",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "k out of n key holders; who they are is not stated",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian noise, (ϵ, δ)-differential privacy with ϵ = 2.0 and δ = 10^-5",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise added to the gradients by each client",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Hyperledger Fabric 2.5; network set-up not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof-of-stake",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "homomorphically encrypted model updates submitted as transactions",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "cryptographic hash of the update in each transaction",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "client ID and the client's digital signature in each transaction",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "metadata (local loss, dataset size, model validation metrics) and the round index",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Validation nodes verify the client's digital signature on each update transaction",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "The L2 norm of the update must stay below a maximum",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The local model's quality score on a shared public validation set must exceed a threshold; the score also weights the aggregation",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Temporal consistency checks, named as part of the multi-criteria validation without a procedure",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Label flipping",
+    "attackers": "10% and 20% malicious clients",
+    "result": "Accuracy 0.9184 at 10% and 0.9012 at 20% (FedAvg 0.6934 at 20%)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Gaussian noise (σ = 0.5)",
+    "attackers": "10% and 20% malicious clients",
+    "result": "Accuracy 0.9251 at 10% and 0.9124 at 20% (FedAvg 0.7618 at 20%)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Model poisoning",
+    "attackers": "10% and 20% malicious clients",
+    "result": "Accuracy 0.9078 at 10% and 0.8874 at 20% (FedAvg 0.6241 at 20%)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "Backdoor injection",
+    "attackers": "10% and 20% malicious clients",
+    "result": "Accuracy 0.9203 at 10% and 0.8956 at 20% (FedAvg 0.7234 at 20%)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Targeted misclassification",
+    "attackers": "10% and 20% malicious clients",
+    "result": "Accuracy 0.9134 at 10% and 0.8912 at 20% (FedAvg 0.6785 at 20%)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "Coordinated attack",
+    "attackers": "30% malicious clients",
+    "result": "Accuracy 0.8647 (FedAvg 0.5412, BlockFL 0.7234)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Adaptive poisoning",
+    "attackers": "30% malicious clients",
+    "result": "Accuracy 0.8523 (FedAvg 0.4876, BlockFL 0.6891)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Temporal attack pattern",
+    "attackers": "30% malicious clients",
+    "result": "Accuracy 0.8581 (FedAvg 0.5238, BlockFL 0.7056)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Gradient manipulation",
+    "attackers": "30% malicious clients",
+    "result": "Accuracy 0.8694 (FedAvg 0.5647, BlockFL 0.7312)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Membership inference attack",
+    "attackers": "not stated",
+    "result": "52.3% success rate against 50% for random guessing",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 500,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Wisconsin Diagnostic Breast Cancer (WDBC)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Kaggle Breast Cancer Dataset (version of WDBC)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Thermal Imaging (synthesized)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "Wearable Biosignals (synthesized)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "ISIC 2019",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "name": "MIT-BIH",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "51.3 s per round on a Raspberry Pi 4 (local training 42.3 s per epoch, encryption 31.2 ms)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "113.7 MB per round, 22.74 GB over 200 rounds (FedAvg 245.8 MB per round)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "173 ms model inference on a Raspberry Pi 4 (blockchain transaction submission 24.8 ms)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "2.1 GB memory per round",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "19.8 J per training round",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Smart home devices train a breast cancer classifier with few labels, add noise to updates and encrypt them homomorphically; blockchain nodes check signature, update norm and quality score before a server aggregates the ciphertexts.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The design reaches 93.4% accuracy on 3,800 combined samples, against 87.3% for FedAvg and 94.7% for centralized supervised learning, with 54% less communication per round than FedAvg.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Evaluation covers only specific sensor modalities and data distributions; other imaging protocols or hardware need further validation.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Hybrid blockchain architectures are planned to reduce the measured computational overhead.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Classification is only binary; multi-class cancer staging is planned.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Severe data heterogeneity across clients reduces diagnostic reliability.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The system is a research prototype tested in 45 homes; regulatory certification is needed before wide clinical use.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "At least 5% labeled data is still required; self-supervised learning is planned to reduce this.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Key holder: not stated (reading 1, sheet) or another named party (reading 2).",
+   "decision": "Not stated: the paper says only k out of n key holders and never identifies them.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet says noise partly hides updates from the combiner and lists data locality as a method.",
+   "decision": "By definition noise alone is no; keeping data local is not a concealing technique.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 has only the hash; reading 1 and sheet list update, hash, identity and metadata.",
+   "decision": "Equation 7 lists all of these in the transaction; each kind gets a row.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Equation 7 shows the plain update, while the privacy section says it is encrypted.",
+   "decision": "Recorded as encrypted: the paper states encryption before blockchain submission, and Algorithm 1 encrypts before the transaction.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 omits temporal consistency checks; reading 1 and sheet include them.",
+   "decision": "Kept: the paper names them as part of its multi-criteria validation, though Equation 8 lacks them and no procedure is given.",
+   "page": 12
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet notes that Algorithm 1 computes the quality score in the client loop.",
+   "decision": "Validation nodes apply the threshold in Equation 8, so they are recorded as the checking party.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 uses only Table IX and merges attacks; reading 1 and sheet include Table XIII.",
+   "decision": "Table XIII tests further attacks, backdoor at 20% and attackers at 30%; all are listed separately.",
+   "page": 12
+  },
+  {
+   "field": "clients",
+   "difference": "Sheet gives 100 clients; both readings give 500.",
+   "decision": "500: the scalability experiment in Figure 8 plots results up to 500 clients; 100 is the main setting.",
+   "page": 13
+  },
+  {
+   "field": "data_sets",
+   "difference": "Reading 2 merges the synthetic thermal and biosignal sets; reading 1 and sheet separate them.",
+   "decision": "Separate: Table II lists them as two data sets with their own sample counts.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 adds heterogeneity, certification and label requirement; sheet adds reviewers' own observations.",
+   "decision": "Reading 1's additions are stated by the authors and kept; the sheet's own observations are excluded.",
+   "page": 15
+  }
+ ]
+}

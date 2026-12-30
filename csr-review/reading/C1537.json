@@ -1,0 +1,465 @@
+{
+ "id": "C1537",
+ "kind": "design",
+ "title": "Enabling verifiability in federated learning utilizing zero-knowledge proofs and blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning (healthcare, finance and IoT named only as example domains)",
+  "learning arrangement": "hybrid: CFL-like communication with a leader client elected each round to aggregate",
+  "ledger type": "private",
+  "platform": "Ethereum (simulated by Ganache)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates and global model are not concealed; the paper says it provides no confidentiality. Zero-knowledge proofs only keep private witness data, such as intermediate gradients, from the verifying leader. Raw data stay with clients.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "leader node (verifier): private data and intermediate gradients behind the proof; the update itself is not hidden",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum smart contract (ModelRegistry) records round-level metadata for audit and model versioning: model hash, participant list, aggregated proof hash, accept/reject outcomes, owner address, IDs, round and timestamp. It does not verify proofs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Round-level aggregated hash of verified ZKP proofs",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the new global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "List of participants in the round",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Accept/reject outcomes",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment to the sparsified update (top 1,024 entries and indices)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model owner's address",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Model ID",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Training round number and registration timestamp",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The round's elected leader node must be trusted to verify faithfully. The Groth16 trusted setup needs at least one honest participant in its multi-party ceremony, and the proof system is assumed reliable.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Leader node (temporary client elected each round)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted set-up ceremony participants (at least one honest)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The leader node verifies each client's zk-SNARK, covering commitment consistency, a magnitude bound and a quantised SGD step, and aggregates only valid updates. It receives the updates unprotected.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Every update component stays within the magnitude threshold (L-infinity bound)",
+      "who checks": "Leader node, by verifying the client's ZKP",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Update matches the quantised SGD step (learning rate times gradient) within an integer tolerance",
+      "who checks": "Leader node, by verifying the client's ZKP",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Poseidon commitment binds the submitted update to a round and nonce",
+      "who checks": "Leader node, by verifying the client's ZKP",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist magnitude-only poisoning, the only attack tested (one malicious client of five). Privacy attacks are not mitigated; backdoor, label-flip, sign-flip and free-riding are left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious client submitting updates beyond the configured bounds",
+      "behaviour": "malicious",
+      "how many": "one of 5 clients in the experiments, 10% per-round probability",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Passive adversary observing updates and global model",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "magnitude-only poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one of 5 clients, 10% per-round probability",
+      "result": "Without ZKP accuracy falls as low as 3.10%; with ZKP it remains high (no number stated)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "computations that diverge from the prescribed protocol",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership, label, or property inference",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "trigger-based backdoors",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flip and sign-flip updates",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one laptop with Ganache: 5 clients, 50 rounds, six image data sets, compared with no-ZKP federated learning. On FashionMNIST, ZKP adds 12.70 s per round (11.99 s proving, 0.71 s verifying).",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one machine: Intel i9-13980HX CPU, RTX 4070 Laptop GPU, 32 GB RAM, Ubuntu 24.04.3; private Ethereum simulated by Ganache",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SVHN",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FashionMNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FEMNIST (LEAF)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MedMNIST: BloodMNIST and PathMNIST",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning without ZKP",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Added time per round with ZKP (FashionMNIST)",
+      "value": "12.70 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP generation time, average per round",
+      "value": "11.99 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "ZKP verification time, average per round",
+      "value": "0.71 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Local training time, average per round",
+      "value": "10.25 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Client communication time, average per round",
+      "value": "0.03 s",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Narrow magnitude-only threat model, trusted leader, no update privacy, added overhead at scale and on clients, and quantisation error remain. Authors propose broader attack coverage, more verified training stages, and confidentiality mechanisms.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only magnitude-only poisoning; future work adds backdoors, label-flip, sign-flip, free-riding and protocol violations",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates and model leak privacy; future work adds secure aggregation, differential privacy, HE or SMPC",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes an honest leader that performs all verification",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Semantic correctness of training data is not guaranteed; future work extends verification to more training stages",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Verifier throughput, proof size, ledger commits and transmission add overhead at scale",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof generation raises client compute and energy costs",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Integer quantisation and top-k sparsity may introduce approximation error",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only 5 clients, with a simulated private Ethereum network",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

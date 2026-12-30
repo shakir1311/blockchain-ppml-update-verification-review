@@ -1,0 +1,564 @@
+{
+ "id": "C2290",
+ "kind": "design",
+ "title": "Federify: A Verifiable Federated Learning Scheme Based on zkSNARKs and Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning on sensitive end-device data (no specific application domain)",
+  "learning arrangement": "decentralised (smart contract aggregates; no central server)",
+  "ledger type": "public blockchain",
+  "platform": "Ethereum (Solidity, Goerli test network, ZoKrates)",
+  "consensus": "proof of stake (Ethereum)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model parameters are hidden by threshold ElGamal encryption, including from the aggregating contract; model owners jointly hold the key. zkSNARKs keep training data private. The decrypted global model is public.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the aggregating smart contract, blockchain observers, data owners and any single model owner",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "model owners jointly (at least t of m, threshold ElGamal)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifying smart contract and others reading the blockchain (training data and local parameters are private proof inputs)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts replace the server: register model owners, verify zkSNARK proofs, aggregate encrypted models, coordinate decryption, hold deposits and pay incentives. On-chain are encrypted models, proofs, public keys, metrics, funds and verification keys.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local model parameters, sent with proof and public key P in transactions",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated encrypted global model",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Partially and fully decrypted global model",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zkSNARK proofs (for updates, decryptions and incentives)",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model owners' Ethereum addresses and public keys",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data owners' contribution (divergence) metric DM",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Deposits, funds and scheme variables",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification keys inside verifier contracts",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Model owners must not collude (privacy) and at least t must be honest to decrypt. A moderator runs the zkSNARK setup. The paper claims no trust is needed for aggregation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Model owners (semi-trusted decryption committee): no collusion",
+      "for what": "privacy",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Model owners: at least t of m honest and participating in decryption",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contract moderator (runs the zkSNARK trusted set-up and deploys the contract)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify zkSNARK proofs of correct local computation, encryption, partial decryption and incentive metrics, without seeing local models in clear. Contracts aggregate publicly; model owners judge the decrypted global model.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "local means and variances are correctly computed from local data (ValidateModel)",
+      "who checks": "model verification smart contract (MVSC)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "encrypted parameters are the encryption of the local parameters under the correct public key (ValidateEncryption)",
+      "who checks": "model verification smart contract (MVSC)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "claimed rejection of outlier data through the zkSNARK proofs",
+      "who checks": "smart contract verifying the proof",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "homomorphic aggregation is executed publicly by the contract and can be audited",
+      "who checks": "any participant with access to the blockchain",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "each model owner's partial decryption of the global model uses the key matching its public key (ValidateDecryption)",
+      "who checks": "decryption verification smart contract (DVSC)",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "contribution metric DM matches the submitted model (incentive proof; not implemented)",
+      "who checks": "incentive verification smart contract (IVSC)",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "performance of the decrypted global model, followed by a vote on stopping",
+      "who checks": "model owners",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to prevent model poisoning, protect local models from inference and avoid single points of failure; data poisoning remains possible. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data owners (clients) supplying malicious data or parameters",
+      "behaviour": "malicious",
+      "how many": "a small group; no number stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Model owners (decrypting parties)",
+      "behaviour": "both",
+      "how many": "at least t of m assumed honest",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Any entity with access to the blockchain (privacy attacker)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Any entity with access to the blockchain (including external attackers)",
+      "behaviour": "follows the rules but curious",
+      "how many": "no number stated",
+      "page": 3,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy attacks on local models (membership, property inference, distribution estimation, reconstruction)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "client-side privacy attacks from the partial global model",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server-side attacks / trust in the aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious DO (dishonest contribution for incentives)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "MOs using decrypted models but not contributing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of semi-trusted participants",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A proof of concept measured zkSNARK file sizes on 16 GB and 64 GB RAM systems and gas on the Goerli test network. No accuracy, timing, data set or attack experiments are reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "ZoKrates on a 16 GB RAM system (64 GB for the largest settings); gas measured on the Goerli test network",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/qatkk/FederatedNaiveBayesZKP",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas: model update for a new class of data",
+      "value": "1,772,714 gas (5 features) to 4,027,268 gas (15 features)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: model update for an already submitted class",
+      "value": "939,021 gas (5 features) to 2,152,839 gas (15 features)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: partial decryption",
+      "value": "796,472 gas (5 features) to 1,722,832 gas (15 features)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas: FLSC deployment",
+      "value": "7,879,358 gas (5 features) to 10,551,459 gas (15 features)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Data owner storage: R1CS file (model verification)",
+      "value": "241 MB (f=5, β=100) to 13.29 GB (f=15, β=2000)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Data owner storage: Proof.Key (model verification)",
+      "value": "229.8 MB (f=5, β=100) to 12.91 GB (f=15, β=2000)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model owner storage for decryption verification",
+      "value": "128 MB (15 features)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verification key and proof sizes",
+      "value": "22 KB (model verification); 15 KB and 7 KB (decryption verification)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Data poisoning remains possible, privacy assumes non-colluding model owners, and proving needs much memory. Authors propose more complex models, better scalability (layer two, sidechains) and other incentive functions.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Data poisoning is still possible",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy holds only if the semi-trusted participants do not collude",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "zkSNARK proving needs sufficient memory; the largest settings exceeded 16 GB RAM",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Ensure scalability, for example through layer two solutions or sidechains",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "A client may still infer information from the partial global model",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Incentive verification (Algorithms 4 and 5) is not implemented",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure only resource costs; no attack or model accuracy is tested",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Incorporate more complex learning models and explore other incentive functions",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

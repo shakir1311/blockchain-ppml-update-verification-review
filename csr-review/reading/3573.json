@@ -1,0 +1,531 @@
+{
+ "id": "3573",
+ "kind": "design",
+ "title": "Enhancing Security in Parallel Federated Learning With Sharded Blockchain for Internet of Vehicles",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles (traffic flow prediction, traffic sign recognition)",
+  "learning arrangement": "decentralised, committee-based FL over sharded blockchain (aggregation committee of base stations, vehicles as trainers)",
+  "ledger type": "sharded blockchain: main chain plus per-task sharded chains (public, PoW-like)",
+  "platform": "custom Go 1.20 blockchain with PyTorch 2.0.1 training server",
+  "consensus": "PoLU (Proof of List Update, PoW-like) on main chain; PoTP (Proof of Task Participation, rotating agent with majority signatures) on sharded chains"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Trainers add Gaussian DP noise to local models before upload to inhibit inference. The aggregating base stations read the noisy models; no encryption or masking is applied despite the word 'encrypt'. Noise is added by each trainer.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregation committee, validators, other participants (inference attackers)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain manages tasks and base-station lists on the main chain, and records each training round on sharded chains. It stores global models, hashes of local models and losses so aggregation can be audited. It does not pay rewards in this paper.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Global model per round",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of noisy local models",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training and validation losses",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Base station list: address, task participation volume, task group",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task list: requirements, model structure, base station group, reward",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is spread: honest majority of aggregation committee base stations and of validators, and at most 50% malicious participants. The paper claims trustless aggregation, but relies on these honest majorities.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregation committee (base stations), honest majority",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validation committee, honest majority of verifiers",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants overall: malicious at most 50%",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Randomly chosen trainers act as a validation committee and test noisy local models on private data; the agent scores them with MAD filtering. Aggregation is rechecked by the aggregation committee and by anyone from chain records. Validators see the noisy models.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validation loss of each local model against training loss, scored with MAD filtering",
+      "who checks": "validation committee (random trainers) and the agent",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "recomputing weights and global model from block data and comparing with stored global model",
+      "who checks": "aggregation committee members, trainers and verifiers",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "block data consistency and signatures of the agent and other base stations",
+      "who checks": "aggregation committee members",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims defence against Sybil, inference, poisoning, collusion, forks and single point of failure. Tested: poisoning (extra noise, random weight, PGAN, STAT-OPT, Edge-Case backdoor) at 15–45% attackers, and trainer-verifier collusion. Sybil and inference are argued only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious participants (trainers, verifiers, agent), colluding",
+      "behaviour": "malicious",
+      "how many": "up to 50% of participants",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "task publishers (Sybil)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregation server/agent",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "extra noise attack and random weight attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "15%, 30%, 45%",
+      "result": "FLSB robust with minimal impact at 45%; others degrade",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "PGAN",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "FLSB superior resistance; FedAvg, Median, RSAM fail; no number",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "STAT-OPT",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "FLSB achieves higher accuracy than baselines; no number",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Edge-Case",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%",
+      "result": "FLSB shows strong robustness; no number",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Trainer-Verifier collusion attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "45%",
+      "result": "accuracy close to baseline in all four scenarios",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Trainer-Agent, Verifier-Agent, Trainer-Verifier-Agent collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "Single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregation by agent",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Single-machine local simulation of all nodes with MNIST, CIFAR10 and GTSRB, compared with six FL schemes. Throughput scales linearly to 2.31 rounds/s with 10 shards; FLSB takes 1.76–4.75× longer to converge than FedAvg. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "All nodes on one local server: Intel i5-13400, 32 GB DRAM, RTX 4070 Ti GPU",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 trainers, 10 as validation committee",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 cloud server nodes on MC; 5 base stations per task; 15, 30, 60 nodes deployments",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "GTSRB",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-RAEC",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Biscotti",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RoHFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RSAM",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Throughput (FL rounds per second, 10 shards)",
+      "value": "2.31 rounds/s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Upload/download overhead to SC per node (MNIST, CIFAR10, GTSRB)",
+      "value": "4.1 s, 4.8 s, 7.4 s",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time to 97% accuracy on MNIST (FLSB vs FedAvg)",
+      "value": "1,767 s vs 372 s",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time to 85.8% accuracy on CIFAR10 (FLSB vs FedAvg)",
+      "value": "24,914 s vs 14,034 s",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time to 83.9% accuracy on GTSRB (FLSB vs FedAvg)",
+      "value": "4,100 s vs 2,330 s",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Relative convergence time vs FedAvg",
+      "value": "4.75×, 1.78×, 1.76×",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note higher computational cost and propose improving training efficiency and latency. Evidence shows one-machine simulation, small scale, no real vehicles, and Sybil and inference defences argued rather than tested. Updates are visible to committees (noise only).",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Higher training time than FedAvg; authors propose improving efficiency and reducing latency",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "FLSB needs 1.76–4.75× more time than FedAvg",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All nodes on one local server, with reduced shard size due to hardware limits",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Sybil and inference attacks only argued, not experimentally tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes malicious participants at most 50%",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates visible to committees, protected only by DP noise",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Reward distribution not addressed",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

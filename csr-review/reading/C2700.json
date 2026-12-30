@@ -1,0 +1,581 @@
+{
+ "id": "C2700",
+ "kind": "design",
+ "title": "Auditable Federated Learning with Byzantine Robustness",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Cross-silo federated learning among organisations (medical and financial examples)",
+  "learning arrangement": "central server (single aggregation server; clients also exchange gradient splits)",
+  "ledger type": "public blockchain in the design; private Ethereum in experiments",
+  "platform": "Ethereum",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Each client's gradient is Pedersen-committed for the server and additively split among other clients; no secret key exists, and openings need the clients' splits. Zero-knowledge proofs hide gradients during norm checks. Local baseline gradients reach the server in plaintext.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregation server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "No secret key exists; opening values come from the receiving clients holding the splits (sender keeps one split)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "individual receiving clients, each getting only one split",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "The sender and all receivers of its splits together (if they collude)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "parties verifying gradient normalisation",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "individual receivers (seeds for split gradients, for dropout recovery)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "Any k of the receivers can recover a seed",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties until training ends (root dataset is committed, then revealed)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "The owning client, who reveals the dataset after training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A public blockchain (private Ethereum in tests) is a bulletin board storing commitments and results for later auditing; it validates nothing. An optional deposit mechanism penalises misbehaving parties.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Commitment (Merkle root) of each client's encrypted gradient",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment of each client's local baseline gradient",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment of the normalisation zk-proof",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment of each client's local root dataset",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Receivers' inner products (opening values for similarity)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Receivers' weighted split-gradient sums (opening values for aggregation)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client weights and aggregated gradient",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Clients' audit results",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "More than half the clients must be honest; colluding clients must be too few to gather a victim's splits; the server must stay available though it may be malicious; the blockchain must preserve integrity.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of clients (more than half honest)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients exchanging splits with a client (colluders limited relative to the number of splits)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation server (availability only)",
+      "for what": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Public blockchain",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "clients that prepare the clean root data (honest majority)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The server scores encrypted gradients by cosine similarity, opened with receivers' values; zk-proofs check normalisation; clients audit aggregation and baseline gradients from on-chain commitments. Verifiers see similarities or aggregates, not individual gradients.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity of each gradient to the baseline gradient; negative ones get zero weight",
+      "who checks": "Aggregation server, using receivers' opening values",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "zk-proof that the gradient is normalised and matches the committed encryption",
+      "who checks": "Any other party (server and clients)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Receivers' opening values for similarity open the homomorphic encryption",
+      "who checks": "Aggregation server",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Receivers' opening values for the aggregated gradient match the encrypted gradients",
+      "who checks": "Aggregation server",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Server's weights and aggregation recomputed against on-chain commitments",
+      "who checks": "Clients (auditors)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Encrypted split gradient and sender's signature, when misbehaviour is detected",
+      "who checks": "Receiver and aggregation server",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Local baseline gradient was computed from the committed root dataset (after training)",
+      "who checks": "Auditor (a client)",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, privacy inference, collusion and server misbehaviour. Only label-flipping and arbitrary-gradient poisoning, with up to 50% malicious clients, are tested; the rest rest on analysis.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients (curious, colluding, poisoning)",
+      "behaviour": "both",
+      "how many": "Fewer than half (more than half honest)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregation server (malicious but available)",
+      "behaviour": "both",
+      "how many": "The single server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping (targeted) attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 40%, 50% of clients",
+      "result": "MNIST attack success rate about 0.01 or less at all ratios; Krum about 0.77 at 50% (Fig. 5)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted attacks (arbitrary gradients)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 40%, 50% of clients",
+      "result": "MNIST test accuracy about 0.96 at 50%, against about 0.1 for Krum (Fig. 3)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "large-magnitude gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer clients' privacy",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "server colludes with clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious server (skips gradients, deviates from protocol)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "wrong opening values",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Implemented with private Ethereum on LAN PCs, 10 clients, three image data sets, against Krum, FedSGD and threshold Paillier. Processing takes minutes per iteration and grows with model size and client number.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Cluster of LAN machines (Windows 10, Intel i5-8500 3.00 GHz, 32 GB RAM); private Ethereum",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (split-gradient timing test sets |C| = 100)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 epochs in the accuracy figures, about 60 iterations per epoch",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Chest X-ray (NIH), class-balanced with SMOTE",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSGD without attacks",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Threshold Paillier algorithm (timing)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Processing time per iteration, 1,400,000 parameters",
+      "value": "about 52 min (client about 17 min, server about 35 min)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Processing time per iteration, 200,000 parameters",
+      "value": "about 7.5 min total (client about 2.5 min)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Processing time per iteration, 10 clients",
+      "value": "about 590 s (local about 30 s, weights about 210 s, aggregation about 350 s)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Threshold Paillier versus PCS processing time",
+      "value": "Paillier system about 26 000 times slower",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Effect of number of split gradients (20 to 80) on time",
+      "value": "negligible",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client-to-client communication",
+      "value": "negligible; O(m) with seeds (no measured size)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain commitment size",
+      "value": "negligible (no figure given)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Limits include minutes-long iterations, honest-majority and availability assumptions, plaintext baseline gradients, cross-silo focus, few tested attacks and unmeasured blockchain costs. Authors suggest multiple threads, load-balancing servers and better code.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Server processing is slower than client's and grows with model size; multiple threads or servers could help",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes more than half of the clients are honest",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Local baseline gradients are sent to the server in plaintext",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only label-flipping and arbitrary-gradient poisoning",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Assumes all clients are available during training and the server never fails",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Designed for cross-silo settings with few, well-resourced, reliably connected organisations",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Implementation code can be improved",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

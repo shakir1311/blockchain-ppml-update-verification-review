@@ -1,0 +1,683 @@
+{
+ "id": "C3500",
+ "kind": "design",
+ "title": "Biscotti: A Blockchain System for Private and Secure Federated Learning",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "General multi-party machine learning between peers; hospitals and IoT deployments are named only as examples",
+  "learning arrangement": "Decentralised peer-to-peer; committees of peers verify and aggregate",
+  "ledger type": "Public peer-to-peer ledger",
+  "platform": "Custom layer-1 blockchain prototype in Go and Python (PyTorch)",
+  "consensus": "Proof-of-federation (PoF), based on proof-of-stake"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Individual updates are hidden from verifiers by pre-committed noise, from aggregators by secret sharing, and on the ledger by commitments. No single party holds a key; all of a peer's noisers, or half the aggregators, could collude to uncover an update.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "Verifier peers (the noise is removed before aggregation)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "The victim's noising peers, if all collude with a verifier",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "Aggregator peers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "No single party; half of the m aggregators together could reconstruct an update",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "All peers who read the ledger (polynomial commitments)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The custom ledger replaces the central server: it records the global model each round, tracks stake and selects the committees that add noise, verify and aggregate. It stores aggregates, models, commitments, signatures, stake and public keys, not individual updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregate of the SGD updates of several peers",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Snapshot of the global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment to each peer's individual update",
+      "personal data": "yes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verifier signatures on the commitments",
+      "personal data": "yes",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Stake of each peer",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public keys of all peers (genesis block)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each peer's commitments to its noise for all iterations (genesis block)",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial model, hyperparameters, optimisation algorithm and learning objective (first block)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the previous block",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An authority must be trusted once to distribute the genesis block. After that, at least 70% of stake must be honest, so that verifier and aggregator committees have honest majorities and a peer's noisers do not all collude.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Authority that distributes the genesis block (set-up only)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Holders of at least 70% of the stake",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "At least half of the aggregation committee",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of the verification committee",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Noising committee (not all of a peer's noisers colluding with a verifier)",
+      "for what": "privacy",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A stake-selected committee of verifier peers runs Multi-Krum on updates it sees only with noise, and signs those accepted. Aggregators check signatures and secret shares without seeing updates; any peer can check the aggregate through the commitments.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Distance of each masked update to the closest other updates (Multi-Krum)",
+      "who checks": "Verification committee; a majority must sign",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Masked update matches the commitments to the unmasked update and to the noise",
+      "who checks": "Each verifier",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "VRF proof that the noise comes from the correct noising peers",
+      "who checks": "Each verifier",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "The commitment carries the signatures of a majority of verifiers",
+      "who checks": "Each aggregator",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Each secret share belongs to the committed update (witnesses)",
+      "who checks": "Each aggregator",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Consistency of the aggregated shares and witnesses broadcast by other aggregators",
+      "who checks": "Each aggregator",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Signature list, and combined commitments against the aggregate in the block",
+      "who checks": "Any peer in the system",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist label-flipping poisoning, information leakage, sybils and collusion by adversaries holding up to 30% of stake. Experiments cover label flipping and leakage from aggregated gradients; collusion is only calculated. Backdoor, gradient-ascent and adaptive attacks are excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Adversarial peers, possibly sybils under one adversary",
+      "behaviour": "both",
+      "how many": "Up to 30% of the total stake",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Noising peer colluding with a verifier",
+      "behaviour": "malicious",
+      "how many": "Evaluated for up to 50% malicious stake (general assumption: at most 30% of the total stake)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious verifier accepting its colluders' updates",
+      "behaviour": "malicious",
+      "how many": "Less than a majority of verifiers",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Colluding aggregators",
+      "behaviour": "malicious",
+      "how many": "Fewer than half of the m aggregators",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label flipping, MNIST, varying share of poisoners",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5% to 50% of peers",
+      "result": "Performs well up to 35% poisoners; beyond 35% Multi-Krum cannot prevent the attack",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label flipping, Credit Card (defaults labelled as non-defaults)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of peers",
+      "result": "Test error as good as un-poisoned federated learning, after more iterations; no number stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label flipping, MNIST (1s labelled as 7s), committees of 3",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of peers",
+      "result": "Test error as good as un-poisoned federated learning, but slower convergence; honest stake rises from 70% to 87%",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label flipping, MNIST, 200 nodes, committees of 26",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of peers",
+      "result": "Converges in the same number of iterations as unpoisoned federated learning",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Information leakage attack on aggregated gradients (MNIST, CIFAR-10, LFW)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Individual examples become harder to distinguish as more updates are aggregated (default 35); class appearance may still be inferred",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion of noisers and a verifier to recover a client's individual gradient (probability calculated only)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Adversary with a majority in the verification or aggregation committee (probability calculated only)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Poisoning through the noising protocol (noise that unpoisons an update)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Dishonest computation of the aggregate by the aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gradient-ascent attacks and adaptive attacks that know the defence",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Leakage attacks with side information and attacks against class-level privacy",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Client that poses as honest, accrues stake, then turns malicious",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype ran on 20 Azure virtual machines with up to 200 peers for 100 iterations. MNIST training took 266.7 minutes against 20.8 for federated learning, about 13.8 times longer, with similar 92% accuracy; secure aggregation dominated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: 20 Azure A4m v2 virtual machines (4 CPU cores, 32 GB RAM) in six locations",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 peers by default; 40 to 100 in the cost breakdown, 50 in the churn test, up to 200",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "The peers themselves, up to 200 nodes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 iterations",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60,000 training, 10,000 test examples; softmax)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit Card fraud (21,000 training, 9,000 test examples; logistic regression)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (information leakage attack only)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Labelled Faces in the Wild, LFW (information leakage attack only)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning baseline [5]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/DistributedML/Biscotti",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total training time, MNIST, 200 peers, 100 iterations",
+      "value": "266.7 minutes against 20.8 minutes for federated learning (about 13.8 times)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total time per iteration, 40 / 60 / 80 / 100 peers",
+      "value": "40.5 / 44.8 / 39.1 / 39.8 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Secure aggregation time per iteration, 40 / 60 / 80 / 100 peers",
+      "value": "29.8 / 30.6 / 29.0 / 28.7 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Verification time per iteration, 40 / 60 / 80 / 100 peers",
+      "value": "3.3 / 6.8 / 3.4 / 2.9 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Noising time per iteration, 40 to 100 peers",
+      "value": "0.4 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Block flooding time per iteration, 40 / 60 / 80 / 100 peers",
+      "value": "6.9 / 6.8 / 6.2 / 7.6 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Time per iteration when one committee grows from 3 to 26 (100 peers)",
+      "value": "From 36.9 s to 50.2 s (noisers), 59.4 s (verifiers), 96.6 s (aggregators)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Time overhead against federated learning with 600,000 and 6,000,000 training examples",
+      "value": "14 times",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "It does not scale to large deep models, may reject non-IID peers, leaks through the aggregate model, and can be subverted by stakeholders who turn malicious. The authors propose compression, better communication efficiency and use of stale updates.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Communication overhead prevents scaling to deep models with millions of parameters",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "No noise in the ledger's aggregates, so attacks on the model itself can leak private information",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Multi-Krum needs many honest samples each round and may reject honest peers with non-IID data",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Large stakeholders are assumed honest, yet a client could accrue stake and then turn malicious",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning is limited to label flipping; backdoor, gradient-ascent and adaptive attacks are excluded",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Apply smaller or compressed updates, transfer learning and better partitioning of tensor updates",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Use stale updates in later iterations with a decayed learning rate instead of dropping them",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Data were split uniformly between peers, so the non-IID problem was not met in the experiments",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

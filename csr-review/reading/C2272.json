@@ -1,0 +1,461 @@
+{
+ "id": "C2272",
+ "kind": "design",
+ "title": "TrustDFL: A Blockchain-Based Verifiable and Trusty Decentralized Federated Learning Framework",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "General multi-party (cross-silo) federated learning; healthcare and MLaaS given as example applications; no specific IoT test",
+  "learning arrangement": "decentralised",
+  "ledger type": "private blockchain",
+  "platform": "Own private chain following Ethereum's basic design, simulated smart contracts (C++), IPFS off-chain storage",
+  "consensus": "Proof of Work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs keep trainers' local training data from verifiers; no key exists. Model updates are not hidden: they go to IPFS, and aggregators retrieve and average them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifiers (workers) and other participants",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records all exchanges, replaces the central server's coordination, verifies proofs through smart contracts and supports rewards. On-chain are IPFS hashes and zero-knowledge proofs in signed transactions; models stay in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hash of the original global model (task publication transaction TXP)",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hash of each trainer's local model (TXU)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proof of local training (TXU)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hash of the aggregated global model (TXA)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proof of aggregation (TXA)",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transaction signatures of the senders",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trusted third party is needed, yet delegates proof-parameter (CRS) generation to a third party, assumed done, and expects attacks to succeed mainly if malicious nodes exceed 50%.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Third party generating and maintaining the CRS (trusted setup, secret s discarded)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of blockchain nodes (computing power)",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain workers verify Groth16 proofs of local training and of aggregation through smart contracts, and check transaction signatures. Models are retrievable in the clear from IPFS. Data or update quality is not separately assessed.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Zero-knowledge proof that the local model was trained correctly",
+      "who checks": "all workers (miners) via smart contract SC1",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Zero-knowledge proof that the global model was aggregated correctly (FedAvg)",
+      "who checks": "workers (miners)",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signature of the local training transaction",
+      "who checks": "workers (miners)",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to model poisoning, collusion, record tampering and data leakage. Only poisoning by random-number updates (2 of 10 nodes) is tested; TrustDFL reached higher accuracy than FedAvg.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious trainers uploading invalid updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Compromised or malicious nodes (provers, verifiers, aggregators) that may collude",
+      "behaviour": "malicious",
+      "how many": "not more than 50% of nodes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 nodes (20%), publishing random floating-point numbers",
+      "result": "At round 10 on MNIST about 98% accuracy with TrustDFL vs about 81% with plain FedAvg (read from Figure 5)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "invalid updates (global model) by compromised nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper with the model written to the blockchain; forge transactions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "leaking local data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Proof-of-concept simulation on one laptop: ten nodes, two malicious, MLP on four image datasets, compared with FedAvg. Proof key sizes, proof size, setup, proving and verification times were measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: participants as multiple processes on a Linux laptop (Ubuntu 18.04, 16 GB RAM, i7-8665 CPU); smart contracts simulated in C++",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (2 malicious)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 (the same nodes as the clients)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10 and CIFAR100",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg without verification (accuracy)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLC (functional comparison only)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VFChain (functional comparison only)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PTDFL (functional comparison only)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PZKP-FL (functional comparison only)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Trusted setup time (local training proof)",
+      "value": "about 236.7 s, constant across epochs",
+      "measured on": "real device",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "average 0.17 s per epoch",
+      "measured on": "real device",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving time",
+      "value": "long, grows with epochs; number not stated in text (Figure 7)",
+      "measured on": "real device",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Prover key size",
+      "value": "about 150.6 MB",
+      "measured on": "real device",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Verifier key size",
+      "value": "about 18.7 MB",
+      "measured on": "real device",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "average 1.2 KB per epoch, growing linearly with epochs",
+      "measured on": "real device",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note long proof generation, circuit-specific trusted setup and extra communication; they propose acceleration, universal setup, recursive proofs, added privacy schemes and larger models. Testing is small, simulated, one poisoning type.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Long proof generation time; improve the algorithm or use MSM/NTT hardware acceleration",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Circuit-specific trusted setup; consider universal setup or reusable circuit templates",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extra communication overhead; use more efficient proof aggregation (recursive ZKP) and curves",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Combine with further privacy schemes (differential privacy, secret sharing) and apply to CNNs and transformers",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Ten nodes simulated as processes on one laptop, with smart contracts simulated by scripts",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only one attack is tested: poisoning with random numbers by two nodes",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Proof overhead is measured for local training only, not for aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

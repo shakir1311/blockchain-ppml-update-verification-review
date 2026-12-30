@@ -1,0 +1,342 @@
+{
+ "id": "C2644",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FLEDGE",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 4,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Gateway contract adds the encrypted models; Defender contract decrypts the sum, removes the offsets and divides by the number of models",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS (Microsoft SEAL through Node-SEAL), within Blockchain Two Contract Computation (BT2C)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Defender contract holds the secret key, kept in storage oracle B",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random offset constant (standard deviation of the model times a random scaling factor) added before encryption",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Defender contract, which decrypts the encrypted offsets and removes their sum during secure decryption",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 13,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Local simulated test network in Docker containers on one PC: one ordering node, one organization, two peers, one channel, 100MB blocks; version not stated",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft",
+   "page": 13,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global ID, decrypted weights of the new global model and the encrypted global weights (TT7)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Client ID such as a wallet address, with the model ID (TT2); task owner and HE public key (TT1)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Session reward (TT1), aggregation contract reward (TT4) and round reward for benign clients (TT6)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Encrypted offset value of each local model (TT2)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Cosine distance score of each model (TT3)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Lists of benign and malicious client IDs (TT5)",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine distance between each encrypted local model and the encrypted global model, clustered with Gaussian kernel density estimation to exclude poisoned models",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Untargeted poisoning",
+    "attackers": "50% of the clients (PMR 0.5)",
+    "result": "Main task accuracy with FLEDGE 22.7% (Reddit), 98.3% (MNIST), 90.0% (Fashion), 83.0% (CIFAR-10), against 15.8%, 91.5%, 41.1%, 28.9% without defense",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "Constrain-and-scale",
+    "attackers": "50% of the clients as baseline; varied from 10% to 50%",
+    "result": "Backdoor accuracy with FLEDGE 0.0% to 2.4% over four data sets, against 98.0% to 100% without defense",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "DBA (distributed backdoor attack)",
+    "attackers": "50% of the clients (PMR 0.5)",
+    "result": "Backdoor accuracy with FLEDGE 0.0% to 2.1% over four data sets, against 82.6% to 100% without defense",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "dishonest server",
+    "named": "Attempts by the Gateway contract to access the first local model",
+    "attackers": "The Gateway contract; three attempts in 10 sessions",
+    "result": "Contract reward cut from 100% to about 71% after the first attempt and about 65% after the third (read from Fig. 3a)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 14,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Reddit",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "One training round with 50 clients: 15.86 s (MNIST), 17.7 s (Fashion), 76.6 s (CIFAR-10)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Model aggregation 8.44 s (MNIST), 9.73 s (Fashion), 56.09 s (CIFAR-10); model encryption 0.12, 0.14 and 1.03 s",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/jacastillo8/FLEDGE",
+   "page": 7,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients submit offset-masked, CKKS-encrypted models; a Gateway contract computes on ciphertexts, while a Defender contract holds the key, decrypts limited results, clusters cosine distances to exclude poisoned models, and adjusts rewards on a ledger.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With half the clients malicious, backdoor accuracy was 0.0% to 2.4% on four data sets, against 82.6% to 100% without defense; a training round with 50 clients took 15.86 to 76.6 s.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Blockchain and homomorphic encryption increase the computation cost and the latency of training rounds.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Scalability is limited because learning slows as model complexity and the number of clients grow.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "An attacker who evades the poisoning defense may keep receiving credit although its model harms learning.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Formal analysis of scalability: transaction fees, storage, computation and communication costs on different blockchain platforms.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Offset recorded as masking (reading 1, sheet) or as other encryption (reading 2).",
+   "decision": "Masking: a random constant is added to the weights to mask them; it is not an encryption.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet says the offset does not conceal from the combiner; both readings say yes.",
+   "decision": "Yes: the Gateway gets only encrypted offsets, and direct decryption requests return arrays still shifted by the offset.",
+   "page": 9
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet lists random cipher order as a third concealing method.",
+   "decision": "No separate row: it is part of the BT2C computation on CKKS ciphers, not a separate scheme.",
+   "page": 8
+  },
+  {
+   "field": "consensus",
+   "difference": "Raft alone, or Raft with a note that consensus was abstracted away.",
+   "decision": "Raft is the name given for the chosen platform; the experiments leave out its overhead.",
+   "page": 13
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits the role of recording the training.",
+   "decision": "Included: the ledger stores model and session information in seven transaction types.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 records encrypted updates on the chain; reading 1 does not.",
+   "decision": "Not recorded: encrypted local models go to storage oracle A; only the encrypted offset is on the ledger.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet adds the Defender's check of decryption requests; the readings do not.",
+   "decision": "Left out: it guards against decrypting single models and tests neither update quality, training, origin nor correct aggregation.",
+   "page": 6
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Gateway access attempts: dishonest server (reading 1), privacy attack (sheet), absent (reading 2).",
+   "decision": "Dishonest server: three attempts were simulated, but no inference or reconstruction was carried out.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Constrain-and-scale and DBA in one row (reading 2) or two rows.",
+   "decision": "Two rows: Table 2 reports them as separate attacks with separate results.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 and sheet list non-colluding contracts, and the sheet client encryption, as limitations.",
+   "decision": "Left out: the authors state these as assumptions, not as limitations.",
+   "page": 4
+  },
+  {
+   "field": "limits",
+   "difference": "Computation cost filed under small devices (reading 2) or speed (reading 1).",
+   "decision": "Speed or scale: the passage concerns training round latency and does not mention small devices.",
+   "page": 11
+  }
+ ]
+}

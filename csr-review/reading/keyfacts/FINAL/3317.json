@@ -1,0 +1,234 @@
+{
+ "id": "3317",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "aggregator randomly selected from all nodes for each round; an RSU may act as aggregator; once called \"designated aggregator (central server)\"",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "Chinese Remainder Theorem (CRT) based encryption of randomly split parameter blocks",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "each client decrypts the aggregate with the same pre-selected large primes {pk}; who selects and distributes them is not stated",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "blinding with random matrices subtracted and added between clients",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "random matrices indexed by pairs of clients cancel in the sum; how they are generated or exchanged is not described",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "blinded and CRT-encrypted local model parameters of each client",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "aggregated parameters of each round, encrypted and packaged into a new block",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Before aggregation, the hash values of the blocks holding the encrypted parameters are verified along the chain to detect tampering.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10,
+   "page": 7,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Car-Hacking",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CICIoV2024",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CICIDS2017",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "19.93 ms encryption and 19.02 ms decryption in one FL round with MLP(128-64)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "model memory 0.038 MB (Car-Hacking), 0.038 MB (CICIoV2024), 0.045 MB (CICIDS2017), calculated at 4 bytes per parameter",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/zhajiawei666/Lightweight-Privacy-Preserving-IDS-for-ITS",
+   "page": 15,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles train small distilled intrusion detection models, mask and encrypt the parameters with the Chinese Remainder Theorem, and store them on a blockchain, where hashes reveal tampering and a randomly selected aggregator sums the ciphertexts.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Accuracy was 97.10% on CICIDS2017, 99.10% on Car-Hacking and 99.65% on CICIoV2024, below a conventional MLP, with about one quarter of that MLP's parameters and memory.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The lightweight model design slightly reduces detection accuracy.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The model may generalize poorly when data vary strongly between vehicles, which lowers accuracy.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Improve the model architecture to raise detection accuracy on the CICIDS2017 data set.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Sheet says CRT encryption is not hidden from the combiner; both readings say it is.",
+   "decision": "Yes: Algorithm 3 sums ciphertexts and only clients decrypt in Algorithm 4; the figure legend on page 5 alone mentions decryption during aggregation.",
+   "page": 9
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet gives key holder as not stated; readings give a shared key for CRT and nobody for the masks.",
+   "decision": "Every client decrypts with the same primes {pk}; the blinding matrices cancel in the sum and are never removed singly.",
+   "page": 9
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet lacks the combining role and lists another job; readings record it.",
+   "decision": "The aggregator is drawn from all nodes after validators check, so nodes combine. Returning parameters is part of recording.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Sheet lists block hashes as a separate stored item; readings do not.",
+   "decision": "The hashes belong to the block structure, not to a separate commitment to updates; no row.",
+   "page": 4
+  },
+  {
+   "field": "costs",
+   "difference": "Sheet lists several time rows and the parameter count; readings give one row per kind.",
+   "decision": "One row per kind of cost; the parameter count is no listed cost. Memory is noted as calculated.",
+   "page": 10
+  },
+  {
+   "field": "code",
+   "difference": "Reading 1 gives a full URL; reading 2 gives the GitHub path as printed.",
+   "decision": "The paper prints the GitHub repository path; the full URL is the same address.",
+   "page": 15
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet adds limits on checking, trust and device cost; readings omit them.",
+   "decision": "The sheet marks these as drawn from evidence, not stated by the authors; left out.",
+   "page": 13
+  }
+ ]
+}

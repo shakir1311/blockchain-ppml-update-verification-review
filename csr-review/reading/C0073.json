@@ -1,0 +1,643 @@
+{
+ "id": "C0073",
+ "kind": "design",
+ "title": "A fully decentralized federated adversarial vision transformer with blockchain and secure aggregation for visual-based intrusion and malware forensics",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Image-based malware classification and intrusion forensics; intended for edge servers, enterprise endpoints and mobile-class devices",
+  "learning arrangement": "decentralised (fully, no central server)",
+  "ledger type": "permissioned blockchain",
+  "platform": "not stated",
+  "consensus": "lightweight BFT-style protocol derived from Practical BFT; hash vote with over 50% threshold"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model updates are masked and additively secret-shared as encrypted shares, hidden from other clients, who also aggregate. Each client holds its own mask, later submitted for unmasking. Zero-knowledge proofs verify updates; raw data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "other clients and interceptors",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client holds its own mask, which it later submits for unmasking the aggregate",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "peer clients and aggregators",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "all other clients colluding, who would obtain only the masked update",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated (shares sent to peer clients)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "blockchain verifiers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data is never shared)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain replaces the server: it registers clients, verifies proofs and signatures, reaches consensus on the global model hash and keeps an audit trail. It stores identities, hashes, commitments and proofs, not full models.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client registration record: ID, public key, metadata (timestamp, device information or role)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model hashes",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted update commitments (hashes of local models)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ZKP proofs with public signals (masked model, shares, commitment)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed global model hashes with clients' public keys",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Link or content identifier of the global model in IPFS",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Although called trustless, the design relies on a BFT bound or vote majority among participants, on clients not all colluding for privacy, and on every client staying in each round to finish aggregation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus participants (at most f malicious among 3f+1)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients voting on the global model hash",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Peer clients, not all colluding",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "All clients, to take part in every aggregation",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain verifiers check zero-knowledge proofs of masking, sharing and commitment without the raw model; participants vote on signed global model hashes, and clients recheck the downloaded model. No check of update quality is part of the design.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "masking, additive sharing and hash commitment/signature of the local update, via ZKP",
+      "who checks": "blockchain participants acting as verifiers",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "signatures and agreement of the global model hashes each client computed",
+      "who checks": "smart contract and blockchain participants",
+      "sees the update": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the downloaded global model against the on-chain hash",
+      "who checks": "each client",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter inference, parameter stealing, poisoning, tampering, malicious updates, collusion and single-point failure, but experiments only test evasion by adversarial malware samples (PGD, FGSM, CW), not malicious participants.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients in the consensus network",
+      "behaviour": "malicious",
+      "how many": "up to f in 3f+1",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious client injecting corrupted updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Other clients, possibly colluding, trying to recover updates",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to all clients",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malware crafted with adversarial perturbations to evade detection",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "parameter-stealing attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "global model poisoning; injection of malicious local updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "PGD attack (adversarial evasion)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 98.30% MalImg, 98.93% BiG, 95.72% Malevis",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "FGSM attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 98.57% MalImg, 99.16% BiG, 96.08% Malevis",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "CW attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 90.26% MalImg, 90.85% BiG, 85.44% Malevis",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated clients (mainly 3, 6, 9) on a GPU workstation, three malware image datasets, against centralised, federated and published baselines. At 20 clients, per-client upload reached 151 MB versus 15 MB per round.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a Windows 11 system: Intel Xeon 4.0 GHz, 64 GB RAM, NVIDIA GTX 1080 Ti",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3, 6, 9 (also 20 for overhead; 8, 12, 20 for system heterogeneity)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "25 global epochs",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MalImg",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Microsoft BIG 2015",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Malevis",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Original centralised ViT (no adversarial training)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Adversarially trained centralised ViT",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard federated adversarial ViT with central aggregation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FASe-ViT",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FASNet",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DM-Mal",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fed-Mal",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed-Mean",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bulyan",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Per-client upload per round (baseline 15.0 MB)",
+      "value": "31.0, 52.4, 73.5, 151.0 MB at 3, 6, 9, 20 clients",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total network traffic per round, 20 clients",
+      "value": "3020 MB (baseline 300 MB)",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Convergence latency per round",
+      "value": "1.95, 3.87, 5.82, 6.20 s at 3, 6, 9, 20 clients (baseline 1.12, 2.42, 3.96, 4.80 s)",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ZKP proof generation time per client",
+      "value": "180 ms",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP verification time per client",
+      "value": "5 ms",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP proof and key sizes",
+      "value": "proof 128 bytes; proving key 48 MB; verification key about 1.5 kB",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average round time under system heterogeneity",
+      "value": "104.8, 184.2, 293.6 s at 8, 12, 20 clients",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average CPU utilisation, 20 clients",
+      "value": "61 (baseline 44)",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Communication grows quadratically, full-mesh SMPC is prohibitive for weak devices, and dropouts can stall aggregation. Participant attacks are untested. Authors propose optimising protocols, lightweight models for edge/IoT, and real-time cloud and enterprise testing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Full-mesh SMPC makes traffic grow quadratically with clients; authors propose optimising protocols, consensus and communication.",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Full-mesh SMPC is prohibitive for low-bandwidth, battery-limited devices.",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Aggregation assumes synchronous participation of all clients; a missing share may stall it.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The robustness evaluation covers only adversarial-sample attacks; no poisoning, inference or malicious-client attack is run.",
+      "who says so": "the evidence in the paper",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The ZKP circuit declares the masked model and shares as public inputs.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The stated proof constraints cover masking, sharing and commitment, not the quality of the update or the training.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Apply the framework in real-time cloud and enterprise settings against unseen malware families.",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Design lightweight ViT variants and decentralised aggregation for resource-limited edge and IoT devices.",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

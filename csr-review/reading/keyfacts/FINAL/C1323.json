@@ -1,0 +1,236 @@
+{
+ "id": "C1323",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "𝜋FL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Server B, a cloud platform with high computing power",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Multi-party computation with additive secret sharing (SPDZ library) for the Shapley valuation",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "a group of parties each receives a share; only the result is constructed from the shares",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Secure aggregation protocol (ΠSecAgg)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ethereum testnet (not named further)",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Locked reward P and the clients' weights derived from their Shapley values",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "List of client accounts and their confirmations (signatures) in the multi-signature contract",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Shapley value of each client's local data, from a utility model that predicts test accuracy; it sets aggregation weight and reward",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 500,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "name": "FMNIST",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "gas or fees",
+    "value": "3,429,511 gas for contract deployment with 100 clients (threshold 60)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients' data are valued by Shapley values computed under multi-party computation; the values weight a secure aggregation that conceals individual updates from the server, and a multi-signature smart contract pays rewards in proportion to them.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The authors report an accuracy improvement of at least 8%; with mislabelled or noisy training data, validation accuracy on MNIST, FMNIST and CIFAR-10 was generally higher than with FedAvg and Fair.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Develop protocols that compute Shapley values faster without losing accuracy of the evaluation.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Comparison operations of the utility model run slowly in the multi-party circuit, and complexity grows quadratically with clients.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Global optimality is generally guaranteed only for convex objectives; the convergence analysis assumes convexity.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet have two rows; reading 2 merges them into one.",
+   "decision": "Two rows: multi-party computation conceals data during valuation, while ΠSecAgg separately conceals updates during aggregation.",
+   "page": 8
+  },
+  {
+   "field": "methods, key_holder",
+   "difference": "Computation: each participant's own share (reading 1), nobody (reading 2), not stated (sheet).",
+   "decision": "Nobody: shares serve to compute the result; input shares are never joined. For ΠSecAgg the paper gives no key details.",
+   "page": 5
+  },
+  {
+   "field": "methods, concealed_from_combiner",
+   "difference": "Sheet says partly for training data; both readings say yes.",
+   "decision": "Yes: data enter the valuation only through the protocol. However, a small share (10% in tests) goes openly to the server beforehand.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits client accounts and signatures.",
+   "decision": "Included: Algorithm 2 stores the account list, and the contract collects client signatures.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds identity management and contract verification.",
+   "decision": "Payment only: the certified flag merely limits who may confirm once; the paper gives the chain no identity role.",
+   "page": 5
+  },
+  {
+   "field": "checks, who and how",
+   "difference": "Who: other, participants or server. How: test accuracy or other.",
+   "decision": "Other: clients and server jointly run the protocol. The utility behind the Shapley value is test accuracy.",
+   "page": 4
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet adds contract verification and correctness of the computation output.",
+   "decision": "Left out: neither examines an update, its training or the aggregation.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Sheet records noisy labels as a tested poisoning attack; both readings have none.",
+   "decision": "None: noise in 20 clients' data is presented as a data quality problem, without an adversary acting.",
+   "page": 6
+  },
+  {
+   "field": "costs",
+   "difference": "Deployment for 500 clients: 13,026,332 gas in Table 3, 130,263,200 in the text.",
+   "decision": "The 100-client value is used, since table and text agree on it.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet lists more limits than the readings.",
+   "decision": "Slow circuit and convexity are stated by the authors and added; honest majority is a threat model assumption, others are reviewers' views.",
+   "page": 5
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "5341",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "HSADR",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Cloud server (CS), after a first aggregation by the edge servers (ES)",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "ECC cryptosystem (ElGamal-style, ciphertexts are summed; the authors do not call it homomorphic)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the combining party",
+    "key_detail": "Cloud server (CS) holds private key xCS, but receives only the ciphertext sums from the edge servers",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian noise, (ϵ, δ)-DP",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Each client adds the noise to its own local model before encryption",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "No blockchain platform is named; the experiments use only Python 3.10 and PyTorch 2.0",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "mechanism like proof of work (PoW)",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Global model of each round completed by the cloud server, and the initial global model",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Encrypted aggregation result pair (Bj,1, Bj,2) of each edge server, not single client updates",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Each edge server recomputes a hash over the client's encrypted update, shared secret and timestamp and compares it with the received value",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The cloud server recomputes a hash over the edge server's encrypted aggregate, client count, last global model and timestamp",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "35.50% (client) and 10.90% (edge server) less time than scheme [25]; absolute times in figure only",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "about 130 to 204 MB in total for 50,000 gradients, 20 clients per edge server and up to 10 edge servers",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients add Gaussian noise to local models and encrypt them with elliptic-curve cryptography; edge servers check hashes and sum ciphertexts, the cloud server checks and decrypts the aggregates, and a consortium blockchain records the global model.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 0% to 30% dropouts, MNIST test accuracy was at least 97.73% (IID) and 95.89% (non-IID), against over 98% and over 96% for FedAvg; client time was 35.50% below scheme [25].",
+   "page": 12,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Suitable encryption mechanisms with high security levels are still needed to protect ORAN from attacks such as man-in-the-middle.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1: homomorphic encryption; reading 2 and sheet: other encryption.",
+   "decision": "Edge servers add ciphertexts and the cloud server decrypts the sum; this is additively homomorphic, although the authors do not use the word.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Encryption concealed from combiner: reading 1 and sheet yes, reading 2 no.",
+   "decision": "Yes: edge servers cannot decrypt, and the cloud server receives only aggregates, never a single client's ciphertext.",
+   "page": 9
+  },
+  {
+   "field": "methods",
+   "difference": "Differential privacy hidden from combiner: sheet partly, readings no.",
+   "decision": "No: by definition noise alone does not conceal the update from the combiner.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "Who checks client messages: reading 1 other, reading 2 aggregator.",
+   "decision": "Edge servers do the first aggregation, so they count as aggregator.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Cloud server check, update concealed: reading 1 does not apply, reading 2 yes, sheet with noise.",
+   "decision": "The cloud server checks only the edge server's aggregate, so it does not apply.",
+   "page": 6
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: mechanism like PoW; reading 2: PoW.",
+   "decision": "The paper says only 'mechanism like proof of work'; its wording is kept.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds a role 'other' for tracking the model history.",
+   "decision": "Tracking the history is part of recording the training; no separate role.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists one future work item, reading 2 none; sheet adds its own views.",
+   "decision": "The conclusion names stronger encryption for ORAN as next aim; reviewer views in the sheet are left out.",
+   "page": 13
+  }
+ ]
+}

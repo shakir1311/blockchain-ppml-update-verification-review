@@ -1,0 +1,426 @@
+{
+ "id": "3748",
+ "kind": "design",
+ "title": "Privacy-Preserving Genomic Classification: A Blockchain-Based Federated Learning Approach",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT and connected health; genomic (breast cancer gene-expression) classification",
+  "learning arrangement": "decentralised (each client averages the top-K models itself)",
+  "ledger type": "public (Ethereum Goerli testnet)",
+  "platform": "Ethereum-compatible, Solidity FL contract, IPFS, Cairo/SHARP",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw genomic data stay on client devices, and proof checks reportedly do not reveal them. Model weights go to IPFS unprotected by any stated method, and other clients download and read them to aggregate.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "centralized services and other participants (data kept on the local device)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "those checking the proof-related information",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The contract registers client wallet addresses, records IPFS hash pointers after proof verification and advances rounds; verifier and fact-registry contracts check proofs. Aggregation and model storage are off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hash pointers to local model weights and biases",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client's Ethereum-compatible wallet address",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Merkle tree root hash of each client's local training data",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Proof fact (fact statement) for the client's computation",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An unspecified admission process must authenticate and validate clients. Clients must register genuine, relevant data, since the proof cannot detect otherwise; the design relies on honest clients' local test data to exclude bad models.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Client authentication and validation process (operator not stated)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients (to register genuine, relevant training data)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A Cairo/SHARP proof, verified on-chain, checks that local data match the registered hash, not the update itself. Other clients read the models and judge them by local accuracy. The contract limits duplicate registrations and submissions.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Local training data hash matches the registered Merkle root before the hash pointer is accepted",
+      "who checks": "Cairo/SHARP with verifier and fact-registry contracts; FL contract accepts only verified facts",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of downloaded models on local data; only the top K (K=2) are averaged",
+      "who checks": "Each client",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "One submission per client wallet address in each round",
+      "who checks": "FL smart contract",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to reduce fake or low-quality updates through proofs and top-K selection, and to block duplicate same-address submissions. It admits Sybil and irrelevant-data gaps. No attack was tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients submitting fake, low-quality or manipulated models, or deviating from aggregation",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Centralized services and untrusted participants (exposure of raw patient data)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "fake model updates; Byzantine attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "training on irrelevant or manipulated data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "duplicate submissions from the same address",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "not following the expected aggregation procedure",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage through model updates; information leakage",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-resistant coordination layer",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A thread-emulated simulation on 200 TCGA-BRCA samples used 3–8 clients and 5–10 rounds. Only accuracy and Cairo trace size were measured; gas, latency and throughput were not.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation with thread-emulated off-chain learners; Android and Ubuntu environments; Goerli testnet fact registry; hardware not fully logged",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3, 3, 5 and 8 across four experiments",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5, 8, 5 and 10 across four experiments",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TCGA-BRCA gene expression: 200 samples (100 tumor, 100 normal), top 400 of 60,667 genes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ma et al. [18] (qualitative only)",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Flimma [20] (qualitative only)",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mostavi et al. [21] (qualitative only)",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Dipro et al. [19] (qualitative only)",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Cairo trace-file size, 400 features (communication/proof artefact)",
+      "value": "16.8 KB average",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Cairo trace-file size, 100 to 3700 features",
+      "value": "16.2 to 22.2 KB",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The proof does not stop Sybils or irrelevant data; testing is small and simulated; gas and latency are unmeasured. Authors propose incentives, stronger authentication, TEEs, larger non-IID evaluation and baselines.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Proof only checks consistency with registered local data; Sybil and irrelevant-data registration are not fully prevented",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Stronger authentication and client validation before participation",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only 200 samples, binary task, simulation; generalization not shown",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments vary only numbers of clients and rounds; none includes an attacker",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Gas, latency, throughput and scalability not measured",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Integrate TEEs to reduce information leakage and strengthen client-side trust",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Incentive protocol to reward reliable clients and discourage malicious behaviour",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

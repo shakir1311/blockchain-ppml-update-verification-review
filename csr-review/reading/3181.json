@@ -1,0 +1,427 @@
+{
+ "id": "3181",
+ "kind": "design",
+ "title": "Secure and intelligent IoT DDoS detection framework using modified AlexNet and blockchain-based Paillier homomorphic encryption",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT DDoS detection (SDN-based IoT networks, edge/cloud)",
+  "learning arrangement": "central model trained on a dataset; no federated updates; edge gateways and validators log attack events",
+  "ledger type": "permissioned (consortium) blockchain",
+  "platform": "not stated (smart contracts, AdapT package; IPFS off-chain)",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Attack logs are Paillier-encrypted before going on-chain, hiding them from ledger readers. No model updates are exchanged, so nothing is hidden from an aggregator. The key holder is not stated; HSM/KMS or threshold keys are only suggested.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "unauthorised parties and blockchain/off-chain storage readers (attack logs and sensitive network attributes)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "observers of the on-chain record (hashed source IP)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger holds a tamper-evident, auditable log of DDoS attack records through smart contracts with PBFT. On-chain it stores Merkle roots, CIDs, timestamps and approvals. Encrypted logs stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Merkle root, timestamp, approval flags, IPFS CID per batch (about 128 bytes)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted attack report (hashed source IP, type, intensity, duration, traffic) plus SHA-256 hash in block data",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design trusts a permissioned validator set, with fewer than one-third faulty under PBFT. It also trusts the contract owner/administrator and the key holders, which the paper leaves unspecified. It does not claim that nobody needs trusting.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Permissioned PBFT validators (edge servers, gateways, network controllers), at most f of n faulty",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Owner/Administrator of the smart contract",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Key holders for Paillier keys (HSM/KMS or threshold schemes)",
+      "for what": "privacy",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check batch Merkle roots and off-chain payloads before approving. Retraining filters poisoned samples by validation-loss increase and anomaly detection. Validators read only encrypted logs, so what they see is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Merkle roots of log batches sampled against off-chain storage; signatures",
+      "who checks": "PBFT validators",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validation loss increase from a contributor; the contributor is discarded and the event logged",
+      "who checks": "training procedure (Algorithm 2)",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "consistency of off-chain payloads; statistical anomaly detection to remove poisoned samples",
+      "who checks": "validators and retraining modules",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design assumes Byzantine validators below one-third and addresses poisoning, adversarial samples, eclipse and tampering. Experiments cover only accuracy under coordinated DDoS load. No attack on the design itself, such as poisoning or Byzantine validators, was tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine or malicious validators",
+      "behaviour": "malicious",
+      "how many": "up to f of n ≥ 3f+1 (e.g., 1 of 5)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "contributors of poisoned data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Byzantine or malicious validators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial samples (FGSM)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "eclipse attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modification of logged attack data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "The design was evaluated by simulation in Python on the SDN DDoS dataset, plus CIC-DDoS2019 and UNSW-NB15, against CNN, LSTM, Bi-LSTM and ANN. Latency figures are reported for Jetson Nano and Raspberry Pi. Code is not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Python implementation, simulation; Jetson Nano and Raspberry Pi 4 latency reported",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5–7 validator nodes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 epochs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "DDoS attack SDN dataset (Mendeley)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC-DDoS2019 and UNSW-NB15",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN, LSTM, Bi-LSTM, ANN",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain IDS [4] and Hybrid HBA-OHDBN [8]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Inference latency on Jetson Nano / Raspberry Pi 4",
+      "value": "35–42 ms / 58–63 ms",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Paillier encryption latency (1024-bit)",
+      "value": "8–10 ms per transaction, +4–6 ms for homomorphic addition",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PBFT block validation time",
+      "value": "25–30 ms",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "End-to-end latency per detection cycle",
+      "value": "70–95 ms",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain storage",
+      "value": "about 128 bytes per batch, ~3.9 MB/month",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Power per node at consensus",
+      "value": "2.5–3.2 W",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit PHE overhead on constrained devices, blockchain resource needs, and testing mostly on SDN data. Future work covers post-quantum encryption, lightweight blockchains, adaptive learning, and 5G/edge tests. Attack tests and key custody are not covered.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "PHE adds encryption/decryption latency, especially on constrained IoT nodes",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "blockchain needs computation and storage for consensus in large heterogeneous systems",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "mostly tested on SDN-based datasets",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "quantum threat to Paillier; plan post-quantum primitives",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "lightweight blockchain protocols, PHE optimisation, adaptive learning",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "test in large-scale 5G and edge IoT systems; hardware acceleration",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no experiment against poisoning or Byzantine validators; the experiments report accuracy under DDoS load only",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,391 @@
+{
+ "id": "C1269",
+ "kind": "design",
+ "title": "A blockchain solution for decentralized training in machine learning for IoT",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT sensors and nodes (generic IoT; Phishing, Bananas, ImageSegments datasets)",
+  "learning arrangement": "hierarchical three-tier (sensors, computing nodes, ledger); decentralised federated learning with XuILVQ prototypes",
+  "ledger type": "Ethereum blockchain (Geth), whitelist/owner-controlled access",
+  "platform": "Ethereum Geth, Solidity smart contracts PrototypeBuffer and DataOracle, Web3.py",
+  "consensus": "Proof-of-Work (Ethereum), named as a limitation"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Sensor data are secret-shared with SwiftAgg+ (Shamir plus MDS coding) on the way to nodes. Prototype updates go on-chain in plain form, readable by all whitelisted nodes. No differential privacy is used.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "individual nodes in the network (no single node sees a sensor's complete data)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "none; prototypes shared as abstracted representations, visible to whitelisted nodes",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Ethereum ledger stores and shares prototype updates among nodes, controls access by owner whitelist, and brings in off-chain oracle data. On-chain are prototype strings, owner addresses and oracle data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Prototype sets (model updates) of each node",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Owner addresses (whitelist)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Oracle data linked to prototypes",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The contract owner and the oracle must be trusted for access and external data. Nodes in the federation are largely treated as trusted. SwiftAgg+ implies trust in participating nodes.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Oracle and contract owner",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Contract owner (admin of whitelist)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participating nodes",
+      "for what": "correctness",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each node checks its own new prototypes on a small validation set and uploads only those improving over a 5% threshold. Smart contracts check caller ownership and signatures. No separate verifier checks others' updates for poisoning.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "new prototype performance on reduced validation set before upload",
+      "who checks": "the uploading node itself",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature and ownership of caller",
+      "who checks": "smart contract / ledger",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to data poisoning and model inversion; both tested. Label-flipping with 10–100% malicious nodes lowers accuracy from 84.4 to 14.8 percent. Inversion reaches an MSE of 0.09 once. No automated malicious-node detection.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious nodes (label-flipping poisoners)",
+      "behaviour": "malicious",
+      "how many": "10% to 100% of 10 nodes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "model inversion adversary",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning (total label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30%, 50%, 70%, 90%, 100% of 10 nodes",
+      "result": "Final accuracy 84.4 (0%), 79.6 (10%), 71.2 (20%), 62.8 (30%), 50.2 (50%), 43.2 (70%), 20.2 (90%), 14.8 (100%)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "One close reconstruction (MSE 0.09) in the FL architecture, 0 in limited transactions; none reached 0.01",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with stored data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on Raspberry Pi Zero W sensors, Pi 4 nodes and a PC, with a Geth chain, on three River datasets. Blockchain with limited transactions adds about 1 s per epoch; unlimited doubles it. Deployment cost is 0.026 ETH.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Raspberry Pi Zero W sensors, Raspberry Pi 4 Model B nodes, PC with i7-9700K for evaluation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 nodes (10 nodes in poisoning test)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Phishing (1250 instances)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Bananas (5300 instances)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ImageSegments (2310 instances)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized XuILVQ and standard FL without blockchain",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "modified FedProto",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time per epoch, blockchain FL limited (vs 46.74 s standard FL)",
+      "value": "47.91 s",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time per epoch, blockchain FL unlimited",
+      "value": "88.3 s",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Transactions per node, limited vs unlimited",
+      "value": "15.5 vs 250",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication overhead per node, limited vs unlimited",
+      "value": "0.03117 MB vs 0.50163 MB",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead of modified FedProto vs proposed",
+      "value": "0.15 MB vs 0.03117 MB",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total contract deployment gas cost",
+      "value": "0.02596727 ETH",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Storage per transaction",
+      "value": "2104 bytes",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name Proof-of-Work consensus overhead, no automated detection of malicious nodes, and on-chain storage limits for larger models. Future work: Proof-of-Stake, reinforcement-learning sharing rules, node quarantine, IPFS.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Ethereum Proof-of-Work consensus and communication overhead; move to Proof-of-Stake",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "no automated detection or quarantine of malicious nodes; plan to design it",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "on-chain storage constraints for larger models; plan IPFS off-chain storage",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "reinforcement-learning-based conditions for prototype sharing",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Prototypes are shared unprotected; differential privacy deliberately not applied",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

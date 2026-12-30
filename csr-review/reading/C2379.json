@@ -1,0 +1,393 @@
+{
+ "id": "C2379",
+ "kind": "design",
+ "title": "Verifiable Results Privacy Protection Federal Learning Model Based on the Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised (blockchain with an elected supervision committee that aggregates)",
+  "ledger type": "consortium (alliance chain)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model parameters are encrypted with threshold Paillier before upload. The supervision committee, which combines them, can jointly rebuild the private key from Shamir shares and decrypt.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "parties without the private key, for example those reading IPFS; not the supervision committee",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "supervision committee jointly (shares of the Paillier private key); PKG generates the keys",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any single party (the Paillier private key is split into shares)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "supervision committee, which reconstructs the private key from the shares",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain replaces the parameter server, traces uploads and links with IPFS through smart contracts. It holds file hashes, signatures and private-key shares; model files sit in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of the initial model parameter file in IPFS",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of each participant's encrypted local model file (with data volume and identity information) in IPFS",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Participants' BLS signatures on their local models",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Secret shares of the Paillier private key",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the updated global model file in IPFS",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The Public Key Generator, which creates parameters and keys, and the supervision committee and its leader, which verify, decrypt, aggregate and score models, must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PKG (Public Key Generator)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Supervision committee and its leader",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The committee leader verifies the BLS aggregate signature, members recompute the aggregate to check the leader, and the leader scores local models on a test set.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "BLS aggregate signature over participants' local model parameters",
+      "who checks": "leader of the supervision committee",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Committee members compute the global model themselves and compare it with the leader's",
+      "who checks": "supervision committee members",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy, precision, F1 and recall of each local model on a common test set; low-quality models filtered and committee updated",
+      "who checks": "leader of the supervision committee",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against parameter inference, malicious nodes, forged or tampered signatures, server tampering with aggregates and key compromise. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregating server (in the design, the party that aggregates) that may tamper with results",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Unspecified party that forges or tampers with a participant's signature",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer private information from intermediate parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious node attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server tampering with the aggregated results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "signature forged or tampered with",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious node masters the private key",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A simulation on one Ubuntu machine with Hyperledger Fabric, using MNIST and 4–10 participants, compared with PySyft and SLFB. It reports accuracy, operation counts and time.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: Ubuntu 20.04.6 LTS, Intel Common KVM CPU, RTX 5000 GPU, CUDA 11.8, Hyperledger Fabric, Python 3.9, PySyft 0.2.4",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 to 10 participants",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 (axis of Figure 2)",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60,000 training, 10,000 test images)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PySyft federated learning framework",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SLFB (FL-SS [16], secret sharing and aggregate signature)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Time cost, VRPPFL, 10 participants (text calls it communication cost)",
+      "value": "about 304 ms (SLFB about 315 ms)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Time cost, VRPPFL, 1 participant",
+      "value": "about 180 ms (SLFB about 200 ms)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Computational overhead for one training round (operation count, analytical)",
+      "value": "(Enc+Dec+Crt)+Exp+2Hash+Bil+Mod+Add+Mul",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors only propose future work on incentives to draw more participants and improve generalisation. The evidence shows no attack tests, one data set, at most ten simulated participants and committee access to local models.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only accuracy and time cost; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The committee leader evaluates individual local models, so they are not hidden from the combining party",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single PKG generates the parameters and keys",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Signatures and shares of the Paillier private key are uploaded to the chain",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is a simulation, on the MNIST data set only",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Tested with at most 10 participants",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Study incentive mechanisms to attract more participants and improve model generalisation",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

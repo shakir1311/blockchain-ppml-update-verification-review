@@ -1,0 +1,248 @@
+{
+ "id": "C0176",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 11,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Global model at the main server (\"Aggregation server\" in Table 2)",
+   "page": 10,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Homomorphic Robust Log Scaling-based Encryption (HRLSE)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "A public and a private key are generated; the paper does not say who holds the private key or who decrypts.",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 14,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Listed in Table 2 with one peer node for each hospital; version and network not stated",
+   "page": 14,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Practical Byzantine Fault Tolerance (PBFT)",
+   "page": 14,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Identity and registration details of each hospital",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Hash values of transactions on registration, login, local training, privacy preservation, authentication, global aggregation, global prediction and continual update",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The global model recomputes the hospital's ExPrDSA signature and compares it with the one received; the encrypted gradient is transmitted only if both are equal.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Poisoning attack",
+    "attackers": "not stated",
+    "result": "Security level of 98.82% (LM1), 98.81% (LM2) and 98.8% (LM3)",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "attack": "other",
+    "named": "Evasion attack",
+    "attackers": "not stated",
+    "result": "Security level of 98.83% (LM1), 98.8% (LM2) and 98.84% (LM3)",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "attack": "denial of service",
+    "named": "Distributed Denial of Service (DDoS)",
+    "attackers": "not stated",
+    "result": "Security level of 98.49%",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "attack": "other",
+    "named": "Ransomware, phishing and insider threat attacks",
+    "attackers": "not stated",
+    "result": "Security levels of 98.54% (ransomware), 98.71% (phishing) and 98.69% (insider threat)",
+    "page": 19,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 5,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Heart Failure Prediction Dataset",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "Stroke Prediction Dataset",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "Cirrhosis Prediction Dataset",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "Chronic Kidney Disease Dataset",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "Diabetes Prediction Dataset",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Encryption 4021 ms and decryption 4214 ms; signature creation 3271 ms and verification 3012 ms; clustering 4342 ms",
+    "page": 19,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://doi.org/10.1038/s41598-026-40964-y (Supplementary Material)",
+   "page": 30,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals train graph neural networks for clinical event prediction, encrypt gradients with log-scaled homomorphic encryption and are authenticated by digital signature before a server aggregates them by cluster; a permissioned blockchain stores transaction hashes.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The classifier predicted heart failure with 98.97% accuracy, against 95.32% for a plain graph neural network and 76.67% to 91.65% for five other models.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Communication between global and local model is to be optimized for real-time integration into hospital information systems.",
+    "kind": "future work",
+    "page": 29,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "name",
+   "difference": "Reading 1 none; reading 2 a string of component names.",
+   "decision": "Authors name only components (MEPDR, MCN-GNN, HRLSE, ExPrDSA, CHIZD-KMC), never the whole framework.",
+   "page": 4
+  },
+  {
+   "field": "methods: concealed_from_combiner",
+   "difference": "Reading 1 yes; reading 2 and sheet not stated.",
+   "decision": "The server receives encrypted gradients, but the private key holder and decrypting party are never named, so whether it can read them is open.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 and sheet: identities plus transaction hashes; reading 2: hash of updates only.",
+   "decision": "Identity details are recorded on chain; hashes are of transactions, not said to be of the updates themselves.",
+   "page": 12
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 omits DDoS, ransomware, phishing and insider threat.",
+   "decision": "Figure 9 and its text report security levels for these attacks, so they are kept; no attacker numbers are given.",
+   "page": 19
+  },
+  {
+   "field": "costs: communication volume",
+   "difference": "Both readings figure only; sheet 84 MB per round.",
+   "decision": "Removed: Figure 13c plots accuracy, not communication; 84 MB is only a listed parameter in Table 2.",
+   "page": 23
+  },
+  {
+   "field": "costs: storage, throughput, gas",
+   "difference": "Sheet lists them; both readings omit them.",
+   "decision": "Omitted: the values stand in the hyperparameter table, with no experiment measuring them.",
+   "page": 14
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 2 splits into two rows and omits clustering time.",
+   "decision": "One row per kind of cost; clustering time of 4342 ms is included.",
+   "page": 19
+  },
+  {
+   "field": "code",
+   "difference": "Reading 1 linked; reading 2 not linked; sheet no link.",
+   "decision": "Code is stated to be in the Supplementary Material, for which page 31 gives a DOI address.",
+   "page": 30
+  }
+ ]
+}

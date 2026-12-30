@@ -1,0 +1,244 @@
+{
+ "id": "C2869",
+ "kind": "design",
+ "title": "MiTFed: A Privacy Preserving Collaborative Network Attack Mitigation Framework Based on Federated Learning Using SDN and Blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "network intrusion/DDoS detection across SDN domains (IoT mentioned as motivation)",
+  "learning arrangement": "decentralised collaboration with an organization coordinating and secure aggregators (SMPC)",
+  "ledger type": "public Ethereum smart contract (tested on Ganache private chain and Ropsten testnet)",
+  "platform": "Ethereum, Solidity, Truffle, PySyft/PyTorch",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model updates are secret-shared among several secure aggregators, so no single aggregator reads them. The organization sums the aggregated shares and decrypts the global model. It sees only the aggregate, not individual updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "secure aggregators and any other entity",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "organization (reconstructs the secret by summing aggregator outputs)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Ethereum smart contract manages the list of authorized collaborators (add/remove) by the organization. Stored on-chain are collaborator addresses, initial credibility and notes. Model updates are not stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "collaborator EOA address, initial credibility, notes",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The organization is trusted: it owns the contract, authorizes collaborators, and decrypts and reconstructs the global model. The paper does not state trust assumptions explicitly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Organization (contract owner, decrypts aggregates)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No update-content verification is described. Only collaborator authentication via the smart contract is mentioned.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "only authenticated collaborators take part",
+      "who checks": "organization via smart contract",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design targets reverse-engineering (inference) attacks on updates and single point of failure. No adversary share is stated and no attack on the design was tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "aggregators or any entity trying to reconstruct collaborator data from updates",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse-engineering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point-of-failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated FL on Google Colab (Tesla T4) with 4 collaborators and NSL-KDD, contract on Ganache and Ropsten. Accuracy was 89% and training took 60.48 s for binary and 349.99 s for multi-class. No privacy or blockchain overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Google Colaboratory, Tesla T4 GPU; contract on Ganache and Ropsten testnet",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 to 50",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NSL-KDD",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized ML/DL: J48, NB, NB Tree, RF, MLP, RT, SVM, DNN, RNN-IDS, ResNet50, GoogLeNet, CharCNN-IDS, STL-IDS",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "training time, scenario 1 binary, 10 rounds",
+      "value": "60.48 s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time, scenario 1 multi-class, 50 rounds",
+      "value": "349.99 s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training time, scenario 2 multi-class, 50 rounds",
+      "value": "639.56 s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations or future work. The evidence shows no attack tests, only four simulated collaborators, no blockchain cost measurements, and a single trusted organization that decrypts.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only detection accuracy is evaluated; no attack against the design is tested",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The organization alone decrypts the aggregated model",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments use only four collaborators on one Colab GPU",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

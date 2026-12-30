@@ -1,0 +1,279 @@
+{
+ "id": "C2956",
+ "kind": "design",
+ "title": "Blockchain and homomorphic encryption based privacy-preserving model aggregation for medical images",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT: COVID-19 CT images across hospitals",
+  "learning arrangement": "decentralised (blockchain, no central server)",
+  "ledger type": "permissioned blockchain with DAG",
+  "platform": "not stated",
+  "consensus": "DAG-based Proof-of-Work variant with credibility-weighted random walk"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients are encrypted so that each ciphertext is masked by the key share of its participant. The ledger holds only the sum of the shares and so recovers the sum of the updates, not a single one.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain network / other parties",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "participants hold secret key shares; ledger holds parts SKC1 and SKC2",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger adds the encrypted local updates, validates transactions by DAG consensus and distributes the global model. It holds encrypted updates trained on images of patients.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted local model weights/gradients as transactions",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model and transaction hashes",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims removal of third-party trust, but trust remains in data providers uploading honest data and in the leader node and key holders; these are only loosely stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "data providers (hospitals)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "leader node r0 broadcasting global model",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participants and ledger nodes that hold the parts of the key",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Permissioned blockchain nodes verify aggregation and validate transactions by model accuracy and cumulative weight in the DAG. They hold ciphertexts, so see updates only encrypted (not clearly stated).",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of local models' transactions before adding to DAG",
+      "who checks": "blockchain DAG nodes",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "aggregation of model",
+      "who checks": "selected permissioned blockchain nodes",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims privacy protection, resistance to poisoning and removal of central trust by argument. Experiments cover only accuracy, dropout and a privacy-budget trade-off; no attacks are tested.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "leakage of gradient privacy",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on CT data from hospitals compared FedAvg-Blockchain with FedAvg, FedProx, DeepLabV3 and UNet on accuracy and dropout. Training was 5.5 h and prediction 12 s. Hardware and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "six hospitals (five hospitals in segmentation tables)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "T=300 communication rounds",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CC-19 COVID-19 CT dataset (170 patients, 6 hospitals) and Harvard Dataverse",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, FedProx, DeepLabV3, UNet",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "training time FedAvg-Blockchain",
+      "value": "5.5 h",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "prediction time FedAvg-Blockchain",
+      "value": "12 s",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors only name blockchain latency and cost as future work. The evidence shows no attack tested, and accuracy falls with smaller privacy budgets.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "improve blockchain latency and cost-effectiveness",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no attack experiments; security by argument only",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "accuracy drops with stronger privacy",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "id": "C1840",
+ "kind": "design",
+ "title": "Pro-ZkFL: Efficient Verifiable Federated Learning Based on Probabilistic Zero-Knowledge Auditing and Reputation Sharding",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "central server (a Leader Node aggregator, with a blockchain for auditing)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (simulated locally with Ganache v7.9; Solidity contract, Chainlink VRF)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Little is concealed: the Leader receives raw updates. The blockchain gets only a Poseidon hash commitment, and challenged clients prove update properties with zk-SNARKs. No encryption or key holder is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "blockchain and its observers (only the Poseidon hash commitment is sent on-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "Leader Node (verifier and aggregator)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum AuditManager contract holds client reputations, draws audit targets using VRF, and records commitments and audit results. Proofs are verified off-chain by the Leader.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash commitment Ci of each client's update",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client IDs/addresses mapped to reputation scores",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Audit results (success or failure transactions from the Leader)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Challenge list of client IDs (contract event)",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of the subset of audited proofs",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The Leader must verify proofs and report correctly (assumed honest-but-curious); the blockchain must log immutably and give unbiased randomness, which is drawn through Chainlink VRF.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Leader Node (aggregator and proof verifier)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Chainlink VRF",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The Leader, which holds the raw updates, verifies zk-SNARKs only for VRF-challenged clients: commitment match, norm bound and approximate gradient correctness. Unchallenged updates are accepted tentatively. Aggregation is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Update matches the Phase 1 Poseidon commitment (in the ZKP circuit)",
+      "who checks": "Leader Node, verifying the proof of challenged clients",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 norm of the update is within bound τ (range check)",
+      "who checks": "Leader Node, verifying the proof of challenged clients",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Update approximately equals the learning-rate-scaled negative gradient (logic check)",
+      "who checks": "Leader Node, verifying the proof of challenged clients",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Commitment check on unchallenged clients' updates, which are accepted tentatively",
+      "who checks": "Leader Node",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to counter poisoning by rational clients, post-challenge update changes, randomness manipulation and Leader data access. Only magnitude poisoning (10% malicious clients) is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients (rational adversary poisoning the model while avoiding detection)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Leader Node (aggregator)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Magnitude Poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% of clients (5 of 50), updates scaled by 10",
+      "result": "Final accuracy 87.5% on FashionMNIST (undefended <20%); all malicious clients identified by round 5; 99.2% detection rate",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "vector modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "changing their update after learning they are being audited",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "randomness manipulated by miners",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "honest-but-curious Leader tries to learn data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding behaviors",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation with FashionMNIST and CIFAR-10, 50 clients, against Vanilla FL and zk-BcFed. Latency was 2.14 s per round versus 12.01 s; gas about 3.7M versus 14M.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one workstation (i9-13900K, 64GB RAM, RTX 4090); PyTorch 2.1, Ganache v7.9, Circom 2.1.6, snarkJS; 50-200ms simulated latency",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (FashionMNIST convergence)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FashionMNIST (two-layer-convolution CNN, IID)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (ResNet-18)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla FL (no verification)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "zk-BcFed (full verification)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average latency per round, Pro-ZkFL",
+      "value": "2.14 s",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average latency per round, zk-BcFed",
+      "value": "12.01 s",
+      "measured on": "simulation",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average latency per round, Vanilla FL",
+      "value": "0.92 s",
+      "measured on": "simulation",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas, Pro-ZkFL vs zk-BcFed",
+      "value": "~3.7M gas vs ~14M gas (~73% saving)",
+      "measured on": "simulation",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ethereum gas reduction per round from logging only audit results and commitments",
+      "value": "approximately 40%",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof generation and verification overhead reduction vs zk-BcFed",
+      "value": "approx. 85%",
+      "measured on": "simulation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The Leader sees raw updates and is assumed to verify honestly; most updates go unproved; only magnitude poisoning, IID data and a workstation simulation are tested. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The Leader receives each update unprotected, although it is assumed to try to learn data.",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Only the integrity of the update step is targeted; unchallenged updates are not proved.",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes the Leader verifies proofs correctly.",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only magnitude poisoning with 10% malicious clients is tested.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only IID data partitions and a simulated network and blockchain are used.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured only on a high-performance workstation.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scalability beyond 100 clients is asserted, but experiments use 50 clients.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Deterrence and convergence depend on severe reputation penalties and on adversaries being rational.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

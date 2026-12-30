@@ -1,0 +1,286 @@
+{
+ "id": "C0233",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 8,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central aggregator (also called central server)",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Each client node encrypts gradients and decrypts the aggregates; key generation and distribution are not described",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "TLS 1.3 (MQTT over TLS)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "Transport encryption of the federated learning communication; keys are not described",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 10,
+   "quote": ""
+  },
+  "platform": {
+   "value": "other named platform",
+   "detail": "Hyperledger Besu, private network with three validator nodes and a 5 s block interval; version not given",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Authority (PoA)",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "SHA-256 hashed transaction for each model update; the formula covers event ID, timestamp and model version",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Node ID, with model version and timestamp, in the transaction hash of each federated round",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Hashed records of edge inferences (anomaly events) and configuration changes; access logs are also kept",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "hash or address of the global model",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Smart contracts verify model updates, which are logged as SHA-256 hashed transactions; the verification procedure is not described",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 5,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MIT-BIH Arrhythmia",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Synthetic dataset of 1000 patient records (authors' own, modelled on MIT-BIH)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 112 ms homomorphic encryption overhead per federated round (less than 9% of the cycle)",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "122 ms for PoA + HE + FL (FedAvg without encryption: 118 ms)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "106% relative to plain FedAvg at 100%; 38% less than centralized learning",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "about 180 transactions per second with a 5 s block interval",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "about 36.3 MB memory for homomorphic encryption per round",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "110 mW for the edge model (cloud LSTM: 310 mW)",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/psundaravadivel/WirelessEdgeHealth",
+   "page": 19,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Edge devices train patient anomaly detectors locally and send Paillier-encrypted gradients to a central aggregator that averages them undecrypted, while a private Proof-of-Authority blockchain logs hashed updates and its smart contracts verify them.",
+   "page": 8,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The design reached 91.9% accuracy at 122 ms latency and 106% communication cost, compared with 89.7%, 118 ms and 100% for unencrypted FedAvg.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "The evaluation used synthetic ECG data that lacks the full heterogeneity of clinical data.",
+    "kind": "limitation",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Overhead of encryption and blockchain operations on device throughput or battery performance is not quantified.",
+    "kind": "limitation",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Clinical validation through real-world trials remains to be done.",
+    "kind": "future work",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Compromised edge devices are left to later secure-boot and TPM-based attestation.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Differential privacy, trusted platform modules and secure boot chains are to be added.",
+    "kind": "future work",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Hybrid encryption with AES inside nodes and Paillier between nodes is to be explored for lower latency.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: key_holder of Paillier",
+   "difference": "Reading 1 and the sheet: not stated. Reading 2: the participants share one key.",
+   "decision": "Each client node decrypts the aggregate itself (page 15, Table 9), so every participant can decrypt alone; key distribution is undescribed.",
+   "page": 15
+  },
+  {
+   "field": "methods: TLS row",
+   "difference": "Reading 1 and the sheet list TLS 1.3; reading 2 omits it.",
+   "decision": "Table 2 names MQTT over TLS as the federated learning protocol, so it protects updates in transit; row kept, not concealed from combiner.",
+   "page": 8
+  },
+  {
+   "field": "code",
+   "difference": "Reading 1 and the sheet: linked. Reading 2: not linked.",
+   "decision": "The data statement gives a GitHub repository for this work and a Colab notebook, which holds code; wording mentions only data.",
+   "page": 19
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 compares edge with cloud model; reading 2 compares the full design with FedAvg.",
+   "decision": "Table 4 measures the full design with blockchain, encryption and federated learning, so that comparison is used.",
+   "page": 11
+  },
+  {
+   "field": "data_sets",
+   "difference": "The sheet lists only the synthetic set; both readings also list MIT-BIH.",
+   "decision": "Page 7 states that two datasets are used, MIT-BIH being the first; both kept, although reported evaluation describes 1,000 samples.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet has two integrity rows; both readings have one.",
+   "decision": "Hash logging and smart-contract verification form one undescribed step, so one row.",
+   "page": 10
+  },
+  {
+   "field": "costs: communication volume",
+   "difference": "Reading 1 adds 38% less than centralized learning; reading 2 gives only 106%.",
+   "decision": "Both figures are reported; 106% relative to FedAvg belongs to the full design and is the main value.",
+   "page": 11
+  }
+ ]
+}

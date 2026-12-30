@@ -1,0 +1,455 @@
+{
+ "id": "5944",
+ "kind": "design",
+ "title": "DS2PM: A Data-Sharing Privacy Protection Model Based on Blockchain and Federated Learning",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "General IoT data sharing, with reference to industrial data",
+  "learning arrangement": "Decentralised federated learning without a central server; the data requester aggregates the parameters",
+  "ledger type": "Consortium blockchain",
+  "platform": "not stated",
+  "consensus": "Con-dBFT, a contribution-based delegated Byzantine fault-tolerant algorithm"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model parameters are homomorphically encrypted under the data requester's public key. The requester combines the ciphertexts but also holds the private key, so updates are not technically hidden from it, only from third parties and other providers.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "third parties and other data providers; the requester is said to work on ciphertexts and decrypt the result",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the data requester R, who also combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated (global parameters stored on the blockchain in each round)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated (final model file stored on a server)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the data requester R, who decrypts the file",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium blockchain registers users, matches data requests to providers, replaces the central server, and verifies and records each training round. It stores data abstracts, requests, sharing records and global parameters; raw data stay with users.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Data abstracts: user ID, data type, format and size, timestamp",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data requests: requester ID, request description, timestamp",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Sharing records: requester ID, request number, set of providers, iteration number, timestamp",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model parameters of each round",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Contribution value of the round, computed by the master node",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Pointer to the data held off the chain",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The data requester must honestly aggregate and return parameters; the paper simply assumes this. More than two thirds of the accounting nodes must behave correctly, and the consortium must control entry and set the rules.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Data requester R, who aggregates the parameters and holds the private key",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "More than 2/3 of the selected accounting nodes",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "The consortium that sets entry and the rules for reading, writing and accounting",
+      "for what": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Selected accounting nodes verify each round's block, including the global parameters, and compare contributions based on model error and data similarity. They check the aggregate; no check of individual providers' updates is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Correctness of the global parameters w and the round number in the block",
+      "who checks": "The accounting nodes other than the master node",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Contribution, from the model's mean absolute error and the data similarity",
+      "who checks": "The master node calculates it; the other accounting nodes compare it with their own",
+      "sees the update": "partly",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "The block signed by the master node, broadcast to the network for validation",
+      "who checks": "Nodes of the whole network",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist parameter deduction, record tampering, malicious or unauthorised users and invalid transactions. These claims rest on argument only; no attack is carried out in the experiments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data requester inferring providers' training data from parameters",
+      "behaviour": "follows the rules but curious",
+      "how many": "one per request",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Third party analysing parameters",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious or unauthorised users",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Accounting nodes in the Byzantine fault-tolerant consensus",
+      "behaviour": "not stated",
+      "how many": "consensus needs more than 2/3 of the accounting nodes to agree",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Third party (outside attacker) deducing user data from the exchanged parameters",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "parameter deduction attack (also parameter derivation attack)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with blocks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized users and malicious users",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "invalid or incorrect transaction records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "It was simulated in TensorFlow Federated on CIFAR-100 with 10 to 50 clients. Running time was about 45 to 58 s, and consensus about 80 to 1,230 ms, roughly half of PBFT at 50 nodes. Encryption cost was not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python 3.6 with TensorFlow Federated and Keras (VGG model); hardware not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 50 in the accuracy tests; 10 to 30 in the running-time test",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 to 50 in the consensus comparison",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100, randomly divided into 500 groups",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFL (65.38% accuracy with 30 clients)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local VGG model trained on all data (65.16% accuracy)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT (execution time)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Running time of the federated learning task, by number of clients",
+      "value": "about 45 to 47 s with 10 clients, 50 to 53 s with 20, 55 to 58 s with 30 (read from the chart)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Consensus execution time of Con-dBFT",
+      "value": "about 80 ms with 10 nodes to about 1,230 ms with 50; PBFT about 340 to 2,440 ms (read from the chart)",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Number of communications per consensus (formula)",
+      "value": "(m−1) + (m−1)(m−1) + m(m−1) messages for m accounting nodes; PBFT has the same form with all n nodes",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit that each data request consumes much computation for every participant, and will next avoid duplicate requests and wasted computing. The paper also relies on an honest requester and tests no attacks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Every participant spends a relatively large amount of computation on each data request",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Avoid duplicated data-request tasks and reduce wasted computing resources",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes that the data requester honestly computes and sends the aggregated parameters",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The requester that receives all encrypted updates also holds the private key that opens them",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only model performance, time and consensus; no attack is tested",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Running time rises markedly as more clients join",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Global parameters of every training round are put on the blockchain",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

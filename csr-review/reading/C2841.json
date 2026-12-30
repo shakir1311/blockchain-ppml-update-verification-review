@@ -1,0 +1,491 @@
+{
+ "id": "C2841",
+ "kind": "design",
+ "title": "Trustworthy Federated Learning Against Malicious Attacks in Web 3.0",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Web 3.0",
+  "learning arrangement": "central server (Master Server aggregates, assisted by a Secondary Server)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients and the global model are protected by two-trapdoor homomorphic encryption against either server alone; the KGDC generates the keys. Added noise hides gradients from the secondary server. Raw data stays local; blockchain addresses give anonymity.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Master Server and Secondary Server, each acting alone",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "KGDC (generates full key); MS and SS jointly through their key shares",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "Secondary Server, which decrypts the noisy gradient",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Master Server (adds and removes the noise)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties lacking both key shares, including the Master Server alone",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "KGDC; each user's share together with the MS share",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "servers and other participants (data stays on the user's side)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other participants; MS and SS cannot directly identify each other",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records training communication as hashes, serves as an anonymous communication medium said to prevent server collusion, and supports deposits, rewards and expulsion. Data themselves sit in an off-chain Data Storage System.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes of users' encrypted gradients",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of noisy encrypted and semi-decrypted user gradients",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of encrypted sums of squares of user gradients",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of encrypted noisy cosine similarities of user gradients",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of encrypted and semi-decrypted global model",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Randomly generated participant addresses",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Users' deposits",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted key centre (KGDC), two honest-but-curious servers that must not collude with each other or with users, and a Master Server holding a clean root dataset and power to expel users.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Generation and Distribution Center (KGDC)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Master Server and Secondary Server (follow the protocol)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Master Server and Secondary Server (do not collude)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Users and servers (do not collude)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Master Server (maintains a pure root dataset)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The two servers jointly check gradient normalisation (on noisy plaintext), cosine similarity to the previous global and root-data gradients (under encryption), and cumulative contribution to flag free-riders. No check of aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether each gradient is normalised; otherwise it is discarded",
+      "who checks": "Master Server with Secondary Server",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity to previous global gradient and root-dataset gradient, giving a confidence weight",
+      "who checks": "Master Server with Secondary Server",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Free-riding: cumulative similarity to the server's training gradient; below zero means expulsion",
+      "who checks": "Master Server (similarities computed with Secondary Server)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to inference, poisoning, free-riding and server collusion. Experiments test untargeted and label-flipping poisoning and two free-riding variants; inference and collusion are not tested. User–server collusion is not defended.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Master Server",
+      "behaviour": "follows the rules but curious",
+      "how many": "1",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Secondary Server",
+      "behaviour": "follows the rules but curious",
+      "how many": "1",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Poisoner users (may collude among themselves)",
+      "behaviour": "malicious",
+      "how many": "20% to 50% of the users (evaluated in the experiments)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Free-rider users",
+      "behaviour": "malicious",
+      "how many": "5 of 10 users (evaluated in the experiments)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted poisoning attacks (UPA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "40% of 10 users; poisoning ratios of 20–50% also reported (attack type not specified)",
+      "result": "Reaches FedAvg baseline; 2% to 3% higher accuracy than Median and Trim-mean",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted poisoning attacks (TPA), label ﬂipping (\"1\" to \"7\"), linked to backdoors",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "40%",
+      "result": "2% to 3% higher accuracy on label \"1\" than Trim-mean and Median",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "naive free-riding attacks (NFA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5 of 10 users (50%), from after round 25",
+      "result": "Contribution declines; free-riders confirmed after 5-6 rounds once contribution is below 0",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "noise-carrying free-riding attacks (NCFA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5 of 10 users (50%), from after round 25",
+      "result": "Contribution declines; free-riders confirmed after 5-6 rounds once contribution is below 0",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between MS and SS",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between servers and clients",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one PC with 10 users on MNIST and FASHIONMNIST with LeNet, against FedAvg, Trim-mean and Median. Accuracy and contribution were reported; no time, communication, storage or blockchain overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one device: Intel i5-9500 CPU, 8 GB RAM, NVIDIA RTX 2080 GPU",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FASHIONMNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg (baseline)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trim-mean",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors admit no robust defence against server–client collusion, false positives on non-IID data, and overhead concerns; they propose stronger encryption, better aggregation and SIMD parallelism. No overhead was measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Server–client collusion may expose honest users' gradients; no robust defence",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "On non-IID data honest gradients may be flagged as malicious; better aggregation is planned",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Improve the encryption scheme against server–client collusion",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Increase parallelism and use SIMD to cut computing and communication overhead",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only 10 users and two image data sets",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover only poisoning and free-riding; inference and collusion are not tested",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Anonymity relies on random addresses, while hashes of gradient-derived data go on-chain",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

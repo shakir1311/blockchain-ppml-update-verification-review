@@ -1,0 +1,427 @@
+{
+ "id": "3941",
+ "kind": "design",
+ "title": "Blockchain-IoMT-enabled federated learning: An intelligent privacy-preserving control policy for electronic health records",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT (IoMT), electronic health records, Parkinson data",
+  "learning arrangement": "central FL server with edge clients, blockchain-validated",
+  "ledger type": "permissioned blockchain",
+  "platform": "not stated",
+  "consensus": "hybrid PBFT, PoA and DPoS"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients homomorphically encrypt weights before sending to the FL server, which averages ciphertexts. Differential privacy is also described. The key holder is not stated. Transit is encrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "FL server (aggregator)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregator and inference attackers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "raw data",
+      "from whom": "eavesdroppers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger logs signed encrypted updates, validates them via validators, enforces access control and consent through smart contracts, and audits. On-chain: encrypted parameters, hashes, signatures, timestamps, logs. EHRs are off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted model parameters, hashes, signatures, timestamps",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Participant identity in update transactions",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Smart contract logs of access permissions and model update records",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash address (CID) of off-chain EHR files",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Authorised validators, the FL server, and standard key management are relied on. The paper does not claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Authorized validators (verified institutions or trusted nodes)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Permissioned chain, authenticated transport, key management",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator, assumed honest-but-curious",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check signatures and quality constraints before aggregation. The server filters by norm, validation score and trust. Validators see encrypted updates, though the server-side checks appear to need readable ones.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature and integrity",
+      "who checks": "PoA/DPoS validators",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "quality constraints on update",
+      "who checks": "validators",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient norm, validation score, outlier pruning",
+      "who checks": "aggregator/FL server",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The threat model lists malicious clients, a curious aggregator, network attackers, insiders and rogue validators. Mitigations are claimed in Table 2. No attack experiment is reported; only accuracy on Parkinson data. Attack tests are only planned.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious IoMT client",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "honest-but-curious aggregator",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "rogue/colluding validator",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external network attacker (eavesdrop/DoS/replay)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "audit"
+     },
+     {
+      "who": "insider with excess privileges",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label-flip",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Replay/eavesdrop/DoS",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Key/role abuse (insider misuse)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Trigger-pattern",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "fact test"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Tampering and unauthorized changes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on the Parkinson dataset with four client sites and a server in Florida. It was compared with DPS, DNN, BlocHIE, PBE-DA and BIoTHR on accuracy, time, latency and communication. Equipment and rounds are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "data set",
+      "value": "Parkinson disease dataset, 756 samples, 75/25 train/test",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "four client sites C1-C4",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DPS, DNN, BlocHIE, PBE-DA, BIoTHR",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "server site in Florida plus client sites; equipment not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/jothikrvit/Blockchain-IoMT-Enabled-Federated-Learning",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "computation time for 100 records",
+      "value": "1.345 ms",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "latency",
+      "value": "3.987 ms",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication cost",
+      "value": "15.77 GiB",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput",
+      "value": "1647.33 kbps",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Attack mitigations are listed but not tested. Costs are not tied to devices, setup details are missing, and homomorphic-encryption cost is not measured. Authors propose reinforcement learning for access control and other healthcare uses.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning, inference tests only announced, not reported",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Equipment, node count and rounds not described; one dataset",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Reinforcement learning for adaptive access control and threat mitigation",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to multi-modal, high-dimensional healthcare data",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "id": "C2436",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 3,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "the committee of the consensus layer, which combines the models already aggregated by the aggregator of each aggregation domain",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "The KGC smart contract generates the Paillier keys and all secret keys y_i; aggregators receive the Paillier private key but can decrypt only the domain aggregate",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "(k, m)-secret sharing (polynomial shares y_i added to the update, Lagrange reconstruction)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "The KGC smart contract generates every (x_i, y_i), sends each to its participant, and computes the reconstruction auxiliary information",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "chaincode as smart contract; version and network not stated",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "accuracy-based consensus method (accuracy scoring by a committee)",
+   "page": 10,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS hash of the initial model and of each updated global model",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Certificateless aggregate signature over the encrypted updates is verified before aggregation; unverified data is discarded",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Accuracy of each domain's aggregated model on a given data set, combined with its historical score, sets its weight in the global update",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Byzantine attacks (malicious gradients, reversed and altered in magnitude)",
+    "attackers": "10%, 20% and 30% of aggregation domains",
+    "result": "At 30%, accuracy 97.55% (MNIST IID), 96.69% (MNIST Non-IID), 80.57% (CIFAR-10 IID), against 11.35%, 45.67% and 10.01% for FedAvg",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 500,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "For 250k parameters: encryption 10.48 s, decryption 118.09 s, aggregation for 250 participants 30.53 s; signing 46.67 ms, verifying 56.22 ms",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants encrypt updates with Paillier plus secret-shared keys issued by a smart contract, so domain aggregators decrypt only sums; aggregate signatures verify origin, and a blockchain committee weights each domain's model by accuracy.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 30% Byzantine aggregation domains, accuracy was 97.55% on MNIST IID, 96.69% on MNIST Non-IID and 80.57% on CIFAR-10, against 11.35%, 45.67% and 10.01% for FedAvg; without attackers both were nearly equal.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Methods to efficiently validate gradients uploaded by participants and prevent malicious contributions remain to be explored.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: committee of the blockchain; reading 2: the participants themselves.",
+   "decision": "Only the committee, elected or a specific group, computes the global model and generates blocks.",
+   "page": 7
+  },
+  {
+   "field": "methods: Paillier key_holder",
+   "difference": "Reading 1: trusted authority; reading 2: another named party; sheet: aggregators.",
+   "decision": "The aggregator's Paillier key alone cannot open a single update because of y_i; only the KGC generates both keys.",
+   "page": 5
+  },
+  {
+   "field": "methods: secret sharing key_holder",
+   "difference": "Reading 1: each participant holds its share; reading 2: trusted authority.",
+   "decision": "Participants do not decrypt jointly; the KGC generates every y_i and computes the reconstruction information.",
+   "page": 5
+  },
+  {
+   "field": "methods: Paillier concealed_from_combiner",
+   "difference": "Sheet: no; both readings: yes.",
+   "decision": "Individual updates carry y_i, so the aggregator can decrypt only the aggregate.",
+   "page": 8
+  },
+  {
+   "field": "methods: other encryption",
+   "difference": "Sheet lists encryption of domain aggregates sent to the committee; the readings do not.",
+   "decision": "Left out: it reuses the methods above, details are not given, and it protects aggregates, not single updates.",
+   "page": 7
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Reading 1 lists it; reading 2 and the sheet do not.",
+   "decision": "Included: the consensus layer's committee evaluates the accuracy of the domain models.",
+   "page": 2
+  },
+  {
+   "field": "checks: aggregators' signatures",
+   "difference": "Sheet lists a committee check of authenticity; the readings do not.",
+   "decision": "Left out: the paper only says authenticity should be ensured and describes no verification step.",
+   "page": 7
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 500; reading 2 and the sheet: 200.",
+   "decision": "The axis of Fig. 6 shows signature experiments with up to 500 participants; 200 is the training experiment only.",
+   "page": 10
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives totals for 250k parameters; reading 2 gives single operations.",
+   "decision": "Totals from Tables 2 and 3 are the main values; signature times from Table 1 added.",
+   "page": 10
+  },
+  {
+   "field": "consensus",
+   "difference": "Wording differs between the readings.",
+   "decision": "The paper's own name is accuracy-based consensus method; Median and Multi-Krum are only options.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 adds early-stage performance; the sheet adds trusted contract and share exposure.",
+   "decision": "Early-stage weakness is stated by the authors; the other two are assumptions or security conditions, not stated limitations.",
+   "page": 11
+  }
+ ]
+}

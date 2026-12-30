@@ -1,0 +1,277 @@
+{
+ "id": "N010",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "industry and manufacturing",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "enclave",
+   "detail": "TEE host (SGX-enabled CPU) of each blockchain node; every node aggregates individually",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "trusted execution environment",
+    "scheme": "Intel SGX",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "Secret key Ki shared between blockchain node Bi and its SGX-enabled CPU Si; Bi itself encrypts the local model for the enclave",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "AES with Diffie-Hellman key exchange",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "AES secret key between edge server Ei and the blockchain network",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Simulation with 5 to 20 blockchain nodes; no blockchain platform named; applications run on Azure DCsv2 virtual machines with Intel SGX",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "hash-based consensus mechanism (majority of matching global model hashes)",
+   "page": 10,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "The agreed global model MG is added as a block",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Fig. 8: each block also holds the previous and current hash, the global model version and a timestamp",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "attestation of an enclave",
+    "what": "Signed quotes and remote attestation reports showing that an SGX enclave produced the global model, verified with the Intel attestation service",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Hashes of the global models computed separately by all nodes are compared; the majority model is accepted",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Edge servers verify the integrity of the received global model before using it; the procedure is not detailed",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 40,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Fashion MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Aggregation of VGG-16 with 40 edge devices: 21.8 s with SGX, 19.1 s without",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Deployment of the global model on the blockchain: about 100 ms (5 nodes) to 230 ms (20 nodes); verification 60 ms to 180 ms",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Edge servers send encrypted local models to blockchain nodes, whose Intel SGX enclaves decrypt and average them; nodes verify enclave attestations and compare global model hashes before storing the agreed model on the blockchain.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Accuracy fell by 2.2% to 2.9% with SGX compared with no SGX, against about 5.1% for Myelin and 7.4% for Chiron; VGG-16 aggregation for 40 devices took 21.8 s instead of 19.1 s.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "An efficient consensus mechanism is still to be developed to make the framework more practical.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "All participants are assumed to perform homogeneous tasks and to generate local models with the same approach.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Support for heterogeneous tasks is planned.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Aggregation in SGX takes 1.3 s longer on average because of paging and limited SGX memory.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods (SGX)",
+   "difference": "Concealed from combiner: reading 1 no, reading 2 yes, sheet partly; key holder: combining party or nobody",
+   "decision": "No: node Bi encrypts each local model for its enclave and shares key Ki, so the combining node can read it, although enclave memory is closed.",
+   "page": 5
+  },
+  {
+   "field": "methods (AES)",
+   "difference": "Concealed: reading 1 and sheet no, reading 2 yes; key holder: combining party or another party",
+   "decision": "No: the AES key is shared with the blockchain network, which removes the encryption before aggregating.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 and sheet: checks proofs; reading 2 and sheet: checks the updates",
+   "decision": "Neither: nodes verify attestations and hashes of the global model, not zero-knowledge proofs or individual updates; recorded under checks.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Records the training: in reading 1 and sheet, missing in reading 2",
+   "decision": "Kept: the paper says that the blockchain stores the global model after each aggregation.",
+   "page": 10
+  },
+  {
+   "field": "on_chain",
+   "difference": "Sheet lists block hashes, version and timestamp; both readings list only the global model",
+   "decision": "Added as one row \"other\": Fig. 8 shows these fields in every block.",
+   "page": 7
+  },
+  {
+   "field": "checks (consensus)",
+   "difference": "How: comparison of results (reading 1) or hash (reading 2)",
+   "decision": "Comparison: every node aggregates separately and results are compared; hashes are only the means.",
+   "page": 7
+  },
+  {
+   "field": "checks (edge servers)",
+   "difference": "How: other (reading 1) or hash (reading 2)",
+   "decision": "Other: the paper does not explain how edge servers validate the global model.",
+   "page": 2
+  },
+  {
+   "field": "checks (signatures and hashes)",
+   "difference": "Sheet has a row for signed and hashed model updates; readings do not",
+   "decision": "Left out: one general sentence in the discussion, with no verifying step or verifier described.",
+   "page": 10
+  },
+  {
+   "field": "consensus",
+   "difference": "Wording and page differ between the readings",
+   "decision": "The authors' own term \"hash-based consensus mechanism\" is used; page 7 describes the majority rule.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 and sheet list SGX paging and memory; reading 2 omits it",
+   "decision": "Kept: the authors attribute the added aggregation time to SGX paging and memory limits. It concerns servers, so speed, not small devices.",
+   "page": 8
+  }
+ ]
+}

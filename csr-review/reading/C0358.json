@@ -1,0 +1,666 @@
+{
+ "id": "C0358",
+ "kind": "design",
+ "title": "Dynamic Authentication and Privacy-Preserving Data Trading Scheme with Lattice in Blockchain-Enhanced Smart Logistics",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "smart logistics data trading (logistics IoT)",
+  "learning arrangement": "central server (the trading platform aggregates; FedAvg), with consortium blockchain",
+  "ledger type": "consortium (permissioned)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "SBFT in the experiments; the paper also mentions Solo, Kafka and Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model parameters are lattice-encrypted, but under the platform's (DTP) public key, though the paper also claims the DTP cannot recover plaintext. Aggregates are re-encrypted for buyers. Users use pseudonyms; raw data is not what is traded.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "external eavesdroppers and other participants; the paper also claims the DTP cannot recover plaintext",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "DTP (parameters are encrypted with its public key)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "attackers on the public channel (aggregate re-encrypted for the buyer)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "data buyer (after proxy re-encryption by the DTP)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "data buyers (models or parameters are traded instead of raw data)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium Fabric ledger with chaincode records trading metadata and IPFS hashes, handles registration and authentication, scores model quality, verifies signatures, settles incomes and checks IPFS consistency. Ciphertexts stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "User pseudonym, role and public lattice key",
+      "personal data": "yes",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Seller pseudonym, keyword, timestamp, quality score, IPFS hash and price",
+      "personal data": "yes",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Historical normalised gradient feature vectors and reference vectors",
+      "personal data": "yes",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access policy table and revocation list of pseudonyms",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Buyer pseudonym and ciphertext batch hash (data trading record)",
+      "personal data": "yes",
+      "page": 21,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Income distribution and settlement records",
+      "personal data": "yes",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Re-encryption metadata",
+      "personal data": "yes",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Oracle operation logs (uploads, polling, fault repairs)",
+      "personal data": "unclear",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The trading platform (DTP) is assumed trusted. The oracle is trusted to follow chaincode, consortium peers need an honest majority, auditors supervise and arbitrate, and sellers and buyers are assumed to follow the protocol.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Data trading platform (DTP)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Oracle node",
+      "for what": "correctness",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium peers (more than two thirds)",
+      "for what": "correctness",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium committee and regulatory auditors",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Data sellers and data buyers",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The DTP verifies aggregated signatures and triggers on-chain cosine-similarity quality scoring using first-layer gradients. Buyers verify the DTP's signature, and the oracle checks IPFS hashes. No check of training or aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Aggregated lattice signatures on uploaded encrypted parameters",
+      "who checks": "DTP (BatchVerifySignature chaincode)",
+      "sees the update": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity of first-layer gradient vector to benchmark reference vectors",
+      "who checks": "On-chain smart contract triggered by the DTP",
+      "sees the update": "partly",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "DTP signature and timestamp on the re-encrypted aggregate",
+      "who checks": "Data buyer",
+      "sees the update": "no",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "IPFS ciphertext file hash against on-chain hash, every 300 s",
+      "who checks": "Oracle",
+      "sees the update": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Non-compliant transfer of traded data, tracked by dynamic watermarking",
+      "who checks": "not stated (with the help of smart contracts)",
+      "sees the update": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to quantum attack, eavesdropping, collusion, replay, forgery, cross-role access, tampering, platform misbehaviour, free riding and Sybil accounts. Support is proofs and design argument; no attack is carried out experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data sellers and data buyers",
+      "behaviour": "follows the rules but curious",
+      "how many": "arbitrarily many may collude (Theorem 3)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Data trading platform (assumed trusted, also considered curious or partially compromised)",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External active adversary",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Oracle node",
+      "behaviour": "both",
+      "how many": "any single compromised oracle",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain peers",
+      "behaviour": "malicious",
+      "how many": "tolerance t = 2 of 6 peers",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping / inferring private model data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "quantum computing attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "credential replay, identity forgery, unauthorized cross-role access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "curious / compromised DTP",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "off-chain tampering / oracle manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding and low-quality repeated submissions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 36,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil accounts",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 36,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulations on a laptop, ns-3 network tests and a six-peer Fabric deployment on four logistics datasets. Reported: 3.5 KB communication at 100 sellers, 2147–2682 ms on-chain latency, up to 87 TPS.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a laptop (i5-13500H, 32 GB, Python), ns-3 network simulation, and a Hyperledger Fabric deployment",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "120, 96, 84 and 112 local sub-models for the four scenarios; elsewhere three sub-datasets and n up to 100 sellers",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "6 peer nodes",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Express delivery order data",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Intelligent warehousing data",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Cold chain logistics monitoring data",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Long-distance transportation route scheduling data",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LBHP (Abdallah and Shen, 2016)",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ELDG (Qian et al., 2020)",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LBDG (Qian et al., 2021)",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DRQP (Li et al., 2023)",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Xu et al., 2023 (functional comparison)",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Tu et al., 2022 (functional comparison)",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lu et al., 2019 (functional comparison)",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Li and Shi, 2024 (functional comparison)",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Luo et al., 2020 (functional comparison)",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Cryptographic computation time",
+      "value": "within 1 second at data volume of 100",
+      "measured on": "real device",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication volume (theoretical)",
+      "value": "3.5 KB at 100 users",
+      "measured on": "not stated",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "One-way network latency, 1024-byte payload",
+      "value": "3.69 ms",
+      "measured on": "simulation",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "One-way latency, 3.5 KB payload (linear estimate)",
+      "value": "12.915 ms",
+      "measured on": "simulation",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "End-to-end transaction latency",
+      "value": "about 103.32 ms",
+      "measured on": "not stated",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Fabric single transaction latency",
+      "value": "2147 ms (10 concurrent), 2306 ms (100), 2682 ms (200)",
+      "measured on": "not stated",
+      "page": 35,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Fabric throughput",
+      "value": "peak 87 TPS, dropping to 74 TPS",
+      "measured on": "not stated",
+      "page": 36,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Scalar multiplication time Tm",
+      "value": "0.000698 ms",
+      "measured on": "real device",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note crypto overhead on edge devices, sequential oracle processing, fixed incentive weights, coarse access control and unverified contracts. The paper also relies on a trusted platform and tests no attacks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes a trusted trading platform that also registers users, aggregates, scores and pays.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Sellers encrypt parameters under the platform's own public key, so the combining party holds the matching key.",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security is supported by formal proofs; no experiment carries out an attack.",
+      "who says so": "the evidence in the paper",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Lattice operations cost too much for embedded vehicle sensors; compressed sampling algorithms are proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "The oracle processes batches sequentially; parallel multi-oracle sharding is proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Access control is coarse (seller/buyer only); attribute-based and threshold multi-authority authentication is proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Incentive weights are fixed; self-learning weight adjustment by reinforcement learning is proposed.",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Smart contract logic is only tested by simulation; formal verification is proposed.",
+      "who says so": "the authors: future work",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

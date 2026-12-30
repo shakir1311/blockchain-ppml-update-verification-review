@@ -1,0 +1,470 @@
+{
+ "id": "C0798",
+ "kind": "design",
+ "title": "DVFL-CPN: A Decentralized and Verifiable Federated Learning Approach for Computing Power Network",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "computing power network connecting cloud, edge and end devices",
+  "learning arrangement": "decentralised (no central server; every online node aggregates)",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric v2.5.5",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Each node's local model is masked with pseudorandom vectors before upload, hiding it from other nodes, which also aggregate. Seeds travel AES-encrypted under Diffie-Hellman pairwise keys. The aggregated model is decrypted and recorded on-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "other computing nodes, including semi-honest colluding ones that aggregate",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the node itself (original seed) and the nodes that exchange masking seeds with it",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties without the pairwise key (masking seeds recorded on the blockchain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the sending and receiving nodes (Diffie-Hellman shared key)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric records each node's operation results and serves as the exchange channel: public parameters and keys, encrypted seeds, masked models, hashes, aggregated masks and decrypted global models are all stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "public parameters for key agreement and homomorphic hashing",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "nodes' public keys",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "initial and each round's global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted masking seeds",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "masked local models",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "homomorphic hashes of local models",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated masking values",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "decrypted aggregated models and their hashes",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Privacy needs at least two honest nodes (at most N−2 colluding). Correctness assumes even malicious nodes upload correct masked models and hashes in the early stages, misbehaving only during aggregation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "at least two honest computing nodes",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "all computing nodes, including malicious ones, when uploading masked models and hashes",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Every online node checks the decrypted aggregated model: its linear homomorphic hash must equal the combination of the local-model hashes on-chain. Individual models stay masked; their quality and training are not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "hash of the decrypted aggregate equals the homomorphic combination of the nodes' local-model hashes",
+      "who checks": "each online computing node",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to protect against inference by up to N−2 colluding semi-honest nodes, incorrect aggregation by malicious nodes and result tampering. No attack is tested experimentally; only node dropout is. Backdoor, adversarial-sample and Byzantine attacks are future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "semi-honest computing nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "at most N−2 colluding",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious computing nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion or gradient inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding semi-honest nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "incorrect aggregation results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with the results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial sample attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Nodes and a Fabric blockchain were simulated in containers on servers: six datasets, 4 nodes (10 for dropout), 10 epochs, against Naïve DFL, AccDFL and PVD-FL. Computation time and communication were compared with PVD-FL.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on server: containers on Intel Xeon Silver 4214R, RTX 3090 24G, 64G RAM; Fabric v2.5.5",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 (performance); 10 (dropout at 0%, 10%, 30%)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 epochs",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CINIC-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "EMNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Credit Card Fraud Detection",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Naïve DFL (decentralised FedAvg)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AccDFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PVD-FL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/wby0731/DVFL.git",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "initialisation computation time",
+      "value": "0.0008 s (PVDFL 200.04 s)",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "computation time per epoch",
+      "value": "170.9 s (PVDFL 5765437.5 s)",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "initialisation communication overhead",
+      "value": "6.345 MB (PVDFL 250.336 MB)",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication per node per epoch",
+      "value": "0.037 GB (PVDFL 6272.749 GB)",
+      "measured on": "emulation",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain storage growth per round (analytical, not measured)",
+      "value": "S = N²ls + kM + NlmM + NlmM + NMlw bits; nearly linear in number of nodes",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan incentives and defences against backdoor, adversarial-sample and Byzantine attacks, and note slower ledger synchronisation at scale. The paper also shows simulated testing without attacks, assumed correct uploads, and identical self and shared seed formulas.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Protection, privacy and verification under backdoor, adversarial-sample and Byzantine attacks remain to be explored.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "As written, the seed shared with other nodes comes from the same formula, PRG(osi), as the self-mask seed si.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verification covers aggregation only; malicious nodes are assumed to upload correct encrypted models and hashes.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy assumes at least two honest nodes.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Ledger synchronisation for new nodes slows as training rounds or node numbers grow.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Convergence is somewhat affected when 30% of nodes drop out.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Investigate incentive mechanisms that adjust nodes' contributions to the global model while preserving privacy.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

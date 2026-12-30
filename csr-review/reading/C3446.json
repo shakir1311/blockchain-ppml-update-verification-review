@@ -1,0 +1,422 @@
+{
+ "id": "C3446",
+ "kind": "design",
+ "title": "Advancing Blockchain-based Federated Learning through Verifiable Off-chain Computations",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Smart healthcare: in-home health monitoring with wearables (IoT)",
+  "learning arrangement": "decentralised (smart-contract aggregator on the blockchain)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Solidity contracts, Ganache virtual network, ZoKrates)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw training data stays on each learning node and enters the zero-knowledge proof as private input. Local updates and the global model go on-chain unprotected, so the combining smart contract reads them. No encryption key protects them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the blockchain and on-chain aggregator",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "any central or aggregating node (data kept local by federated learning)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts verify each proof, aggregate local models into the global model, manage update cycles and registered participants. The chain holds the global model, submitted local updates, proofs, the verification key and participant addresses.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Global model (weights and biases), current and temporary versions",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local model updates (sent as transactions)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proofs",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of participants (blockchain account addresses)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification key (hard-coded in the verifier contract)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Learning nodes are still trusted for the data they feed into training. The design also relies on the developer's one-time key generation and contract setup, and on the blockchain's consensus for tamper resistance.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Learning nodes (their input data and pre-processing)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Developer performing the one-time setup (training program, key pair, contracts)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network and its consensus",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verifier smart contract checks each node's zero-knowledge proof of correct training before aggregation; it receives the local model in clear. Contracts also limit one update per cycle, and aggregation runs redundantly on-chain.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Zero-knowledge proof that the local model was computed correctly",
+      "who checks": "Verifier smart contract on the blockchain",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Each learning node submits at most one update per cycle",
+      "who checks": "On-chain aggregator contract",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Global model computation, verifiable through redundant on-chain execution",
+      "who checks": "Blockchain nodes executing the aggregator contracts",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter poisoning through wrong local computation, manipulation by the aggregator, and tampering with models. No attack is tested experimentally; the evaluation measures only computational cost and accuracy.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Learning nodes (non-trusted)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "distributed poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "global aggregation attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "malicious manipulation of a learning model (tamper-resistance)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one machine with a Ganache virtual blockchain, up to eight households, 300 rounds, wearable activity data. Measured time, memory and gas; proving took up to 167.56 s and 17.45 GB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a single machine (AMD Ryzen 3950X, 16 cores, 128 GB RAM, SSD) with a Ganache virtual blockchain",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "8 learning nodes; accuracy tests with 2, 4, 6 and 8",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "300",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "UCI Daily and Sports Activities Data Set, reduced to 9 features and 6 classes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/NikolasHaimerl/Advancing-Blockchain-Based-Federated-Learning-Through-Verifiable-Off-Chain-Computations",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proof generation time (batch 10 to 40)",
+      "value": "39.55 to 167.56 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof generation memory (batch 10 to 40)",
+      "value": "4.39 to 17.45 GB",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Witness computation time (batch 10 to 40)",
+      "value": "8.90 to 37.76 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Key generation (setup) time, one-time",
+      "value": "651.35 to 2711.53 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Compilation time, one-time",
+      "value": "27.79 to 127.46 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Compilation memory, one-time",
+      "value": "2.26 to 9.31 GB",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof verification transaction cost per cycle",
+      "value": "about 0.0024 to 0.0025 Gas (as the paper states the unit)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "One-time contract deployment cost",
+      "value": "0.00624 Gas (verifier) and 0.0023 Gas (model manager)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Resource overhead, linear-only models and trust in learning nodes remain. Authors propose cheaper verification, trustworthy pre-processing and larger problem sizes. Attacks are untested and updates are unprotected.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Trust in learning nodes remains; remove it, for example through trustworthy pre-processing",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Blockchain-based setup adds overheads that can strain constrained environments",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "ZoKrates constraints: fixed input sizes, and only linear relationships are predicted",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Reduce verification costs, for example by moving parts of the storage off-chain",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scale the solution to larger problem sizes",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation covers only computational and learning performance; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Local model updates are sent to the chain without any stated protection",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All nodes simulated on one machine with a virtual blockchain",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

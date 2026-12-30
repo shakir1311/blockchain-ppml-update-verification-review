@@ -1,0 +1,502 @@
+{
+ "id": "C2202",
+ "kind": "design",
+ "title": "Privacy-Preserving Byzantine-Resilient Swarm Learning for E-Healthcare",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "E-healthcare: collaborative medical diagnosis among medical centres",
+  "learning arrangement": "decentralised (swarm learning; consensus winner or smart contract aggregates)",
+  "ledger type": "private blockchain",
+  "platform": "Ethereum (Solidity, Truffle)",
+  "consensus": "Proof of Work (given as an example: any consensus algorithm, e.g., PoW)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local gradients and the global model are encrypted with threshold CKKS; no single medical centre can decrypt. The trusted authority generates the key; centres hold shares. Pairwise symmetric keys protect traffic; centres use pseudonyms.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "other medical centres, including the winning aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Trusted authority (generates skFHE); a threshold m of medical centres jointly via shares",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "anyone other than the medical centres; any single centre alone",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Trusted authority (generates skFHE); a threshold m of medical centres jointly via shares",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "single medical centres (the decryption key is split into shares)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Trusted authority; a threshold m of medical centres jointly",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "others on the public broadcast channel (traffic between two centres: initial parameters, partial decryptions)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "The two communicating medical centres",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "other medical centres and the smart contract (the centre's private key at registration)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: smart contracts register members, specify the task and aggregate encrypted gradients; the consensus winner appends blocks holding the encrypted global model and encrypted gradient messages with pseudonymous keys.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted global model",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted local gradients (in messages placed in each block)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Pseudonymous public keys of medical centres",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proof of each centre's private key (registration transaction)",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task smart contract with hyper-parameters and initial model",
+      "personal data": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted authority must generate and distribute keys. Privacy also needs fewer than the threshold of centres to pool key shares. The consensus-winning centre aggregates, with no described check of its result.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Medical centres holding key shares (fewer than threshold m may collude)",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consensus-winning medical centre (aggregator)",
+      "for what": "correctness",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The consensus-winning centre (or smart contract) scores each encrypted gradient by cosine similarity to the averaged gradient and down-weights negative ones, working on ciphertext without reading the updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity between each local gradient and the averaged global gradient; ReLU trust score weights the aggregation",
+      "who checks": "Consensus-winning medical centre / smart contract",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against gradient inference by curious centres and against Byzantine and poisoning attacks. Experiments test label flipping, backdoor, targeted and untargeted attacks with 10–50% malicious centres; privacy is only argued.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Curious medical centres",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious (Byzantine) medical centres",
+      "behaviour": "malicious",
+      "how many": "Arbitrary number (Theorem 2); 10% to 50% in experiments",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary registering with a public key copied from an honest centre",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference of private information from gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label Flipping Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50% of 10 MCs",
+      "result": "MNIST accuracy about 98% at 10% to about 96% at 50% (Figure 5a)",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50% of 10 MCs",
+      "result": "FashionMNIST accuracy about 88% at 10% to about 86% at 50% (Figure 5b); attack success rate not stated",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Targeted attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50%",
+      "result": "MNIST 98.0% to 96.0%; FashionMNIST 88.0% to 86.0% (Table 3)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Untargeted attack / Untargeted Model Poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50%",
+      "result": "MNIST 98.0% to 96.0%; FashionMNIST 87.0% to 85.0% (Table 3)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Arbitrary Model Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious behavior of servers; mistaken aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "registering with a copied public key",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Implemented on private Ethereum on one desktop computer with TenSEAL, 10 medical centres, MNIST and FashionMNIST. Measured accuracy under attack, encryption/decryption time, mining overhead and aggregation gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Private Ethereum on a desktop computer (3.3 GHz Intel Xeon, 16 GB, Windows 10); TenSEAL, Truffle",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 medical centres (1 to 10 in the scaling test)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 epochs (Figure 6 axis)",
+      "page": 18,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FashionMNIST",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSGD (no attack), Krum, Bulyan, Trim-mean",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SL (swarm learning)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PEFL (Paillier-based baseline) and BatchCrypt",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LearningChain and BCFL",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, vector length 500",
+      "value": "PBSL about 5 ms; BatchCrypt about 22 ms; baseline about 990 ms (read from Figure 7a)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption time, vector length 500",
+      "value": "PBSL about 15 ms; BatchCrypt about 30 ms; baseline about 1600 ms (read from Figure 7b)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Gas for on-chain homomorphic aggregation (10 MCs, CNN)",
+      "value": "30,500,242 gas per transaction",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Mining overhead, FashionMNIST (α=1, β=10)",
+      "value": "PBSL 90; LearningChain 100; BCFL 70 (unit not stated)",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors propose new privacy-preserving attack detection for blockchain platforms. The paper also shows reliance on a trusted authority, tests on small image benchmarks on one desktop, and no tested privacy attack.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Detection rests on cosine similarity to the global gradient; new detection strategies against new attack vectors are to be studied",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A trusted authority generates and distributes the keys",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Although medical datasets are claimed, only MNIST and FashionMNIST image benchmarks, evenly split, are used",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy is argued only for a centre holding a single key share; no inference attack or collusion is tested",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "On-chain aggregation for 10 centres costs about 30.5 million gas per transaction",
+      "who says so": "the evidence in the paper",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Implementation runs on a desktop computer only; no constrained devices are measured",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

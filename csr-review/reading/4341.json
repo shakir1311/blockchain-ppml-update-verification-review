@@ -1,0 +1,539 @@
+{
+ "id": "4341",
+ "kind": "design",
+ "title": "Zero Trust Consumer IoT With Robust Federated Learning Over Main-Side Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "consumer IoT (smart home appliances, wearables, smart meters, sensors)",
+  "learning arrangement": "hierarchical (CIoT devices, edge servers, cloud server)",
+  "ledger type": "permissioned main-side blockchain",
+  "platform": "Hyperledger Fabric 2.2",
+  "consensus": "Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Devices secret-share updates among edge servers, which add cancelling noise before exchanging sums. Raw data stays local. Yet edge servers compare individual updates by cosine similarity, so concealment from the combiner is doubtful. Pooling all M shares reveals updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "edge servers (any subset of up to M-1 shares); but the aggregating edge server also computes similarities on individual updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "all M edge servers together, by pooling their shares",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "other edge servers, including one colluding with devices (noise on each server's aggregated share, cancelling in the sum)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (claimed for the aggregation protocol through Gaussian noise added by edge servers)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "servers: raw data is kept on the CIoT devices and only model updates are sent",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned main-side blockchain among edge servers records verified model updates for auditing, lets servers exchange and verify aggregated updates, rejects invalid ones by consensus, and helps select a reference gradient for robust aggregation.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Model updates from CIoT devices, signed and verified (history of updates)",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Record of participating devices' contributions",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated updates exchanged between edge servers",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims all devices and servers are untrusted. Yet its guarantees assume not all edge servers pool shares and an honest majority of devices; the cloud server's global aggregation is unchecked in the design.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Edge servers (at least one of the M must not collude)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of CIoT devices (bounded number of Byzantine devices)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud server (initialises, coordinates and performs global aggregation)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Edge servers verify device signatures, weight or discard updates by cosine similarity (Re-Sim), and verify aggregated updates through blockchain consensus. The paper speaks of masked updates but its formulas use individual updates directly.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Device's digital signature on each update sent to the edge server",
+      "who checks": "edge server",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Pairwise cosine similarity (also described against a reference gradient, on masked updates); minority-cluster updates get zero weight",
+      "who checks": "edge server",
+      "sees the update": "partly",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Validity and consistency of aggregated updates under consensus rules",
+      "who checks": "edge servers (blockchain consensus)",
+      "sees the update": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to Byzantine poisoning, curious or colluding edge servers, eavesdropping and record tampering. Only poisoning (sign flipping, Gaussian, label flipping) has reported results; membership inference accuracy is mentioned without values.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine CIoT devices",
+      "behaviour": "malicious",
+      "how many": "at most n/2 − √(n log n) in the analysis; 0 to 40 varied in experiments",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge servers",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to M−1 of M",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge server colluding with some CIoT devices",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Eavesdroppers",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–40% Byzantine nodes",
+      "result": "Not broken out by attack; Fig. 3 (Smart Home) reads about 85% accuracy at 40%, versus about 49% for FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gaussian attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–40% Byzantine nodes",
+      "result": "Not broken out by attack; Fig. 3 (Smart Home) reads about 85% accuracy at 40%",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label ﬂipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0–40% Byzantine nodes",
+      "result": "Not broken out by attack; Fig. 3 (Smart Home) reads about 85% accuracy at 40%",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "inference accuracy about 58%, against about 84% for FedAvg and 71% for the best baseline (read from Fig. 7)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping attacks / curious edge servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modiﬁcations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a stated testbed (100 Raspberry Pi 4, 10 Jetson edge servers, cloud server) with Smart Home and HAR data against six baselines. Reported accuracy, training time, computation time and communication; no blockchain-specific costs.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Testbed: 100 Raspberry Pi 4 devices, 10 NVIDIA Jetson Xavier NX edge servers, cloud server (Xeon Gold 6154, Tesla V100); results also called simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 devices in setup; scalability results report 50 to 1000",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 edge servers as main nodes (varied 2–10 in Fig. 4b, 5–20 in Table II); CIoT devices as side nodes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 global rounds, 5 local epochs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Smart Home (appliance power consumption), non-IID Dirichlet α = 0.5",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Human activity recognition (HAR)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSteg",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RFA",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VOSA",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SVeriFL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time per round vs devices (10 edge servers)",
+      "value": "25.6 s at 100 devices; 198.4 s at 1000",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication cost vs devices (10 edge servers)",
+      "value": "12.5 MB (100), 58.7 MB (500), 102.8 MB (1000)",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time per round vs edge servers (500 devices)",
+      "value": "186.7 s (5 servers), 118.3 s (10), 87.5 s (20)",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time per round vs model size (500 devices)",
+      "value": "82.4 s at 0.1 MB; 215.9 s at 10 MB",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication cost vs model size (500 devices)",
+      "value": "11.6 MB at 0.1 MB; 517.3 MB at 10 MB",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total communication cost vs model size, Smart Home (Fig. 5a)",
+      "value": "about 20 MB at 10 MB model",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Computation time per node per round, HAR (Fig. 5b)",
+      "value": "about 0.4 s (1 epoch) to 1.6 s (5 epochs)",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Average training time per round, Smart Home (Fig. 4a)",
+      "value": "about 57 s at 500 nodes",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note extra share-exchange communication and quantisation noise, and propose differential privacy and homomorphic encryption. The paper also shows unmeasured blockchain costs, inconsistent scalability figures, unreported privacy-attack results and checks that read individual updates.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Add differential privacy and homomorphic encryption for stronger privacy",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Exchanging secret shares among edge servers may add communication overhead",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Quantisation and rescaling add noise that may reduce model accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The similarity check is computed directly on individual device updates, despite the secret-sharing protection",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Testbed has 100 devices, but results are reported for up to 1000 without saying how",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Membership inference accuracy is announced but no values are given",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Measured costs are training time, computation time and communication; no energy, memory or blockchain overhead",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Robustness proof depends on assumptions about data distribution and the Byzantine attack model",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

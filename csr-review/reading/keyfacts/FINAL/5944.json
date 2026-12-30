@@ -1,0 +1,267 @@
+{
+ "id": "5944",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "DS2PM",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 8,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "other",
+   "detail": "data requester R, the user who initiated the data request",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "GPEA-HE, additively homomorphic encryption (cryptosystem not named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "data requester R, with its private key",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Con-dBFT (contribution-based delegated Byzantine fault tolerance)",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "global model parameters of each iteration, said to be stored encrypted",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "contribution value of the current round",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "user ID in the data abstract; requester ID and set of providers in transactions",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "abstracts of user data: data type, format and size",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "data-sharing requests as transactions",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "pointer to the data held off the blockchain",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Accounting nodes verify the correctness of the global parameter w and the round number in the master node's block; the method is not explained",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Master node computes the mean absolute error of the aggregated parameters; with data similarity it gives a contribution value that accounting nodes compare with their own",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 50,
+   "page": 12,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR-100",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "running time about 45-47 s with 10 clients, 50-53 s with 20 and 55-59 s with 30 (read from Fig. 9)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Con-dBFT execution time about 80 ms with 10 nodes to 1,230 ms with 50; PBFT about 340 to 2,440 ms (read from Fig. 10)",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Data providers matched to a request train a shared model and encrypt parameters homomorphically for the data requester, who aggregates and decrypts them; elected accounting nodes verify and record the global parameters on a consortium blockchain.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On CIFAR-100 with 30 clients, accuracy exceeded BFL (65.38%) and a local VGG model (65.16%) when data similarity was above 60%, but was lower than BFL when similarity was below 50%.",
+   "page": 12,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Each participant spends a relatively large amount of computational resources on federated learning for every data request.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Avoid duplicated data request tasks and reduce the waste of computing resources.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "clients",
+   "difference": "Reading 1: 50; reading 2: 500",
+   "decision": "Figs. 7 and 8 plot 10 to 50 clients. The 500 are data groups from which clients are selected, not clients in one run.",
+   "page": 12
+  },
+  {
+   "field": "roles",
+   "difference": "Only reading 1 lists pays rewards or keeps reputation",
+   "decision": "Kept: the block stores each round's contribution value, and page 13 says accounting participants receive rewards.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "Only the sheet lists checks the updates",
+   "decision": "Left out: nodes verify only the aggregated global parameters and contribution; individual updates go encrypted to the requester.",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds an integrity check of the signed block",
+   "decision": "Left out: this is general block validation, not a check of an update's origin or integrity.",
+   "page": 10
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet adds two other encryption rows for the global model",
+   "decision": "Left out: they protect the global or final model in storage, not updates or training data.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only the sheet lists a pointer to off-chain data",
+   "decision": "Added: page 2 states that a pointer to the data is stored on the blockchain.",
+   "page": 2
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2: figure only; reading 1 and sheet give values",
+   "decision": "Values are readable from the axes of Figs. 9 and 10 and were confirmed there; the communication formula is no measurement.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1: speed or scale; reading 2 and sheet: cost on small devices",
+   "decision": "The sentence concerns the computing burden on each participant, not speed or number of clients.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists five further limits",
+   "decision": "Left out: the honest-requester statement is an assumption, and the others are not stated by the authors as limitations.",
+   "page": 13
+  }
+ ]
+}

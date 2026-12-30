@@ -1,0 +1,413 @@
+{
+ "id": "C2128",
+ "kind": "design",
+ "title": "Blockchain and AIML Integration for Scalable IIoT Accounting and Data Trust Management",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial IoT (predictive maintenance and anomaly detection)",
+  "learning arrangement": "hierarchical (edge-fog-cloud with FedAvg aggregation)",
+  "ledger type": "public ledger for proof anchoring (the Hybrid comparison system uses a permissioned ledger)",
+  "platform": "not stated for the proposed design (zk-rollup with Groth16, PySNARK; Hyperledger Fabric in the Hybrid comparison)",
+  "consensus": "not stated for the proposed design (RAFT in the Hybrid comparison)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates get Gaussian differential-privacy noise before aggregation (only partial hiding). Zero-knowledge proofs hide predictions and model weights from verifiers. Federated learning avoids sharing raw data. No encryption or key holder is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (noise is added before aggregation)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "proof verifiers / external auditors (raw predictions, model weights)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other sites; raw data is not shared (federated learning)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records predictions, maintenance operations and data transformations, and anchors zk-rollup proofs for auditing. On-chain items include a 256-bit commitment to outputs, model version and timestamp, proofs, and hashed sensor-event metadata.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "256-bit commitment digest of batch predictions, model hash and timestamp",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge (Groth16) proofs",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SHA-256 hashes of sample metadata (sensor id, event type, timestamp, location id)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Records of predictions, maintenance operations and data transformations",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper names no trusted party and does not claim trust is unnecessary. Its proofs cover inference, not training or aggregation, so the aggregation servers and cloud tier appear relied upon for correct model building.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Fog-tier aggregation servers (FedAvg)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud tier (global training, GNN reasoning, proof generation)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of client updates or aggregation is described. zk-SNARK proofs on each inference batch attest the committed model produced the predictions, inputs were not tampered with, and causal order held, without revealing predictions or weights.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Predictions were computed with the committed model version",
+      "who checks": "zk-rollup layer (verifier of the SNARK proof)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Sensor inputs not tampered with in transmission and causal order of input events kept",
+      "who checks": "zk-rollup layer (verifier of the SNARK proof)",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The threat model covers sensor tampering, manipulating edge or fog aggregators and poisoning clients. zk proofs claim input and computation integrity. No attack is carried out experimentally; only performance, domain shift, ablations and costs are tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious or malfunctioning sensors",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Untrusted data aggregators (intermediate edge or fog nodes)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversarial federated learning clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Sensor Tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Untrusted Data Aggregators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning Attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated federated learning (10–20 clients) on H100 GPUs, public multimodal data, against two systems. Proposed: AUROC 0.921, 47 GPU-hours, 188 kWh, 3.8 KB proofs, about 40 ms verification.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on NVIDIA H100 (80GB HBM3) GPUs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10-20 heterogeneous simulated clients (Dirichlet α=0.5)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated for the proposed design (Hybrid comparison: 3 ordering nodes, 5 peer endorsers)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Unnamed combination of public multimodal data (acoustic, time series, images, maintenance logs, ledger entries); about 21,034 samples",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Baseline (Random Forest + LSTM)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hybrid (FedAvg + Hyperledger Fabric receipts)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Proving time",
+      "value": "about 2 s per 1000 predictions",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Added proof-generation time (ZK on vs off)",
+      "value": "about 1.2 s",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "about 42 ms (about 40 ms on page 4)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "about 3.8 KB",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training compute",
+      "value": "47 ± 3 GPU-hours (Hybrid 91 ± 4)",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Training energy",
+      "value": "188 ± 12 kWh (Hybrid 364 ± 16 kWh)",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Carbon emissions",
+      "value": "85 ± 5 kg CO2e",
+      "measured on": "server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain storage per batch",
+      "value": "256-bit digest",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note slow proof construction and public data that may not reflect real industry; they propose real large-scale deployments, hardware-accelerated proving and adaptive anchoring. Evidence shows no attack tests and no proof of training or aggregation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "zk-proof construction is slow",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Aggregated public data sets may not reflect how real industries operate",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Hardware-accelerated proof generation to cut latency and cost",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Explore adaptive on-chain anchoring mechanisms",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Threats such as model poisoning are listed but no attack is run in the evaluation",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Proofs are produced for inference batches only, not for training updates or aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Federated learning is only simulated, with all tests on high-end GPUs",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

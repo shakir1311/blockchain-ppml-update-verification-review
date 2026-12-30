@@ -1,0 +1,474 @@
+{
+ "id": "C1903",
+ "kind": "design",
+ "title": "BCFTL: Blockchain-Enabled Multimodal Federated Transfer Learning for Decentralized Alzheimer’s Diagnosis",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare: multi-institution Alzheimer's disease diagnosis from clinical and MRI data (simulated IoT/edge)",
+  "learning arrangement": "central server (federated server Node-3 with two hospital clients)",
+  "ledger type": "not stated (described as a peer-to-peer blockchain network)",
+  "platform": "not stated",
+  "consensus": "Proof of Work (PoW)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Features, weights and subject IDs are AES-encrypted in transit, but the federated server (Node-3) decrypts them. Raw data stay local; only hashes go on-chain. Claimed secure aggregation has no described mechanism hiding updates from Node-3.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "parties other than the sending node and Node-3, during transfer (AES)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each sending node (unique key Kt); Node-3 decrypts",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties other than the nodes and Node-3; covers extracted features and subject_id (AES)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "sending node; Node-3 decrypts",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "outsiders on the path from Node-3 to Node-4",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the other nodes, including the federated server (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the blockchain (only hashes on-chain, weights off-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A PoW blockchain keeps an immutable audit trail: hashes of model updates, features and diagnostic results go on-chain, while the data stay off-chain. Block-hash validation detects tampering. Aggregation remains on a federated server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Cryptographic hashes of model weights/updates",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cryptographic hashes of diagnostic results",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Cryptographic hashes of extracted features",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block fields: index, previous hash, timestamp",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Unspecified 'essential metadata'",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust model. By design, the federated server must be trusted with decrypted features and weights and with aggregation; hospitals for honest training and off-chain storage; miners for the ledger.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Node-3 federated server",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospitals (Node-1, Node-2), including their off-chain database",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miners (PoW)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only integrity is checked: block hashes and links are validated (Algorithm 4). Who runs the check is not stated. No check of update quality, training correctness or aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Each block's SHA-256 hash and link to the previous block, covering recorded hashes of model updates and results",
+      "who checks": "not stated (the blockchain validation mechanism)",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to tampering, adversarial attacks or interference, unauthorized access, key compromise and repudiation. No attack is carried out experimentally; only block validation on apparently untampered blocks is shown.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Unspecified unauthorized party altering records or accessing data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modification / tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial interference or incorrect updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "key compromise",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "repudiation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on OASIS3, without IoT hardware. Reported: 97% accuracy, 2.6% error, five updates per minute, encrypted versus unencrypted transfer times, and block size and validation time for up to ten nodes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; no IoT hardware deployment; equipment not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Two training hospitals (Node-1, Node-2) in a four-node framework",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 and 10 participating nodes in the scalability simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 and 20 FL rounds in the scalability test; rounds for the accuracy experiment not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "OASIS3 (1,378 participants, 4,999 MRI scans)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "[23] FedAvg, Transformer-based (accuracy 88%)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[37] FedAvg and Scaffold-based (accuracy 92%)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[22] DenseNet, differential evolution optimisation (accuracy 94%)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[39] FL, FedAvg, CNN (error rate 13%)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[19] Custom Server-Client architecture (error rate 5.17%)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[19] FedAvg with IPFS (send rate 1.9 updates/min)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[21] Custom Server-Client architecture (send rate 1.7 updates/min)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average block validation time, 10 nodes, 20 rounds",
+      "value": "2.3 s",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average block validation time, 5 nodes, 10 rounds",
+      "value": "1.4 s",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average block size, 10 nodes, 20 rounds",
+      "value": "24.7 KB (6.2 KB at 5 nodes, 10 rounds)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total transfer time for 10 updates at 20 Mbit, AES-encrypted",
+      "value": "about 60 s (unencrypted about 50 s)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Total transfer time for 10 updates at 100 Mbit, AES-encrypted",
+      "value": "about 10 s (unencrypted about 5 s)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Send rate of model updates",
+      "value": "5 updates per minute",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limited data types, compute and bandwidth demands, PoW latency and no embedded deployment; they propose more data, compression, PoS and hardware tests. The server also decrypts everything and no attack is tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Computation and bandwidth demands are challenging in constrained settings; model compression could help",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "PoW adds latency and computational overhead; alternatives such as PoS could be explored",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Deploy on embedded platforms to measure power, latency and throughput",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Only clinical and MRI data used; genetic, longitudinal and biomarker data could be added",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The combining server decrypts the model weights before aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single federated server aggregates, decrypts features and trains the final classifier",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The security evaluation only reports blocks passing validation; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

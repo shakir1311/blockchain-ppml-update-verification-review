@@ -1,0 +1,426 @@
+{
+ "id": "C0467",
+ "kind": "design",
+ "title": "A Differential Privacy Federated Learning Method Based on Zero-Knowledge Proof",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles (IoV)",
+  "learning arrangement": "central server (RSU aggregates vehicle updates)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Differential privacy adds Gaussian noise to local gradients against attackers; the RSU still receives each noised update. Raw data stays on vehicles, and zero-knowledge proofs avoid revealing private data. No key is described for protecting updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "malicious attackers who obtain model updates; the noised update goes to the RSU",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties, including the RSU (data stays local in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifier of the inference proof",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "the verifier of the proof (model parameters); the RSU still receives the update for aggregation",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain's smart contracts verify vehicles' zero-knowledge proofs, supporting identity authentication, and keep an immutable record of verification. Verification key, proof file and setup file are uploaded on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Verification key (VK) of the vehicle",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proof file",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Setup (settings) file",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification results",
+      "personal data": "yes",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The RSU must be trusted to select vehicles, aggregate updates and control participation correctly. The design relies on the blockchain and smart contracts for verification. No trust assumption is explicitly stated, including for proof set-up.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Roadside Unit (RSU)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network and its smart contracts",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts, and the RSU on the blockchain, verify each vehicle's zk-SNARK proof of local model inference, without seeing parameters. Training and aggregation are not proved.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Correctness of the vehicle's local model inference, taken as evidence that the result came from its own model",
+      "who checks": "smart contracts on the blockchain (the RSU verifies the proofs on-chain)",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "That the vehicle's model reaches certain performance or metrics on its private data",
+      "who checks": "RSUs, through the zero-knowledge proof",
+      "sees the update": "no",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist data inference from updates, forged or malicious updates, impersonation and tampering. None of these attacks is carried out experimentally; tests cover accuracy under noise and proof overhead.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious attacker who steals model parameters or updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious vehicles disguised as honest nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring user private information by stealing model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "forged or malicious model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious vehicles impersonating honest nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with 100 clients and one server as RSU on MNIST and Fashion-MNIST: accuracy under privacy budgets versus noise-free FedAvg, plus proof sizes and times. Hardware and blockchain nodes are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; a single central server simulates the RSU; equipment not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 simulated vehicles, sampling rate 0.2 per round",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 communication rounds",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg without added noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Whole proof process time per client, MNIST",
+      "value": "MLP 16.012 s; CNN 152.873 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof generation time, MNIST",
+      "value": "MLP 4.109 s; CNN 57.52 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "0.14 s (MLP), 0.15 s (CNN) on MNIST; 0.14 s and 0.19 s on Fashion-MNIST",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "PK, VK generation time, MNIST",
+      "value": "MLP 3.851 s; CNN 55.582 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification key size",
+      "value": "MLP 257.3 KB; CNN 2.37 MB",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "MLP 18.3 KB; CNN 23.5 KB",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total data transmitted per verification",
+      "value": "MLP about 276.5 KB; CNN about 2.39 MB",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Noise sharply lowers accuracy; CNN proofs are costly; findings hold only for fixed circuit size. Only inference is proved and attacks are untested. The authors suggest proving every n rounds.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Differential privacy noise costs accuracy, severely at small privacy budgets",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Proofs cover local inference only, not training or aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The proof experiments measure only overhead; no attack is carried out against the design",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Communication and time overhead of proofs is high for the more complex CNN",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Cost results hold only for an unchanged circuit scale; effects of resolution, channels and depth are not shown",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Generate and verify proofs only once every n communication rounds to save bandwidth and computing",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Vehicle tasks are only simulated with MNIST and Fashion-MNIST image data",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single RSU, simulated by one central server, does all the aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

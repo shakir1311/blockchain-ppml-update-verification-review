@@ -1,0 +1,373 @@
+{
+ "id": "C1849",
+ "kind": "design",
+ "title": "TraCemop: Toward Federated Learning With Traceable Contribution Evaluation and Model Ownership Protection",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Federated learning with contribution evaluation and model ownership protection (example: smart healthcare, hospitals)",
+  "learning arrangement": "central server (horizontal FL with aggregation server)",
+  "ledger type": "not stated (FISCO BCOS, consortium-style)",
+  "platform": "FISCO BCOS, smart contract in Solidity",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model parameters are CKKS-encrypted in transit and aggregated by the server; the trusted authority generates keys and gives them to clients. The server cannot read updates. The watermark matrix and parameters are secret-shared during ownership verification.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregation server (honest-but-curious)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "clients and trusted authority (TA generates key pair and sends to clients); not the server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "model user (verifier), for the watermark embedding matrix X and parameters θ",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores per-round normalised contribution values, indexed by the joint watermark, via a smart contract. This gives tamper-resistant, traceable records. Stored items are not clearly personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "per-round normalised contribution values of clients",
+      "personal data": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "joint watermark w (storage address) and state value",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The trusted authority and blockchain are assumed trustworthy. The aggregation server and model user are honest-but-curious. Security assumes no collusion between server and clients, and that fewer than half of the clients collude.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted Authority and Blockchain",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation server (honest aggregation) and no server-client collusion",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients (honest watermark embedders)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Clients evaluate each other's models using artificial samples and majority-vote labels; the server normalises the scores. Ownership verification checks the watermark detection rate. Clients see the other models' predictions, not their parameters.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "quality of each client's local model via predictions on DPGAN artificial samples, majority-vote labels",
+      "who checks": "other clients (peer evaluation), server normalises",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "watermark detection rate of the suspect model against threshold 0.8",
+      "who checks": "model user (verifier) via S2PC with the prover",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to data reconstruction by the server, to watermark removal and obfuscation by malicious clients, and to illegal ownership claims by the model user. Only obfuscation, with 10–30% malicious clients, and low-quality clients are tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregation server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Model user (verifier)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients (privacy issue)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious clients (IPR issue)",
+      "behaviour": "malicious",
+      "how many": "10%, 20%, 30% in tests; fewer than half assumed",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Data reconstruction attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Watermark removal attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Watermark obfuscation attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30% malicious clients of 100",
+      "result": "legitimate detection rate ≥0.9 (worst 0.87, above 0.8 threshold); malicious watermark below 0.75 beyond 256 bits",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Illegal model possession (ownership query to obtain watermark matrix)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "low-quality data clients (Gaussian noise)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30% of 100 clients",
+      "result": "FedAvg loss about 2.23; TraCemop loss 0.231 (10%) and 0.694 (30%)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one desktop plus a small FISCO BCOS VM, with 100 clients and datasets MNIST, FashionMNIST and CIFAR10. It compared against Data Shapley, FedAvg, Uchida and FedIPR. Contribution evaluation took 4.13 s against 15155.99 s for Shapley at 6 clients.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on desktop Intel i7-10700, 32 GB RAM; blockchain on VM with 2 cores, 4 GB RAM",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (default); 3 to 6 for Shapley comparison",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, FashionMNIST, Cifar10",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Data Shapley (Ghorbani et al.)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Uchida et al. watermark and FedIPR",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "contribution evaluation time at 6 clients (vs Shapley 15155.99 s)",
+      "value": "4.13 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ownership verification time at 350 bits",
+      "value": "4.373 s; communication ≤18.6% of total",
+      "measured on": "network link",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "average blockchain consensus time",
+      "value": "6.11 s (training round 66.07 s)",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain throughput",
+      "value": "221.73 TPS",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state that white-box verification needs full model access and that equal ownership shares ignore contribution differences. Experiments cover only IID data and one desktop simulation. Future work covers black-box verification of white-box watermarks and contribution-based ownership allocation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "White-box verification needs full parameter access; fails if the model user refuses to cooperate",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore verifying white-box ownership in a black-box manner",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Equal copyright share assumed; plan dynamic IPR allocation by contribution",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only IID data tested; Non-IID left to future work",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Trusted authority and blockchain assumed trustworthy",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

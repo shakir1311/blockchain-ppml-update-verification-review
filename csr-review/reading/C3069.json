@@ -1,0 +1,515 @@
+{
+ "id": "C3069",
+ "kind": "design",
+ "title": "Blockchain-Integrated Security for Real-Time Patient Monitoring in the Internet of Medical Things Using Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things, real-time patient monitoring",
+  "learning arrangement": "central server federated learning",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "Proof of Work and Proof of Stake are both described"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are homomorphically encrypted against the central server; the secret-key holder is not stated. Raw data stay on devices. Alerts are elliptic-curve encrypted and masked on the device.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central server (and eavesdroppers in transit)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "central server, which stores the model encrypted",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated (decryption with sk in a 'secure environment')",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server and network (data stay on the device)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "anyone but the intended device and user (health alerts, elliptic curve encryption)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the receiving IoMT device (private key d; the paper also calls d the server's key)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "other",
+      "from whom": "vulnerable components on the device (decrypted alerts, masked in a secure enclave)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the IoMT device (device-specific secret s)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain logs model updates and device authentications for traceability, and authenticates signed transactions from devices and the central server. Blocks hold transactions, hashes, timestamps and nonces; no smart contracts are described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Model updates (form on chain not stated)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device authentication records",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transactions: sender, receiver, payload, signature",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block metadata: previous hash, timestamp, nonce, Merkle root",
+      "personal data": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server must aggregate correctly; the unnamed secret-key holder or secure decryption environment must protect privacy; a majority of blockchain nodes must verify honestly; the device's secure enclave protects alerts.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server (aggregator and alert sender)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Holder of the secret key / secure decryption environment (not identified)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of blockchain nodes (above threshold θ)",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "IoMT device secure enclave",
+      "for what": "privacy",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only integrity and origin are checked: ECDSA signatures, block verification by nodes, and checksums. No check of update quality, poisoning, correct training or correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA signature on each transaction",
+      "who checks": "blockchain network (VerifyTransaction procedure)",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Blocks of transactions before they join the chain",
+      "who checks": "blockchain nodes (share above θ)",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of transmitted data by checksums",
+      "who checks": "the system (party not stated)",
+      "sees the update": "not stated",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to replay, man-in-the-middle, eavesdropping, tampering, denial of service, spoofing and anomalous activity; reports simulated detection rates of about 97–100% without attacker numbers or method. Poisoning is not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External attacker on communications and services",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary trying to modify an earlier block",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Replay attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.8% of attacks nullified",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Man-in-the-Middle attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.6% detection rate",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Eavesdropping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.7% of attempts thwarted",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.9% detection accuracy",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of Service (DoS)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98.9% of attacks mitigated",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Identity spoofing",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.5% of attempts prevented",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Unusual access patterns (unauthorized access attempts)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.2% of anomalies flagged",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Irregular data transmission rates (malicious intrusions)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.4% detected",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Inconsistent data packet sizes (data tampering)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.5% recognised",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Integrity violation of transmitted data",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.6% of violations detected",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Double-spending",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Attempt to modify a block",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Xeon server with emulated IoMT devices and MIMIC-III data, against MRMS and BACKM-EHA. Reports training, transfer, encryption and decryption latency; client, node and round numbers and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a dedicated server (Intel Xeon E5-2680 v4, 128GB RAM, 2TB SSD), TensorFlow, emulated IoMT devices",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III (about 40,000 records)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MRMS",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BACKM-EHA",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Model training latency",
+      "value": "18 ms per epoch (MRMS 23 ms, BACKM-EHA 25 ms)",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Data transfer latency",
+      "value": "5 ms for a 256-byte packet (MRMS 7 ms, BACKM-EHA 8 ms)",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption latency",
+      "value": "4 ms (MRMS 6 ms, BACKM-EHA 6.5 ms)",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Decryption latency",
+      "value": "3.5 ms (MRMS 5 ms, BACKM-EHA 5.5 ms)",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note a synthetic test environment, platform and data constraints, and a central-server failure risk. They propose real-world data, more devices, advanced models and quantum computing. No update-quality checking is described.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Synthetic environment cannot capture the complexity of live IoMT networks",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Central server risks being a single point of failure",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Some scenarios may be influenced by the simulation platform or input data",
+      "who says so": "the authors: a limitation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "All updates are simply averaged, with no quality or poisoning check",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Integrate real-world data streams and test a broader range of IoMT devices",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Refine the model, possibly with newer technologies, to address unforeseen vulnerabilities",
+      "who says so": "the authors: future work",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Use more advanced models or quantum computing for encryption and threat detection",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

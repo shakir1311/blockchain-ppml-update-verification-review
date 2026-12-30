@@ -1,0 +1,330 @@
+{
+ "id": "C0653",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "H-FL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "cloud (cloud coordinator), which combines the edge aggregates",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Secure aggregation with pairwise masks (PRG masks from Diffie-Hellman seeds)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Pairwise masks cancel in the edge sum; each device pair shares its seed; a one-time pad share is escrowed to the edge only when a client aborts",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Client-level (ε, δ)-DP with clipping and Gaussian noise",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Each device adds the noise to its own clipped update before masking",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "HotStuff-style BFT",
+   "page": 4,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash of each device's noised update and hash of each edge aggregate",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Device signatures and public keys, carried in the edge transactions",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Round commitment: hash of the aggregated W^r with round number and nonce",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Validators verify each device's signature on the hash of its noised update, then vote on the block",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Coordinate-wise trimmed mean (default) or median discards or limits extreme values among the edge aggregates",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Krum, triggered by high anomaly scores, selects the edge aggregate with the smallest sum of distances to its neighbours",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "poisoning attacks",
+    "attackers": "poisoning ratio 10% and 20% in the aggregator comparison; not stated for the main result",
+    "result": "H-FL keeps 84.7% accuracy, a 6.1% drop, against a 23.9% drop for V-FL",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "backdoor attack with trigger patterns and flipped labels",
+    "attackers": "a fraction f of local samples; value not stated",
+    "result": "H-FL reaches 83.1% accuracy against 70.5% for V-FL",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "gradient inversion",
+    "attackers": "not stated",
+    "result": "Leakage 8.9% and attack success 10.3%, against 38.7% and 41.2% for V-FL",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 5,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "WESAD",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "15.6 ms (3.2% blockchain overhead); block finality 95 ms with 64 validators",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "more than 3,000 TPS at 800 transactions per block",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "1.2 GB added to the blockchain after 200 rounds",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "reduced by about 20% against the baselines",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "energy proxy in kJ per block, by consensus protocol including HotStuff)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Consumer devices add noise and pairwise masks to updates, edges sum them, a cloud combines the edge aggregates with outlier-resistant rules, and blockchain validators verify signed hashes of the updates.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Under non-IID data H-FL reached 80.3% accuracy against 74.2% for standard federated learning, with 8.9% against 38.7% privacy leakage and a poisoning accuracy drop of 6.1% against 23.9%.",
+   "page": 7,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Robust aggregation may suppress benign but highly personalized updates under strongly non-IID data.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Blockchain auditing adds latency and is therefore run asynchronously.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "No CPU or memory profiling on devices was done; hardware-level profiling is left for later.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Large-scale deployments are left for future work.",
+    "kind": "future work",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Larger validator networks will be considered.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "More adaptive adversarial strategies will be considered.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "name",
+   "difference": "Reading 1: H-FL; reading 2: PPFLBACEA (H-FL)",
+   "decision": "H-FL is used throughout abstract-level claims, tables and conclusion; PPFLBACEA appears only in one section heading.",
+   "page": 1
+  },
+  {
+   "field": "domain",
+   "difference": "IoT in general against no particular domain",
+   "decision": "The paper targets wearables, smart cameras and in-vehicle systems, thus IoT devices, without one single place of use.",
+   "page": 1
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 and the sheet list the round commitment",
+   "decision": "Included: the paper says each aggregated W^r is hashed and committed to the blockchain.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists the hash of each mask seed",
+   "decision": "Left out: the seed commitment is only 'logged'; the paper does not say it is written to the blockchain.",
+   "page": 3
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 has two rows for robust rules, reading 2 one",
+   "decision": "Two rows: trimmed mean is the default, while distance-based Krum is triggered separately by high anomaly scores.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists a magnitude and angle bound on the global update",
+   "decision": "Left out: Eq. 30 is a formal constraint; no party is said to examine it.",
+   "page": 4
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges backdoor and adaptive poisoning into poisoning",
+   "decision": "Backdoor has its own results in Table XIII, so its own row; adaptive poisoning has no separate result.",
+   "page": 8
+  },
+  {
+   "field": "clients",
+   "difference": "100 against 0",
+   "decision": "Table II states M = 100 clients and E = 5 edges.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "Only reading 1 and the sheet list communication volume",
+   "decision": "Included: the results on Fig. 6 report about 20% less communication for H-FL.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "Finality is 95 ms in the results, about 200 ms in the framework section",
+   "decision": "95 ms taken, because it is the figure reported among the blockchain performance results.",
+   "page": 7
+  }
+ ]
+}

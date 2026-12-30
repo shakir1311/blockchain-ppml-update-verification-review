@@ -1,0 +1,493 @@
+{
+ "id": "C3844",
+ "kind": "design",
+ "title": "A Hybrid Blockchain-Federated Learning Model for Privacy-Aware Smart Healthcare Applications",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Smart healthcare / Healthcare IoT across multiple medical institutions",
+  "learning arrangement": "Decentralised: smart contract with TEE replaces the central server (Fig. 1 also labels a server-side global aggregator)",
+  "ledger type": "permissioned blockchain",
+  "platform": "Hyperledger Fabric v2.4",
+  "consensus": "PBFT (shown in Fig. 1)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local. Updates are pairwise masked and homomorphically encrypted; the decryption key stays inside a TEE, which decrypts and sums them. A zero-knowledge range proof lets the contract check bounds without decrypting.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data stay on the local node)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "blockchain validators and the aggregating TEE; masks cancel only in the sum",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated (masks come from seeds agreed by each pair of nodes)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain validators outside the TEE",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the TEE (decryption key never leaves the enclave)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "operating system and other processes of the validation peers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "the verifying smart contract",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger replaces the server: smart contracts check signatures, compliance and proofs, trigger TEE aggregation and record results. On-chain are encrypted update transactions, the global model, its hash and round metadata.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Masked, encrypted local updates sent as transactions",
+      "personal data": "yes",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signatures of the submitting nodes",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge range proofs submitted with updates",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model parameters",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the global model",
+      "personal data": "unclear",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Metadata: round number, participant IDs, aggregation timestamp",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The TEE (Intel SGX) must be trusted to hold the decryption key and aggregate; the key provisioning at system setup and the validating peers' consensus are also relied upon.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted execution environment (Intel SGX) on a subset of validation peers",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "System set-up that provisions the decryption key into the TEE",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Permissioned blockchain validators reaching consensus (PBFT in Fig. 1)",
+      "for what": "correctness",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract checks signatures, compliance rules and a zero-knowledge norm-bound proof without decrypting; each node checks the received global model against its on-chain hash.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Sender's digital signature",
+      "who checks": "Smart contract on the blockchain",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Compliance rules (and, in Fig. 2, node identity and format)",
+      "who checks": "Smart contract on the blockchain",
+      "sees the update": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Squared norm of the masked update lies within a pre-defined bound (zero-knowledge range proof)",
+      "who checks": "Smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Retrieved global model against its recorded hash",
+      "who checks": "Each local node",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, validator snooping, collusion and TEE compromise. Only one poisoning attack is tested: 2 of 10 nodes scaling gradients tenfold, leaving 87.1% accuracy on MIMIC-III.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious healthcare nodes submitting poisoned updates",
+      "behaviour": "malicious",
+      "how many": "not stated (2 of 10 in the test)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary controlling a set of blockchain validators",
+      "behaviour": "malicious",
+      "how many": "not stated (\"a set\")",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary who corrupts the TEE output or compromises the TEE",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (gradient values scaled by 10)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 nodes (rounds 30 to 50)",
+      "result": "MIMIC-III accuracy 87.1% (2.3 points drop); FedAvg falls to 68.2%",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage; validators decrypting ciphertexts",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion between nodes in the blockchain",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "corrupting the output of the TEE",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "compromised TEE",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "manipulation of the aggregation process",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Emulated with 10 simulated nodes on Hyperledger Fabric and SGX attestation, three medical data sets, 100 rounds, three baselines. Accuracy and poisoning resistance are reported; no overhead measurements are given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Emulation/simulation: Hyperledger Fabric v2.4 with Intel SGX-enabled TEE attestation; simulated healthcare nodes; hardware not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 simulated healthcare nodes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PhysioNet/CinC Challenge 2017 ECG",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ADNI",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralised federated learning (FedAvg)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BAFL-noTEE (blockchain-aided FL without TEEs)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local-Only training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors note TEE aggregation latency and costly range proofs at scale; they propose hierarchical and asynchronous training, faster zk-SNARKs and node onboarding. No overhead is reported and one attack is tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Sequential aggregation in the TEE may exceed practical timeouts with hundreds of nodes and large models",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Range-proof generation and verification grow linearly with the number of model parameters",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Hierarchical cluster aggregation and asynchronous training",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Use zk-SNARKs with amortised verification to cut verification time",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Communication overhead is announced as an experiment but no overhead figures are reported",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only one attack, gradient scaling by two of ten nodes, is tested",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain operations are emulated and the healthcare nodes simulated",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Scalability, regulatory compliance and incentive design remain open",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

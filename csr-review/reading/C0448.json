@@ -1,0 +1,437 @@
+{
+ "id": "C0448",
+ "kind": "design",
+ "title": "Federated transformer–blockchain framework for secure and generalized crop disease detection in smart agriculture",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Smart agriculture crop disease detection (edge gateways, IoT devices)",
+  "learning arrangement": "Federated learning with central aggregator; hierarchical (devices, gateways, aggregator)",
+  "ledger type": "Permissioned blockchain",
+  "platform": "Hyperledger Fabric or PoA Ethereum testnet (examples); IPFS for archives",
+  "consensus": "Proof-of-Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are protected by Paillier additive homomorphic encryption and masking, so the aggregator sums them without seeing individual ones. Decryption uses threshold keys or an authorized key-holder. Optional differential privacy noise; images encrypted and archived in IPFS.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "threshold key holders / authorized key-holder",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregator",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "outsiders on network",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "IPFS storage / others",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned PoA ledger records round digests and metadata, validation outcomes and access control via smart contracts, giving tamper-evident audit trails. Only compact digests are on-chain; encrypted image archives are in IPFS with a Merkle root on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregated model digest with round metadata (round number, participating clients, timestamp) and aggregator signature",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Merkle root of IPFS image archive blocks",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access-control list and validation outcomes",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "PoA validators (regional hubs, cooperative servers, institutions) must be trusted, as must the aggregator and the threshold or authorized key-holders for decryption, plus a trusted holdout validation set. The paper does not claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PoA validator nodes",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "party": "Authorized key-holder / threshold decryption parties",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator (verifies signatures, weights updates, signs digest)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted validation holdout set",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator verifies signatures and runs lightweight validation (norm checks, holdout accuracy, similarity) on updates, then downweights suspect ones. It apparently sees updates only as ciphertext or masked, though this is unclear. Results are logged on-chain.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "update norm, validation accuracy on trusted holdout, similarity to historical updates",
+      "who checks": "aggregator",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signatures on uploads",
+      "who checks": "aggregator",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist poisoning, tampering and model inversion. Only label-flipping poisoning was tested, with 2 of 20 clients adversarial: 92% detection, accuracy drop 1.2% versus 8.0% for plain FedAvg.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (poisoning)",
+      "behaviour": "malicious",
+      "how many": "2 of 20 clients in the test",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregator (curious)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping / model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 20 clients (10%)",
+      "result": "Detection 92% vs 22%; accuracy drop -1.2% vs -8.0%; recovery in 18 rounds",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Prototype with Jetson Nano/Xavier gateways, 20 simulated clients, 4 PoA validators and an aggregator GPU server, on a 20,000-image five-crop set. Accuracy was 94.94% versus centralized ViT; HE doubled update size but cut rounds from 200 to 120. No code shared.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Prototype: Jetson Nano/Xavier edge gateways, aggregator server with NVIDIA GPU, PoA blockchain, IPFS gateway",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 simulated clients",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 validator nodes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "120 rounds to 90% accuracy",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Multi-crop set of 20,000 images: almond, tomato, wheat, apple, maize",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized ViT",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VGG16 + IRNv2 (central)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg ViT",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Update size per round",
+      "value": "50 MB vs 25 MB (FedAvg)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Local training time per round",
+      "value": "170 s vs 150 s",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Energy per client",
+      "value": "170 Wh vs 250 Wh",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Paillier encryption time per update",
+      "value": "8.5 s",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Threshold decryption time",
+      "value": "12.0 s",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain transaction latency",
+      "value": "0.8 s",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage per round",
+      "value": "~1 KB",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Latency per round (enc+agg+dec)",
+      "value": "~27 s",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan lighter ciphertexts, smaller transformer models for edge hardware, and real multi-region field trials. Evidence shows that HE doubles the update size, one attack is tested, no code is linked, and PoA validators must be trusted.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Real cross-regional field deployments planned to replace simulated non-IID setup",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Optimize secure aggregation to reduce ciphertext expansion",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Lightweight transformers (TinyViT, MobileViT) for resource-constrained edge devices",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "HE doubles per-round communication and adds latency",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "PoA requires trusted validators",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping poisoning tested",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

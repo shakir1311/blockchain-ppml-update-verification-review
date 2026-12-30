@@ -1,0 +1,471 @@
+{
+ "id": "C3455",
+ "kind": "design",
+ "title": "BPFL: A Blockchain Based Privacy-Preserving Federated Learning Scheme",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "semi-decentralised: FL nodes train locally; model aggregation super nodes in a consortium blockchain aggregate",
+  "ledger type": "consortium (permissioned) blockchain with channels",
+  "platform": "Hyperledger Fabric v1.0",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are Paillier-encrypted, so the aggregating MA node sees only ciphertext. Private keys of the virtual verification nodes are stored by the trusted CA and obtained by the verification contract. Channels hide ledger data from outsiders.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "model aggregation (MA) node, honest-but-curious",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Certification Center (CA), which stores the VV node key pairs; the verification contract obtains the private key from it",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "malicious participants, who see only hashes of the model ciphertext",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "nodes outside the FL process's channel (ledger information)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain records training and controls access; smart contracts generate and select verification keys, filter and aggregate updates. Blocks hold the proposal, global model, verification public key, timestamp and hashes of update ciphertexts.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "FL proposal in the genesis block (ID, convergence conditions, size threshold, initial global model, VV public key, MA signature)",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Number of local samples of each FL node",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of the retained local update ciphertexts",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model of each round",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public key of the selected VV node for the next round",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Ciphertext of the final global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block timestamp",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The CA must be trusted with keys and certificates; smart contracts to decrypt only distances; MA nodes to aggregate honestly, with a PBFT quorum; and the Byzantine share of FL nodes must stay within the assumed ratio.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Certification Center (CA), which issues keys and stores the VV private keys",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Model aggregation (MA) nodes",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "MA node quorum in PBFT consensus",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contracts and their execution (verification and VV node contracts)",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Most FL nodes (Byzantine share limited to the assumed ratio)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verification smart contract runs Multi-Krum on encrypted updates, decrypting only pairwise distances, and rejects outliers. The MA node checks FL nodes' identities and signatures on submissions.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Multi-Krum distances between updates; the updates farthest from the others are rejected",
+      "who checks": "verification smart contract",
+      "sees the update": "partly",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "identity of the FL nodes submitting encrypted, signed updates",
+      "who checks": "MA node",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against curious aggregators, malicious participants, and lazy or impersonated nodes with bad updates. Only poisoning by label tampering, alongside unreliable one-class nodes, is tested; privacy is argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Model aggregation (MA) node",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "FL nodes (lazy, unreliable, impersonated or malicious)",
+      "behaviour": "malicious",
+      "how many": "ratio ε of Byzantine FL nodes; 0.3 in experiments",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "MA nodes in PBFT consensus",
+      "behaviour": "not stated",
+      "how many": "at most f of 3f+1",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious participant trying to steal information",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious nodes with tampered data labels",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 malicious of 10 (scenario a); 1 malicious plus 2 unreliable of 10 (scenario b)",
+      "result": "Fig.3, 100 iterations: BPFL about 97% accuracy; original FL about 80% (a) and 78% (b)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "incomplete training due to laziness",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation by a malicious node; malicious adversaries",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "MA node inferring sensitive information from updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "malicious party stealing sensitive information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "security of data (immutable ledger, signatures, Merkle tree)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one PC with Hyperledger Fabric and MNIST, compared with original federated learning. Verification took up to about 3.8 s for 100 clients, mostly decryption; Fabric chaincode operations took about 1.3 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one computer (Intel Core i5 2.5GHz, 4GB RAM, Ubuntu 18.04); Python, TensorFlow, Hyperledger Fabric v1.0, Go; one channel",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 in the accuracy test; 10 to 100 in the verification overhead test",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "original federated learning (McMahan et al.)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Verification contract total time, 100 clients",
+      "value": "about 3750 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption time in verification contract, 100 clients",
+      "value": "about 3700 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Verification contract total time, 10 clients",
+      "value": "about 50 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Fabric chaincode-to-chain operation time (VV node contract)",
+      "value": "about 1.3 s",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "VV node contract initial function time, 5000 VV nodes",
+      "value": "about 3600 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "VV node contract select function time, 5000 VV nodes",
+      "value": "about 12 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No future work is proposed. The design assumes a trusted CA, an honestly aggregating MA node and a set Byzantine ratio; testing is a one-computer simulation on MNIST, and decryption dominates verification cost.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Relies on a trusted CA for keys and on MA nodes that perform aggregation honestly",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Filtering assumes a given ratio of Byzantine FL nodes and keeps only the remaining share of updates",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack experiments use only tampered labels and one-class unreliable nodes",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Verification time grows with clients, mostly from distance calculation and decryption",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

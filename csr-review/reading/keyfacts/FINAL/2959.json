@@ -1,0 +1,337 @@
+{
+ "id": "2959",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "enclave",
+   "detail": "TEEs, in which authorized requesters decrypt and aggregate the updates",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "CP-ABE (with AES-256 for the data)",
+    "conceals": "both",
+    "concealed_from_combiner": "no",
+    "key_holder": "a trusted authority or key server",
+    "key_detail": "blockchain-assisted trust authority at healthcare gateways manages CP-ABE keys; authorized requesters with matching attributes decrypt within a TEE",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "trusted execution environment",
+    "scheme": "TrustZone-based TEEs",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "secure enclave, which alone processes decrypted updates and reconstructed keys",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "federated group key GKf",
+    "conceals": "updates",
+    "concealed_from_combiner": "not stated",
+    "key_holder": "the participants share one key",
+    "key_detail": "federated group key (global key GKf) derived from the nodes' session keys",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "PoS-based simulation with Ethereum smart contracts on Ganache (local chain) with MetaMask; IPFS off-chain",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PoS-BFT",
+   "page": 2,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "IPFS CID of the encrypted model update",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global model in encrypted form",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "interim identity TIDj and group key Kgrp at enrollment",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "logs of access events and authentication results, and revocation records",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "attestation of an enclave",
+    "what": "attestation proof that each device creates when training its local model in a TEE",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "attestation of an enclave",
+    "what": "enclave attestation proof required before an aggregation is authorized",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "hash of the encrypted update fetched from IPFS, checked by authorized users before decryption",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 50000,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "27.45 ms total for the data owner",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "1,856 bits per session (1,870 bits stated elsewhere on the page)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "115 ms rising to 136 ms per transaction with up to 10,000 simulated devices",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "over 28 kbps with 50,000 simulated devices (about 31.5 kbps calculated)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "0.04 kW per transaction (unit as printed)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "60% memory optimization, against 23% to 34% for the compared schemes; public parameters about 6-8 KB by calculation",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Medical IoT devices train locally in enclaves and encrypt updates with CP-ABE for IPFS storage; Ethereum contracts anchor identifiers and control access, validators verify enclave attestations, hashes show integrity, and aggregation runs inside enclaves.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Compared with existing schemes, the authors report 40% lower authentication latency, 27% lower computational overhead, 98% lower energy use and 35% higher throughput; model accuracy is not reported.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Many low-cost wearables and home medical sensors lack hardware support for TEEs and PUFs, so weaker attestation is used.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incorporate post-quantum cryptography.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Improve federated optimization for faster convergence.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Increase interoperability for secure data sharing among healthcare institutions.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: CP-ABE, concealed_from_combiner",
+   "difference": "Reading 1 and sheet no; reading 2 yes.",
+   "decision": "No: updates are decrypted with CP-ABE keys for aggregation, so the combining side removes this encryption itself.",
+   "page": 4
+  },
+  {
+   "field": "methods: CP-ABE, conceals",
+   "difference": "Reading 1 both; reading 2 updates.",
+   "decision": "Both: page 6 encrypts IoMT data Di with AES-256 and CP-ABE; page 4 encrypts the model update.",
+   "page": 6
+  },
+  {
+   "field": "methods: CP-ABE, key_holder",
+   "difference": "Reading 1 another named party; reading 2 and sheet trust authority.",
+   "decision": "Trust authority at healthcare gateways manages attribute generation and CP-ABE keys, so it could remove the protection.",
+   "page": 6
+  },
+  {
+   "field": "methods: TEE, concealed_from_combiner and key_holder",
+   "difference": "Readings no, with combining party or not stated; sheet partly.",
+   "decision": "Decryption and aggregation occur only inside the enclave, so its operator cannot read updates; by definition the key holder is nobody.",
+   "page": 7
+  },
+  {
+   "field": "methods: group key GKf",
+   "difference": "Only reading 1 lists it.",
+   "decision": "Kept: page 5 says GKf enables encrypted sharing of model gradients; its relation to the combiner is not explained.",
+   "page": 5
+  },
+  {
+   "field": "roles: checks proofs",
+   "difference": "Both readings and sheet list it.",
+   "decision": "Removed: validators verify enclave attestations, not zero-knowledge proofs, which the definition requires.",
+   "page": 7
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "No reading lists it.",
+   "decision": "Added: a modified encrypted update no longer matches the blockchain-anchored hash, which invalidates the transaction.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists only CID and global model; reading 1 adds identifiers, access logs and revocation records.",
+   "decision": "Page 6 states that TIDj, Kgrp, access events and revocation records are on-chain; the two other items are merged.",
+   "page": 6
+  },
+  {
+   "field": "checks: correct aggregation",
+   "difference": "Only reading 1 lists it.",
+   "decision": "Kept: page 8 requires a valid attestation proof, verified by the validator, before any aggregation.",
+   "page": 8
+  },
+  {
+   "field": "checks: integrity, who",
+   "difference": "Reading 1 other; reading 2 the participants; sheet authorised requester.",
+   "decision": "Other: the paper names authorized users who fetch the ciphertext, not the training participants.",
+   "page": 4
+  },
+  {
+   "field": "costs: storage",
+   "difference": "Only reading 1 lists 6-8 KB of public parameters.",
+   "decision": "Left out: the size is calculated from parameter lengths, not measured in an experiment.",
+   "page": 11
+  },
+  {
+   "field": "costs: throughput",
+   "difference": "Reading 2 gives 31.5 kbps only; reading 1 gives both values.",
+   "decision": "31.5 kbps comes from a formula; over 28 kbps was obtained in the simulation, so it is the main value.",
+   "page": 11
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1 PoS-BFT; reading 2 lightweight PoS-BFT.",
+   "decision": "PoS-BFT is the name; lightweight is only a description.",
+   "page": 2
+  },
+  {
+   "field": "clients",
+   "difference": "Readings agree on 50,000; Table VI lists tiers up to 300k nodes.",
+   "decision": "50,000 kept: Table VI shows deployment tiers and is not described as an experiment.",
+   "page": 11
+  },
+  {
+   "field": "arrangement",
+   "difference": "Readings agree; Table IV mentions gateways managing local model aggregation.",
+   "decision": "Kept without central server: the described round has one aggregation in TEEs, with no second combination level.",
+   "page": 4
+  }
+ ]
+}

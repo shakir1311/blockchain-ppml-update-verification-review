@@ -1,0 +1,365 @@
+{
+ "id": "C1191",
+ "kind": "design",
+ "title": "Blockchain-based secure MEC model for VANETs using hybrid networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "VANET / vehicular networks with MEC (RSUs, edge servers, cloud)",
+  "learning arrangement": "central/edge-based deep learning (ADHyNet trained for node authentication); not federated",
+  "ledger type": "permissioned blockchain",
+  "platform": "Python 3.11 simulation; no named blockchain platform",
+  "consensus": "PoS (Table 3); also 'timestamp-based consensus'"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Node data are encrypted with HECC (homomorphic encryption then ECC) before storage on cloud/blockchain. Authorized users decrypt. The paper does not state who holds keys or whether an aggregator is blind; there is no update aggregation.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "unauthorized parties / cloud",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "unauthorized individuals who access the half-encrypted data",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain immutably logs vehicle data and transactions, supports node authentication and access control, and stores encrypted node data. Whether this data is personal is not clear.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Vehicle sensor data and traffic events as transactions",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "HECC-encrypted node data / sensitive node information",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not discussed explicitly. The design claims no central authority but relies on RSU/edge nodes and permissioned access; none is stated as trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Permissioned blockchain participants / authorized access",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "ADHyNet, a neural network at the MEC/edge, scores node trustworthiness from node attributes, with nodes authenticated before encryption. It checks nodes' behaviour, not model updates. RSUs verify authenticity on the chain.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "node trustworthiness / authentication from node attributes (not a model update)",
+      "who checks": "ADHyNet at MEC",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "authenticity of messages stored on the blockchain",
+      "who checks": "RSUs",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Sybil, replay, eavesdropping, MitM, DoS, wormhole, blackhole and impersonation attacks, mostly by argument in Table 11. Only CPA/KPA encryption attack rates and 15 malicious vehicles in the dataset are tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious vehicles/nodes",
+      "behaviour": "malicious",
+      "how many": "15 malicious vehicles out of nearly 300",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of Service (DoS)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Chosen-Plaintext Attack (CPA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "CPA attack rate reduced by 5.7%, 18.3%, 30%, 2% vs DES, AES, HE, ECC for case 1",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Man-in-the-Middle (MitM)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on a laptop (Intel i3, 16 GB) using a public VANET traces dataset. Compared with optimisers, networks and encryption schemes. Reports accuracy, latency 85 ms, inference 12 ms and overheads. No real devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python 3.11 on Windows 11, Intel Core i3-1005G1 1.20 GHz, 16 GB RAM",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "200 vehicle nodes (Table 4); text also says nearly 300",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 MEC nodes",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Dataset-of-vehicular-communications-traces, 1000 samples (750 train/250 test)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CSA, FA, NGO, SOA optimizers; AD-GRU, Res-LSTM, GRU, DHyNet; DES, AES, HE, ECC; PKI+ECC; BiLSTM",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "End-to-end latency",
+      "value": "85 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model inference time at MEC",
+      "value": "12 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encryption time per KB (HECC)",
+      "value": "9 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain sync time per block",
+      "value": "140 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication overhead",
+      "value": "28.7 % of bandwidth",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Computation overhead",
+      "value": "2.8 GFLOPs",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Energy usage per vehicle",
+      "value": "0.83–1.63 J/msg",
+      "measured on": "simulation",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note response time and performance with many vehicles, higher energy use, storage and blockchain latency issues, and unreliable links. Future work: energy-efficient resource management and privacy-preserving data sharing. Evidence: simulation only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Response time and performance degrade as many vehicles connect",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Deep learning plus blockchain consumes more energy; energy-efficient technique planned",
+      "who says so": "the authors: future work",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Storage issues when enormous data are processed",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Latency from complex blockchain operations",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy-preserving data sharing to be explored",
+      "who says so": "the authors: future work",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation only by simulation on one laptop",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

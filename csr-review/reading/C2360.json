@@ -1,0 +1,431 @@
+{
+ "id": "C2360",
+ "kind": "design",
+ "title": "A Blockchain-Based Trustworthy Federated Learning Privacy Protection Scheme",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-device federated learning with different types of devices (no specific application domain)",
+  "learning arrangement": "decentralised: blockchain miners aggregate, with a validator committee",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "PoSV (stake-weighted competition among miners)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Threshold Paillier encryption, used when high security is required, hides local updates and the global model from miners and others. A Key-Distribution Authority generates keys and splits the private key among participants. Raw data stays on clients.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "miners that aggregate, validators and other parties without t key shares",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Key-Distribution Authority generates it; any t share holders can jointly decrypt (blockchain nodes hold t-1)",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "any single participant, including miners, while stored on the blockchain; clients decrypt it locally",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Key-Distribution Authority generates it; t participants' shares are needed to decrypt",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other participants (data stays on the client device)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain nodes verify models, aggregate encrypted updates and create blocks; smart contracts assign roles and give incentives. The ledger holds the encrypted global model, partial decryption results, checked information and block data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted aggregated global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Partial decryption results of the global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Checked information (content not specified)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block fields: previous and current block hashes, time stamp, random value, Merkle root",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Transactions (content not specified)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A Key-Distribution Authority must be trusted with keys; fewer than t share holders may collude; the validation committee must filter honestly; miners must aggregate correctly. Clients judge global model quality.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key-Distribution Authority (KDA)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Key-share holders (fewer than t may pool shares)",
+      "for what": "privacy",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validation committee (validators)",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Miners (winning miner)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A validation committee filters encrypted local updates with Multi-Krum distances, when requested. Clients check global model quality. Zero-knowledge proofs can check the key used in decryption. Who decrypts the distances is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Multi-Krum Euclidean distances between encrypted local updates; the most distant ζNc are filtered out",
+      "who checks": "validators (verification committee)",
+      "sees the update": "partly",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Whether global model quality is abnormal, which triggers Multi-Krum",
+      "who checks": "clients",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Correctness of the private key share used in decryption, by zero-knowledge proof",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, inference attacks and tampering with ledger records. Only poisoning is tested, with 20% malicious nodes; accuracy stays well above attacked centralized FL.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious nodes that poison local updates",
+      "behaviour": "malicious",
+      "how many": "a share ζ ∈ (0,1); 20% in experiments",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Participants attempting inference attacks",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% malicious nodes",
+      "result": "From Fig. 4, final accuracy about 0.82 (BTFL with HE) and 0.87 (without HE), versus about 0.11 for attacked centralized FL",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampered with or denied",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on an Ubuntu system with four Tesla P100 GPUs using MNIST, compared with centralized FL, over 100 iterations with 12–14 clients. Only time shares are reported; homomorphic encryption dominates.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: Ubuntu 18.04.1 with four Tesla P100-PCIE GPUs, accessed remotely; Python 3.7.2, PyTorch 1.4.0",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Nc = 12, 13 and 14",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 iterations",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized FL",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Client encryption time",
+      "value": "60.9% of client time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Client decryption time",
+      "value": "8.4% of client time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Client local training time",
+      "value": "5.6% of client time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Client waiting time",
+      "value": "25.1% of client time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Validator validation time",
+      "value": "13.7% of validator time (about 50% excluding waiting)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Validator pre-decryption and aggregation time",
+      "value": "14.3% of validator time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Miner block generation time",
+      "value": "2.8% of miner time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Miner waiting time",
+      "value": "91.3% of miner time",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note heavy encryption time, some accuracy loss and sensitivity to settings. The paper also shows reliance on a key authority, on-request checking, and only poisoning tested on MNIST. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Homomorphic encryption causes most of the time overhead",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy is about 2–3% below ideal centralized FL, described as a price of security",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A Key-Distribution Authority generates and distributes the keys",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Multi-Krum filtering runs only if a client judges the global model abnormal",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments include only malicious-node poisoning at one share (20%); inference attacks are argued, not tested",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

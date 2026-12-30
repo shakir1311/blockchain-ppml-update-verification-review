@@ -1,0 +1,295 @@
+{
+ "id": "4887",
+ "kind": "design",
+ "title": "Privacy Preservation in User Behavior Analysis for Mobile-Edge Computing",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Mobile edge computing, user behavior analysis (smartphone activity, smart meter data)",
+  "learning arrangement": "decentralised federated learning on edge nodes with blockchain-based aggregation",
+  "ledger type": "permissioned (edge blockchain)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Weights get Laplace noise (differential privacy) and biases are CKKS homomorphically encrypted. Each local node generates its own key pair. Bias is hidden from the aggregating contract; weights are only noised. Noise is stored on-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain nodes / smart contract aggregating",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each local node holds its own private key",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "blockchain nodes / smart contract aggregating",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "each local node generated the noise; noise retrievable through blockchain traceability",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores uploaded encrypted model data as transactions, runs the secure aggregation in smart contracts, provides traceability and removes the single aggregation server. Stored items include uploader identity and encrypted parameters.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted/noised local model parameters as transactions",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "identity information of the uploader",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "random noise used for weight decryption",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not state its trust assumptions explicitly. Implicitly the edge blockchain nodes and consensus must work correctly for aggregation, and each local node must keep its own keys.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "edge blockchain nodes running smart contract aggregation and consensus",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only identity checks are described: local nodes are authenticated by key-pair signature before upload. No check of update quality, training or aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "identity and authority of the uploading node",
+      "who checks": "edge blockchain interface",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper names no explicit adversary model. It claims gradient privacy protection and robustness to node failure and single point of failure. Privacy is evaluated by Pearson correlation and entropy, not attack experiments. Node failure is tested but is a fault.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "not stated",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient privacy leakage / membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested; only PCCs about 0.1 to 0.2 between original and safe gradient",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested as attack; node failures of 10-50% tested as faults",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on three cloud servers with Hyperledger Fabric, 10 clients (20 for failure tests), two datasets, against local model, FL, PrivacyFL and FedML-HE. Average epoch overhead was about 3.5 s; encryption is about 20% of total.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "three cloud servers, 1 vCPU, 2 GiB, GTX 1650 SUPER, Ubuntu 18.04",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (20 in robustness test)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 (each edge node is a blockchain node)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 iterations",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "smartphone activity data (10,000 samples) and smart meter load data",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local model and traditional FL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PrivacyFL and FedML-HE",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "average time per epoch/communication overhead",
+      "value": "about 3.5 seconds",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption/decryption share of total overhead",
+      "value": "about 20%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "key generation, encryption, decryption time increase for 1.32MB to 8.6MB model (Data1)",
+      "value": "18.94%, 34.77%, 23.9%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose reducing communication overhead and ciphertext transmission and improving throughput. The paper shows no attack experiments, no verification of updates, and tests only on three cloud servers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "reduce communication overhead, ciphertext transmission and improve network throughput",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "encryption time is the largest overhead component",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "evaluated only on three cloud servers, not real edge devices",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "weights protected only by noise; DP alone reduced accuracy",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

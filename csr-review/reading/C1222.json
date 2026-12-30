@@ -1,0 +1,280 @@
+{
+ "id": "C1222",
+ "kind": "design",
+ "title": "FedViTBloc: Secure and privacy-enhanced medical image analysis with federated vision transformer and blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT / hospital institutions, skin lesion image classification (HAM10000)",
+  "learning arrangement": "central server (FedAvg with Flower) with blockchain-based client registration",
+  "ledger type": "private local blockchain (Ganache), Ethereum smart contract",
+  "platform": "Ethereum smart contract (Solidity, Truffle, Ganache); Flower, PySyft, Opacus",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are encrypted with FHE before upload and the server aggregates them encrypted; DP noise is added at aggregation. But clients decrypt the global model, and the key holder is not stated, so hiding from the server is unclear.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "server / eavesdroppers during transmission",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "individual contributions hidden in the aggregate",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The smart contract handles client registration and access control, assigns addresses, and computes and pays rewards by data size. On-chain are client addresses and hospital names; model updates are not stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "client registration records: hospital name and unique blockchain address",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server aggregates and adds DP noise and is relied on. The paper does not state its trust assumptions or claim that nobody need be trusted. The smart contract is relied on for registration.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central FL server (aggregation and DP noise)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "smart contract / blockchain network for registration",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only client eligibility is checked, by the smart contract at registration (minimum training data). Model updates themselves are not checked for quality, training or aggregation.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "client eligibility and registration (minimum amount of data), not the update",
+      "who checks": "smart contract / blockchain network",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to counter eavesdropping and inference on updates, tampering, unauthorised clients and single point of failure. No adversary experiment was run; only a SolidCheck scan of the smart contract.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious actors analysing or intercepting client updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized access / unauthenticated clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Ubuntu machine with three RTX 3090 GPUs and a local Ganache chain, using HAM10000 with 10 clients. Accuracy about 67%; contract deployment gas 675749. No baseline comparison and no code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Ubuntu machine with three NVIDIA GeForce RTX 3090 GPUs; local Ganache blockchain",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HAM10000, 10,015 dermatoscopic images",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 clients",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated (results reported over 50 epochs; Table 2 shows 2 rounds)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "smart contract deployment gas",
+      "value": "675749 units",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "smart contract deployment cost",
+      "value": "0.002280652875 ETH",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors name FHE overhead, accuracy loss from privacy techniques, and blockchain scalability and energy as open issues. Evidence shows no attack tests, no cost measurements apart from gas, and a single local test.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "FHE computational overhead limits scalability; plan to optimise FHE",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "privacy techniques reduce model accuracy; tune the trade-off",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "blockchain scalability and energy use; explore efficient consensus and sharding",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no attack was run against the design; only a smart-contract vulnerability scan",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "updates are not verified; only client registration is checked",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "id": "4210",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SPBFL-IoV",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 13,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 12,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "the server (also called the central server)",
+   "page": 12,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Brakerski-Gentry-Vercauteren (BGV)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Each client device decrypts the aggregated weights with the private key K_priv; key generation and distribution are not described.",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Each client's homomorphically encrypted model update, recorded as a transaction",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Cryptographic hash computed over the encrypted update",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Digital signature computed over the encrypted update",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "The latest global model",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Filtering: updates whose Euclidean distance from the global model exceeds the mean plus k standard deviations are removed",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Clipping: an update whose L2 norm exceeds threshold C is scaled down",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Secure inference in the cloud verifies local models on homomorphically encrypted data; the procedure is not detailed",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Consensus verification on the blockchain identifies and rejects malicious or manipulated updates; the test is not specified",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hash over the encrypted update reveals tampering; digital signature verifies its origin",
+    "who": "not stated",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "data poisoning with mislabeled samples (label-flipping)",
+    "attackers": "10 %, 20 %, 30 % and 40 % of clients",
+    "result": "At 40 % malicious: overall accuracy 98.10 % and ASR 0.39 % on MNIST; 76.15 % and 9.23 % on CIFAR-10; not reported separately per poisoning type",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "model poisoning with Gaussian noise added to updates",
+    "attackers": "10 %, 20 %, 30 % and 40 % of clients",
+    "result": "No separate result for this attack; at 40 % malicious overall accuracy 98.10 % on MNIST and 76.15 % on CIFAR-10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "28 s (MNIST) and 36 s (CIFAR-10) with 20 clients; 68 s and 78 s with 50 clients",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "196 MB (MNIST) and 250 MB (CIFAR-10) with 20 clients; 398 MB and 447 MB with 50 clients",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles encrypt model updates with BGV homomorphic encryption, a server averages the ciphertexts, a public blockchain records encrypted updates with hashes and signatures, and distance filtering with norm clipping limits poisoned updates.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 40% malicious participants, overall accuracy was 98.10% on MNIST and 76.15% on CIFAR-10, with attack success rates of 0.39% and 9.23%, against 96.30%, 72.82%, 0.68% and 12.10% for LFighter.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Homomorphic encryption adds significant computation and latency during model verification, which could hinder real-time vehicular applications.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Filtering and clipping use manually set thresholds that may not generalize across attack types and network conditions.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Blockchain operations assume validators are continuously available, which may not hold in highly mobile vehicular networks.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The design suits small to medium deployments; larger ones need more scalable consensus protocols and parallel computation.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Develop lightweight, communication-efficient homomorphic encryption and resource-aware consensus suited to IoV constraints.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Integrate adaptive defences, such as dynamic client behaviour analysis, to handle evolving attack patterns.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "Not stated: no platform is named, but the paper never says none was run and attributes measured overhead to blockchain consensus.",
+   "page": 11
+  },
+  {
+   "field": "access",
+   "difference": "Same value; reading 2 cites page 4, reading 1 page 5.",
+   "decision": "Public; the sentence stands on page 5.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds 'combines the updates' and 'other'; readings do not.",
+   "decision": "Left out: Algorithm 2 has the server aggregate; 'decentralized model aggregation' is only a general claim. Model storage belongs to on_chain.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 and sheet list the digital signature separately; reading 2 merges it with the hash.",
+   "decision": "Separate row: the signature accompanies the transaction and is a distinct item kind.",
+   "page": 7
+  },
+  {
+   "field": "checks: filtering and clipping, who",
+   "difference": "Reading 2: central server; reading 1: not stated; sheet: server side for filtering.",
+   "decision": "Not stated: Algorithm 4 and the text say only 'before aggregation' and name no executing party.",
+   "page": 7
+  },
+  {
+   "field": "checks: secure inference in the cloud",
+   "difference": "Reading 1 has a separate row; sheet merges it with filtering; reading 2 omits it.",
+   "decision": "Separate row: described as cloud verification of local models on encrypted data, never linked to the filtering algorithm.",
+   "page": 12
+  },
+  {
+   "field": "checks: consensus verification",
+   "difference": "Reading 1 and sheet list it; reading 2 omits it.",
+   "decision": "Included: the paper says consensus verification identifies and rejects malicious updates.",
+   "page": 7
+  },
+  {
+   "field": "checks: hash and signature, who",
+   "difference": "Reading 2: blockchain nodes; reading 1 and sheet: not stated.",
+   "decision": "Not stated: the passage names no verifier of the hash and signature.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested: model poisoning result",
+   "difference": "Reading 2 assigns 97.32 % to model poisoning; reading 1 and sheet say not separated.",
+   "decision": "Not separated: Table 4 reports malicious devices without attack type. Its 40 % values also differ from Table 3.",
+   "page": 10
+  },
+  {
+   "field": "limits: encryption overhead, aspect",
+   "difference": "Reading 1: speed or scale; reading 2 and sheet: cost on small devices.",
+   "decision": "Speed or scale: the stated consequence is latency hindering real-time applications, not device resources.",
+   "page": 13
+  },
+  {
+   "field": "limits: validators, aspect",
+   "difference": "Reading 1: other; reading 2 and sheet: who must be trusted.",
+   "decision": "Other: the assumption concerns validator availability, not trust in them.",
+   "page": 13
+  },
+  {
+   "field": "limits: conclusion items",
+   "difference": "Reading 2 omits lightweight encryption and adaptive defences; reading 1 and sheet include them.",
+   "decision": "Included: the authors state both as future research in the conclusion.",
+   "page": 13
+  }
+ ]
+}

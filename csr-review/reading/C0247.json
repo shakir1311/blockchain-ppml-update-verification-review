@@ -1,0 +1,376 @@
+{
+ "id": "C0247",
+ "kind": "design",
+ "title": "Data security storage and transmission framework for AI computing power platforms",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "AI computing power platforms, edge-to-cloud IoT data",
+  "learning arrangement": "central cloud with edge nodes; SMPC among nodes (federated mentioned, not implemented)",
+  "ledger type": "private Ethereum test network with IPFS off-chain storage",
+  "platform": "Private Ethereum test network, IPFS, MATLAB R2023b simulation",
+  "consensus": "Proof of Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Data are AES-256 encrypted before storage and the symmetric key is Shamir secret-shared among SMPC parties. Who holds keys is not clearly stated. No aggregation of updates exists, so hiding from a combiner does not apply.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "storage and transmission observers, blockchain/IPFS",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "individual SMPC nodes (symmetric key shared)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "threshold of SMPC parties jointly",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records encrypted data hashes and CIDs as tamper-proof anchors, and smart contracts handle authentication, access rights and revocation. Ciphertext goes to IPFS off-chain, with hash pointers on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "CID, SHA-3 hash and metadata of encrypted data",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "encrypted data blocks with hash and timestamp",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not explicitly stated. PoA consensus implies authorised validators and SMPC relies on a threshold of honest parties, but neither is framed as a trust assumption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PoA validator authorities",
+      "for what": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "threshold of SMPC parties",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Packets are checked against SHA-3 hashes before being accepted into the cloud, which gives integrity checks on the ciphertext only. Att-BGR classifies attack traffic, not updates. Smart contracts automate verification.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "packet SHA-3 hash against the stored hash",
+      "who checks": "cloud ingestion / blockchain verification",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "traffic classified into attack types",
+      "who checks": "Att-BGR deep learning model",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to tampering, unauthorized access, replay, data injection and insider breaches, and single point of failure. Tested: unauthorized access, integrity under cyberattack, and Att-BGR classification of DoS, Probe, R2L, U2R, data poisoning and backdoor traffic. No explicit adversary model.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "not stated",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized access",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attempts fell from 82.5% baseline to 6.1-8.4%, 92.7% average reduction",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "integrity accuracy 99.93% under cyberattack",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data Poisoning",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Att-BGR 95.9% classification accuracy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Att-BGR 96.3% classification accuracy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DoS",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Att-BGR 98.2% classification accuracy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failures",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks, data injection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "MATLAB R2023b simulation on one laptop-class PC with a private Ethereum PoA network, synthetic and benchmark data (100,000 samples), compared with PQC, FL-IDS and lightweight blockchain models. Overhead was 4.3%, latency below 225 ms, throughput up to 505 Mbps.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "MATLAB R2023b simulation on Intel i7-12700H, 32 GB RAM, Windows 11",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated and benchmark AI traffic data (100,000 samples)",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PQC-based security model",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-based IDS framework",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lightweight blockchain model",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "computational overhead",
+      "value": "4.3% (4.0-5.2% across scenarios)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "latency",
+      "value": "below 225 ms",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput",
+      "value": "peak 505 Mbps",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "simulation runtime",
+      "value": "0.32 seconds per transaction cycle",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note a controlled simulation testbed, no tests on constrained edge devices, no quantum resistance, and an IDS trained only on benchmark data. Future work: post-quantum primitives, federated learning, zero-trust, and real-world prototypes and pilots.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "results come only from controlled simulation, not real deployments",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "not extensively tested on resource-constrained edge devices",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "adversarial and zero-day attacks to be tested; IDS trained on benchmark data only",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "no quantum-resistant protection; plan PQC primitives",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "real-world prototype and pilot deployments planned",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

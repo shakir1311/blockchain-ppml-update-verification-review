@@ -1,0 +1,425 @@
+{
+ "id": "C0123",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "Hz-FedChain",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "other",
+   "detail": "global aggregator (GA), which combines the regional ciphertexts produced by the regional aggregators",
+   "page": 10,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier with threshold decryption",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "verification committee members hold private key shares; at least a threshold of them must cooperate to decrypt",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 12,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ganache, a simulated local chain, with IPFS for off-chain storage",
+   "page": 15,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "regional and global aggregation ciphertexts carried in the aggregation transactions",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "update hash and encrypted gradient commitment",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "global model hash and IPFS address for each round",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "proofs of workers, regional aggregators and the global aggregator in update blocks",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "registered identities and public signing keys",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "contribution scores, reputation changes, incentive records and blacklist status",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "verification results, proof hashes and majority signatures of the committee",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "zero-knowledge proof",
+    "what": "Groth16 proof that the update meets the gradient norm bound, quantization relation and commitment consistency; the training itself is not proven",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Participant identity, timestamp and Ed25519 signature of the local update",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "zero-knowledge proof",
+    "what": "Groth16 proofs of input-set membership and state commitments for regional and global aggregation",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Independent recomputation of regional and global ciphertext aggregates and block-by-block comparison with the submitted results",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "zero-knowledge proof",
+    "what": "Proof that the new global model follows from the old model and the decrypted global gradient",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Identity and BLS signature of the regional aggregator on the regional result",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Accuracy gain of each candidate local model over the current global model on a public validation set",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Consistency of the update with the global update direction over several rounds, leading to soft penalties",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping attack (label 9 to 7)",
+    "attackers": "30% and 50% of clients",
+    "result": "Overall accuracy 81.74% at 30% and 79.14% at 50%, above ShieldFL and PEFL",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "untargeted attack (random relabelling of local samples)",
+    "attackers": "50% of clients",
+    "result": "Accuracy nearly 90% on MNIST and above 70% on CIFAR-10",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Model Replacement Attack",
+    "attackers": "attack intensity 10%, 30% and 50%",
+    "result": "80.16% accuracy at 50%, 11.75 and 4.88 percentage points above FedAvg and FLTrust",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Adaptive Attack",
+    "attackers": "attack intensity 10%, 30% and 50%",
+    "result": "78.49% accuracy at 50%, 12.22 and 4.95 percentage points above FedAvg and FLTrust",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "label flipping (class 6 to 8) in the integrated run with real cryptography and no additional robust filter",
+    "attackers": "3 of 10 clients (30%)",
+    "result": "Overall accuracy fell from 65.05% to 62.84%, class-6 accuracy from 89.56% to 49.19%",
+    "page": 22,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "unreliable worker nodes in the incentive simulation",
+    "attackers": "attack intensity 0.05 to 0.75",
+    "result": "System revenue 25.41% above the equal incentive at intensity 0.75",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "attack": "tampering with records",
+    "named": "negative diagnostics: ciphertext and model substitution, altered signed records, proof replay, changed aggregation records",
+    "attackers": "not stated",
+    "result": "All 48 constructed groups were rejected",
+    "page": 23,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 16,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "31.258 s mean wall time per round with real cryptography (10 clients, 170 parameters); 24.0 min at 100,000 gradient dimensions with 20 clients",
+    "page": 22,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "about 277.9 K gas per client transaction",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "256 B proof size for all four circuits",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Workers send Paillier-encrypted gradients through regional aggregators to a global aggregator; an elected committee checks Groth16 proofs, recomputes ciphertext aggregates and jointly decrypts only the global result, while a consortium blockchain records outcomes and rewards.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "In simulation on CIFAR-10 with 30% label-flipping clients, overall accuracy was 81.74%, compared with 76.18% for Krum, 77.42% for Trimmed-Mean, 76.89% for Median and 79.56% for FLTrust.",
+   "page": 18,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "hiding the updates",
+    "what": "Local candidate models are not guaranteed to stay hidden while their validation gain is computed.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "The local proof does not show that the prescribed training was completed on genuine private data.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Verification correctness and key confidentiality fail when corrupted committee members exceed the assumed thresholds.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Accuracy and robustness experiments simulate encryption and proofs instead of executing the cryptographic protocol end to end.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "The integrated implementation omits distributed key generation, threshold decryption, network consensus, full committee election and on-chain settlement.",
+    "kind": "limitation",
+    "page": 23,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The cost of the zero-knowledge proof circuits is to be reduced.",
+    "kind": "future work",
+    "page": 23,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list the zero-knowledge proof as concealing; reading 2 does not.",
+   "decision": "No row: the Groth16 proof accompanies the encrypted update as evidence, so it is a check.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists keeping data local as a method.",
+   "decision": "Dropped: keeping data local is federated learning itself, not a concealing technique.",
+   "page": 1
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: Ethereum; reading 2: other named platform.",
+   "decision": "Ethereum: Ganache is a local Ethereum chain, and costs are reported in gas.",
+   "page": 15
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 gives 'checks proofs'; reading 1 and the sheet do not.",
+   "decision": "Not recorded: the committee verifies proofs off-chain; the contract checks only signatures, round, proof hash and result format.",
+   "page": 9
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording, rewards and identity management.",
+   "decision": "All three are stated for the blockchain or its contracts on pages 1, 8 and 14.",
+   "page": 14
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 is empty; reading 1 and the sheet list items.",
+   "decision": "Items kept: each is stated to be submitted to or stored on the blockchain.",
+   "page": 13
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 records the evaluator's re-encryption check; the sheet does not.",
+   "decision": "Dropped: it belongs to the integration experiment's trusted evaluator; the design leaves this binding to a separate relation.",
+   "page": 21
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet records verification of partial decryptions as correct aggregation; reading 1 does not.",
+   "decision": "Dropped: it checks the decryption shares, not the combination of the updates.",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet says the model update proof's verifier sees the update fully; reading 1 says does not apply.",
+   "decision": "Does not apply: the proof concerns only the aggregate gradient and the global model.",
+   "page": 10
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "The sheet lists privacy and collusion attacks as untested, and omits the unreliable-worker simulation.",
+   "decision": "Untested attacks dropped; the simulation with attack intensity 0.05 to 0.75 is included.",
+   "page": 20
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives 31.258 s per round; the sheet also gives 24.0 min.",
+   "decision": "One row with both: 31.258 s uses real cryptography, 24.0 min is the scaling test.",
+   "page": 22
+  }
+ ]
+}

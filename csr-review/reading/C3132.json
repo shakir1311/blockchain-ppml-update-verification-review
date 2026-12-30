@@ -1,0 +1,331 @@
+{
+ "id": "C3132",
+ "kind": "design",
+ "title": "A Fully Decentralized Privacy-Enabled Federated Learning System",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "not stated (generic FL, MNIST test)",
+  "learning arrangement": "decentralised (Sponsor, Trainers, Aggregators, IPFS storage)",
+  "ledger type": "private Ethereum network",
+  "platform": "Ethereum with Solidity smart contracts, IPFS, Docker",
+  "consensus": "Proof of Authority (PoA)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Trainers add differential privacy noise (dpSGD) to local training, which only partly hides data. Pedersen commitments hide the IPFS weight address until disclosure to deter plagiarism. Weights on IPFS are not encrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "anyone seeing the trained weights, including aggregators and peers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "other trainers (plagiarists) during the commit phase",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the committing Trainer (blinding factor t)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The smart contract coordinates rounds, stores Pedersen commitments and disclosed IPFS addresses of weights, checks commitments, tracks phases and deadlines, and ties rewards to timely disclosure. Weights stay off-chain in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Pedersen commitment (EC point) per Trainer submission, tied to blockchain address",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS CIDs of local weights after disclosure",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS location of global weights from Aggregator",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design aims to tolerate Byzantine Trainers, but the single Aggregator and the Sponsor are trusted. The authors say multiple Aggregators could remove that trust. The PoA authority miners are also relied on.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator (single)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PoA miners (Ethereum clients)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest Trainer majority (under one third Byzantine, Krum-style ranking)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each Trainer ranks peers' downloaded weights by Euclidean distance (Multi-Krum) and drops the worst. The smart contract checks Pedersen commitments for origin. Trainers see peers' weights in full. The contract sees only commitments and CIDs.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance of peers' weights; the worst f are removed",
+      "who checks": "each Trainer (decentralised Multi-Krum)",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "disclosed CID and blinding factor match the committed Pedersen commitment (anti-plagiarism)",
+      "who checks": "Training Contract (smart contract)",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Aggregators would rank their own peers' global weights by Euclidean distance (proposed, not tested)",
+      "who checks": "Aggregators",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist Byzantine Trainers (label flipping) and plagiarism. Label flipping was tested with 30% attackers, where the method trained successfully and FedAvg did poorly. Inference is addressed by dpSGD but not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine Trainers",
+      "behaviour": "malicious",
+      "how many": "up to 40% tested, 30% in the reported figures",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Lazy Trainers who copy models (plagiarists)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% of Trainers (15 of 50 in text; 100 Trainers in figure captions)",
+      "result": "Training succeeded with the method but FedAvg fared poorly; no accuracy number in the text",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "plagiarism (model copying)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a single desktop with Docker containers, a private Ethereum PoA chain and local IPFS, using non-IID MNIST. Byzantine runs with 50 or 100 Trainers were compared with FedAvg. A stress test with 15 Trainers recorded CPU, memory and I/O.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single desktop computer, Docker containers, private Ethereum PoA network, local IPFS (32 GB memory)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 Trainers (accuracy runs, text); 100 in figure captions; 15 in the stress test",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, non-IID split",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/andrasfe/decfed-eth",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "CPU, memory, network IO and block IO for the stress test",
+      "value": "shown in Fig. 5 only; no numbers in the text, described as low enough for a Raspberry Pi",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit that success depends on the local samples and model, and that only one model type was tried. Privacy is left to future work (ZKP, HE, MPC). Multiple Aggregators are only proposed. Tests ran on one computer with up to 15 Trainers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Explore alternative privacy solutions: ZKP, HE or MPC",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Success depends on the local samples and the model used; only one model type was shown",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single Aggregator is used; multiple Aggregators are needed to remove trust",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "The stress test reached only 15 Trainers on a single computer",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only the label-flipping attack was tested",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

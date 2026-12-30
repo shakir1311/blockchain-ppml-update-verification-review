@@ -1,0 +1,397 @@
+{
+ "id": "C3500",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "Biscotti",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "aggregation committee (m aggregators selected by stake-weighted consistent hashing)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir secret shares in a verifiable secret sharing scheme with polynomial commitments",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Aggregators join only summed shares; half of the m aggregators would have to collude to reconstruct a single update",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "(ε, δ)-differentially private pre-committed Gaussian noise, used only during verification and left out of the aggregate",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "another named party",
+    "key_detail": "the noising peers of the update's owner, who supply the noise; all of them colluding with a verifier can unmask the update",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Custom layer-1 blockchain in Go 1.10 and Python 2.7.12, deployed on 20 Azure A4m v2 virtual machines in six locations",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-federation (PoF), based on proof-of-stake",
+   "page": 3,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Snapshot of the global model at each iteration",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Polynomial commitment to each peer's update",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Verifier signatures on the commitments in each block; public keys of all peers in the genesis block",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Initial stake distribution in the genesis block and updated stake of the peers in each block",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Aggregate of the un-noised updates of several peers",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Commitments to the noise vectors of every peer for all iterations, in the genesis block",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Training set-up in the first block: hyperparameters, optimisation algorithm and learning objective",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Verifiers run Multi-Krum on the noised updates, scoring each by Euclidean distance to its closest updates, reject outliers and sign accepted ones; a majority of signatures is needed",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Verifiers check that the masked update matches the commitments to the unmasked update and to the noise",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Aggregators check that the commitment to the update carries signatures of the majority of the verifiers",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Aggregators use witnesses to check that each secret share belongs to the committed update",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Each aggregator checks the summed shares broadcast by the other aggregators against the aggregated witnesses",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Any peer combines the update commitments homomorphically, compares them with the aggregate in the block and rejects the block on a mismatch",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping poisoning attack",
+    "attackers": "30% of peers in the comparison with federated learning; 5% to 50% in the sweep on MNIST",
+    "result": "With 30% poisoners, test error matches un-poisoned federated learning; the defence holds up to 35% poisoners and fails beyond",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "information leakage attack (gradient inversion) on aggregated gradients",
+    "attackers": "not stated",
+    "result": "Shown by images only: individual examples become harder to distinguish as more updates are aggregated (default 35); class appearance can still be revealed",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 200,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Credit Card fraud dataset (UCI)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "name": "Labelled Faces in the Wild (LFW)",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "266.7 minutes total training time for 100 iterations with 200 peers on MNIST (federated learning: 20.8 minutes)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "39.8 s average per iteration with 100 peers, of which 28.7 s secure aggregation; 39.1 to 44.8 s across 40 to 100 peers (Figure 8)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/DistributedML/Biscotti",
+   "page": 19,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Peers train a shared model on a stake-based blockchain whose selected committees filter noise-masked updates with Multi-Krum and sum the un-noised updates through Shamir secret shares, with polynomial commitments allowing the aggregate to be checked.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 200 peers on MNIST, the design reached about 92% accuracy after 100 iterations, similar to federated learning, but took 266.7 minutes against 20.8 minutes, about 13.8 times longer.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Multi-Krum needs many honest samples per round and may reject honest updates from peers with non-iid data.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Does not scale to deep learning models with millions of parameters because of communication overhead.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Aggregates in the ledger carry no noise, so attacks exploiting leakage from the model itself remain possible.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "A malicious client could behave honestly, accrue stake and later subvert the system.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Backdoor, gradient-ascent and adaptive poisoning attacks are outside the threat model.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Apply techniques such as transfer learning and better partitioning of tensor updates to support larger models.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: secret sharing key_holder",
+   "difference": "Reading 1: nobody; reading 2: the combining party; sheet: no single party.",
+   "decision": "Nobody: aggregators exchange and join only summed shares, so shares of a single update are never joined unless half of them collude.",
+   "page": 15
+  },
+  {
+   "field": "methods: differential privacy concealed_from_combiner",
+   "difference": "Readings: no; sheet: partly.",
+   "decision": "No: noise alone is no concealment by the definition, and it is not part of the aggregated updates.",
+   "page": 5
+  },
+  {
+   "field": "methods: polynomial commitments",
+   "difference": "Sheet lists commitments as a separate concealing method; readings do not.",
+   "decision": "No separate row: the commitments belong to the verifiable secret sharing scheme and serve as evidence for checks.",
+   "page": 6
+  },
+  {
+   "field": "roles: checks proofs",
+   "difference": "Reading 2 includes it; reading 1 and the sheet do not.",
+   "decision": "Included: the paper says the witnesses prove in zero-knowledge that shares belong to the polynomial, and aggregators verify them.",
+   "page": 13
+  },
+  {
+   "field": "checks: how the share check is done",
+   "difference": "The witness could count as zero-knowledge proof or as commitment; both readings chose commitment.",
+   "decision": "Commitment kept: the named scheme is a polynomial commitment opened with a witness; the proof aspect is recorded under roles.",
+   "page": 13
+  },
+  {
+   "field": "checks: aggregator checks before aggregation",
+   "difference": "Reading 1 merges signature check and share check; reading 2 and the sheet separate them.",
+   "decision": "Two rows: the protocol lists them as separate validations, a) and b).",
+   "page": 15
+  },
+  {
+   "field": "checks: VRF noise proof",
+   "difference": "Sheet lists the VRF proof check; readings omit it.",
+   "decision": "Omitted: it shows which peers supplied the noise and does not examine the update, its training or the aggregation.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: training set-up",
+   "difference": "Sheet lists hyperparameters, algorithm and objective in the first block, and the previous-block hash; readings omit both.",
+   "decision": "Set-up added because the first block contains it; the previous-block hash is ordinary chain structure and gets no row.",
+   "page": 3
+  },
+  {
+   "field": "attacks_tested: collusion",
+   "difference": "Sheet lists collusion as claimed but only calculated; readings omit it.",
+   "decision": "Omitted: only probabilities of successful collusion are calculated, and no attack is carried out.",
+   "page": 16
+  },
+  {
+   "field": "costs: latency",
+   "difference": "Reading 1: 39.8 s at 100 peers; reading 2: about 39 to 45 s.",
+   "decision": "Both agree with Figure 8 (40.5, 44.8, 39.1, 39.8 s); value gives the 100-peer figure and the range.",
+   "page": 8
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 2 adds that PoF is based on proof-of-stake.",
+   "decision": "Addition kept: the page states that PoF is based on proof-of-stake.",
+   "page": 3
+  },
+  {
+   "field": "limits: future work",
+   "difference": "Reading 2 names model compression; reading 1 transfer learning and partitioning; sheet adds use of stale updates.",
+   "decision": "Transfer learning and partitioning directly precede the future work sentence; stale updates left out because of the limit of six.",
+   "page": 10
+  }
+ ]
+}

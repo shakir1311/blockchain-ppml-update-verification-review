@@ -1,0 +1,381 @@
+{
+ "id": "C3122",
+ "kind": "design",
+ "title": "Privacy-Preserving Genomic Analysis via PSO-Driven Federated Learning on Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: breast cancer prognosis from genomic data across patients, hospitals, clinics and research institutes",
+  "learning arrangement": "decentralised (each client aggregates others' models with PSO; models in IPFS)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (with IPFS, Cairo and SHARP)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw genomic data stays local, and zero-knowledge proofs verify it without exposing it. Model weights go to IPFS, where other clients, who do the aggregation, download and read them. No key holder is stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifying parties (prover service and verifier contract)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; data stays on the client's device and only model parameters are shared",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum blockchain takes clients' data Merkle roots, holds addresses of models stored in IPFS, verifies STARK proofs and registers facts. Aggregation happens off-chain at each client; blockchain with IPFS replaces the central server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "replaces the server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Merkle tree root hash of each client's local training data",
+      "personal data": "yes",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hashes (addresses) of clients' model weights and biases",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Proof facts registered for each client update",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "STARK proofs sent to the verifier contract",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on the external SHARP service for proving and verification, and on each client's own Cairo compiler to compare its data hash honestly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "SHARP proving service",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Each client's own Cairo compiler (run by the client)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The client's Cairo compiler compares its training-data hash with the initial one; an Ethereum contract verifies STARK proofs without seeing the model; receiving clients test others' models for accuracy and keep the best.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Training data's Merkle root matches the one committed at the start",
+      "who checks": "the client's own Cairo compiler",
+      "sees the update": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "STARK proof of the Cairo trace, as evidence of valid training data",
+      "who checks": "Ethereum verifier smart contract (with the SHARP service)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of other clients' models on local test data; best K are selected",
+      "who checks": "each receiving client",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter malicious clients injecting fake data, using zero-knowledge proofs. Tests with one and two fake-data clients among six ran without that mechanism, so the defence itself was not evaluated against attackers.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients (learner nodes)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious nodes injecting fake data",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 6 (client 5); 2 of 6 (clients 5 and 6); proposed ZKP mechanism not implemented in these tests",
+      "result": "Without ZKP: average accuracy below the attacker-free run (Fig. 20); round 10 honest clients 91–100% with one attacker, 62 excluded attackers: 79–95% with two",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one Linux PC with TCGA breast cancer gene data, 3, 4, 6 and 8 clients over 10 rounds, against KfedAvg. Overhead reported only as trace and proof sizes; no time or gas figures.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one Linux PC: Intel Core i7-7700 (3.6 GHz, 4 cores), 8GB DDR4 RAM, 256GB SSD",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3, 4, 6 and 8",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TCGA-BRCA gene expression: 200 samples, top 400 genes, two classes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "KfedAvg",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Frameworks of Adnan, Li and Pati [7]–[9] (feature comparison)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ZoKrates (named; no ZoKrates figures reported)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Trace file size at 400 features",
+      "value": "16.8 kilobytes",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Trace file size for 100 to 3700 features",
+      "value": "16.2 to 22.2 KB",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof length (average over last 15 transactions)",
+      "value": "449.9 Uint256 numbers",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof binary file size (average of 15 proofs)",
+      "value": "1.8 kilobytes",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Estimated proof size per client computation (derived, not measured)",
+      "value": "approximately 4 bytes",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors propose no future work. The paper shows attack tests without the defence, models readable by other clients, reliance on an external prover, single-machine testing, and no time or gas costs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only fake-data clients are tested, and without the proposed ZKP mechanism",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Model weights and biases are read from IPFS by other clients without any protection shown",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The proof concerns training data matching the client's own initial hash",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Proof generation and verification depend on the SHARP service",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All experiments run in a single-node environment on one PC",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Overhead analysis covers trace and proof sizes; no proving time, latency or gas is reported",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Model matrices are too large for the chain and are stored externally",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy and performance cannot be meaningfully compared with the three related frameworks",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "id": "4027",
+ "kind": "design",
+ "title": "QuanFraud: Quantum State Verification Scheme for Fraud Detection in IoT-Assisted Quantum-Blockchain Networks",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT-assisted financial fraud detection (PoS sensors, bank transactions)",
+  "learning arrangement": "central pipeline: hybrid quantum-classical QSVC/VQC with validator; not federated",
+  "ledger type": "quantum-blockchain with Hyperledger AnonCreds VDR; Indy/Ethereum tested",
+  "platform": "Hyperledger AnonCreds 1.0, Hyperledger Indy/Ethereum (Solidity/Geth, Ropsten), IBM Qiskit simulator",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No update concealment from an aggregator; there is no federated aggregation. Only a claim that QSVC exposes kernel rows rather than raw features. GHZ-θ protects the channel integrity, not confidentiality.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "verifiers/other parties (kernel rows exposed instead of raw features)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records device DIDs, validates identity and schema, and logs state-check, score and decision as append-only receipts. On-chain items include device DID, time, fidelity, prediction and a data hash.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Log tuple: device DID, time, GHZ fidelity, predicted label, hash of X",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Device DIDs",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not state a trust model. It implicitly relies on the issuer, verifier, validator and auditor roles, but it lists no explicit trust assumptions. It plans to formalise adversary assumptions later.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Issuer and verifier of DIDs/credentials (AnonCreds)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The GHZ-θ verifier checks channel integrity via state fidelity; smart contracts check DID legitimacy; the QSVC/VQC detector scores telemetry for fraud with a threshold. Visibility of data to the checkers is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "GHZ state fidelity (F>0.5) to detect tampering in transit",
+      "who checks": "Verifier via θ-protocol",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "legitimacy of registered device DIDs",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "fraud score threshold on telemetry",
+      "who checks": "QSVC/VQC detector",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist injection, tampering, man-in-the-middle, impersonation, replay and compromised devices, plus Sybil/collusion. Experiments only show GHZ fidelity pass/fail counts and classifier accuracy. No attacker is simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Network adversary injecting/altering data in transit and spoofing devices; compromised legitimate device",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "injection / man-in-the-middle / relay tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation / spoofing, replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Sybil/collusion threats",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on a Ryzen 5 laptop with the Qiskit simulator, a Kaggle bank-fraud data set and nested 10-fold CV. QSVC reaches balanced accuracy of about 0.42, below classical baselines, with a runtime of about 45 s. Code is on GitHub.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Qiskit simulator; AnonCreds on AMD Ryzen 5 5600U, VirtualBox Indy/Ethereum",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Kaggle bank-fraud, 20,468 records, 117 features",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Random Forest, XGBoost",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Maheshwari et al. VQC",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/drsumanmajumder/quantum-blockchain-.git",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "End-to-end runtime",
+      "value": "about 45 s",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Balanced accuracy (not a cost)",
+      "value": "0.4157",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "QSVC accuracy is low, below classical baselines. Adversary assumptions and security proofs are not yet formalised. Authors plan a hardware prototype and better quantum models. No attack was tested, and the evaluation is simulation only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Balanced accuracy of QSVC is low versus classical models",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Adversary assumptions and security proofs to be formalised",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Hardware prototype to measure latency and throughput",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Improve QML accuracy with stronger architectures",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

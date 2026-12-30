@@ -1,0 +1,460 @@
+{
+ "id": "5422",
+ "kind": "design",
+ "title": "A smart surveillance system utilizing modified federated machine learning: Gossip-verifiable and quantum-safe approach",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "CCTV surveillance with edge servers for weapon detection in public spaces",
+  "learning arrangement": "central server (FedAvg aggregation at a server machine over edge nodes)",
+  "ledger type": "custom blockchain on Hyperledger Fabric (permissioned: only authorized entities join)",
+  "platform": "Hyperledger Fabric with NodeJS chaincode",
+  "consensus": "Kafka-based ordering service"
+ },
+ "answers": {
+  "r1": {
+   "answer": "CCTV frames are McEliece-encrypted and secret-shared among peers, who use the shares to decrypt and train on them. No encryption or masking of model weights sent to the aggregating server is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "Parties without the key or shares, such as eavesdroppers on transmission; receiving peers decrypt the frames",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "The receiving peers, using distributed shares",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "Any single entity without a threshold of parties",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "A threshold of parties holding shares",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A Hyperledger Fabric blockchain with gossip dissemination records transactions, spreads and validates model updates, manages member identities, orders transactions, and stores frames where a weapon is detected.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Video frames in which a weapon is detected",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transaction records of peers' actions (training, model updates and distribution)",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on the aggregating server, the peers that decrypt frames and train, the ordering service and the membership provider.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server machine that aggregates the weights",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Peer edge nodes that decrypt shared frames and train",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Ordering service (Kafka)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Membership provider",
+      "for what": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Network peers are intended to verify every transaction through gossip verification, to authenticate the propagated model. What they read, and the exact test, are not stated. No poisoning or aggregation check is implemented.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Authenticity and validity of transactions, including the propagated model updates",
+      "who checks": "Peers in the network",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to mitigate single-node breaches, model poisoning (partly), privacy leakage, evasion, server-side, tampering and quantum attacks, but admits poisoning exposure. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Authenticated user in the network who turns intruder",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External adversaries seeking participants' data",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker compromising a single node",
+      "behaviour": "malicious",
+      "how many": "a single node",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data Poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy inference / compromising the privacy of user data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "model evasion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server-side attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "attacks from quantum computers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "single-node security breach",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "internal malicious peer",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated with sample clients on one GTX 1050 server using two weapon image sets, against FedAvg and FedProx. SecFedAvg took up to 72 minutes versus 13–15; no attacks were tested.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a server: NVIDIA GeForce GTX 1050 GPU, Intel Core i5, 8GB RAM, 500GB SSD, Windows 10; Hyperledger Fabric with Docker",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 5 and 3 (FedAvg, FedProx); 10 for SecFedAvg",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 (FedAvg, FedProx, two-data-set test); 50 (SecFedAvg in Table 6)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Weapon dataset 1 (Kaggle), 13,507 images of guns, knives and no weapons",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Weapon dataset 2 (Pistol classification), 9261 images in 102 classes",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time, SecFedAvg at 10, 50, 100 epochs",
+      "value": "12, 40, 72 minutes",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Training time, FedAvg at 10, 50, 100 epochs",
+      "value": "4, 8, 13 minutes",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Training time, FedProx at 10, 50, 100 epochs",
+      "value": "6, 10, 15 minutes",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Computational complexity versus conventional federated learning",
+      "value": "about 4 to 5 times higher",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "McEliece-LDPC encryption time, codeword length 100 to 400",
+      "value": "0.0730 to 0.3717 ms",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "McEliece-LDPC decryption time, codeword length 100 to 400",
+      "value": "0.0432 to 0.1675 ms",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Public key size, codeword length 100 to 400",
+      "value": "4500 to 66,000 bytes",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Gossip may miss malicious insiders, poisoning remains possible and computation is costly. The authors propose comparing peers' weights to suspend anomalous ones, and improving accuracy and computation time.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Gossip protocol might not identify a compromised internal malicious peer",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "System is prone to data and model poisoning; mitigations are only suggested",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Compare peers' weights to detect anomalies and temporarily suspend deviating peers",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Computational complexity is four to five times that of conventional federated approaches",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve accuracy and reduce computation time",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated only by simulation with sample clients on one server machine",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Model weights go to the server with no stated encryption or masking; only frames are encrypted",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

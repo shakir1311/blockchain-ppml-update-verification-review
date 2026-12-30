@@ -1,0 +1,378 @@
+{
+ "id": "3320",
+ "kind": "design",
+ "title": "Decentralized federated deep Q-learning for IoMT security: leveraging MK-VQFHE and blockchain with IPFS",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Medical IoT (IoMT) healthcare intrusion/attack detection",
+  "learning arrangement": "decentralised federated learning (blockchain-based, with a global server aggregating encrypted updates)",
+  "ledger type": "permissioned blockchain with IPFS off-chain storage",
+  "platform": "not stated",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Data and model updates are encrypted with MK-VQFHE (multi-key verifiable homomorphic encryption) so the global server aggregates encrypted updates. Key holder is not clearly stated; the data owner's private key decrypts results.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "global server / aggregator and cloud server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "data owner (private key)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "IPFS nodes / unauthorized users",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records FL tasks and model updates, validates integrity through PBFT, and provides identity. Only fixed-size IPFS content identifiers are stored on-chain; encrypted data sits off-chain in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS content identifier (CID) per file",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "FL tasks and model updates records",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in PBFT consensus nodes (fewer than a third faulty, implicitly) and in the data owner holding the private key. The paper claims no reliance on central providers but the global server still aggregates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PBFT consensus nodes (faulty-node bound)",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Global server aggregating encrypted updates",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "PBFT replicas verify each update's signature and hash; they see the encrypted update. MK-VQFHE offers verifiable computation by the verifier. No content-quality or poisoning check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature and hash of each encrypted model update",
+      "who checks": "each PBFT replica",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "correctness of delegated homomorphic computation via proofs",
+      "who checks": "verifier / client",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to replay, MITM, eavesdropping, tampering, DoS and spoofing, with percentages reported for six scenarios; the attacker share is not stated and no named poisoning test exists.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine consensus nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External attackers (man in the middle, eavesdropping, replay, data tampering, identity spoofing, denial of service)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 26,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Replay attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.8% vs PPFchain 98.6%, DEEP-FEL 98.1%",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Man-in-the-middle (MITM)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.7% detection",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Eavesdropping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.6% blocked",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.9% detection",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of service (DoS)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98.7% of DoS attacks reduced",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Identity spoofing",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "99.5% blocked",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Intel i3 PC with Python on three public datasets, 10–150 clients, 100 rounds, compared with BiLSTM, CNN, DNN, ANN, DBN, RNN and IBFT. Reports encryption time, blockchain latency, energy.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Python on Intel Core i3-7100, 8 GB RAM",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 30, 60, 100, 130, 150",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 to 100 nodes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "WUSTL-EHMS-2020",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ToN-IoT",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IoT Healthcare Security",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BiLSTM, CNN, DNN, ANN, DBN, RNN; IBFT; RSA, ECC, AES, Paillier",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier, ECC, Blowfish and AES (time of encryption)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPFchain; DEEP-FEL (attack scenarios)",
+      "page": 24,
+      "quote": "",
+      "source": "audit"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPFchain and DEEP-FEL (security evaluation over six attack scenarios)",
+      "page": 24,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encryption time (WUSTL)",
+      "value": "0.00325 s",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain latency per round, 150 clients (WUSTL)",
+      "value": "9.1 s, 41.6% overhead",
+      "measured on": "server",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "energy and latency (WUSTL)",
+      "value": "1.82 J/task; 52.3 ms",
+      "measured on": "not stated",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "on-chain storage",
+      "value": "46 bytes per file",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note key-management and computational overhead at scale, limited datasets, and plan Non-IID validation and further datasets. Evidence shows tests ran on one PC and blockchain overhead reaches about 43% per round.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Key management and computational overhead at scale need addressing",
+      "who says so": "the authors: a limitation",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Datasets may not represent diverse IoMT environments; Non-IID validation planned",
+      "who says so": "the authors: future work",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain overhead grows with clients",
+      "who says so": "the evidence in the paper",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

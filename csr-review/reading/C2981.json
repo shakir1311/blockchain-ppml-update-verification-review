@@ -1,0 +1,414 @@
+{
+ "id": "C2981",
+ "kind": "design",
+ "title": "Decentralized Reinforced Anonymous FLchain: A Secure Federated Learning Architecture for the Medical Industry",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical (psychomedical, EEG emotion data, hospital task initiator and patient clients)",
+  "learning arrangement": "decentralised (committee of edge devices replaces central server)",
+  "ledger type": "not stated (blockchain with cut-through, Mimblewimble-style)",
+  "platform": "not stated (own blockchain; mining difficulty 22)",
+  "consensus": "proof of work style mining (difficulty 22, block every 40 s) plus committee mechanism for aggregation"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are Paillier-encrypted and masked; ring signatures and wallet addresses hide client identity. Committee sees only ciphertext, but other clients can decrypt with the shared key; masks stop them. The PPK server could remove the protection.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central server, committee members and outsiders on the blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "clients (all non-committee clients receive SKhomo); PPK server distributed it",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "other clients who can decrypt the homomorphic ciphertext",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "committee members generate masks; each mask encrypted to its client's public key; PPK server could expose them",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "verifiers, malicious clients, and other parties on the blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody (signer's own private key)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "other clients (per-client masks encrypted with public key)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "each client holds its own private key",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain is the communication medium for models, masks and ring signatures between clients, committee and initiator. It is pruned by cut-through. Stored are encrypted models, encrypted masks, ring signatures and the global model. A reward institution does rewards off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "homomorphically encrypted local models",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ring signatures with public keys of clients",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted masks and accumulated mask",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SKhomo encrypted under each client's public key",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on the PPK server not being controlled by an attacker (it holds the key and masks), on the committee for aggregation and mask handling, and on the reward institution, which belongs to the task initiator. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PPK server",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "committee members",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "reward institution / task initiator (hospital)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Ring signatures are checked by the reward institution, which sees signatures and public keys but not the models. The task initiator evaluates each client's basic local model by cross entropy to set weights. No poisoning check on encrypted updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ring signature of each client's upload",
+      "who checks": "reward institution (and clients verifying signatures)",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "basic local model of each client against initiator data by cross entropy, to set weight",
+      "who checks": "task initiator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: resistance to curious server or committee, curious clients, inference attacks and identity exposure, via encryption, masks and ring signatures. Tested: only label flipping by 2 of 10 clients, which lowered accuracy. Poisoning defence is not provided.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious client",
+      "behaviour": "malicious",
+      "how many": "2 of 10 clients (20%) in the test",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "central server or committee members",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "other clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "PPK server controller",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping (malicious clients)",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 clients (20%)",
+      "result": "final accuracy below the expected 91%; drops in rounds 4 and 13 when malicious client selected",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "curious central server or committee",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "clients stealing models from each other",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on a self-collected EEG set with 10 clients and 20 rounds, comparing FL, FLchain and DRA-FLchain. Run time is close to FLchain, ring signature verification adds under 0.25 ms, and storage is lower than FLchain via cut-through.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "data set",
+      "value": "own EEG data set, 2040 samples, positive/negative emotion",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "traditional FL and FLchain",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "digital signature verification",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "not stated (equipment not described)",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "extra ring signature verification time over 20 rounds",
+      "value": "< 0.25 ms",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "run time per round vs FLchain",
+      "value": "not much difference; longer than FL due to mining delay (figure, minutes)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "storage cost (KB)",
+      "value": "significantly lower than FLchain (figure)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors say poisoning defence under encryption and reward fairness are future work. Evidence shows a small single-data-set test, only label flipping tested, privacy claims argued by one case study, and no equipment or small-device costs reported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "homomorphic encryption makes poisoning defence difficult; future focus",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "reward mechanism may pay clients who did not train; fairness to improve",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "controlling the PPK server exposes unencrypted models; only anonymity remains",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "privacy defences shown only by a case study with toy numbers; only label flipping tested",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "ring signature storage costs more than digital signature, so storage advantage over FLchain is modest",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "only 10 clients and one EEG data set, 20 rounds",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "id": "C1074",
+ "kind": "design",
+ "title": "FederoChain: A Lightweight Federated Learning and Blockchain Framework for Secure and Transparent Medical Diagnostics",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "medical diagnostics across hospitals (medical imaging)",
+  "learning arrangement": "central server (secure aggregator)",
+  "ledger type": "permissioned blockchain",
+  "platform": "Hyperledger Fabric or Ethereum testnet suggested; emulated in Python (hashlib, json) in the experiment",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays at each hospital. Updates are encrypted by an unnamed scheme; the aggregator decrypts the combined sum, so it holds the key. Other nodes reportedly cannot access the weights.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the hospital, including the central coordinator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "other individual nodes (encrypted updates, summed by the aggregator)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregator",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger records hashes of global models and updates or proofs, timestamps, round metadata and participant lists for audit, and announces rounds. A smart contract is deployed; aggregation and verification happen off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of the initial and each round's global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of model updates and participation proofs (proof-hash)",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Timestamps and participation round metadata",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of participants (hospital nodes) per round",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The single central aggregator must be trusted: it verifies proofs, decrypts the aggregate (so holds the key) and updates the global model. The paper states no assumption about blockchain nodes.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central secure aggregator node",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator verifies each hospital's proof (update hash and L2 norm), and norm clipping limits bad updates. The paper does not say whether the checker sees individual updates in plain form.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Proof containing the hash of the update",
+      "who checks": "the aggregator",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 norm of the update; norms are clipped",
+      "who checks": "the aggregator (verifies proofs); who clips is not stated",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to limit poisoned updates, prevent record tampering and keep data and weights private. Model inversion and collusion are acknowledged as open. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating hospitals (malicious participants)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Unauthorized parties accessing the system",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Individual nodes that might access or manipulate the weights",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned or adversarial updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering the training records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "unauthorized access to the system",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "individual nodes accessing and manipulating the weights",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion adversarial nodes",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Single-workstation Python simulation with three hospitals, an emulated ledger and two MedMNIST sets; only round time (25–40 s) is measured. Table I ends at 57.35% accuracy, although the text reports 86.7% for PathMNIST.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a single workstation; Python 3.12, PyTorch; ledger emulated with hashlib and json",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 hospital nodes (plus one secure aggregator)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "PathMNIST (107,180 images, nine classes)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PneumoniaMNIST (binary pneumonia X-ray)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Duration per training round (local updates, secure aggregation, blockchain recording)",
+      "value": "25–40 seconds",
+      "measured on": "simulation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Open issues: scaling, model inversion and collusion, dataset standardisation. Authors propose scalability tests, differential privacy, SMPC, homomorphic encryption, other diseases and clinical pilots. Evidence shows one trusted aggregator and no attack tests.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Model inversion and colluding nodes may harm the global model; stronger defences are needed.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scaling to many institutions may increase transaction volume and latency.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Add differential privacy, secure multiparty computation and homomorphic encryption.",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single central aggregator verifies proofs, decrypts the aggregate and updates the model.",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Pilot deployment in real clinical collaborations to validate feasibility and regulatory compliance.",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Testing used one workstation with an emulated ledger; no device-level costs are reported.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Institutions' training data need common standards for labelling and preprocessing.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

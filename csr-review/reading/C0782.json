@@ -1,0 +1,571 @@
+{
+ "id": "C0782",
+ "kind": "design",
+ "title": "BFLS-APIA: A Blockchain-based Federated Learning Scheme Against Poisoning and Inference Attacks for Resource-Limited Consumer Electronics",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "resource-limited consumer electronics (IoT devices, smartphones, wearables, home hubs) across multiple organisations",
+  "learning arrangement": "hierarchical (devices, organisation edge servers, cross-organisation aggregation with authority nodes)",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "FISCO BCOS",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Encoded ElGamal hides model updates under a round key that the key authority generates and the decryption authority reconstructs. For intra-organisation screening, updates are encrypted under the edge server's own key, which it can remove.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Edge servers, blockchain validators and eavesdroppers (cross-organisation round-key ciphertexts)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "KAN (generates the round secret) and DAN (reconstructs it from at least k shares)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Others in transit; not the organisation's edge server (intra-organisation screening)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Edge server (its own private key)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "Any party holding fewer than k shares of the round secret key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "KAN (creates the secret); DAN or any holder of at least k shares",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "Parties other than the target device or DAN (ElGamal-encrypted key shares)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "Target device or DAN (their private keys); KAN creates the shares",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain coordinates organisations and keeps provenance: training configuration, public keys, signed encrypted updates and global model records. It does not train, screen, aggregate or decrypt.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Training configuration (architecture, rounds, participant set, aggregation requirements)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public keys of devices, edge servers and authority nodes, and round aggregation key",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted encoded local model updates",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signatures, round identifiers and organisation identifiers",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted or authorised auxiliary key-share information for threshold recovery",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial model of the round",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model: recovered, or encrypted record and hash, depending on storage policy",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The key and decryption authorities must not collude and must follow the protocol; edge servers are assumed honest-but-curious; blockchain validators must meet consensus assumptions; share holders reaching the threshold must not collude.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Authority Node (KAN), dealer of the round key",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Decryption Authority Node (DAN), not colluding with KAN",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge servers (follow the protocol; screen and aggregate)",
+      "for what": "both",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Permissioned blockchain validators under consensus assumptions",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Share holders (fewer than k valid shares collected by colluders)",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each organisation's edge server screens updates by Euclidean distance to a weighted centre; the paper does not say clearly whether it reads individual updates. Signatures bind records to submitters. Aggregation correctness is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance of each local update from the geometric weighted centre; the largest-distance fraction is removed",
+      "who checks": "Organisation's edge server (formula text also says 'each device or the edge server')",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Digital signatures and append-only records bind submissions to organisations or edge servers, for traceback after disputes",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to mitigate poisoning, inference of updates, sub-threshold key recovery and record tampering. Only targeted label-flipping poisoning (4–40%) is tested; the others are argued, not tested. KAN–DAN collusion is out of scope.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating CE devices (may be compromised)",
+      "behaviour": "both",
+      "how many": "up to 40% evaluated in the experiments (poisoning ratios of 4% to 40% in Table IV)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge servers",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Key Authority Node and Decryption Authority Node (non-colluding)",
+      "behaviour": "follows the rules but curious",
+      "how many": "One KAN and one DAN; no collusion",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External observer of communication channels",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "4%, 10%, 20%, 30%, 40% poisoning ratio",
+      "result": "At 40%: 74.26% accuracy on CIFAR-10, 89.78% on Fashion-MNIST (no poisoning: 78.34%, 91.22%)",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "cross-round linkability",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "fewer than k shares reconstructing the secret",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "KAN-DAN collusion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "alteration of submitted records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "adaptive poisoning strategies",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one PC with virtual machines as edge servers, 100 devices, CIFAR-10 and Fashion-MNIST. BFLS-APIA took 401/388 minutes and 253.6/241.9 J per device over 300 rounds.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one machine (Nvidia GTX 3050, Intel i5-12400F, 32 GB RAM); Ubuntu virtual machines as edge servers",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 edge devices",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "300",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BlockFL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Practical Secure FL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Highly Efficient FL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTrust",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total training time, full scheme (CIFAR-10 / Fashion-MNIST)",
+      "value": "401 / 388 min",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time without encryption (CIFAR-10 / Fashion-MNIST)",
+      "value": "243 / 227 min",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time without blockchain (CIFAR-10 / Fashion-MNIST)",
+      "value": "389 / 365 min",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "End-to-end latency per round per device (CIFAR-10 / Fashion-MNIST)",
+      "value": "80.2 ± 2.4 / 77.6 ± 2.1 s",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Peak device memory (CIFAR-10 / Fashion-MNIST)",
+      "value": "118 ± 5 / 142 ± 6 MB",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Estimated energy per device over 300 rounds (CIFAR-10 / Fashion-MNIST)",
+      "value": "253.6 / 241.9 J",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Estimated energy per device per round (CIFAR-10 / Fashion-MNIST)",
+      "value": "0.845 / 0.806 J",
+      "measured on": "simulation",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Testing is simulated, image-only and label-flipping only; screening has no Byzantine guarantee; authorities must not collude. Authors propose physical devices, larger models, broader attacks, adaptive screening and distributed threshold protocols.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Security relies on KAN and DAN not colluding; authors propose distributed key generation and threshold protocols to reduce reliance",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Screening is only a pre-filter without Byzantine convergence guarantee",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only image classification, simulated CE deployment and label flipping were evaluated",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Test on physical devices and larger models, with broader poisoning strategies and adaptive screening for highly non-IID clients",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "For screening, updates are encrypted under the edge server's own key, so that server can remove the protection",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "On-chain encrypted model records make storage grow with model size and number of updates",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Encrypted aggregation adds substantial running time",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "More fine-grained accountability mechanisms and distributed threshold protocols",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

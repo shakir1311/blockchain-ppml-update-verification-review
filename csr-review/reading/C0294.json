@@ -1,0 +1,433 @@
+{
+ "id": "C0294",
+ "kind": "design",
+ "title": "Secure and adaptive prediction of post-TAVR outcomes: Integrating federated learning and blockchain for enhanced patient care",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT: post-TAVR pacemaker implantation risk prediction, hospitals and home ECG monitoring",
+  "learning arrangement": "central server (federated server aggregating hospital models; federated transfer learning)",
+  "ledger type": "permissioned private dual-chain consortium blockchain (PrimaryChain and SecondaryChain)",
+  "platform": "OpenDDS middleware, Filecoin off-chain storage, OpenICE simulated ECG; Raspberry Pi hospital nodes",
+  "consensus": "proof of authority (PoA)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw patient data stay local. Updates are stored encrypted in Filecoin, with only encrypted CIDs and ZKPs on-chain. Interpolated risk scores are shared instead of gradients. The aggregator fetches and uses the updates, so they are not hidden from it. Key holder not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "outside parties, off-chain storage",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "verifiers, chain participants",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers on the network",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "inference and inversion attackers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records pointers (CIDs) and ZKPs for model updates, runs smart contracts that verify them and enforce GDPR rules, and keeps an audit trail. PrimaryChain also holds clinical data. Model updates stay in Filecoin.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted CIDs (pointers) to model updates in Filecoin",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ZKPs",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Clinical and lab data, vital signs, ECG features on PrimaryChain",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Audit logs, imaging and model update records on SecondaryChain",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Pre-approved hospital validators must be trusted for ledger integrity, and a central server aggregates the updates. Trust in OpenDDS key management is implied. Nobody-trusted is not claimed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PoA pre-approved validator nodes (consortium hospitals)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central federated server",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "OpenDDS Security Plugins (encryption key management)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify ZKPs and pointers on-chain without seeing the content. PoA validator reputation filters nodes, and each update is audited on-chain. No content-quality check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "pointers and ZKPs of stored updates",
+      "who checks": "smart contracts on the blockchain",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature on model update notifications",
+      "who checks": "DDS participants",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "node reputation and on-chain audit of each update against malicious contributions",
+      "who checks": "smart contracts and PoA validators",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist model inversion, poisoning, backdoors, tampering and Sybil attacks. Only a Sybil attack was simulated, with throughput falling from 300 to 280 tx/s on PrimaryChain. The other claims are argued, not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Sybil nodes / malicious nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attackers inferring data from uploaded parameters",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "PrimaryChain latency 500 to 550 ms, throughput 300 to 280 tx/s; SecondaryChain stable",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor injection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a lab test-bed of one server, PCs, laptops and Raspberry Pi hospital nodes, with simulated ECG and two public datasets. Measured about 300 tx/s at 500 ms, Filecoin transfers of 30–45 s, and AUC 0.91. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Lab network: Xeon federated server, PC and laptop clients, Raspberry Pi 4 hospital nodes, Filecoin PC; simulated ECG via OpenICE",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 hospital nodes (Raspberry Pi) and 9 patient nodes",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Hospital A time-to-event PPI data (Tichelbäcker et al.) and Hospital B binary PPI data (Zhang et al.)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated ECG from OpenICE",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional middleware (40 ms latency) and local models; IPFS-only or centralized storage (qualitative)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "PrimaryChain latency",
+      "value": "500 ms (550 ms under Sybil with ZKPs)",
+      "measured on": "emulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PrimaryChain throughput",
+      "value": "300 tx/s (280 under Sybil)",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SecondaryChain latency and throughput",
+      "value": "700 ms; 100 tx/s",
+      "measured on": "emulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Filecoin upload/retrieval time",
+      "value": "30–45 s for a 50 MB file",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Filecoin storage cost",
+      "value": "0.002 FIL per GB (about $0.8 per year)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "OpenDDS latency",
+      "value": "15 ms, 40 ms for 100 nodes",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit simulated ECG data, heavy memory demands on Raspberry Pi, and non-trivial ZKP cost on weak devices. Future work is quantum-boosted FL and blockchain security. The attacks tested are few.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Simulated ECG data cannot reproduce real patient signals",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Dual chain, Filecoin and OpenDDS on Raspberry Pi needed memory optimisation",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "ZKP generation and verification latency is non-trivial on low-resource devices",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only a Sybil attack was simulated; poisoning and inversion are claimed without tests",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Future research on quantum-boosted federated learning and blockchain security",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

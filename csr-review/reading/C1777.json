@@ -1,0 +1,465 @@
+{
+ "id": "C1777",
+ "kind": "design",
+ "title": "Blockchain-Based Efficiently Privacy-Preserving Federated Learning Framework Using Shamir Secret Sharing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "consumer electronics",
+  "learning arrangement": "decentralised",
+  "ledger type": "not stated (described only as a public platform)",
+  "platform": "FISCO BCOS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients are masked, split and Shamir-shared so the blockchain and other participants cannot read individual updates; each participant holds its own mask. Cosine-similarity computation also blinds the previous global model with the task publisher's secrets.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "blockchain, other participants and attackers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each participant (its own mask Ri)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "public chain readers: one part of the masked gradient is kept private, the other published",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each participant (keeps ri,1)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "nodes holding fewer than t shares; the global model is rebuilt only with t sums",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "any t share-holding nodes together",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "participants computing cosine similarity",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "task publisher (keeps p2 and S)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: it holds task data, masked gradient parts, addresses and aggregation results, distributes parts, scores gradients by cosine similarity, weights rewards and rebuilds the global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task description, timestamp and initial global model W0",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task parameters (goal, total reward, similarity minimum, participants per round, timeout)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Part ri,2 of each masked gradient",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Participant addresses",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment com(r1,1, r1) (shown only in Fig. 2)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Dsiz and Bsiz values computed from each participant's gradient",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Sums of secret shares (sumt_i)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Lists of participants whose shares were received",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trusted environment or hardware is needed, but the design still relies on at least t share-holding nodes, the blockchain's smart contracts, and the task publisher.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain nodes holding shares (threshold t)",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain and its smart contracts",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task publisher",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The blockchain scores each gradient by cosine similarity, using values participants compute from their own gradients and blinded model data. The score weights rewards. No proof of correct training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity between each participant's gradient and the previous global model; used as contribution weight",
+      "who checks": "blockchain (from Dsiz and Bsiz computed by participants)",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover gradient leakage, poisoning, single-point failure and tampering. Only malicious participants uploading low-quality gradients (up to 50%) were tested; no privacy attack was carried out.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participants",
+      "behaviour": "both",
+      "how many": "up to 50% malicious participants (evaluated in the experiments: 0%, 10%, 30%, 50%)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious attackers intercepting or fabricating gradients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks (malicious participants uploading low-quality gradients)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0%, 10%, 30% and 50% malicious participants",
+      "result": "said to outperform original FL (Fig. 6); no accuracy number stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks / gradient analysis and gradient leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with task information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one Ubuntu PC with FISCO BCOS, CIFAR10, 20 clients and 10 nodes, against original FL and BFCL. Running times were measured across dropout rates; communication is given as formulas and unlabelled-value plots.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on Ubuntu 18.04 (Intel i7-8700K, GTX 1080Ti, 16 GB RAM) with FISCO BCOS",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 local clients (accuracy also reported for 30)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Original / centralized plaintext FL [48]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFCL [49], blockchain FL with committee consensus",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain aggregation time per iteration, proposed scheme",
+      "value": "48s/50s at 0% dropout to 80s/88s at 30% (meaning of paired values not stated)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Client total time per iteration, proposed scheme",
+      "value": "14s/18s at 0% dropout; 13s/18s at 30%",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Server aggregation time per iteration, original FL (baseline)",
+      "value": "34s/36s at 0% dropout; 30s/31s at 30%",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain aggregation time per iteration, BFCL (baseline)",
+      "value": "20s/31s at 0% dropout to 91s/97s at 30%",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Masking input time",
+      "value": "2s/3s at 0% to 30% dropout",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Masked model collection time",
+      "value": "3.5s/4s at 0% dropout to 6s/9s at 30%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Unmasking output time",
+      "value": "27s/32s at 0% dropout to 44s/49s at 30%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total time of the three steps",
+      "value": "32.5s/39s at 0% dropout to 52s/61s at 30%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Communication and runtime grow with participants and dropouts; testing is one simulated setup with one dataset. The authors propose countermeasures against adversarial attacks and a more efficient consensus algorithm.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Countermeasures against adversarial attacks remain to be explored.",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "A more efficient consensus algorithm is to be designed.",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Aggregation-phase communication rises sharply with the number of participants.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Recovering dropped participants' gradients adds computation and runtime.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The similarity score is described as a reward weight; no filtering of bad gradients from aggregation is described.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The only attack tested is malicious participants with useless low-quality data; no privacy attack is run.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "All participants can read the stored data, which the authors note may invite curiosity about others.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "id": "C2717",
+ "kind": "design",
+ "title": "ESB-FL: Efficient and Secure Blockchain-Based Federated Learning With Fair Payment",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "smart healthcare; medical image detection across hospitals (chest X-ray)",
+  "learning arrangement": "central aggregation: one miner, chosen at random, aggregates the updates of the other miners",
+  "ledger type": "not stated",
+  "platform": "open-source mini_blockchain project; Python",
+  "consensus": "useful work: a trained model meeting the task replaces the hash puzzle and miners validate the block; the task publisher runs \"Proof of State (PoS)\" to pick the aggregation node"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local gradients are encrypted with a new function encryption scheme (NDD-FE). The aggregation node decrypts only the average, using its own secret key and a function key from the task publisher; neither should read a single gradient.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the aggregation node, the task publisher and any outside adversary",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "split: the aggregation node holds its own secret key and the function key (opens only the weighted sum); the task publisher holds the key that generates the function key",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain publishes tasks, records task and model information in signed block headers, lets miners validate the final model, and pays rewards by smart contract. It stores signatures, model hash, link and accuracy; the model itself sits off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "training task: publisher's public key, status, data set requirements, initial model link, expected accuracy and time, rewards",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "digital signature of task information and participating miners",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "digital signature of the global model's hash, link and accuracy",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reward transactions from the task publisher to the participants",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The task publisher and the aggregation node must not collude, and participating miners must validate the new block correctly. For fair payment, the paper claims that no trusted party is needed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "task publisher and aggregation node (must not collude; the publisher stays out of training)",
+      "for what": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participating miners who validate the new block",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No party checks individual updates. The aggregation node tests the accuracy of the decrypted global model each round; miners and the smart contract check the final model's accuracy before the block and payment.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "accuracy of the aggregated global model against the task requirement, each round",
+      "who checks": "aggregation node",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "the new block: participant list and whether the final model's accuracy meets the requirement",
+      "who checks": "participating miners",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "accuracy of the final model against the task requirement before payment",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to stop reconstruction of private data from gradients, erroneous blocks, unpaid work and rewards for inadequate models. These are argued or proved only; no attack is tested. Publisher-aggregator collusion is assumed away.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "any unauthorized adversary seeking private training data",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregation node, trying to learn a single gradient",
+      "behaviour": "not stated",
+      "how many": "one",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "task publisher, trying to learn a gradient with its secret key",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage; reconstructing private medical data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "aggregation node publishes an error block",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "task publisher does not pay rewards after getting the model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "training models lazily or with low accuracy",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of task publisher and aggregation node",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one Linux server with 100 miners and chest X-ray images. Training took 4.3 h against 7.4 h for PEFL; encrypting a gradient took 23.33 s and decrypting 37.44 s. Accuracy fell 1-2% against unencrypted learning.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "one Linux server: Intel Xeon E5-1650 v4 at 3.60 GHz, 64 GB RAM, GTX 1080 Ti",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 miners (aggregation time reported for 10 nodes)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100 registered miners",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "set large enough, such as 1000 iterations",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "chest X-ray image (pneumonia) data set; 80,000 generated training images, 1,000 test images",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PEFL (homomorphic encryption)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lu's scheme",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kumar's scheme",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "baseline federated learning without encryption",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "own framework without DGC compression",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "model training time (80,000 images)",
+      "value": "4.3 h (PEFL 7.4 h)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption time per gradient",
+      "value": "23.33 s (PEFL 45.28 s)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "decryption time per gradient",
+      "value": "37.44 s (PEFL 47.51 s)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "model aggregation time (10 nodes)",
+      "value": "6.44 min (PEFL 8.03 min)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "block publishing time",
+      "value": "< 1 h",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "task reward time",
+      "value": "< 1 min",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "cumulative communication and computation time",
+      "value": "about 43 min at about 90 epochs (PEFL about 54, Lu's about 48, Kumar's about 86 min)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "ciphertext size",
+      "value": "about 512 bits",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors assume no publisher-aggregator collusion and stable networks, and report a 1-2% accuracy loss and extra training time. Attacks are untested, single updates go unchecked, and costs are server-only. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "the task publisher and the aggregation node are assumed not to collude",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "security is analysed only in theory; no attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "only the accuracy of the aggregated model is checked, by one aggregation node, not each miner's update",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "costs are measured on one server only",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "compression and encryption cost 1-2% accuracy against unencrypted federated learning",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "training takes longer than the unencrypted baseline, a trade-off for security",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "participants' networks are assumed to be stable",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "one data set, split equally among the miners",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,397 @@
+{
+ "id": "C1287",
+ "kind": "design",
+ "title": "Design of an improved model using federated learning and LSTM autoencoders for secure and transparent blockchain network transactions",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "financial transactions on blockchain networks (fraud and anomaly detection)",
+  "learning arrangement": "central server (central aggregator); the paper also says aggregation occurs on the blockchain",
+  "ledger type": "private",
+  "platform": "Ethereum (Solidity, Ganache simulator)",
+  "consensus": "voting; 75% of participating nodes must agree"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on each node. Updates get Gaussian noise, then Paillier homomorphic encryption, so the aggregator combines ciphertexts; nodes hold the private keys. Secure aggregation is also named but not detailed.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other nodes and the aggregator (data are not shared)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "an adversary with additional information; aggregator not specifically named",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the central aggregator, which computes on ciphertexts",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the nodes (each decrypts with its private key)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts on private Ethereum receive and record model updates, validate them by node voting, and aggregate accepted ones into the global model. The updates, noisy and encrypted, are recorded on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates (noised and Paillier-encrypted)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper calls the design trustless, yet it relies on a 75% node majority to validate updates, a central aggregator to combine them, and nodes holding the decryption keys.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "node majority voting on updates (at least 75%)",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "central aggregator",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participating nodes holding private decryption keys",
+      "for what": "privacy",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract and voting nodes validate each update against predefined criteria and the global model. The criteria, and how encrypted updates can be inspected, are not stated. Aggregation is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validity of each local update against predefined criteria and the current global model",
+      "who checks": "validation smart contract and voting nodes (75% must agree)",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity and authenticity of submitted updates (mechanism not detailed)",
+      "who checks": "validation smart contract using consensus",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against data inference and tampering, neither tested. Only fraudulent-transaction detection is tested (CNN precision 97.0%, LSTM autoencoder 96.3%). No attack on federated training is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "adversary with additional information trying to infer individual data points",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "sensitive inferences",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (tamper resistant / tamper-proof)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "fraudulent transactions (anomalies)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "share of attackers not stated; 10% of CNN training transactions fraudulent",
+      "result": "CNN precision 97.0%, recall 96.5%, ROC-AUC 0.98; LSTM autoencoder precision 96.3%, recall 95.1%",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated 100-node network with Ganache, synthetic, Bitcoin and Ethereum transaction data, against three baselines. Reported: training 180 s, inference 5 ms, memory 500 MB, validation 120 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (simulated blockchain network; Ganache); equipment not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 nodes (a 5-node illustration is also given)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "synthetic financial transactions (10,000 to 50,000 per node)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Bitcoin and Ethereum transaction data sets",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method3 (account-weighted graph transaction sharding, Li and Ning)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method14 (reference 14, blockchain interoperability survey)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method17 (TRacer graph-based transaction tracing)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "smart contract validation time (average)",
+      "value": "120 ms",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "update submission time per node (5-node example)",
+      "value": "45–55 ms",
+      "measured on": "emulation",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "training time",
+      "value": "180 s",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "inference latency per sample",
+      "value": "5 ms",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "memory usage",
+      "value": "500 MB",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note homomorphic encryption overhead and propose lighter encryption, tuned differential privacy, richer validation, personalised federated learning, hybrid fraud models and wider real-world testing. Attacks on training are untested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Homomorphic encryption adds computational overhead; optimised, lightweight schemes are future work.",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy protections are evaluated only by their effect on accuracy; no attack on updates is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregation relies on a central aggregator.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Extend smart contracts with more sophisticated validation protocols and automated dispute resolution.",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Tune differential privacy with other noise distributions to balance privacy and accuracy.",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Apply the framework to massive real-world data sets in health care, supply chain and IoT.",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Hybrid CNN with RNN or transformer models and unsupervised methods to detect unseen fraud patterns.",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Personalised federated learning to meet each node's needs while keeping a generalising global model.",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

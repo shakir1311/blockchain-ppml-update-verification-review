@@ -1,0 +1,579 @@
+{
+ "id": "C3224",
+ "kind": "design",
+ "title": "Proof-of-Contribution-Based Design for Collaborative Machine Learning on Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Data marketplace for collaborative/federated learning (not specific to IoT)",
+  "learning arrangement": "Central aggregator working off-chain, coordinated by a smart contract, with IPFS storage",
+  "ledger type": "not stated",
+  "platform": "Ethereum smart contracts mentioned for proof verification; no deployment reported",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on trainers' devices. Local models are encrypted on IPFS, but the aggregator decrypts them and sees each one. Trainers may optionally add differential privacy noise. Zero-knowledge proofs let the contract verify without seeing secret inputs.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data never leave the trainer)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "everyone but the aggregator, for local models stored on IPFS",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "aggregator (Diffie-Hellman shared secret with each trainer)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "recipients of the local model, including the aggregator (optional)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifier (smart contract): the aggregator's secret inputs, such as models",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A smart contract registers trainers, records content identifiers, trainer addresses, proofs and contributions, verifies zero-knowledge proofs, controls round progression and pays rewards. Models and datasets stay off-chain on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task description: model description, training hyperparameters, reward amount, deposited tokens",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CIDs of the project owner's validation and test datasets",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Trainers' public keys and blockchain account addresses",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CIDs of encrypted local models",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CIDs of base and aggregated global models",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Benign trainer IDs (addresses)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proofs (outlier detection, aggregation, contribution, validation accuracy)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Contribution vector of honest trainers",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregator must be trusted for privacy, since it decrypts every local model; its computations are checked by proofs. Outlier detection assumes an honest majority of trainers, and the factory contract must function as intended.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of trainers",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Factory contract (that creates each project's smart contract)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator decrypts local models and checks them for outliers and contribution. The smart contract verifies zero-knowledge proofs of outlier detection, aggregation, contribution assessment and validation accuracy, without seeing the updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cross-round cosine similarity of each trainer's model against a threshold, to detect an attack",
+      "who checks": "aggregator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cross-trainer Euclidean distance to the average model; models beyond μ+σ are removed",
+      "who checks": "aggregator",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Contribution of each local model to accuracy (randomized leave-one-out)",
+      "who checks": "aggregator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Proof that outlier detection was computed correctly",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Proof that the aggregated model was computed correctly",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Proofs of contribution assessment and per-round validation accuracy",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims robustness against poisoning trainers, a cheating aggregator and a payment-evading or cheating project owner. Only Byzantine (random model) and backdoor (scaled weights) attacks were tested, with 90–100% removal accuracy.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Trainers",
+      "behaviour": "malicious",
+      "how many": "minority (honest majority assumed)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Outside attackers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator",
+      "behaviour": "malicious",
+      "how many": "one (the single aggregator)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Project owner",
+      "behaviour": "malicious",
+      "how many": "one (the single project owner)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine attack (random models)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 8 trainers",
+      "result": "Cross-round 100% and cross-trainer 100% accuracy (LR and ResNet-56)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack (scaled-up weights)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 8 trainers",
+      "result": "Cross-round 100%; cross-trainer 90% (LR), 100% (ResNet-56)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregator uploading incorrect results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "project owner evading payment",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "cheating project owner sending a biased or imbalanced test dataset",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "project owner deploying a malicious smart contract",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "not stated (learning about private datasets)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Building blocks were tested separately: simulated trainers for outlier detection and contribution, and ZKP proving on an AWS instance. Full-system proving took 75 s (LR) to an estimated 2.5 h (DLRM); verification 3 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation of trainers and aggregator on an in-house Ubuntu 20.04.2 machine, AMD EPYC 7502 CPU",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "ZKP tests on a server: AWS m5a.4xlarge, 16 CPU cores, 32 GB",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "8 trainers (outlier detection); 5 (contribution assessment)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 (outlier detection)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Criteo Terabyte Dataset",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Shapley value (SV)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "GTG-Shapley",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Full ZKP system proving time, LR",
+      "value": "75.364 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Full ZKP system proving time, MLP",
+      "value": "591 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Full ZKP system proving time, DLRM (estimated)",
+      "value": "2.5 h",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof verification time",
+      "value": "3 ms",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof size (Groth16)",
+      "value": "128 bytes",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Single model inference proving time (LR / MLP / DLRM)",
+      "value": "4.21 s / 22.375 s / 401 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Full-system circuit size (LR to DLRM)",
+      "value": "5,605,226 to 661,118,783 gates",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Share of ZKP circuit for contribution assessment (RLOO), LR / MLP / DLRM",
+      "value": "81.1% / 70.6% / 96.4%",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The aggregator sees every local model; contribution proofs are costly; faster, short proofs and trainer selection are left open. Testing used simulated trainers and two attacks, with no on-chain costs reported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The single aggregator decrypts and sees each individual local model",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Contribution assessment (RLOO) is the proving bottleneck and extremely costly",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Achieve both efficient prover time and short proof size",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Trainers and aggregator are simulated on one machine; building blocks only, with no gas or on-chain cost reported",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only Byzantine and backdoor attacks by trainers are tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Selecting trainers in a verifiable, privacy-preserving way is out of scope",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "No universal way yet to evaluate trainer contributions accurately",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

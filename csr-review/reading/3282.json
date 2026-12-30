@@ -1,0 +1,465 @@
+{
+ "id": "3282",
+ "kind": "design",
+ "title": "Blockchain-Enabled federated learning framework with cantor filtering and reed–Solomon coding for secure healthcare IoT systems",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare IoT / Internet of Medical Things (PPG blood pressure)",
+  "learning arrangement": "hierarchical: clients in cyclic subgroups with local servers, aggregated at a MEC server; blockchain stores model hashes",
+  "ledger type": "consortium (permissioned) blockchain",
+  "platform": "Hyperledger Fabric, with Ethereum/Solidity smart contracts (hybrid)",
+  "consensus": "Proof-of-Filtering (Cantor filtering plus Nine Men's Morris puzzle; conveners, certifiers, confirmers)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates are not hidden from the aggregator. RSA encrypts subgroup-server messages in transit, but the MEC server holds the private key and decrypts them. No differential privacy, homomorphic encryption or secure aggregation is used.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers on the channel between subgroup servers and the MEC server",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "MEC server (generates RSA keys and decrypts)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain stores the global model hash, filtered-dataset hashes, filtering scores and metadata, and logs rewards. Smart contracts handle registration, score and integrity checks, and incentives. Bulk data stays off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of global model update",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of each node's filtered dataset",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "PoF filtering values and Nine Men's Morris solution",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "metadata: training epoch, participating subgroup servers, accuracy metrics",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reward logs",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The MEC server must be trusted: the adversary is assumed not to control it, and it issues credentials, holds the RSA keys, forms subgroups and aggregates globally. The authors note this logical centralisation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "MEC server",
+      "for what": "both",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "MEC server as credential issuer",
+      "for what": "privacy",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Checks are done by clients (Cantor filtering), subgroup servers (update norm bounds), the MEC (RS decoding) and certifier nodes (PoF, RS integrity, signatures). Subgroup server and MEC see updates in full; the chain stores only hashes.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "retention ratio of filtered data against threshold",
+      "who checks": "clients and peers (hash comparisons or summaries)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "update norm or direction deviation from historical statistics",
+      "who checks": "subgroup server",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "RS decoding detects and corrects dropped or corrupted symbols",
+      "who checks": "MEC server",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "PoF proof, RS integrity and signatures before block append",
+      "who checks": "certifier nodes",
+      "sees the update": "partly",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to mitigate poisoning, Sybil, Byzantine, DDoS, replay and cryptographic attacks. Poisoning, Sybil, replay and DDoS were simulated; Byzantine behaviour and collusion were argued only. Share of dishonest nodes is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "PPT adaptive adversary compromising devices, subgroup servers or blockchain nodes (not the MEC server)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "clients in the incentive mechanism",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (gradient scaling/inversion, label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "5.7% attack success vs 23.9% BlockFL, 34.6% BFLC, 30.4% DeepChain",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30% malicious clients",
+      "result": "lowest attack success rate across attack types; number not stated in text",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DDoS attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 40%, 60% of ledger nodes flooded",
+      "result": "9.7% attack success vs 26.6–30.0% baselines; availability kept at 60% nodes attacked",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "replay probability 0.1–0.3",
+      "result": "lowest success rate; value not stated in text",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion / Byzantine behavior",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "interception of updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one laptop-class PC with NS-3, Hyperledger Fabric and Ethereum tools, using PPG-BP, 100 clients and 10 rounds. Compared with BlockFL, BFLC and DeepChain; shorter execution time, lower latency and energy. Costs are not from real devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on PC (Intel i5 quad-core 1.60 GHz, 8 GB RAM) with Kubernetes, Hyperledger Fabric, NS-3",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "PPG-BP (PhysioNet)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BlockFL",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLC",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DeepChain",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "execution time",
+      "value": "12.6 s (BlockFL 22.3, BFLC 18.7, DeepChain 16.9)",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication latency",
+      "value": "122.7 ms (BlockFL 178.6, BFLC 172.7, DeepChain 205.1)",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput",
+      "value": "94.5 tx/s",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "mining time",
+      "value": "2.66 s (PoW 3.77, PoS 4.97, PBFT 4.48)",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "block propagation delay",
+      "value": "0.45 s (PoW 1.16, PoS 1.17, PBFT 0.98)",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy per round",
+      "value": "lowest among compared models; no numeric value in text",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain storage growth",
+      "value": "substantially lower than baselines; no numeric value in text",
+      "measured on": "simulation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit reliance on accurate CSI, a semi-honest incentive model, no full malicious or collusion modelling, and MEC centralisation. Future work: quantum-resistant crypto, HIPAA/GDPR auditing, decentralised subgroups. Tests were simulated only, on one PC.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "MEC server central role gives logical centralisation and a possible bottleneck",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "fully malicious behaviour such as collusion not comprehensively modelled",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "CSI-based power allocation assumes accurate channel information",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "updates are readable by the MEC server; only RSA in transit, no privacy-preserving aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "evaluation only in simulation on a single low-spec PC",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "quantum-resistant cryptography, HIPAA/GDPR compliance with privacy auditing on the blockchain",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "further decentralisation of subgroup management and stronger adversarial models",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

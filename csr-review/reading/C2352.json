@@ -1,0 +1,509 @@
+{
+ "id": "C2352",
+ "kind": "design",
+ "title": "VDFChain: Secure and verifiable decentralized federated learning via committee-based blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general decentralised federated learning; healthcare discussed as an application",
+  "learning arrangement": "decentralised, with a committee of participants and a leader aggregating",
+  "ledger type": "not stated",
+  "platform": "Ethereum (gas consumption)",
+  "consensus": "committee-based blockchain; committee leader elected by internal competition"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Pairwise and self masks hide each participant's gradients from the committee, blockchain and other participants; secret-shared mask secrets handle dropouts. A trusted authority issues the keys. The aggregate is not concealed.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "committee, blockchain observers and other participants",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Participants (pairwise keys, self-mask seed); the trusted authority generates the key pairs; secrets are rebuilt from t shares",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any party holding fewer than t shares (mask seeds and participants' secret keys)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "any t participants together; the committee rebuilds secrets from uploaded shares",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "blockchain and non-recipients (key and seed shares sent between participants)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the sending and receiving participants (agreed key); trusted authority generates the key pairs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the on-chain polynomial commitments",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data is used locally; only gradients are uploaded)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers participants, relays keys, masked gradients and commitments; its smart contract verifies the committee's aggregation; it records results and lowers leaders' credit. Keys, shares, gradients, commitments, global model and results are on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Participant identifiers and public keys",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted shares of mask seeds and secret keys",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Unmasking shares (offline participants' secret keys, online participants' mask seeds)",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Masked (encrypted) gradients",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verifiable aggregation commitments (VAC) per participant",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated gradients / global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification results and records",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public parameters: initial model, learning rate, loss function, random generator",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification keys written to the smart contract",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted authority that generates all keys and the trapdoor must not collude; participants are assumed to follow the protocol (honest but curious); the blockchain is assumed secure. The committee is not fully trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (honest but curious)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain and its smart contract",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract checks the committee's aggregate against participants' polynomial commitments, without seeing individual gradients. The committee checks digital signatures on uploads. No check of update quality or training.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Committee's aggregated gradient matches the sum of participants' polynomial commitments",
+      "who checks": "smart contract",
+      "sees the update": "partly",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Digital signature of each participant's upload",
+      "who checks": "committee",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist gradient inversion, malicious committee aggregation, collusion and tampering, using proofs and arguments only; no attack is run experimentally. Poisoning by participants is left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participants",
+      "behaviour": "follows the rules but curious",
+      "how many": "all participants",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Committee members",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Corrupted participants colluding with semi-honest ones",
+      "behaviour": "both",
+      "how many": "not stated (k in the proof)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary reading the open blockchain",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient reversal attack / gradient inversion attack (GIA)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregation / Byzantine attacks of committee members",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks among committee members",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering attacks on shared data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks by malicious participants",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Python prototype on one workstation, using MNIST, compared with VerifyNet and VeriFL. Computation, communication and gas were measured; up to 500 participants. Blockchain node count and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Prototype on one machine: Ubuntu 20.04, Intel i9-10900K, 64 GB RAM, RTX 3080; participants simulated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 to 500 participants (gas figure); 500 in Table 4",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 to 500 iterations (accuracy figure)",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (non-IID by random sampling)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VerifyNet (Xu et al., 2019)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VeriFL (Guo et al., 2020)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Verification gas versus gradients per participant",
+      "value": "about 1.8 million gas at 2,000 gradients to about 8.2 million gas at 10,000",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Verification gas versus number of participants",
+      "value": "about 8.0 to 8.2 million gas for 100 to 500 participants",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Preparation time per participant",
+      "value": "about 0.47 s at 10,000 gradients",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Verification time",
+      "value": "about 0.14 s at 10,000 gradients",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Participant outgoing communication, Round 1 (key sharing)",
+      "value": "19.62 KB (500 participants)",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Participant outgoing communication, Round 2 (masked gradients plus commitment)",
+      "value": "19.53 KB + 0.125 KB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Participant outgoing communication, Round 3 (unmasking)",
+      "value": "31.25 KB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain outgoing communication, Round 0 (key broadcast)",
+      "value": "63.11 KB",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design assumes honest-but-curious participants and a trusted authority; poisoning defence (cosine similarity, credit scoring) is future work. Verification gas is costly, no attack is tested, and evaluation used one machine.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only suits honest-but-curious participants; poisoning by malicious participants is not defended",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Add a scoring function using cosine similarity and credit values to detect poisoned gradients",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A trusted authority that does not collude is assumed",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "On-chain verification maps each aggregated gradient to a curve point, which is computationally heavy",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Beyond about 380 participants, verification time exceeds VeriFL's",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure only overheads and accuracy; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

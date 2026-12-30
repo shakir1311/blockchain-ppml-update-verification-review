@@ -1,0 +1,305 @@
+{
+ "id": "C2290",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "Federify",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "federated learning smart contract (FLSC)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "threshold ElGamal (additively homomorphic, on the Baby Jub Jub curve)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "model owners (MOs) each hold a private key; at least t of m must take part in decryption",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Goerli test network, Solidity smart contracts",
+   "page": 12,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof of stake (Ethereum)",
+   "page": 9,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "encrypted local model parameters S, sent in transactions and added to the encrypted class parameters",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "zkSNARK proofs sent in transactions with updates, partial decryptions and divergence metrics",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "encrypted aggregate, replaced by successive partial decryptions until it is decrypted",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "model owners' addresses and the global public key P combined from their public keys",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "deposits and funds of model owners, their number of decryption participations, and data owners' divergence metric DM",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "zkSNARK verification keys in the verifier contracts, and scheme variables",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "zero-knowledge proof",
+    "what": "zkSNARK that the local means and variances are computed correctly from the local data and encrypted correctly under the global public key",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "zero-knowledge proof",
+    "what": "zkSNARK that each model owner's partial decryption of the aggregated global model is correct",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "divergence of the local from the global model, computed by the data owner and proven by zkSNARK, to set the reward (designed, not implemented)",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "gas or fees",
+    "value": "With 15 features: 4,027,268 gas per update of a new class, 2,152,839 for an already submitted class, 1,722,832 per partial decryption, 10,551,459 for FLSC deployment",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "6.62 GB of storage for a data owner (15 features, batch size 500); 128 MB for a model owner",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/qatkk/FederatedNaiveBayesZKP",
+   "page": 9,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Data owners train Gaussian naive Bayes models and submit threshold-ElGamal-encrypted parameters with zkSNARK proofs of correct computation; a public smart contract verifies the proofs and adds the ciphertexts, and model owners jointly decrypt the aggregate.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On the Goerli test network, a model update cost 0.94 to 4.03 million gas for 5 to 15 features, compared with Ethereum's limit of 30 million; proving needed 6.62 GB of storage at 15 features and batch size 500.",
+   "page": 12,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Data poisoning remains possible, since the proofs only tie the parameters to the local data.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "A client may still infer information from the partial global model.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "zkSNARKs need sufficient memory, which grows with the number of constraints.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Ensure scalability, for instance by studying layer two solutions or sidechains.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incorporate other, more complex learning models.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Explore other incentive functions and their effect on computational cost and learned models.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list zkSNARK as a concealing method; reading 2 does not.",
+   "decision": "No row: the proof accompanies an already encrypted update as evidence, and training data would not otherwise be shown.",
+   "page": 6
+  },
+  {
+   "field": "methods.conceals",
+   "difference": "Both readings say both; the sheet says updates.",
+   "decision": "Updates: only the local model parameters are encrypted; training data stay with the data owner and are never sent.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 and the sheet list managing identity; reading 2 omits it.",
+   "decision": "Included: model owners register in the contract, which saves their addresses and public keys.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet lists recording the training; both readings omit it.",
+   "decision": "Omitted: the passage speaks of transparency through coordination, not of a recording role.",
+   "page": 12
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 and the sheet list verification keys; reading 2 omits them.",
+   "decision": "Included: the verifier contracts on the chain are said to contain the Verification Key.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and the sheet separate correct encryption from correct training; reading 2 merges them.",
+   "decision": "Merged: both programs form one proof verified in one step, and neither tests the sender or later changes.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Concealment for the partial decryption proof: reading 1 says does not apply, reading 2 says yes.",
+   "decision": "Does not apply: the check concerns only the aggregated global model, not a single update.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Method for the divergence metric: reading 1 says distance, reading 2 says zero-knowledge proof.",
+   "decision": "Distance: the quality measure is a Kullback-Leibler or Bhattacharyya divergence; the proof only attests its computation.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds outlier rejection, public auditability and the model owners' performance test.",
+   "decision": "Omitted: outliers are handled in preprocessing, auditability is no step, and the test concerns the finished global model.",
+   "page": 9
+  },
+  {
+   "field": "costs",
+   "difference": "The readings give different gas ranges; the text's 6.62 GB differs slightly from the Table 2 sum.",
+   "decision": "Gas values confirmed in Table 4; 6.62 GB kept as stated in the text (Table 2 sums to 6.3 GB).",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "The readings and the sheet choose different limitations: ZoKrates numbers, unimplemented algorithms, memory, collusion.",
+   "decision": "Memory need kept as stated by authors; ZoKrates drawback is worked around, non-collusion is an assumption, implementation scope is a choice.",
+   "page": 12
+  }
+ ]
+}

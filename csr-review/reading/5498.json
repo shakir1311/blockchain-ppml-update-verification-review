@@ -1,0 +1,328 @@
+{
+ "id": "5498",
+ "kind": "design",
+ "title": "Double Robust Federated Digital Twin Modeling in Smart Grid",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "smart grid digital twin, residential load forecasting (IIoT)",
+  "learning arrangement": "decentralised with base stations aggregating (blockchain-enhanced FL; smart contract aggregation)",
+  "ledger type": "not stated",
+  "platform": "not stated (blockchain simulated; PyTorch for models)",
+  "consensus": "Proof of Distribution (PoD), conformal-score based"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Only the sampled raw data subsamples are encrypted (distance-preserving orthogonal transformation) before going to the chain. Model updates are not concealed from the aggregating smart contract; the paper only says blockchain transmission guarantees privacy.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "other parties reading the blockchain",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated (one common random orthogonal matrix used for all subsamples)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain runs the PoD consensus and conformal scores, triggers training, aggregates models via smart contract, caches models in blocks, handles data retrieval and access, and logs events for audit. It stores encrypted subsamples, models and event records.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted subsamples of users' load time series",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local and global model parameters (cache in blocks)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "conformal scores of users",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "retrieval and sharing event records",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper makes no explicit trust statement. The design implicitly relies on the base stations/smart contract for aggregation and on the committee of high-score users for reputation, which assumes the top-scored users are honest.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Base stations (super nodes) maintaining the blockchain and aggregating",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Representative committee of top conformal-score users",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contract and committee check updates indirectly: conformal scores from encrypted subsamples via outlier detection, and reputation from the global model's loss on a committee. They see encrypted data and the global model's loss, not individual local updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "conformity of each user's data subsample with overall distribution (LOF outlier score)",
+      "who checks": "PoD consensus on the blockchain",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "reputation from committee's average loss change of the global model, per engaged user",
+      "who checks": "committee of top conformal-score users and blockchain",
+      "sees the update": "no",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims detection of malicious users who submit forged models after honest subsamples. Tested with ten of 120 users using Gaussian-noise-forged data; their reputation dropped. Privacy leakage and other attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious edge users submitting forged model parameters",
+      "behaviour": "malicious",
+      "how many": "10 of 120 users in the test; share otherwise not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "adversarial attack / forged model parameters",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 of 120 (8.3%)",
+      "result": "Reputation of the ten fell below normal-state values by year end; other 90 rose; no numeric detection rate",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "information leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one PC with the London smart-meter data (120 users, one year of daily rounds), compared with FedAVG, oracle FL, PoQRBFL and PoTQBFL. DRBFL beat FedAVG and matched oracle FL. No overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a computer with Intel Core i7-14700H, NVIDIA GeForce GPU, PyTorch 2.2.0",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "120 (100 ID, 20 OOD); 20 participate daily",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "one per day over 2013 (365 rounds); PoD run monthly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Low Carbon London smart meter data, 358 households",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAVG",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Oracle FL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoQRBFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoTQBFL",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication/computation",
+      "value": "not measured; only 20 of 120 users per round, claimed reduction",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit PoD raises privacy leakage risk, marginalises OOD users, and was tested only with one LSTM model. The evidence shows a single simulated attack, no cost or latency measurements, and no real blockchain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "PoD requires sharing encrypted data subsamples, increasing privacy leakage risk; synthetic data proposed",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "OOD users are marginalised; better customised models needed",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only one attack type (Gaussian-noise forged data) tested with ten attackers",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "encryption is a simple orthogonal transformation with one shared matrix",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "test only simulated on one computer; no blockchain deployment or overhead measurement",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "test framework with more advanced network structures",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

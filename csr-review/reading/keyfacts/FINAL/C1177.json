@@ -1,0 +1,358 @@
+{
+ "id": "C1177",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FedBASS",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Analyzer, a third-party server that does not collude with the second server, the Verifier",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Verifier holds the private key sk_s for the gradients; clients hold sk_c for the global model; the Key Generation Center distributes the keys",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "WeakenedLDP (Gaussian noise with a dynamic noise factor), amplified by random shuffling",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "each client adds the noise; the Analyzer shuffles the gradients before the Verifier decrypts them",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "multiplication by randomly selected vectors",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "Analyzer selects the random vectors and later removes them; they blind gradients and scores that the Verifier decrypts",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 11,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum blockchain on one Intel Core i9-13900K CPU; Solidity contracts deployed with Truffle",
+   "page": 11,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "shuffled gradients encrypted with CKKS, and later the encrypted gradients multiplied by random vectors",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global model encrypted under the clients' public key",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "collateral of the Analyzer, the Verifier and the clients in the smart contract",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "results of Algorithm 5 (set of normalized gradients, cluster gradients), blinded similarity scores and the sum of weights",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "The Verifier computes the inner product of each gradient with itself and lists only gradients of length 1 as normalized",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "The Analyzer computes the adjusted cosine similarity of each encrypted gradient to the gradient from a clean root dataset, which sets its aggregation weight",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Local model poisoning attack (LMPA)",
+    "attackers": "10% to 50% of clients",
+    "result": "Figure only: test accuracy falls as the malicious share grows, and is reported as higher than that of all compared methods",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Optimized and adaptive attack (OpAA)",
+    "attackers": "10% to 50% of clients",
+    "result": "At 50% malicious clients on FMNIST (IID), test accuracy 67.84% against 59.83% for APFed and 23.21% for FedAvg",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "Scale attack",
+    "attackers": "50% of clients",
+    "result": "IID attack success rate 2.62% (MNIST), 3.53% (FMNIST), 11.13% (CIFAR-10); FedAvg 100%",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "backdoor",
+    "named": "Distributed Backdoor Attack (DBA)",
+    "attackers": "50% of clients",
+    "result": "IID attack success rate 9.39% (MNIST), 8.64% (FMNIST), 8.78% (CIFAR-10); FedAvg 100%",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Label-flip attack (LFlip)",
+    "attackers": "50% of clients",
+    "result": "IID attack success rate 9.95% (MNIST), 9.23% (FMNIST), 9.53% (CIFAR-10); FedAvg 100%",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 500,
+   "page": 15,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "FMNIST",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "3.45 s encryption and 2.69 s decryption per participant per iteration",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "300 billion gas (CNN1) and 532 billion gas (CNN2) per iteration with 100 clients",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients add weakened differential privacy noise and encrypt gradients with CKKS; two non-colluding servers check normalization and cosine similarity to a root gradient, add cluster-based compensation gradients, aggregate under encryption and record exchanges on a blockchain.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 50% malicious clients running the OpAA attack on IID FMNIST, FedBASS reached 67.84% test accuracy, against 59.83% for APFed, 53.66% for FLTrust and 23.21% for FedAvg.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Optimize resource allocation by network conditions and client demands to reduce communication overhead.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Investigate lighter cryptographic methods to replace or supplement CKKS, for use on resource-constrained devices.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Use blockchain traceability to optimize the selection of participating clients.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Adapt the design to decentralized federated learning with leader nodes in a peer-to-peer setup.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "With IID data and a root dataset of only 50 samples, defense against attacks is limited.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The privacy guarantees of WeakenedLDP are weaker than those of traditional methods.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: central server; reading 2: other.",
+   "decision": "The Analyzer is a third-party server that computes the weighted aggregation, so central server.",
+   "page": 7
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list masking; reading 2 does not.",
+   "decision": "Algorithm 7 multiplies gradients by random vectors before the Verifier decrypts them; the Analyzer removes them. The row is kept.",
+   "page": 8
+  },
+  {
+   "field": "methods: differential privacy key_holder",
+   "difference": "Reading 1: nobody; reading 2: not stated.",
+   "decision": "Clients add random noise that no party removes, so nobody.",
+   "page": 5
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: permissioned; reading 2: not stated.",
+   "decision": "The scheme is implemented on a private Ethereum blockchain, and private counts as permissioned.",
+   "page": 11
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 500; reading 2: 140.",
+   "decision": "The axis of Fig. 10 runs to 500 clients; 140 is only the maximum of the gas tables.",
+   "page": 15
+  },
+  {
+   "field": "checks: normalization, who",
+   "difference": "Reading 1: central server; reading 2: other.",
+   "decision": "Algorithm 5 assigns it to the Verifier, one of the two servers.",
+   "page": 7
+  },
+  {
+   "field": "checks: normalization, update_stays_concealed",
+   "difference": "Both readings: yes; sheet: with noise.",
+   "decision": "The length is computed on ciphertext, but the Verifier holds the key and decrypts the same shuffled gradients, protected only by noise.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists intermediate results separately; reading 2 merges them with the updates.",
+   "decision": "Index set, cluster gradients, scores and sum of weights are not client updates, so they get their own row.",
+   "page": 6
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 has five rows; reading 2 merges them into two and files label-flip under backdoor.",
+   "decision": "Five attacks are run separately; label-flipping manipulates training labels, so it is poisoning.",
+   "page": 11
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 1: 3.45 s and 2.69 s; reading 2: figure only.",
+   "decision": "Fig. 9 prints the values 3.45 s and 2.69 s on the bars.",
+   "page": 14
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1: accuracy without attack; reading 2: general statement without accuracy numbers.",
+   "decision": "Accuracy under attack with exact numbers from Table 11 reflects the defense that the design aims at.",
+   "page": 16
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 adds small root dataset and weaker privacy; reading 2 omits both.",
+   "decision": "The authors state both about their own design, so both are kept.",
+   "page": 14
+  },
+  {
+   "field": "limits: decentralized FL aspect",
+   "difference": "Reading 1: who must be trusted; reading 2: other.",
+   "decision": "The passage speaks of architecture and direct communication, not of trust, so other.",
+   "page": 16
+  }
+ ]
+}

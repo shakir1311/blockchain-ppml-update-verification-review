@@ -1,0 +1,782 @@
+{
+ "id": "n3813",
+ "kind": "design",
+ "title": "The NextGen Quantum-Secure Edge AI-Blockchain System: Enhancing Supply Chain Trust with Vision Transformers",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT and edge AI counterfeit detection in supply chains, mainly pharmaceutical",
+  "learning arrangement": "federated learning with weighted averaging of edge-node models; aggregating party not stated",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric (with IPFS off-chain)",
+  "consensus": "PoA-X (Proof-of-Authority Extended)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local under federated learning; off-chain logs are encrypted, identifiers salted and hashed, and zero-knowledge proofs hide readings. Model weights are shared; differential privacy is only mentioned, for filtering poisoned updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants and the aggregation (raw data are not shared in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "anyone without an authorised role (off-chain RFID and IoT logs, AES-GCM or XChaCha20-Poly1305)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "authorised roles, with keys managed through attribute-based encryption (ABE)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifiers (actual sensor readings and precise coordinates)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "identity",
+      "from whom": "those trying to link product identifiers and metadata across batches (salted hashing)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records product authentication hashes, signatures and timestamps, holds public keys and access policies, and runs smart contracts for key management, counterfeit alerts and compliance. Large data stay off-chain in IPFS. It does not aggregate updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Cryptographic hashes of product authentication data (including H(Pi) and H(Tx))",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification timestamps",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Digital signatures",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Public keys of supply-chain entities",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS content IDs, batch IDs and hash commitments",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access control policies with audit trails",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Counterfeit alerts",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Retail point-of-sale transaction logs",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trusted PoA-X validators must approve blocks honestly; manufacturers must sign truthful initial product data; oracle sources are cross-checked but relied on. Who aggregates the model updates, and how far they are trusted, is not stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PoA-X validator set (at least 67% of the selected validators approve a block)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Manufacturers that sign the initial product metadata",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Oracle data sources (several independent ones)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Only a security proof mentions checking updates: differential privacy and gradient anomaly detection discard gradients above a threshold. Who runs it and what it sees are not stated. Validators verify product transactions, not model updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Anomalous gradients exceeding a threshold τ are discarded",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover adversarial images, data poisoning, smart-contract, oracle and quantum attacks. Experiments test only RFID spoofing and image perturbations or corruptions; detection ranges from 89.4% to 98.7% (figure). Poisoning and contract attacks are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Counterfeiters who alter packaging, serial numbers, markers, images or metadata",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Data poisoners corrupting federated training data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversaries manipulating oracle data or exploiting smart contracts",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Quantum-capable adversaries",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "GAN-based counterfeit images",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "centralized model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "RFID spoofing: cloned tags",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 98.7% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 97.9% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "metadata tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 95.8% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "FGSM, ε = 2/255",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 93.6% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "FGSM, ε = 4/255",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 91.1% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "PGD-10, ε = 4/255",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 89.4% (figure); overall precision stated above 96% across attack families",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Gaussian blur (physical corruption)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 94.9% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "JPEG compression (physical corruption)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 96.1% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "color jitter (physical corruption)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 95.3% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "random patch occlusion (physical corruption)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection rate about 92.7% (read from figure)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Re-entrancy attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Oracle manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "denial-of-service (DoS) attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "quantum attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data manipulation or unauthorized modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linkability / unauthorized correlation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated supply chain on an i9/RTX 3090 machine with Hyperledger Fabric and IPFS. Reported: over 96% accuracy, 355–395 ms detection, 240–3,620 KB communication per round. Client and node numbers are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a high-performance machine (Intel Core i9-12900K, 32 GB RAM, NVIDIA RTX 3090), Hyperledger Fabric",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "60 federated learning rounds (68 reported under faults)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IoT-Enabled Pharmaceutical Supply Chain Dataset (Kaggle)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FDA DSCSA traceability records",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Michigan State University (MSU) RFID Pilot Study",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Unnamed counterfeit product image data set (ablation study)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scheme [10] (cost-sensitive learning, MetaCost/AdaCost)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scheme [11] (social network analysis)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scheme [13] (blockchain medicine traceability)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scheme [14] (RFID anti-counterfeiting)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scheme [18] (WtC-PBFT anti-counterfeiting consensus)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scheme [20] (deep neural network detection)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoW",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoS",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PoA",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ResNet-50",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MobileNetV2",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "zk-Rollups",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Optimistic Rollups",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ethereum L1",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Full on-chain storage",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Cloud inference",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Counterfeit detection / total authentication time",
+      "value": "355–370 ms (low traffic), 380–395 ms (high traffic)",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction throughput",
+      "value": "average 174 transactions per second (the fault test reports 1328 falling to 1014 TPS)",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Federated learning communication per round",
+      "value": "240 KB to 3,620 KB",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Federated learning round time under faults",
+      "value": "11.8 s to 15.1 s",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain finality latency under faults",
+      "value": "308 ms to 492 ms",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Post-quantum cryptography overhead per transaction",
+      "value": "about 6.2 ms",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average gas cost per transaction",
+      "value": "0.03 USD (vs 0.25 USD on Ethereum L1)",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Edge-device compute energy per 1000 inferences",
+      "value": "1.2 Wh (vs 4.6 Wh cloud inference)",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose explainable AI, token incentives and large-scale cross-industry deployment studies. The paper also shows unprotected shared weights, untested poisoning defence, an unnamed aggregator, server-class test hardware and degraded performance under faults.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Large-scale deployment studies across industries to assess adaptability, compliance and real-world performance",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoning resistance is argued in a short proof; the attack experiments cover RFID spoofing and image attacks, not poisoning",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Model weights are shared for aggregation, and no protection of them is described in the design of this layer",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The party that aggregates the updates into the global model is not named",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Designed for edge devices, but evaluated on a high-end processor and GPU",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Faults increase rounds and latency and lower accuracy and throughput",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Adversarial image perturbations, PGD-10 most of all, reduce counterfeit recall",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add explainable AI for interpretable decisions and token-based incentives for participation and honest reporting",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

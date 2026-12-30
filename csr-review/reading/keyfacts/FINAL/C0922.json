@@ -1,0 +1,409 @@
+{
+ "id": "C0922",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PFL-DRC",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "energy and smart grid",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader, randomly elected from the validators by reputation; the cloud server then decrypts, unmasks and averages the aggregate",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (2048-bit) with integral affine-bijective grouped encoding",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "cloud server holds the private key sk, generated and provisioned by the key generation center (KGC)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "participant-specific additive masks, renewed per mask period",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each client holds its own period mask, pre-provisioned by the KGC; at least t share holders can reconstruct it",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir (t, k) secret sharing of the masks, for dropout recovery",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "one share of each mask per training participant; any t = 10 of k = 20 share holders reconstruct a mask",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 12,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "v2.3.3; Raspberry Pi 4 devices emulate ledger peers and edge gateways",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "dynamic reputation consensus (reputation-based validator selection and probabilistic leader election)",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "encoded, masked and Paillier-encrypted local updates uploaded to the ledger",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "provenance hashes; the hashed content is not specified",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "reputation, validator selection and incentives kept by Fabric smart contracts",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global model",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Self-reported Euclidean distance and cosine similarity to a round benchmark are compared with the aggregate model's values to update reputation",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "End-of-round eligibility review of reputation increments; sustained decline suspends a participant from aggregation",
+    "who": "not stated",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "recomputation or comparison of results",
+    "what": "In random challenges, distance and similarity are recomputed from the disclosed snapshot and ciphertexts are rebuilt, then compared with the recorded reports and ledger",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "independent scaling, sign-flipping, Gaussian-noise and label-flipping attacks",
+    "attackers": "30% of 20 clients",
+    "result": "FashionMNIST accuracy 83.23% (scaling), 82.47% (sign-flipping), 81.83% (Gaussian), 82.14% (label-flipping); label-flipping attack success rate 4.82%",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "mixed poisoning, randomly switching among the four attacks",
+    "attackers": "10%, 30% and 50% of clients",
+    "result": "Final FashionMNIST accuracy 82.85%, 80.59% and 75.93% at 10%, 30% and 50% malicious clients",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "delayed strategic sign-flipping by initially benign high-reputation clients",
+    "attackers": "4 of 20 clients from round 1, 6 of 20 (30%) from round 50",
+    "result": "Both switchers excluded from round 59; accuracy gap to the benign branch peaks at 8.50 points, then recovers",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "persistent sign-flipping in London load forecasting",
+    "attackers": "6 of 20 clients (30%)",
+    "result": "RMSE rises 9.6% from clean to attack (0.893 to 0.979), versus 28.2% for PFLS and 53.8% for FedAvg",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "gradient inversion image reconstruction under single-round private-key exposure",
+    "attackers": "one attacker with the private key; round mask and Shamir shares unavailable",
+    "result": "Reconstruction stays distorted: Euclidean distance 36.9140 at iteration 150, versus 0.0001 for FedAvg and exposed ABHE-FL",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "update matching on within-upload intergroup differences",
+    "attackers": "one attacker knowing the pre-update model, architecture, training rule and true labels",
+    "result": "Mean SSIM changes by +12.21% (4 images) and -2.33% (16 images) versus the public reference",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "cross-round difference extraction under mask reuse",
+    "attackers": "one attacker with the Paillier key and consecutive same-client uploads, without masks or sufficient shares",
+    "result": "0% exact difference exposure with per-round mask refresh, 100% with fixed mask reuse",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "FashionMNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "EMNIST",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "UCI-IHEPC",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "London Smart Meters",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "client Paillier encryption 94.88 s per client per round; leader aggregation 2.64 s and cloud decryption 26.40 s per round",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "7.96 MiB per client per round (LeNet-5 variant)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "2.36 s Fabric submission-to-commit confirmation",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Smart-grid participants upload grouped, masked, Paillier-encrypted updates that an elected blockchain leader aggregates; validators use reported distance and similarity scores and random disclosure challenges to update reputation, which governs roles, rewards and slashing.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The LeNet-5 encrypted payload is 7.96 MiB per client per round against 812.19 MiB for parameterwise Paillier-FedAvg; under 30% sign-flipping, London forecasting RMSE rises 9.6%, against 28.2% for PFLS and 53.8% for FedAvg.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Challenges do not fully prevent joint falsification of the disclosed snapshot, mask and distance/similarity reports.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Validators in a challenge see the model snapshot and may infer information about its training data.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "After key exposure, subtracting groups within one upload cancels the common mask and reveals parameter differences.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Authenticated binding between initialization masks and challenge materials is to be investigated.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Masks derived from seeds for each participant, round and ciphertext group are to be studied.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Broader settings of coordinated adversaries and dropout remain to be studied.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server.",
+   "decision": "The elected ledger-side leader combines the ciphertexts, which the definition classes as without a central server; the cloud server only decrypts, unmasks and averages.",
+   "page": 3
+  },
+  {
+   "field": "methods: masking key_holder",
+   "difference": "Reading 1: each participant; reading 2: trusted authority.",
+   "decision": "Algorithm 1 says each client holds its own mask; the KGC issues masks, then goes offline; share holders can also reconstruct.",
+   "page": 5
+  },
+  {
+   "field": "methods: secret sharing concealed_from_combiner",
+   "difference": "Reading 1: yes; reading 2: not stated.",
+   "decision": "Shares are spread one per participant and t are needed, so the leader alone cannot read a mask or update.",
+   "page": 7
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: not stated; reading 2: permissioned.",
+   "decision": "Hyperledger Fabric is used, and the paper's reference 39 names it a system for permissioned blockchains; the body text never says so.",
+   "page": 12
+  },
+  {
+   "field": "roles: records the training",
+   "difference": "Reading 1 and sheet list it; reading 2 omits it.",
+   "decision": "Ledger-layer nodes store provenance hashes, so the role is supported.",
+   "page": 2
+  },
+  {
+   "field": "on_chain: provenance hashes",
+   "difference": "Reading 1 and sheet list them; reading 2 omits them.",
+   "decision": "The paper says nodes store provenance hashes; the hashed content is unspecified, so recorded as other.",
+   "page": 2
+  },
+  {
+   "field": "on_chain: ED/CS reports",
+   "difference": "Sheet lists them; both readings omit them.",
+   "decision": "Left out: reports are called recorded, but the paper never says explicitly that they are written to the blockchain.",
+   "page": 6
+  },
+  {
+   "field": "checks: ED/CS audit concealment",
+   "difference": "Reading 1: stays concealed; reading 2: verifier reads the update.",
+   "decision": "Participants compute scores locally; validators see only two scalar reports and aggregate baselines, not the update.",
+   "page": 5
+  },
+  {
+   "field": "checks: random challenge kind",
+   "difference": "Reading 1 and sheet: integrity; reading 2: correct training.",
+   "decision": "It tests consistency of snapshot, reports and ciphertexts, not whether training was done properly, so integrity.",
+   "page": 6
+  },
+  {
+   "field": "checks: eligibility review",
+   "difference": "Reading 1 and sheet list it; reading 2 omits it.",
+   "decision": "Each round end reviews update-based reputation increments and can suspend participants, so it counts.",
+   "page": 6
+  },
+  {
+   "field": "checks: aggregation-quality score",
+   "difference": "Sheet lists it; both readings omit it.",
+   "decision": "Left out: the score only sets the leader reward, and no check of correct aggregation is described.",
+   "page": 6
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 omits the London sign-flipping and cross-round tests and merges two reconstruction attacks.",
+   "decision": "Each is a separate experiment with its own attacker and result, so seven rows.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 and sheet list KGC collusion; reading 1 does not.",
+   "decision": "Left out: it is stated as a trust assumption, and six directly stated limitations or future works fill the list.",
+   "page": 3
+  }
+ ]
+}

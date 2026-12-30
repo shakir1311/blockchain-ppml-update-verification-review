@@ -1,0 +1,244 @@
+{
+ "id": "C2717",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "ESB-FL",
+   "page": 12,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 6,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "aggregation node (A), a special miner selected at random by the task publisher",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "Non-interactive designated decryptor function encryption (NDD-FE), an ElGamal-type function encryption for inner products",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "The aggregation node's function key and secret key open only the weighted sum; the task publisher lacks the aggregation node's secret key; the two are assumed not to collude",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "other named platform",
+   "detail": "mini_blockchain, an open-source project on GitHub (guanchao/mini_blockchain), run on one Linux server with 100 registered miners",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of State (PoS), used to select the aggregation node that publishes the block",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "Block header attribute: signature over the model hash, model link and model accuracy; the model itself is kept on an accessible platform such as a cloud server",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Block header attribute: task publisher's signature over the task information and the list of participating miners",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reward transactions from the task publisher to the participants, created by the smart contract",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Training task: publisher identity, status, data set requirements, initial model link, expected accuracy and processing time, rewards",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The aggregation node tests in each round whether the accuracy of the decrypted aggregated model meets the task requirement",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Participating miners verify the new block, including the participant list and whether the final model's accuracy meets the requirement",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The smart contract compares the final model's accuracy with the task requirement before it pays rewards",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Chest X-ray image (pneumonia) dataset (Kaggle)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Model training 4.3 h on 80,000 images; aggregation 6.44 min with 10 nodes; encryption 23.33 s and decryption 37.44 s per gradient",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Task publishing < 1 h; block publishing < 1 h; task reward < 1 min",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Miners encrypt compressed gradients with function encryption so that a selected miner decrypts only their average; miners and a smart contract check the final model's accuracy before the block is accepted and rewards are paid.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Training on 80,000 chest X-ray images took 4.3 hours against 7.4 hours for the homomorphic encryption scheme PEFL; accuracy loss against unencrypted federated learning was 1-2%, compared with 5-6% for PEFL.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "who must be trusted",
+    "what": "The task publisher and the aggregation node are assumed not to collude.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The networks of all participants are assumed to be stable enough to work.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Accuracy falls by 1-2% against unencrypted federated learning because of gradient compression and encryption.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Training takes longer than the baseline without encryption, which the authors regard as a tradeoff for security.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: another named party; reading 2: nobody; sheet: split between aggregation node and task publisher.",
+   "decision": "Nobody: the aggregation node obtains only the weighted sum, the task publisher lacks sk0, and the two never join their keys.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 and the sheet list the stable-network assumption; reading 1 omits it.",
+   "decision": "Included: the authors state it as Assumption 1, needed for functionality and security.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet adds untested attacks, single server, single data set and aggregate-only checking.",
+   "decision": "Left out: these are the reader's observations, not limitations stated by the authors.",
+   "page": 9
+  },
+  {
+   "field": "checks.kind",
+   "difference": "The sheet classes the checks as concerning a finished model; both readings record quality or poisoning.",
+   "decision": "Quality: accuracy of the aggregate is tested against the requirement; concealment does not apply because no single update is examined.",
+   "page": 8
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet lists a ciphertext size of about 512 bits; the readings do not.",
+   "decision": "Left out: it is stated from ECDSA parameters in the analysis, not measured in an experiment.",
+   "page": 9
+  }
+ ]
+}

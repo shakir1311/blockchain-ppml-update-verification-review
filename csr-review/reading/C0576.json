@@ -1,0 +1,490 @@
+{
+ "id": "C0576",
+ "kind": "design",
+ "title": "Service-Oriented Secure Federated Learning via Blockchain Orchestration and Byzantine-Resilient Consensus",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Cross-organizational FL services (cloud/edge tenants); general, with IoT and healthcare mentioned only in related work",
+  "learning arrangement": "decentralised (blockchain-orchestrated, committee-based aggregation by primary node)",
+  "ledger type": "consortium (permissioned) blockchain with multi-channel (task and training channels), IPFS off-chain storage",
+  "platform": "Custom Node.js/JavaScript smart contracts with IPFS; Hyperledger Fabric not named",
+  "consensus": "Raft in task channel; SPBFT (quality-based committee PBFT variant) in training channel"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are perturbed with Gaussian noise chosen from a noise group before upload to IPFS. Noise only partly hides them. Updates are not encrypted. The committee and primary node evaluate and aggregate the noisy updates; no key exists.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "other nodes, committee, aggregator and curious clients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger holds the task and registered-node table, node behaviour records, scores and signed transactions with IPFS CIDs. Smart contracts handle admission, update submission, rewards and uploads to IPFS. Updates themselves are kept off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task and registered-node table (task channel)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CIDs of IPFS-stored noisy updates in signed transactions",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node record table with cumulative scores and malicious behaviour records",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task and model descriptions, initial global model in genesis block",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on the committee having under one-third Byzantine members, a trusted task publishing node holding the validation set, and the primary node. The Byzantine committee bound is an extra assumption the paper does not guarantee.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus committee (fewer than one-third Byzantine)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task publishing node (holds validation set, evaluates and screens)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Primary node (aggregates updates)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The task node clusters updates and scores them on its validation set. Secondary committee nodes cross-validate each update on their own data and see it in full, though it is noisy. Secondary nodes check aggregation. Updates are signed with SHA256 digests.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine-similarity spectral clustering, F1 of cluster centres and per-node F1 on task node validation set",
+      "who checks": "task publishing node",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "each update evaluated on f secondary nodes' local training sets, F1 mean minus std",
+      "who checks": "secondary committee nodes",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "correctness of aggregation in the block",
+      "who checks": "secondary nodes",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digest and signature of round and update",
+      "who checks": "committee nodes via transactions",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "global model accuracy on validation set",
+      "who checks": "task publishing node",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes up to f<n/3 Byzantine training nodes plus a curious gradient-leakage attacker. Tests gradient leakage with noise, dataset injection and label flipping at 10–50% attackers, and fault tolerance. Collusion, single-point failure and inference are claimed but not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine training nodes",
+      "behaviour": "malicious",
+      "how many": "at most f of n≥3f+1 (f=6 at n=20); committee under one-third",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious clients or colluding server inferring data from gradients",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious dataset injection",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50% of 20 nodes",
+      "result": "at 50% SBCFL exceeds attacked Basic FL by 5.80 points; retains 70.44% while Krum collapses to about 8%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50% of 20 nodes",
+      "result": "at 50% SBCFL exceeds Basic FL by 2.43 points; accuracy 66.68% vs BFLC 67.19%",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "with Gaussian noise sigma 0.01 reconstructed images almost impossible to discern; accuracy cost about 2.24% at sigma 0.01",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with transaction data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one GPU server (Ubuntu, six RTX 3080) with 20–50 training nodes, 100 rounds, MNIST, CIFAR-10 and CIFAR-100, compared with Basic FL, BFLC, BEAS, PBFT and robust aggregation baselines. Training time rises: 118.33 s vs 73.50 s per round at 20 nodes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one server: Sliver 4210 CPU, six RTX 3080 GPUs, 128 GB RAM, Node.js, IPFS Desktop",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 training nodes (50 in some tests; 5–60 for consensus)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 global iterations",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST and CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100 and non-IID CIFAR-10",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional/Basic FL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLC (committee consensus)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BEAS",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum, Multi-Krum, Trimmed Mean, Median",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Time per global iteration, N=20, SBCFL vs Basic FL",
+      "value": "118.33 s vs 73.50 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Time per global iteration, N=50",
+      "value": "210.88 s vs 63.53 s; total 3.3 times Basic FL",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ledger storage growth per 10 rounds",
+      "value": "0.02 M vs 0.17 M for Basic FL",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput TPS, 5 to 60 nodes",
+      "value": "SPBFT 281 to 258; PBFT about 2370 to 3",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Consensus latency, 5 to 60 nodes",
+      "value": "710 ms to about 780 ms",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Accuracy cost of Gaussian noise",
+      "value": "about 2.24% at sigma 0.01; about 4.55% at 0.02",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit an extra assumption of under one-third Byzantine committee members and no general safety or liveness proof. Overhead grows with nodes, and no linear message bound is established. Future work: add node factors to consensus scoring. Tests are simulated on one server.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Committee must be under one-third Byzantine; not guaranteed by quality screening",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Robustness is empirical; no consensus safety or liveness established",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Training time overhead grows with node count; 3.3 times Basic FL at 50 nodes",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "No linear message bound for SPBFT established",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Noise reduces accuracy and gives only partial privacy",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Accuracy and stability versus BFLC vary across attack settings",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All experiments simulated on one multi-GPU server; no real IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Future work: add participation frequency, history and compute to node scoring",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

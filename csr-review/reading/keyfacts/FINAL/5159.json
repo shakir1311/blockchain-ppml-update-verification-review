@@ -1,0 +1,235 @@
+{
+ "id": "5159",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 15,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "not federated",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "other",
+   "detail": "No updates are combined; the medical center (MC) that detected the drift retrains the model on the patients' encrypted data",
+   "page": 9,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "other encryption",
+    "scheme": "Decentralized dot-product functional encryption (DPFE), without a trusted key generation center",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Each patient PTi generates its own secret key si and discloses it to no entity; the MC receives only the drift detection key dki",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Written from scratch in Python (3.12.3) on a laptop; cryptographic operations with Charm-Crypto v0.50",
+   "page": 16,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Customized practical Byzantine fault tolerance (PBFT), preceded by a majority vote of the medical centers",
+   "page": 8,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "training data or records",
+    "detail": "Data ledger: encrypted, signed patient health records that caused the drift",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Model-update ledger: the approved retrained model; patient ledger: the first-layer weights of the model",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Patient ledger: list of random identifiers R of patients whose data triggered the drift; the smart contract's mapping also stores patient IDs and private signing keys",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "recomputation or comparison of results",
+    "what": "Other medical centers validate whether the encrypted batches reported by one center really cause a drift; over 50% must approve",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Medical centers vote on the retrained model, adopted if over 50% approve; the basis of the vote is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Short group signature on each encrypted health data message shows that it is unchanged and comes from a group member",
+    "who": "not stated",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "PAMAP2",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "WISDM",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "About 0.31 s per patient to evaluate the model on encrypted data at the medical center; 34 ms to encrypt a record at the patient",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "1,400 bytes per health record of 25 features (725 bytes with point compression)",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "About 0.22 MB per model-update block and 0.03 MB per patient-ledger block; data block grows linearly with the number of batches",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Medical centers monitor patients, detect concept drift and retrain an activity recognition model on data concealed by functional encryption, while a consortium blockchain with group signatures and majority voting checks drift claims and retrained models.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Compared with Paillier homomorphic encryption, the functional encryption approach reduced computation time at the medical center by 94.26% (0.31 s against 5.4 s) and communication by about 89%.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "data stored on the blockchain",
+    "what": "Data block size grows linearly with the number of batches; authors consider it manageable, with periodic clearing of storage.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "checks (drift validation, how)",
+   "difference": "Reading 1: recomputation; reading 2: other",
+   "decision": "Centers validate whether the same batches cause a drift, which repeats the drift test; the vote only counts the outcomes.",
+   "page": 9
+  },
+  {
+   "field": "checks (model vote, update_stays_concealed)",
+   "difference": "Reading 1: verifier reads it; reading 2: does not apply",
+   "decision": "The retrained model comes from one center and is shared unprotected with the voters; it is no aggregate of updates.",
+   "page": 9
+  },
+  {
+   "field": "limits (blockchain platforms)",
+   "difference": "Reading 2 and the sheet list unsuitable platforms as a limitation; reading 1 does not",
+   "decision": "Left out: the authors describe a shortcoming of existing platforms, not of their own design.",
+   "page": 16
+  },
+  {
+   "field": "limits (honest parties)",
+   "difference": "Sheet lists the honesty assumption as an author-stated limitation; the readings do not",
+   "decision": "Left out: it is a threat model assumption, not stated as a limitation.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet adds group signatures and RSA encryption of the detection key; readings do not",
+   "decision": "Left out: signatures conceal identity, and RSA protects a key in transit; neither conceals updates or training data.",
+   "page": 7
+  },
+  {
+   "field": "on_chain (private keys)",
+   "difference": "Sheet lists patient IDs and private keys in the smart contract; readings omit them",
+   "decision": "Algorithm 1 stores them in the contract mapping; added to the detail of the identifiers row.",
+   "page": 8
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 gives only 0.31 s and 1,400 bytes; reading 2 adds encryption time and compressed size",
+   "decision": "Both additions are on the page; included in the same rows.",
+   "page": 15
+  }
+ ]
+}

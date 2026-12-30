@@ -1,0 +1,318 @@
+{
+ "id": "4341",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FL-msCIoT",
+   "page": 6,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "cloud server (global model fusion, after a first aggregation by the edge servers)",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "additive secret sharing of the quantized local update into M random vectors",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each edge server holds one share per device and only sums of shares are exchanged; all M shares would be needed",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random noise vectors on the aggregated shares that cancel out in the sum",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each edge server generates its own noise vector; the vectors cancel when all perturbed shares are summed",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian mechanism (noise added to the aggregated shares)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Gaussian noise is added by each edge server; claimed in the theoretical analysis only",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Hyperledger Fabric 2.2, on a testbed with 10 Jetson Xavier NX edge servers",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Verified model updates received from the devices, which send them as secret shares; the exact stored form is not specified",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Auditable record of the contributions of participating devices; format not specified",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Pairwise cosine similarity of local updates, thresholded graph and majority cluster set the aggregation weights; minority-cluster updates get weight zero",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The device signs each model update with its private key; the edge server verifies the signature with the public key",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Consensus among the edge servers accepts only valid and consistent updates; updates that break the consensus rules are rejected",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Byzantine attacks: sign flipping, Gaussian and label flipping",
+    "attackers": "0 to 40% Byzantine nodes",
+    "result": "Smart Home test accuracy falls from about 96% to about 85% at 40% Byzantine nodes, against about 74% for SVeriFL and 49% for FedAvg (read from Fig. 3)",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "poisoning attacks",
+    "attackers": "not stated",
+    "result": "Test accuracy 92.4%, 5.2% above SVeriFL and 15.7% above FedAvg",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "membership inference",
+    "attackers": "not stated",
+    "result": "Membership inference accuracy about 58%, against about 71% for SVeriFL and 84% for FedAvg (read from Fig. 7)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 1000,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Smart Home",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Human activity recognition (HAR)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Training time per round 25.6 s with 100 devices to 198.4 s with 1000 devices (10 edge servers, 1 MB model)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "12.5 MB with 100 devices to 102.8 MB with 1000 devices (Table II: 10 edge servers, 1 MB model)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Consumer IoT devices split local updates into secret shares for edge servers on a permissioned blockchain, which verify signatures, weight updates by cosine similarity and pass aggregates to a cloud server for global fusion.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Under poisoning attacks the design reached 92.4% test accuracy, 5.2% above SVeriFL, the best of six baselines, and 15.7% above FedAvg, the worst.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "hiding the updates",
+    "what": "Add differential privacy and homomorphic encryption to the framework for stronger privacy guarantees.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Exchanging secret shares among edge servers may add communication overhead.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Quantization and rescaling can add noise to the aggregated updates and may reduce model accuracy.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: IoT in general; reading 2: smart home or city.",
+   "decision": "IoT in general: the paper proposes the design for consumer IoT (appliances, wearables, meters, sensors), not specifically for homes or cities.",
+   "page": 1
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 omits the cancelling noise vectors as masking.",
+   "decision": "Row kept: section III-A defines noise vectors that sum to zero, a separate step from the secret sharing.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Differential privacy is claimed in the analysis but named as future work; key holder differs.",
+   "decision": "Row kept: Gaussian noise is added and the guarantee claimed on page 6. No party is said to remove it, so nobody.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet says updates are only partly hidden and servers could pool shares; readings say yes, nobody.",
+   "decision": "Yes, nobody: only aggregated shares are exchanged. The plaintext similarity formula conflicts with this and is recorded as not explained under checks.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits combines the updates.",
+   "decision": "Included: the edge servers are the blockchain nodes, and the paper says the blockchain architecture enables decentralized aggregation.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1: masked or shared updates; reading 2: other.",
+   "decision": "Devices send masked updates as shares, and these received updates are recorded; the uncertain stored form is noted in the detail.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits contributions; the sheet adds aggregated updates.",
+   "decision": "Contributions are named as part of the auditable record. Aggregates are only exchanged through the blockchain, not said to be stored.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Verifier is aggregator in reading 1, other in reading 2.",
+   "decision": "The edge server that checks the updates also aggregates them, so central server or aggregator.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 omits the consensus check of updates.",
+   "decision": "Included: the paper says consensus rejects malicious or faulty updates, which concerns their content.",
+   "page": 2
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 omits membership inference and merges the Byzantine sweep with the 92.4% result.",
+   "decision": "Fig. 7 plots membership inference accuracy. The sweep (Fig. 3) and the 92.4% result (Fig. 7) are separate experiments.",
+   "page": 8
+  },
+  {
+   "field": "costs",
+   "difference": "Communication volume: reading 2 gives figure only; reading 1 gives numbers.",
+   "decision": "Table II prints 12.5 MB to 102.8 MB, so the numbers are used.",
+   "page": 9
+  },
+  {
+   "field": "result",
+   "difference": "Reading 2 places the 92.4% result on page 7.",
+   "decision": "The sentence stands on page 8, in the security analysis.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 merges communication overhead and quantization noise; the sheet adds reviewer remarks.",
+   "decision": "Two separate limitations stated by the authors; remarks not made by the authors are left out.",
+   "page": 4
+  }
+ ]
+}

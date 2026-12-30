@@ -1,0 +1,426 @@
+{
+ "id": "C3828",
+ "kind": "design",
+ "title": "DynaTrac: A Decentralized Cross-Domain Authentication Framework With Dynamic Reputation Weighting and Accountable Tracing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT cross-domain device authentication (not a machine-learning task)",
+  "learning arrangement": "not stated",
+  "ledger type": "consortium blockchain (multi-channel)",
+  "platform": "Hyperledger Fabric v2.4",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No model updates exist; this is an authentication design. It conceals node identities (encryption, zero-knowledge proofs) and splits the shared private key into weighted shares; nodes meeting the weight threshold can decrypt identities.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "identity",
+      "from whom": "others during authentication, outside the tracing state (threshold ElGamal-style encrypted tag)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "BAS nodes together reaching reputation weight threshold T",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "verifiers and attackers (node identity and private key share)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "individual nodes (the shared private key and other nodes' shares)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nodes jointly, meeting the weight threshold",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "other domain channels (domain data, ledgers, smart contracts, members)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium Hyperledger Fabric ledger shares domain information, device endorsement parameters and authentication tokens, which verifiers look up; it supports trust evaluation and validates weight updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Device endorsement parameter C (part of the device public key)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Domain information: domain number, BAS public key, address ID, signature and hash frameworks",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Authentication token TK (includes the requesting device's address, domain, threshold, TTL, signature)",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Despite claiming no trusted third party, it assumes each domain's authentication server (which endorses devices and issues their keys) and the consortium network are highly trustworthy, and that malicious nodes stay below the weight threshold.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Domain node / blockchain authentication server (BAS) of the domain",
+      "for what": "both",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium blockchain network",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Nodes holding the reputation-weighted threshold (no malicious group reaching T)",
+      "for what": "both",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "None: the design trains no model and handles no updates, so no update verification is described. Its checks concern authentication requests, tokens, signatures and zero-knowledge proofs.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to forgery, replay, man-in-the-middle, Sybil, collusion, chosen-message forgery and single-point failure, and tracing of malicious nodes. None is tested experimentally; only protocol analysis supports the claims.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious nodes, possibly colluding",
+      "behaviour": "malicious",
+      "how many": "below reputation weight T (T at most 2/3)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Man-in-the-middle attacker without other nodes' private keys",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "signature forgery / signature tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "double-spend attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attack (including impersonation)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adaptive chosen-message forgeries attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (weight updates, shared information)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated authentication experiments on three mini-PCs with Hyperledger Fabric, 1–25 devices and 3 or 6 domain nodes, compared with BKI and BASA on computation time and communication bytes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on three Lenovo M720q mini-PCs (i5-9500T, 8 GB RAM, Ubuntu 20.04) on one LAN, Hyperledger Fabric v2.4",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1 to 25 devices, in steps of 3",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3 or 6 domain nodes (one or two per host)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 simulations averaged per group",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BKI",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BASA",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total communication, key negotiation plus authentication",
+      "value": "1152 bytes (BASA 1536 bytes, BKI 2252 bytes)",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Key negotiation communication",
+      "value": "320 bytes (BKI 192, BASA 928)",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Authentication communication",
+      "value": "832 bytes (BKI 2060, BASA 608)",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Authentication token size",
+      "value": "144 bytes",
+      "measured on": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Server-side time, threshold 2–3, 25 devices (read from Fig. 6(b))",
+      "value": "about 6.7 s (BKI about 9.9 s, BASA about 24 s)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose lightweighting to cut update latency in very large or high-churn networks, sharding and caching tests, validation on real cross-domain networks and hybrid trust models. Attacks are untested and evaluation is small.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Lighten the protocol to reduce dynamic-update latency in hyper-scale or high-churn networks; test sharding and caching",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Validate the prototype on real cross-domain networks, such as multiple campus networks",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Analysis assumes the domain node is highly trusted and the consortium network highly trustworthy",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure storage and computation overhead; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Reputation-weighted threshold not exercised as designed: device numbers stood in for weights",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Device-side programs ran on the mini-PC hosts, not on IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore unified trust transfer across public, private and traditional authentication architectures",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

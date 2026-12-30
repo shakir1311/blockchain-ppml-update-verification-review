@@ -1,0 +1,660 @@
+{
+ "id": "C2125",
+ "kind": "design",
+ "title": "Committee Consensus-based Auditable Privacy-preserving Multi-round Federated Learning Aggregation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning; healthcare, finance and IoT devices mentioned",
+  "learning arrangement": "decentralised (elected aggregation committee and decryptor group)",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric",
+  "consensus": "committee consensus using a modified PBFT protocol with threshold signatures"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are dual-masked so the aggregation committee cannot read them; a threshold decryptor group controls the mask seeds (secret-shared or encrypted to it). Raw data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregation committee and other clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "decryptor group (threshold t of n)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "aggregation committee (individual mask seed)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "decryptor group (at least t members together)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "aggregation committee (pairwise mask seeds)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "decryptor group (private key managed under a threshold)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated (hash of the local model recorded on chain)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data stays local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records an auditable trail, receives masked updates and encrypted seeds, hosts committee election and aggregation in place of a central server, and stores signed aggregates and monitoring metadata.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "masked local model updates",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted pairwise mask seeds",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted shares of the individual mask seed",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated global model update",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "threshold signature, commitment and timestamp with the aggregate",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "public keys of the members of D",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "client and hardware identifiers",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model architecture and parameters, round and epoch counts, local model accuracy",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted hash of local model and gradient L2-norm",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "neighbour list, timestamp hash and proof of participation",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Fewer than the threshold of decryptors may be compromised (privacy); elected committee nodes are trusted to aggregate; participants are assumed semi-honest; key generation tolerates under one third malicious nodes.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "decryptor group (fewer than t members compromised)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "elected aggregation committee",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "clients and third-party nodes (assumed to follow the protocol)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participants in distributed key generation (at most about one third malicious)",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "TEEs used to verify committee nodes",
+      "for what": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Committee and verification nodes check the aggregate's hash and threshold signature. A monitoring contract records hashes, gradient norms and participation proofs, but who checks them is unclear; individual updates reach the committee masked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "hash consistency of the aggregate and number of signatures",
+      "who checks": "committee nodes",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "threshold signature over the hash of the aggregate",
+      "who checks": "all verification nodes",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "encrypted hash of the local model",
+      "who checks": "not stated (recorded by the monitoring contract)",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2-norm of gradients, to detect anomalies",
+      "who checks": "not stated (recorded by the monitoring contract)",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "proof of participation confirming training completion",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Mainly claims protection against semi-honest inference and limited collusion, plus Byzantine tolerance, man-in-the-middle, replay, observation attacks and malicious updates. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "compromised clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "proportion ≤ ηC (value not stated)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "compromised third-party nodes, including committee members and decryptors",
+      "behaviour": "follows the rules but curious",
+      "how many": "proportion ηTNP of the pool; fewer than t = ⌈2n/3⌉+1 decryptors",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "colluding clients and third-party nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine nodes in key generation",
+      "behaviour": "malicious",
+      "how many": "up to ⌊(|D|−1)/3⌋",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference by Honest-but-Curious attackers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Active (Byzantine) attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "server misbehavior",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Man-in-the-Middle (MITM) attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "long-term observation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "long-term key leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "immutability of records (audit trail)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one Xeon/RTX 2080 Ti platform with Hyperledger Fabric, four image datasets and up to 30 clients; measured accuracy, data exchanged and round time against FedAvg, naive ECC and Flamingo.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "one platform: Intel Xeon W-2123 CPU, NVIDIA RTX 2080 Ti GPU, Hyperledger Fabric",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 to 30",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 training epochs (accuracy plots); number of rounds not otherwise stated",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (AlexNet)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST (LeNet)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BloodMNIST (ResNet-18)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PathMNIST (ResNet-50)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "naive ECC-based encryption",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Flamingo",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total time per round, CC-APPLF (PathMNIST/ResNet-50, 30 clients)",
+      "value": "about 8.9 minutes",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total time per round, Flamingo (same setting)",
+      "value": "9.8 minutes",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total time per round, FedAvg (same setting)",
+      "value": "9.3 minutes",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "monitoring contract communication overhead",
+      "value": "0.17 MB",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "data exchange per client, naive ECC encryption (PathMNIST/ResNet-50, 30 clients)",
+      "value": "about 930 MB per round",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "data exchange, FedAvg baseline; CC-APPLF only minimally higher",
+      "value": "465 MB (CC-APPLF figure not stated)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "client communication complexity (theoretical)",
+      "value": "O(M)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Assumes mainly semi-honest attackers and an uncompromised decryptor threshold; no attack is tested. Authors propose better scalability and adaptability, incentives, and integration with privacy technologies and data lifecycle management.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Active (Byzantine) attacks are not the main focus; the model is semi-honest.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy assumes fewer than t decryptors are compromised.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments report accuracy, communication and time only; no attack is run.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments ran on a single CPU/GPU platform.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Improve scalability and adaptability.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Develop sophisticated incentive mechanisms.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Deeper integration with advanced privacy-enhancing technologies and data lifecycle management.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Suitability for smartphones, wearables and IoT sensors is asserted from data volume; no such device is in the test.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

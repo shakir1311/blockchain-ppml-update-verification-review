@@ -1,0 +1,275 @@
+{
+ "id": "C2897",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "DSSFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 5,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "edge or fog servers",
+   "detail": "RSUs (road side units): each aggregates the encrypted fragments; vehicles then decrypt and recover the global model from at least t aggregated results",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "All vehicles in Vtop-k share one CKKS key pair, which the first vehicle to receive the initial global model can generate",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each RSU gets one fragment of a vehicle's model; vehicles join only the aggregated results of at least t RSUs",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "AES (AES-256 in the security analysis), with the symmetric key encrypted under the RSU's public key",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "The RSU obtains the symmetric key with its private key and removes the AES layer; the sending vehicle also holds the key",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Blockchain built locally on a laptop; no platform named",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Model parameter fragments encrypted with CKKS and AES, with the encrypted symmetric key and the RSU index",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Final global model with its service type",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public keys and indexes of vehicles and RSUs; the CKKS key pair encrypted for each selected vehicle",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Data Quality Index of each vehicle, derived from its local model accuracy",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Encrypted aggregated fragments returned by each RSU",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Before formal training, the RSU ranks vehicles by a Data Quality Index that each vehicle computes from its own local model accuracy, and selects the top k",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 15,
+   "page": 10,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Fashion-MNIST",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "Service request response time 636 ms for 1000 samples, 65 ms for 100 and 2 ms for 1",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "About 9 minutes for 20 training rounds",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles split local models into Shamir fragments encrypted with CKKS and AES, roadside units aggregate the ciphertexts exchanged through a blockchain, and only vehicles with the highest self-computed accuracy index are selected for training.",
+   "page": 7,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On Fashion-MNIST the scheme reached 86.29% accuracy, against 87.87% for traditional federated learning without privacy protection and 80.77% for an existing Laplace-noise scheme at epsilon 1.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The scheme assumes that all data owners share data proactively, which the authors call idealized.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Design a fair incentive mechanism that encourages data owners to provide high-quality data.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Let a vehicle request a service while keeping the type of service secret.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Most vehicles and roadside units in use today are not suited to the scheme.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Deployment requires software modifications to the in-vehicle system.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Approximate CKKS arithmetic and interpolation errors slightly lower model accuracy, which the authors call tolerable.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "attacks_tested",
+   "difference": "Sheet records noisy clients as a tested poisoning attack; both readings record none.",
+   "decision": "Empty: the paper simulates low-quality data sets, not adversarial participants, and its privacy attacks are only argued.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits keys and indexes; reading 1 and the sheet list them.",
+   "decision": "Included: public keys, indexes and the encrypted CKKS key pair are said to be broadcast or queried on the blockchain.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 merges encrypted aggregates with encrypted updates; reading 1 separates them.",
+   "decision": "Separate row: an RSU's aggregated ciphertext is not an individual update.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds caching of models for reuse as another role.",
+   "decision": "Covered by recording the training; no separate role in the definitions fits.",
+   "page": 2
+  },
+  {
+   "field": "name",
+   "difference": "Reading 2 gives page 1 for the quote; reading 1 gives page 2.",
+   "decision": "The quoted sentence stands on page 2.",
+   "page": 2
+  },
+  {
+   "field": "costs",
+   "difference": "Sheet lists 232.3 s of training wait as a cost.",
+   "decision": "Left out: the paper gives it as the waiting time of the compared scheme [17].",
+   "page": 11
+  },
+  {
+   "field": "result",
+   "difference": "Readings choose different second comparisons: Gaussian mechanism (83.81%) or the scheme of Lu et al. (80.77%).",
+   "decision": "Both are correct; the comparison with existing work is used beside traditional federated learning.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "Only the sheet lists accuracy loss from CKKS and interpolation; reading 2 omits the unsuitability of present vehicles as its own row.",
+   "decision": "Both included, since the authors state them about their own design.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 classes deployment changes as realistic testing; reading 1 and the sheet as other.",
+   "decision": "Other: the passage concerns deployment, not the testing.",
+   "page": 12
+  }
+ ]
+}

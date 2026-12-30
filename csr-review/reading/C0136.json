@@ -1,0 +1,538 @@
+{
+ "id": "C0136",
+ "kind": "design",
+ "title": "DARTIC: Decentralized Anonymous Reputation at Scale for Trustworthy Crowdsourcing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Web3 crowdsourcing (crowdsensing and federated learning)",
+  "learning arrangement": "not stated",
+  "ledger type": "dual ledger: consortium (IDML) and open permissioned (CSML)",
+  "platform": "Hyperledger Besu; Solidity smart contracts; zkSync (Layer 2)",
+  "consensus": "Quorum-BFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs, commitments, pseudonyms and DECO multiparty computation hide identities, linkage between pseudonyms and private credential data. Users hold the token secrets. No protection of federated learning model updates is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "CSML verifiers and observers (link between a spent token, its secret and earlier pseudonyms)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the user (holds the token secrets)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other participants and observers of the CSML",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "the DECO verifier (private web server data, e.g. SSN, used for registration)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifying side during registration",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the user (prover holds the underlying data)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "anyone seeing the commitment (committed secret values, via hash commitments)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the committer (holds the randomness r)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two ledgers: IDML issues and tracks identity credentials; CSML runs crowdsourcing, reputation, access and payments through smart contracts. On-chain items include identifiers, public keys, pseudonyms with reputation, token and deposit commitments, and task transactions.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "DIDs and related identity data on IDML",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Granted context identifiers: pairs of master public key and context public key",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access token commitments (ACTree leaves)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reputation token commitments (RCTree leaves)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Whitelist of pseudonym public keys with their reputation values",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Serial number, Merkle root and zk proof in token transactions",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Deposit transaction: task ID, amount and commitment",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "New task transactions (task ID, reward; task ID can be an IPFS content identifier)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trusted authority, but relies on Byzantine thresholds among IDML, CSML and oracle nodes (fewer than one third faulty, threshold signatures), and its Groth16 implementation uses a trusted setup.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "IDML committee (node threshold)",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "CSML validators (fewer than one third Byzantine)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Decentralized oracle network (quorum)",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "zkSNARK trusted set-up (powers of tau ceremony)",
+      "for what": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The oracle network derives evaluation metrics from off-chain data and collectively attests them; contribution quality combines rater feedback and task indicators. Whether oracles see federated learning updates is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "quality of a worker's contribution (feedback score, task-specific quality indicators), which updates reputation",
+      "who checks": "decentralized oracle network (with rater feedback)",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Sybil, reputation reset, collusion, reputational, linking and double-spending attacks, mostly argued theoretically. The main text reports results only for corrupted oracle authorities; malicious-contribution simulations are described, with no results shown.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "requesters and workers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "IDML, CSML and oracle network nodes (including validators)",
+      "behaviour": "malicious",
+      "how many": "fewer than one third (f, with n ≥ 3f + 1)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "reputation-reset (whitewashing)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "self-promotion and bad-mouthing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "authority abuse (malicious or compromised oracles)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0 to 7 corrupted entities",
+      "result": "ASR and RIE 0 up to 4 corrupted; from 5, ASR 1.0 and RIE about 0.12",
+      "page": 14,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of prover and committee nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linking pseudonyms / deanonymization",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "double-spending",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious contributions",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Proof of concept on two HPE servers with a local Hyperledger Besu network and zkSync comparison: proofs under 3 s, aggregated verification of 1024 proofs 0.96 s, L1 peak 255 TPS, L2 gas reductions over 100×.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: cluster of two HPE ProLiant XL225n Gen10 Plus servers (dual AMD EPYC 7713, 2×256 GB RAM), NVIDIA A6000 GPU; simulated scenarios",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1024 and 2048 workers (L1); 64–1024 workers (aggregation)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "15 validators (the same passage also says 12 validators)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "OpenSense Zurich",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AVeCQ",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Duan et al. [19]",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized [15] and P2P gossip [16] off-chain alternatives",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Individual proof generation and verification time (Groth16)",
+      "value": "0.50–2.90 s proving; 0.60–0.95 s verifying per proof",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain verification time with aggregation (spendRT)",
+      "value": "0.84–0.96 s aggregated; up to 8.7 s without (1024 proofs)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving time for largest batch with aggregation",
+      "value": "49.6 s (1024 batch)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "L1 throughput (reputation update)",
+      "value": "peak 255 TPS at 350 TPS send rate",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total gas without aggregation",
+      "value": "322,270 + 460,080·N gas",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Layer-2 gas reduction relative to L1 (heavy functions)",
+      "value": "96×",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "End-to-end latency, 128 workers",
+      "value": "<5 min without aggregation; <2 min with 64-proof aggregation",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Proof size (PlonK vs Groth16)",
+      "value": "1.75 KB vs 705 B",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note L1 scale limits, per-circuit trusted setup and network metadata being out of scope; no future work is proposed. Evaluation uses servers and simulated behaviour, with limited attack testing shown.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Single-layer (L1) deployment is practical only for small to medium platforms, up to 2048 active workers.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Network-layer metadata such as IP addresses is outside the security analysis.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Groth16 needs a circuit-specific trusted setup, adding setup overhead.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Performance is measured on high-end servers only, although users are expected to generate proofs themselves.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Participant behaviour is simulated from datasets rather than observed in a real deployment.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The identity ledger keeps each user's master public key paired with the context public key.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

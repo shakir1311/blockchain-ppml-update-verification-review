@@ -1,0 +1,479 @@
+{
+ "id": "C0502",
+ "kind": "design",
+ "title": "Trustworthy Federated Learning with Blockchain-Based Consensus for Mitigating Poisoning Attacks in Healthcare Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare (cross-silo hospitals, medical imaging; IoMT devices shown in Figure 1)",
+  "learning arrangement": "central server",
+  "ledger type": "permissioned (private) blockchain",
+  "platform": "not stated",
+  "consensus": "Proof-of-Stake (proposed), Proof-of-Work (baseline)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are CKKS-encrypted and described as secret-shared, to hide them from the server and other clients. However, the server decrypts the aggregate, so it apparently holds the key. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "server and other clients (as claimed)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the server (it decrypts the aggregated weights)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "server and other clients",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other clients (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain coordinates aggregation using PoS (PoW as baseline), weights or filters clients by accuracy-based stake, and records the global model in tamper-resistant storage for dissemination. Only the global model is stated as stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "aggregated global model",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The server must be trusted, since it aggregates and decrypts. Consensus nodes must not be fully compromised and the blockchain must work as intended. A cloud model verifier is also relied upon.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "aggregating server",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain consensus nodes (not fully compromised)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "cloud secure model verifier",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "An accuracy-based stake threshold (above 0.5) decides which client weights are aggregated. A cloud verifier with public datasets is also shown. The paper does not say what either checking party can read.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "client stake (average historical accuracy) above 0.5 before its weights are aggregated",
+      "who checks": "not stated (the PoS-based aggregation algorithm)",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "local model shares, by a 'Secure Model Verifier' using public datasets; criterion not stated",
+      "who checks": "cloud",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims robustness to poisoning, confidentiality of updates and tamper-resistant storage. Only label flipping (10% and 50% malicious clients) is tested. Model replacement, adaptive Byzantine and blockchain-layer attacks are out of scope.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "subset of participating clients",
+      "behaviour": "malicious",
+      "how many": "10% and 50% (experimental scenarios)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "server and other clients (as observers of individual updates)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% and 50% of 10 clients",
+      "result": "PoS (10%/50%): OCTMNIST 87.85%/88.66%, TissueMNIST 69.80%/68.14%; flipped baseline: 73.93%/46.34%, 57.12%/35.21%",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "learning any individual client's update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-resistant storage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model replacement",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "fully adaptive Byzantine attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor implantation",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign or scaling manipulations",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "majority takeover or validator collusion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a supercomputer with 10 clients, 40 rounds, OCTMNIST and TissueMNIST, against centralised learning, FL, PoW and Krum. PoS took 123.56–210.17 s per round; SMPC 3511–5972 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on the Aziz supercomputer (496 compute nodes; NVIDIA A100 and Tesla K20 GPU nodes)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 simulated clients",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "40",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "OCTMNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TissueMNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralised learning and federated learning",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Proof-of-Work (PoW) baseline",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "SMPC training time per round",
+      "value": "3511 s OCTMNIST; 5972 s TissueMNIST (text prints 3.511 and 5.972)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "PoS time per round",
+      "value": "123.56 s OCTMNIST; 210.17 s TissueMNIST",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PoW time per round",
+      "value": "877.85 s OCTMNIST; 1491.80 s TissueMNIST",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "plain FL time per round",
+      "value": "512.78 s OCTMNIST; 872.7 s TissueMNIST",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "aggregation time at 50% poisoning",
+      "value": "PoS 1.12 s; Krum 1.45 s; FedAvg 1.00 s",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication per training round",
+      "value": "about 440 MB for 10 clients",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "centralised training time per epoch",
+      "value": "88.5 s OCTMNIST; 107.65 s TissueMNIST",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "SMPC is slow; only label flipping and ResNet-18 are tested; communication and consensus latency are not analysed. Authors propose stronger attacks, other architectures, ensembles, Vision Transformers, multimodal data, and DPoS or PoA consensus.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Secure aggregation adds heavy computational overhead and long processing and training time.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping is evaluated; model replacement and Byzantine attacks are left for future work.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Homomorphic encryption stands in for SMPC, and the server that aggregates also decrypts the result.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes consensus nodes are not fully compromised; blockchain-layer attacks are out of scope.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Communication overhead and consensus latency are not explicitly analysed.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The blockchain and consensus run in a simulated permissioned environment, not a real deployment.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Reliance on a single ResNet-18 backbone; other architectures are future work.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Investigate Delegated Proof-of-Stake and Proof of Authority to improve efficiency and scalability.",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

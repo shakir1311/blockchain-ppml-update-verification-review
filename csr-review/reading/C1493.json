@@ -1,0 +1,340 @@
+{
+ "id": "C1493",
+ "kind": "design",
+ "title": "DPDA: Decentralized Identity-Based Privacy-Preserving Data Aggregation for AIoT",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "AIoT data aggregation (sensing data collection, federated learning model aggregation)",
+  "learning arrangement": "hierarchical (IoT devices -> workers -> requester)",
+  "ledger type": "Hyperledger Fabric network (DID documents stored; blockchain assumed secure)",
+  "platform": "Hyperledger Fabric (four peer nodes), Go proof-of-concept",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Device data are encrypted with PCSD for the worker and obfuscated among random strings; workers' aggregated results are encrypted so other workers and outsiders cannot read them. Workers can decrypt device data; the requester can decrypt everything with msk.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "external attackers and other workers (device data to the aggregating worker is readable by it)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "worker holds mski (strong key) and can decrypt device data; requester holds msk",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "other workers and external attackers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "requester (msk) and the worker itself (sk'wi)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "external attackers (source unlinkability of devices)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "worker knows the permutation; attackers do not",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain only stores DID documents for public verification of workers' and devices' identities. It does no aggregation or training records. Stored DID documents relate to devices and workers, so they are likely personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "DID documents of IdP, workers and IoT devices (with DID identifiers)",
+      "personal data": "yes",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The IdP and requester must be trusted and not compromised; the blockchain is assumed secure. Workers are trusted to follow the protocol. Secure channels are assumed for key distribution.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Identity Provider (IdP) and requester",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain (secure against 51% and eclipse attacks)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Workers (honest-but-curious, follow protocol)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Workers verify device signatures and ownership VCs; the requester verifies worker signatures and identity VCs. These are origin checks on encrypted updates; no content or poisoning check. The worker decrypts after verifying.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "device signature and ownership VC of IoT device data",
+      "who checks": "worker",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "worker signature and identity VC of aggregated result",
+      "who checks": "requester",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Sybil attacks by external attackers, curious workers and device compromise (confidentiality, source anonymity), by argument only. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Workers",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External attackers compromising IoT devices",
+      "behaviour": "malicious",
+      "how many": "several but not all IoT devices (up to ni−2)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "curious workers / external attackers recovering aggregated results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linking data to source devices (source anonymity)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Go proof-of-concept on a four-peer Fabric network; execution times measured for each phase with 5-25 workers and 100-1000 devices per worker, one round, random data, 10 repeats. No accuracy, no comparison with other methods.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Fabric network of four peers on a VM (i7-8700K, 16 GB); worker and IoT programs on a laptop (i5-7300U, 4 GB)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 devices per worker with 5-25 workers; 5 workers with 100-1000 devices each",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 peer nodes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1 round",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "randomly generated data, no real data set",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (only third-party DID and VC libraries linked)",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Data Reporting time on IoT side (1000 devices, r=1)",
+      "value": "under 30 ms",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Data Aggregation time on worker side (1000 devices)",
+      "value": "under 250 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Worker initialization time (1000 devices)",
+      "value": "about 60 ms",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Requester key generation time (m=50)",
+      "value": "under 10 ms",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication: size of Vdj per round (ni=1000)",
+      "value": "about 4 MB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose ciphertext-based VC verification and cross-domain authentication with accountability. Evidence shows no attack tests, costs on one laptop with random data, one round, and IdP/requester fully trusted.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "VC verification on encrypted attributes to further protect identity privacy",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "cross-domain authentication and accountability of the aggregation process",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "IdP and requester assumed uncompromisable",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "security shown by analysis only; no attack experiment",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "one round with randomly generated data, tested on a single laptop",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "no check of update quality or poisoning; only signatures and VCs",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

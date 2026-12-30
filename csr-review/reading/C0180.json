@@ -1,0 +1,937 @@
+{
+ "id": "C0180",
+ "kind": "design",
+ "title": "FL-Forensics: A Forensic-Ready Framework for Tamper-Evident Accountability and Auditability in Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "General federated learning with forensic accountability (cross-silo deployment target); no IoT setting stated",
+  "learning arrangement": "central server",
+  "ledger type": "permissioned quorum anchor (simulated), plus a server-held hash-chained ledger",
+  "platform": "Flower 1.9.0; blockchain platform not stated",
+  "consensus": "simulated signed quorum, 3-of-4 validators"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The server reads plaintext updates in the main mode. Simulated masking and auditor escrow hide individual updates from it. Retained evidence is AES-256-GCM encrypted (key holder not stated); the anchor holds only hashes and a Merkle root.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "server (Modes B and C; simulated pairwise masks)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "server (Mode C escrow of individual updates; the authorized auditor can decrypt)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "auditor",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "parties without authorized access to retained evidence (AES-256-GCM, role-based access)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the digest (witness, ledger); only hashes and a Merkle root reach the anchor quorum",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "recipients of auditor exports (not verified in the prototype)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A simulated permissioned four-validator quorum notarizes a compact per-round anchor (hashes, witness Merkle root, round, version) for later audit. It does not coordinate training. The detailed hash-chained ledger stays on the server, off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of the experiment identifier",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round number",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the signed server summary (covers receipts, exclusions, flagged clients, model digest, ledger tip)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Merkle root of the witness's round manifest of client receipts",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Hash of the trusted-time token",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Anchor schema version",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Evidence guarantees need a non-colluding witness, a trustworthy key registry and time source, uncompromised client keys, and at most one Byzantine validator of four. The server sees plaintext updates; with escrow, the auditor does too.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Independent witness (at least one honest among the k receipt issuers)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Key registry and trusted time source",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Anchor validators (at most one of four Byzantine)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients as holders of signing keys (keys uncompromised)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Auditor holding the escrow key (Mode C)",
+      "for what": "privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Server (Mode A, sees individual plaintext updates)",
+      "for what": "privacy",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The witness checks signatures, keys, sequence and time without seeing updates. The server checks integrity and screens plaintext updates for anomalies. An auditor later replays aggregation from retained updates and compares records with witness receipts and anchors.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Commitment schema, client signature, key validity, sequence number and claimed time",
+      "who checks": "witness",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Model digest with nonce, round, identity, loss metadata, receipt, commitment binding and signatures",
+      "who checks": "server",
+      "sees the update": "fully",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine distance, coordinate-median distance and reported loss, using MAD-based thresholds, votes and persistence",
+      "who checks": "server (Screened FedAvg; unavailable under secure aggregation)",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Post-incident detection and content attribution over escrowed updates (Mode C)",
+      "who checks": "auditor",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Recomputed aggregate from retained updates matches the anchored model digest (from round 2)",
+      "who checks": "auditor",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Server ledger against witness commitments and anchor: continuity, signatures, omissions, quorum",
+      "who checks": "auditor",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Escrow ciphertext and digest integrity, and consistency with the masked aggregate",
+      "who checks": "auditor",
+      "sees the update": "fully",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims evidence tampering, omission and forgery are detectable; poisoning detection is only probabilistic. Tests cover label flipping, backdoor, adaptive and colluding clients, ledger tampering, replay faults and witness collusion. Adaptive attackers often evade detection.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "not stated in the threat model (tested at 15–40%)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregation server",
+      "behaviour": "malicious",
+      "how many": "the single server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External network adversaries",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Anchor validators",
+      "behaviour": "malicious",
+      "how many": "at most one of four Byzantine",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Witnesses colluding with the server",
+      "behaviour": "malicious",
+      "how many": "at most k−1 of n",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 20 clients (plus 1 backdoor client; 15% total)",
+      "result": "Combined detection F1 0.950 MNIST, 0.873 Fashion-MNIST, 0.660 CIFAR-100",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 20 clients",
+      "result": "ASR 0.45% MNIST, 4.00% Fashion-MNIST, 0.70% CIFAR-100; screening effect not established",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "stealth",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "15%, 30%, 40%",
+      "result": "20-client MNIST recall 0.400, 0.192, 0.087 (0.917 without adaptation at 15%)",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "15%, 30%, 40%",
+      "result": "20-client MNIST recall 0.250, 0.050, 0.006; Fashion-MNIST zero at 30% and 40%",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "white-box adaptation (post hoc replay)",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Fashion-MNIST recall 0 with 20/40 clients; 0.048–0.128 with 60",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "loss falsification",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "40%",
+      "result": "Benign false-positive rate 0.329, 0.129, 0.218 for 20/40/60 clients",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model replacement",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "ledger truncation and rehash",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (21 trials per run)",
+      "result": "Detected 21/21, recovered 21/21, attributed 21/21",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "content modification, full-chain rewrite",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (21 trials per run)",
+      "result": "Detected 21/21, recovered 21/21, attributed 21/21",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "entry reordering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (21 trials per run)",
+      "result": "Detected 21/21, recovered 21/21, attributed 0/21",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "entry reordering, full-chain rewrite",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (21 trials per run)",
+      "result": "Detected 21/21, recovered 21/21, attributed 0/21",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Ed25519 signature forgery",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (21 trials per run)",
+      "result": "Detected 21/21, recovered 21/21, attributed 21/21",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "fabricated entry and rehash",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (21 trials per run)",
+      "result": "Detected 21/21, recovered 21/21, attributed 21/21",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "delayed anchoring",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (3 trials per run)",
+      "result": "Detected 3/3, recovered 3/3, attributed 0/3",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "selective anchoring",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (3 trials per run)",
+      "result": "Detected 3/3, recovered 3/3, attributed 3/3",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "server and colluding witnesses (omission)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "server plus 1 or 2 of 3 witnesses",
+      "result": "Omission detected with one colluding witness, not with two (100 trials each)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "forged client and colluding witnesses",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "forged client plus 1 or 2 of 3 witnesses",
+      "result": "Forgery detected in both scenarios (rate 1)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "omit one accepted update",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (one fault per round, 19 rounds)",
+      "result": "Detected 19/19",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "include one excluded update",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (19 trials)",
+      "result": "Detected 19/19",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "change one aggregation weight",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (19 trials)",
+      "result": "Detected 19/19",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "unweighted mean instead of the claimed rule",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (19 trials)",
+      "result": "Detected 19/19",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modify one retained update",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (19 trials)",
+      "result": "Detected 19/19",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modify the published model",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (19 trials)",
+      "result": "Detected 19/19",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "escrow tampering: swapped ciphertext blob",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Detected in all 5 tested rounds",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "escrow tampering: bit flip",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Detected in all 5 tested rounds",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "escrow tampering: missing blob",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Detected in all 5 tested rounds",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "escrow tampering: record inconsistent with masked aggregate",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Detected in all 5 tested rounds",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "conflicting proposals / reorganization attempts",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay (cross-round, stale, delayed)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "timestamp manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "blocked witness path",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "key theft / compromise",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inversion and membership inference",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated by single-host Flower simulation with 20–60 clients on four image data sets, four detector baselines, tampering and witness-fault campaigns. Runtime, ledger verification and retrieval times are reported; end-to-end overhead against a baseline is not.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one host (Flower 1.9.0; trust services in a separate process; simulated anchor quorum); hardware not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 (primary); 40 and 60 (scale and adaptive runs)",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 simulated validators (3-of-4 quorum)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 (CIFAR-10 utility run: 25)",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (additional run)",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum (converted to detector)",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed Mean (converted to detector)",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTrust (converted to detector)",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTG (converted to detector)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VeSAFL (published capabilities only)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TrustFLow (published capabilities only)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain-Audited FL (published capabilities only)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Atlas (published capabilities only)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (artifacts available on request)",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Wall-clock time with forensics on, MNIST (20 rounds, 20–60 clients)",
+      "value": "455–560 s",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Wall-clock time with forensics on, CIFAR-10 (20–60 clients)",
+      "value": "11,710–14,059 s",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Wall-clock time with forensics on, CIFAR-100 (20 clients, 5 epochs)",
+      "value": "29,274 s",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ledger verification time",
+      "value": "16.3–156.8 ms",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Audit retrieval time (local only)",
+      "value": "0.05–0.16 ms",
+      "measured on": "simulation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "In-process witness submission and audit latency (3 witnesses)",
+      "value": "submission 0.5–1.6 ms; audit 0.1–0.5 ms",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Storage per ledger entry and anchor payload",
+      "value": "about 0.42 KiB per entry; 257 bytes per anchor",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Escrow communication/storage overhead per update",
+      "value": "48 bytes on a 410,200-byte update",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Limits: weak detection under adaptive attackers, assumed witness independence, simulated quorum and secure aggregation, no matched overhead. Future work: overhead and screening experiments, more seeds and scales, independent trust services, cryptographic secure aggregation, threshold escrow.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Screening degrades sharply under adaptive or colluding attackers; some baselines do better",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Witness runs on the server's host, so its independence is assumed",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Secure aggregation and escrow are simulations without a malicious server; escrow exposes updates to the auditor",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Simulated quorum; production-ledger behaviour and anchoring cost unmeasured",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "No matched forensic-on/off runs, so overhead is unreported",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Replay needs retained updates, which carries privacy and storage costs (off-chain retention)",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Independent trust/anchor services, cryptographic secure aggregation, threshold escrow, malicious-server and collusion tests",
+      "who says so": "the authors: future work",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Matched experiments, more seeds, scales, partial participation, broader adaptive and replay tests",
+      "who says so": "the authors: future work",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "id": "3910",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "EPP-BCFL (Enhanced Privacy-Preserving Blockchain-Enabled Federated Learning)",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 8,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 8,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Federated Model Aggregation Layer (FL Coordinator), also called a centralized federated controller",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "homomorphic encryption (scheme not named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "not stated",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "additive secret sharing in a ring-based MPC protocol",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "not stated",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian noise added to model updates at the edge nodes",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise added by the edge nodes; no key",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Simulated network with five validator nodes in the text (Table 2 lists 50); version not stated",
+   "page": 12,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Stake with Byzantine Fault Tolerance (lightweight PoS-BFT)",
+   "page": 10,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Cryptographic hash of each local model update",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Verified model updates accepted by the validators; whether in encrypted or plain form is not stated",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Validators recompute the hash of each received update and match it with the hash on the blockchain; two-thirds must agree",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "not explained",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Smart contracts validate authenticity and consistency of updates before aggregation; the method is not described",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "zero-knowledge proof",
+    "what": "zk-SNARK proofs over noisy, discretized updates let healthcare institutions confirm the integrity of updates",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Adaptive Model Aggregation computes client trust scores from gradient deviations, local accuracy discrepancies and history, then down-weights or filters suspicious updates",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Encrypted anomaly scores from edge analytics are sent with the updates and validated by the blockchain network",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "data poisoning (mislabeled samples, 30% of local training data)",
+    "attackers": "20% of the participating clients",
+    "result": "93.2% accuracy, against 72.5% for baseline FL",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "model poisoning (gradient scaling or sign-flipping)",
+    "attackers": "20% of the participating clients",
+    "result": "92.7% accuracy, against 69.3% for baseline FL",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "attack": "other",
+    "named": "adversarial attack (FGSM perturbed inputs during training)",
+    "attackers": "20% of the participating clients",
+    "result": "94.0% accuracy, against 70.8% for baseline FL",
+    "page": 18,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR-10",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Local training per epoch: 18 s (server), 32 s (laptop), 59 s (Raspberry Pi 4B)",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "95 MB per round with the ring-based MPC, against 340 MB for naive MPC; Table 9 gives 2.5 to 1.8 MB per round for 10 to 50 clients",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Transaction latency 50 ms at 500 transactions to 150 ms at 10,000; consensus latency 1.2 s; average aggregation delay 1.6 s per round",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "100 Tx/sec at 500 transactions down to 55 Tx/sec at 10,000 transactions",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "1.25 GB total blockchain storage over 50 rounds; device memory 410 to 620 MB",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "1.1 Wh (server), 0.9 Wh (laptop), 0.5 Wh (IoT device) during local updates",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Edge nodes train on health data, add noise and encrypt or secret-share updates for a coordinator that weights them by trust, while blockchain validators match update hashes and zero-knowledge proofs support integrity checks.",
+   "page": 11,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On CIFAR-10 the design reached 95.2% accuracy against 93.7% for baseline federated learning; with 20% adversarial clients it kept 92.7–94.0%, against 69.3–72.5% for the baseline.",
+   "page": 15,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "CIFAR-10 does not reflect the structural and semantic complexity of real electronic health records.",
+    "kind": "limitation",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Evaluate the framework on clinical data sets such as MIMIC-III and eICU.",
+    "kind": "future work",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Extend the evaluation to over 100 nodes with hierarchical aggregation to reduce computation and communication.",
+    "kind": "future work",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The calculation and distribution of incentives are not specified.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incentives may later use blockchain tokens or reputation systems.",
+    "kind": "future work",
+    "page": 6,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "access",
+   "difference": "Reading 1 not stated; reading 2 permissioned",
+   "decision": "The paper names Hyperledger Fabric but never calls its blockchain permissioned, private or consortium.",
+   "page": 12
+  },
+  {
+   "field": "methods: concealed_from_combiner",
+   "difference": "Reading 1 yes for HE and SMPC; reading 2 not stated",
+   "decision": "The coordinator receives encrypted updates, computation runs on encrypted data, and SMPC keeps local updates confidential.",
+   "page": 8
+  },
+  {
+   "field": "methods: zero-knowledge proof",
+   "difference": "Sheet lists it as hiding raw data; readings do not",
+   "decision": "The proof only accompanies an update as integrity evidence, so it is a check.",
+   "page": 12
+  },
+  {
+   "field": "roles: manages identity or access",
+   "difference": "Reading 1 and sheet include it; reading 2 omits it",
+   "decision": "Smart contracts are said to provide secure authentication and dynamic access control.",
+   "page": 3
+  },
+  {
+   "field": "on_chain: verified updates",
+   "difference": "Reading 1 and sheet include them; reading 2 lists only hashes",
+   "decision": "Text records accepted updates on the ledger; Algorithm 1 says store verified update on the blockchain. Form not given, hence other.",
+   "page": 11
+  },
+  {
+   "field": "checks: zero-knowledge proof",
+   "difference": "Reading 1 integrity, by participants; reading 2 correct training, verifier not stated",
+   "decision": "Paper claims only integrity of updates, not proof of training; healthcare institutions are named as confirming it.",
+   "page": 3
+  },
+  {
+   "field": "checks: trust score method",
+   "difference": "Reading 1 reputation; reading 2 distance or similarity",
+   "decision": "A per-client trust score combining deviations, accuracy and historical behaviour is best described as reputation.",
+   "page": 16
+  },
+  {
+   "field": "checks: smart contract and anomaly scores",
+   "difference": "Reading 1 and sheet include both; reading 2 omits them",
+   "decision": "Both are described as steps of the design, before aggregation and by the blockchain network respectively.",
+   "page": 9
+  },
+  {
+   "field": "costs: communication volume",
+   "difference": "Readings give 95 MB; sheet also gives 2.5 to 1.8 MB",
+   "decision": "Tables 9 and 12 report conflicting per-round volumes; 95 MB kept as main value, the other noted.",
+   "page": 18
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 ablation figures; reading 2 attack and latency figures",
+   "decision": "Combined the overall accuracy against baseline with accuracy under attack, the main measured comparisons.",
+   "page": 15
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet adds the semi-honest setting as limitation; reading 1 adds token incentives",
+   "decision": "Semi-honest is a stated assumption, not a limitation; token or reputation incentives are stated for future implementations.",
+   "page": 6
+  }
+ ]
+}

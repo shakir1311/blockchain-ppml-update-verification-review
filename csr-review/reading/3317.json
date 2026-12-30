@@ -1,0 +1,396 @@
+{
+ "id": "3317",
+ "kind": "design",
+ "title": "Lightweight Privacy-Preserving IDS for ITS: Integrated Federated Learning and Blockchain",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles, intrusion detection for intelligent transportation systems",
+  "learning arrangement": "federated learning; a randomly selected aggregator (called central server) each round, via blockchain",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on the vehicles. Local model parameters are blinded with random matrices, split into blocks and encrypted with the Chinese Remainder Theorem. Key holders are not stated, and the paper also describes decryption during aggregation.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "anyone who sees the ciphertexts, including the aggregator that sums them",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "unauthorized entities during upload to and download from the blockchain",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores encrypted local and aggregated model parameters, makes them tamper-evident through hash links, and its validators verify upload transactions. A randomly selected aggregator, not the chain itself, combines the updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local model parameters of each vehicle",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted aggregated model parameters of each round",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash value of each block",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims trust without a central authority. Its design still depends on the randomly selected aggregator to combine correctly, the validators to check transactions, and the roadside unit to supply a sound teacher model.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Randomly selected aggregator (also called central server; may be a roadside unit)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain validators",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Roadside unit holding the teacher model",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Blockchain validators verify the submitted transactions and the hash chain to detect tampering. They check stored, encrypted parameters, not their content. No check of update quality, correct training or correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Validity of the upload transactions and integrity of each block, by comparing hash values along the chain",
+      "who checks": "Blockchain validators",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to prevent parameter tampering, model poisoning and leakage of private data, but tests none of these. Experiments only measure how well the model classifies intrusions, such as denial of service and spoofing, in data sets.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious user or node that tries to alter stored model parameters",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Hackers who compromise vehicles, which may then become malicious nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with locally trained model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring the original parameters from exposed ciphertexts; gradient leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one workstation with 10 vehicles, 25 iterations and three intrusion data sets. Encryption took 19.93 ms and decryption 19.02 ms per round, with 0.013 to 0.020 ms per packet. No blockchain overhead is reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: one workstation with an Intel Core i7-14700HX and 64 GB of RAM, Windows 10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 vehicles",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "25 iterations",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Car-Hacking",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIoV2024",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIDS2017",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LSTM",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MLP",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Transformer",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RSA (encryption and decryption time)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Homomorphic encryption (encryption and decryption time)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "GitHub: zhajiawei666/Lightweight-Privacy-Preserving-IDS-for-ITS",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption and decryption time in one round, 128-64 model",
+      "value": "19.93 ms encryption, 19.02 ms decryption (RSA 24.83 and 41.13 ms; homomorphic encryption 35.14 and 215.30 ms)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption and decryption time in one round, 128-128-64 model",
+      "value": "31.92 ms encryption, 30.9 ms decryption (RSA 65.86 and 112.43 ms; homomorphic encryption 65.42 and 408.46 ms)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average processing time per packet, 128-64 model",
+      "value": "0.013 ms (Car-Hacking), 0.015 ms (CICIoV2024), 0.020 ms (CICIDS2017)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Memory consumption of the local model, calculated at 4 bytes per parameter",
+      "value": "0.038 MB (Car-Hacking), 0.038 MB (CICIoV2024), 0.045 MB (CICIDS2017)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Number of trainable parameters of the local model",
+      "value": "9,989 (Car-Hacking), 9,861 (CICIoV2024), 11,904 (CICIDS2017) parameters",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors admit slightly lower accuracy than larger models and weaker results on uneven data. They plan to improve accuracy on CICIDS2017. Costs come from one workstation, and only hash-based tampering checks protect the updates.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "The check relies on hash values, so it reveals changes to stored blocks; no check of the content of an update is described",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One aggregator, called the central server, combines all updates in a round",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs were measured only on a high-performance workstation, not on vehicle hardware",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The lightweight model is slightly less accurate than larger models",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The model may generalize less well when data differ strongly between vehicles",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve the model architecture to raise detection accuracy on CICIDS2017",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

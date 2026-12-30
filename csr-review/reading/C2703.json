@@ -1,0 +1,549 @@
+{
+ "id": "C2703",
+ "kind": "design",
+ "title": "B2SFL: A Bi-Level Blockchained Architecture for Secure Federated Learning-Based Traffic Prediction",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Intelligent transportation systems: traffic flow prediction with roadside edge nodes and intelligent vehicles",
+  "learning arrangement": "decentralised: regional federated groups, averaging by a distributed group of edge devices, bi-level blockchain",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric v2.2",
+  "consensus": "Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are homomorphically encrypted and randomly masked before edge devices average them; the global model stays encrypted. Edge devices hold partial private keys, issued by a key authority and roadside nodes. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central server, the ledger and other parties without the keys; no single edge device can decrypt alone",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "the edge computing devices jointly (partial private keys issued via KAC and REN); regional keys also go to participants",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the edge computing devices that decrypt and average",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the client that generated the random values",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties without the key, including readers of the top layer blockchain",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "clients (symmetric HE keys); edge devices hold partial private keys",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "a curious third party; KAC and REN from each other (secret coordinates used to make partial private keys)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "KAC and REN, each with its own key pair",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data kept local by federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two Hyperledger Fabric layers record training: bottom chains store encrypted local model parameters, the top chain stores encrypted global parameters. Peers endorse transactions, orderers order them, and edge devices retrieve local models for averaging.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "HE-encrypted local model parameters (ModelParameters, HDF5 file)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "DHFA-protected global model parameters (top layer)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "FederatedID (name of the FL process)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "LocationID (region identifier)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "DetectorID (client identifier)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "RoundNumber",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Endorsements and client's digital signature in the transaction",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Other events data (top layer), unspecified",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local 'data' said to be stored on the bottom chain (not further specified)",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on a key authority centre, roadside nodes, edge computing devices that decrypt and average, participants (assumed honest in the typical setting), and Fabric peers and Raft orderers.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key authority center (KAC)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Roadside edge nodes (REN) as joint key issuers",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (clients)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge computing devices (DHFA group)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Peer nodes (endorsers)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Orderer nodes (Raft consensus)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Fabric peers verify transaction details and endorse them, and transactions carry the client's signature. No check of update quality, training correctness or aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transaction details of the proposal carrying the encrypted local model",
+      "who checks": "peer nodes of the regional bottom layer blockchain",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client's digital signature attached to the endorsed transaction (verification step not described)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter single point of failure, membership inference, data reconstruction, label flipping and record tampering. These are argued only; no experiment carries out any attack.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Central FL server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Participants (vehicles) that alter local data labels",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Curious third party seeking edge devices' partial private keys",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Member Inference Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "client reconstructing the private data of another client",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label Flipping Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper resistance",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "curious third party decrypting EC's partial private key",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Fabric was benchmarked on a virtual machine, encryption timed with jspaillier, and federated learning simulated on Google Colab with Delaware traffic data. Throughput peaked near 270 tps; encrypted operations took hundreds of milliseconds.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: Hyperledger Fabric v2.2 on a virtual machine (3.70 GHz Intel i9-10900K, 24 GB), Hyperledger Caliper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "simulation: FL on Google Colab (NVIDIA P100 GPU, two Xeon 2.30 GHz CPUs, 13.34 GB RAM)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "FL groups of 3, 7 and 12 detectors (baseline 1); 7 for the reduced model",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 peers and 5 orderers",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1165 FL rounds of one hour each",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "DelDOT traffic flow data, I-95 north, 5-minute resolution, August to September 2019",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Qi BFL [23] (encryption timing and feature table)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Non-federated single-detector baseline model",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Li BFL [16] (feature table only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Zhao BFL [21] (feature table only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fabric FL [19] (feature table only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BAFL [15] (feature table only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Biscotti BFL [12] (feature table only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hierarchical BFL [31] (feature table only)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain transaction throughput (maximum)",
+      "value": "about 270 tps",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain transaction latency",
+      "value": "0.5 s below 300 tps send rate, rising slowly above",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "HE key pair generation time",
+      "value": "198 ms at 1024 bits; 1531 ms at 2048 bits (printed as '1531 bits for 2048 ms')",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encrypted addition and decryption time, input size 2^12",
+      "value": "226 ms and 230 ms",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encrypted addition and decryption time, input size 2^32",
+      "value": "307 ms and 325 ms",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Estimated DHFA execution time (model; W weights, P participants)",
+      "value": "T = W(226*(P−1)+230) ms",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors note DHFA is computationally expensive and assume honest participants. Attacks are only argued, federated learning is simulated, and no update-quality check appears. Little future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "DHFA is computationally expensive compared with unencrypted averaging",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Participants are assumed honest in the stated security setting",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attacks are addressed by argument only; none is carried out experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Peers check transaction details only; no check of update content is described",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Cutting model parameters to reduce DHFA time raised prediction error substantially for a reference detector",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "20% of the data is reserved for future offline inference experiments",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

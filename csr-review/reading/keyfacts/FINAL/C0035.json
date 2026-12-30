@@ -1,0 +1,491 @@
+{
+ "id": "C0035",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PrivChain-AI",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "finance and commerce",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 8,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Validators, which execute the aggregation smart contract on ciphertexts (Algorithm 1, page 13)",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (2048-bit key) and CKKS (Microsoft SEAL v3.7); the paper names both",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "a quorum of validated nodes using a jointly generated key share; no single party can decrypt",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Local differential privacy with Gaussian noise, gradient clipping and adaptive privacy budget (Opacus)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Noise is added to each institution's gradient before encryption; there is no key",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 15,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "v2.5 with Go chaincode; four organisations with sixteen endorsing peers; Ganache also used for blockchain emulation in simulations",
+   "page": 15,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Stake with reputation (PoS-Reputation); the Fabric ordering service was configured with Raft",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 30,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Commit hashes of the updates; model weights are not stored",
+    "page": 30,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "Only the hash of each verified transaction's proof, in the audit ledger",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Anomaly scores and attention weights of the Transformer module, recorded by the Transformer Aggregation Smart Contract",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Validation outcomes, audit identifiers, non-sensitive metadata, pointers and procedural logs",
+    "page": 26,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "zero-knowledge proof",
+    "what": "Validators check with a range-proof-style proof that each encrypted update is well-formed and unaltered",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Byzantine-resilient aggregation (Krum, Trimmed Mean) and gradient-based anomaly scoring isolate poisoned or manipulated gradients before aggregation",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 30,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Transformer attention weights institutional updates by the significance of detected anomalies and filters unstable contributions",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "A decaying reputation score is updated with a quality score of each institution's model contribution",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Gradient-based poisoning",
+    "attackers": "not stated",
+    "result": "Detection rate 93.2%, against 81.4% for FedAvg",
+    "page": 30,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "Malformed or tampered gradient submissions",
+    "attackers": "not stated",
+    "result": "100% of the submissions blocked by the zero-knowledge proof verification",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "Dishonest update attempts",
+    "attackers": "not stated",
+    "result": "Reputation mechanism reduced dishonest update attempts by 22% in simulation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Membership inference and property inference (shadow models)",
+    "attackers": "not stated",
+    "result": "Success rate 0.523 for membership inference and 0.487 for property inference",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Model inversion, gradient leakage and reconstruction",
+    "attackers": "not stated",
+    "result": "Success rate 0.356 for model inversion, 0.298 for gradient leakage and 0.234 for reconstruction",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Adaptive attacks with prior knowledge of data distributions",
+    "attackers": "not stated",
+    "result": "Peak success rate 61% before and 54% after adaptive privacy budget control and gradient clipping",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Gradient inversion and ciphertext inspection",
+    "attackers": "not stated",
+    "result": "Reconstruction risk probability 0.12% over 2,500 aggregation rounds",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 23,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Credit Card Fraud",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "Loan Default",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "Anti-Money Laundering (synthetic)",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "Transaction Risk",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "Regulatory Compliance (synthetic)",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "AML-CaseSet",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "RiskAudit-2024",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "name": "FI-TradeText",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "AML-FinText",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "203.7 s training time (FedAvg 145.2 s)",
+    "page": 22,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "35.8 MB per round",
+    "page": 23,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "below 120 ms per smart-contract transaction",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "245 transactions per second on average during peak model-update cycles",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "87,000–104,000 gas units per TASC transaction (Ethereum-compatible deployment)",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "3.4 GB memory",
+    "page": 22,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 27,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Financial institutions train a shared model; each adds differential privacy noise to its gradient and encrypts it homomorphically, and permissioned blockchain validators check zero-knowledge proofs of well-formed updates and aggregate the ciphertexts.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On the credit card fraud data with a privacy parameter of 1.0, accuracy was 94.7%, compared with 89.2% for FedAvg and 91.2% for HybridAlpha, the best of ten baselines.",
+   "page": 28,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The cost of the cryptographic operations can limit scalability in large networks.",
+    "kind": "limitation",
+    "page": 31,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The system can be more complicated and costly to maintain and operate than simpler ones.",
+    "kind": "limitation",
+    "page": 31,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Improvements depend on the data sets and deployment settings and do not generalise to all financial modelling tasks.",
+    "kind": "limitation",
+    "page": 31,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Evaluate on larger institutional networks, more heterogeneous infrastructures and real-time transaction pipelines.",
+    "kind": "future work",
+    "page": 31,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Add a robustness evaluation layer for poisoning, multi-party collusion and non-stationary data shifts.",
+    "kind": "future work",
+    "page": 31,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Develop a model-scaling pipeline to support larger models without prohibitive ciphertext growth.",
+    "kind": "future work",
+    "page": 31,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: hierarchical.",
+   "decision": "Without a central server: the hierarchy only orders validator tasks; no intermediate server combines updates first.",
+   "page": 8
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: contract or all nodes; reading 2: elected committee.",
+   "decision": "Contract or all nodes: Algorithm 1 says validators execute the aggregation smart contract; no elected subset is named for combining.",
+   "page": 13
+  },
+  {
+   "field": "methods, key_holder",
+   "difference": "Reading 1: each participant holds a share; reading 2: another named party.",
+   "decision": "Each participant holds a share: decryption is joint by a quorum of nodes, and validators are institutions with stake.",
+   "page": 9
+  },
+  {
+   "field": "methods, encryption in transit",
+   "difference": "The sheet lists TLS; both readings omit it.",
+   "decision": "Omitted: TLS secures communication between peers in general and is not described as concealing the updates.",
+   "page": 15
+  },
+  {
+   "field": "roles, replaces the server",
+   "difference": "Reading 1 records it; reading 2 does not.",
+   "decision": "Kept: no server exists, and validators and smart contracts carry out the aggregation.",
+   "page": 4
+  },
+  {
+   "field": "on_chain, encrypted updates",
+   "difference": "Algorithm 1 submits encrypted gradients to the blockchain; both readings list only hashes.",
+   "decision": "Hashes only: the paper states that the ledger records only commit hashes, outcomes and identifiers.",
+   "page": 30
+  },
+  {
+   "field": "on_chain, metadata and logs",
+   "difference": "Reading 1 and the sheet list them; reading 2 has no separate row.",
+   "decision": "Kept as other: the paper says the chain stores pointers and procedural logs.",
+   "page": 26
+  },
+  {
+   "field": "checks, who examines for poisoning",
+   "difference": "Reading 2: central server or aggregator; reading 1: not stated.",
+   "decision": "Not stated: the passage names the framework only, and there is no central server.",
+   "page": 30
+  },
+  {
+   "field": "checks, Transformer weighting",
+   "difference": "Reading 1 has a separate row; reading 2 merges it with Byzantine filtering.",
+   "decision": "Separate row: attention weighting is a different step from Krum or Trimmed Mean.",
+   "page": 11
+  },
+  {
+   "field": "checks, who computes reputation",
+   "difference": "Reading 2: blockchain nodes or contract; reading 1: not stated.",
+   "decision": "Not stated: the paper gives the formula but not the party that computes the quality score.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested, malformed submissions",
+   "difference": "Reading 1: other; the sheet: malicious participants; reading 2 omits it.",
+   "decision": "Recorded as malicious participants: an adversarial stress test with tampered submissions is reported.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested, dishonest updates",
+   "difference": "Reading 1 records it; reading 2 and the sheet omit it.",
+   "decision": "Kept: a simulation reports 22% fewer dishonest update attempts.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested, privacy attacks",
+   "difference": "Reading 1 has four rows; reading 2 has one.",
+   "decision": "Four rows kept: they are separate experiments with separate results, including the reconstruction test over 2,500 rounds.",
+   "page": 17
+  },
+  {
+   "field": "clients",
+   "difference": "Both readings: 100; the sheet: 10.",
+   "decision": "100: the main set-up has 10, but an extended simulation uses 100 institutions.",
+   "page": 23
+  },
+  {
+   "field": "data_sets",
+   "difference": "Reading 1 adds FI-TradeText and AML-FinText.",
+   "decision": "Added: federated fine-tuning results are reported on both.",
+   "page": 11
+  },
+  {
+   "field": "costs, gas",
+   "difference": "Page 6 says no gas model is applied; page 17 reports gas units.",
+   "decision": "Kept: page 17 gives an evaluated gas cost for an Ethereum-compatible deployment.",
+   "page": 17
+  },
+  {
+   "field": "limits, cryptographic cost",
+   "difference": "Reading 1: speed or scale; reading 2: cost on small devices.",
+   "decision": "Speed or scale: the sentence speaks of scalability in large networks, not of small devices.",
+   "page": 31
+  },
+  {
+   "field": "limits, generalisation",
+   "difference": "Reading 1 records it; reading 2 omits it.",
+   "decision": "Kept: the authors state that improvements do not generalise to all financial modelling tasks.",
+   "page": 31
+  }
+ ]
+}

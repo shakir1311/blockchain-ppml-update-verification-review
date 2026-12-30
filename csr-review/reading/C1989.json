@@ -1,0 +1,503 @@
+{
+ "id": "C1989",
+ "kind": "design",
+ "title": "Privacy preserving verifiable federated learning scheme using blockchain and homomorphic encryption",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: glaucoma analysis of retinal fundus images across hospitals",
+  "learning arrangement": "central server",
+  "ledger type": "permissioned",
+  "platform": "Swarm Network (decentralised storage built on Ethereum)",
+  "consensus": "Byzantine fault tolerance (no specific protocol named)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Homomorphic encryption hides model updates from the central server during aggregation, though who holds the decryption key is not stated. Differential privacy is applied at the server, raw data stays on nodes, and communications are encrypted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central (aggregating) server; unreliable cloud service provider",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other nodes (data stays local during training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "external eavesdroppers on links between clients, central server and blockchain",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records model updates and transactions, keeps node public keys and digital signatures for verification, and runs a smart contract with which nodes check the global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "node public keys",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "digital signatures of the trained local models",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local model updates and transactions",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model and gradient average written to the blockchain",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted encryption server for key generation, a central server and client devices assumed to execute untampered, and an honest majority of nodes must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trusted encryption server (key generation)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "central server (assumed secure execution environment)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "client devices (assumed secure execution environment)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "majority of participating nodes",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The central server verifies each update's ECDSA signature through the blockchain; nodes check the returned global model with a smart contract. A consensus process is said to assure data quality, without detail.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA digital signature on each model update",
+      "who checks": "central server, using the blockchain",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "global model is correct, not tampered with or malicious, by comparison with the local model",
+      "who checks": "nodes, using a smart contract",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy and reliability of the acquired data, to maintain model quality",
+      "who checks": "consensus process",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against malicious nodes, poisoning, inference, eavesdropping, data breaches and ledger tampering through encryption, signatures and Byzantine fault tolerance. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious nodes (internal participants)",
+      "behaviour": "malicious",
+      "how many": "minority (majority of nodes assumed honest)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attackers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "compromised central server",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "blockchain manipulators",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "unreliable cloud service provider",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "attempt to infer sensitive information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Data Breach",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Blockchain Tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of Service (DoS)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Compromised Central Server / Unreliable cloud service provider",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a laptop and Amazon EC2 instances with a glaucoma retinal image set, up to 60 clients, against FedBN, FedAvg and centralised training. Per-operation times were measured; iteration time rose from 1.12 to 1.98 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: laptop (2 GHz Core i5, 3 GiB RAM); blockchain on Amazon EC2; four setups on EC2 C5, r5, p3, t4g",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "60 (Table 1 timings: 15; scaling test: 10 to 60)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "up to 500 training iterations (figure axes)",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "Glaucoma subset of the Retinal Fundus Multi-Disease Image Dataset (RFMiD)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedBN",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "average execution time per iteration, 10 to 60 clients",
+      "value": "1.12 s (10 clients) to 1.98 s (60 clients)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "aggregation time (15 clients, four setups)",
+      "value": "0.562–0.615 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain write time for gradient",
+      "value": "0.225–0.381 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain write time for model",
+      "value": "0.256–0.314 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "verification time",
+      "value": "0.187–0.287 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "homomorphic encryption time",
+      "value": "0.0405–0.0498 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "local model update time",
+      "value": "0.0457–0.0496 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "global model update time",
+      "value": "0.068–0.158 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note longer computation time and testing limited to chosen cryptography and one glaucoma dataset; they propose other datasets, domains and security measures. No attack was tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Longer computation time than competing methods, due to consensus and homomorphic encryption",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Limited to specific cryptographic techniques and the Glaucoma dataset",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes an honest majority of nodes (and tamper-free client and server execution)",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation reports segmentation metrics and timing; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Apply the framework to other datasets and domains and integrate additional security measures",
+      "who says so": "the authors: future work",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

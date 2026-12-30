@@ -1,0 +1,395 @@
+{
+ "id": "C1052",
+ "kind": "design",
+ "title": "Privacy-Preserving Federated Blockchain with Adaptive Merkle Compression for Cross-Hospital EHR and AI Model Exchange",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare: cross-hospital EHR and AI model exchange",
+  "learning arrangement": "central server (federated aggregator) with hospital nodes",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric v2.5",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw records stay in each hospital. Gradients get differential-privacy noise and additive homomorphic (Paillier) encryption before reaching the aggregator, which adds them without decrypting. Who holds the decryption key is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "federated aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "federated aggregator and any recipient of the gradients",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions and the aggregator (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric keeps an immutable record of model updates and logs, and its smart contracts authenticate nodes and verify transactions and gradient provenance. Blocks hold compressed Merkle roots, update proofs, the global model hash, timestamps and provenance records.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Compressed Merkle roots (representing EHR integrity)",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model update proofs",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Record of model updates",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transaction logs",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Authenticated hash of the global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transaction timestamp",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model provenance record",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No explicit trust assumptions are stated. The design relies on a single federated aggregator to combine encrypted gradients, and on Fabric peers and an ordering service to keep the ledger. The decryption key holder is not identified.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Federated aggregator (single)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hyperledger Fabric peers and ordering service",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify gradient provenance, and homomorphic gradient authentication is said to check updates without revealing data. A hashed global update with a Merkle proof allows independent integrity checks. No quality, poisoning or aggregation-correctness check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Gradient provenance and model updates (homomorphic gradient authentication)",
+      "who checks": "smart contracts on the blockchain",
+      "sees the update": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Integrity of the hashed global update via compressed Merkle proof",
+      "who checks": "not stated (independent examination)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "No adversary model is given. The design claims tamper-evident records and keeping individual contributions and patient data from exposure. No attack is carried out experimentally.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-evident consistency",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "not named (exposure of sensitive data and individual contributions)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated with four hospital nodes and one aggregator on MIMIC-III synthetic data, using Fabric and PySyft. Reported: 42% less storage, latency 185 to 158 ms, verification 8.6 ms, accuracy 97.5%.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; Intel Core i7 3.2 GHz, 16 GB RAM, Ubuntu 22.04; Hyperledger Fabric v2.5, PySyft v0.8, PyTorch v2.1; TCP channel emulated at 20-30 ms latency",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 hospital nodes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 peers and an ordering service",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "35 to converge (baseline 45)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-III synthetic EHR, non-IID, 10,000 records per hospital",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "[9] BPFL",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "[1] Verifiable FL + HE; [11] Blockchain-IoT FL; [6] Blockchain Traceability",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized training (97.8% accuracy), baseline blockchain-FL and uncompressed Merkle tree",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Transaction latency",
+      "value": "185 ms baseline to about 158 ms with AMC (15% improvement)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain storage reduction (average)",
+      "value": "42.20%",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Storage at block depth 8",
+      "value": "2450 KB to 1420 KB",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification cost",
+      "value": "8.6 ms",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication rounds",
+      "value": "35 rounds (baseline 45)",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Information transmission overhead reduction",
+      "value": "42%",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note scalability and security issues and propose dynamic entropy thresholds, post-quantum encryption and larger deployments. The paper shows a single aggregator, no attack tests, and costs only from a small simulation on i7 machines.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "The workflow is said to pose scalability and security issues",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation covers only storage, latency and model performance; no attack is tested",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single federated aggregator performs all aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Deploy on larger multi-institutional networks with heterogeneous data",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Integrate post-quantum encryption",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve dynamic selection of the AMC entropy threshold",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Hospital nodes are i7 machines with 16 GB RAM; no constrained devices are measured",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

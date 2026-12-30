@@ -1,0 +1,312 @@
+{
+ "id": "3084",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "the server (or aggregation service), also called FL server or central server",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "SecureAgg (secure aggregation with masked updates)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "The server unmasks the aggregate via SecureAgg; who creates or holds the masks is not described",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Per-example gradient clipping and additive Gaussian noise",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Noise is added by the client before upload and is not removed",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "IBFT/PoA (consortium), named for deployment, with L2/sidechains as the alternative",
+   "page": 10,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation score of each client, scaled to uint256",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of the new global model, emitted in the round event",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Compact client identifiers (addresses) and enrolment identity",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Audit metadata: round indices, round events and a hash of round statistics",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Validation improvement: change of F1/AUC on a server-held validation set when the client's update is applied to the global model",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Consistency: cosine similarity between the client's update and a robust aggregate direction",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Plausibility: update norms are compared with the interquartile range to filter implausible updates",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Client reputation, computed from earlier updates, is compared with the threshold 0.3; contributions of clients below it are rejected",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Label noise attack (random label flipping)",
+    "attackers": "4 of 5 clients, with 10%, 30%, 50% and 70% label noise",
+    "result": "Activity data: all four noisy clients fell below 0.3 and were filtered (Pearson -0.8717). ECG data: only the 50% and 70% clients were filtered (Pearson -0.8971).",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 8,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "In-house IoMT/WBAN human-activity data set (Raspberry Pi 4.0 accelerometer, 72,094 samples)",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "name": "ECG Arrhythmia Classification Dataset (Kaggle)",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/Monirules/SecureCare-FL-Reputation",
+   "page": 11,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Medical wearables send masked, noise-protected updates to a server, which scores them by validation gain, consistency and norm, and weights or filters clients by reputation kept on a permissioned blockchain.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With five clients over 30 rounds on the activity data, the federated voting ensemble peaked at about 0.9156 accuracy, against 0.933 for the same ensemble trained without federated learning.",
+   "page": 7,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Validate the approach on richer multimodal physiological data and real IoMT deployments.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Extend defences against stealthy poisoning and coordinated Sybil attacks.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Extend the incentive and staking logic.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Mask key holder: not stated (reading 1, sheet) or nobody (reading 2).",
+   "decision": "Not stated: the paper never says that masks cancel or who holds them, only that the server unmasks the aggregate.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Concealed from combiner: yes (readings) or partly (sheet).",
+   "decision": "Yes: the server receives masked updates and is said to see only masked sums, although Algorithm 2 also clips each update.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Key holder for differential privacy: nobody (reading 1, sheet) or not stated (reading 2).",
+   "decision": "Nobody: the client adds noise before upload and no party removes it.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists a separate row for encrypted updates.",
+   "decision": "No row: 'encrypted' is mentioned once without a scheme; the detailed workflow describes only masking.",
+   "page": 4
+  },
+  {
+   "field": "consensus",
+   "difference": "IBFT/PoA (reading 1) or not stated (reading 2).",
+   "decision": "IBFT/PoA is named for the design's deployment in the discussion, though no experiment runs it.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "Records the training: included by reading 1 and sheet, omitted by reading 2.",
+   "decision": "Included: the chain records round indices, round events and audit metadata.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "All sources list 'checks the updates'.",
+   "decision": "Removed: the contract compares only reputation scores; validation and consistency checks of updates remain off-chain.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Item 'other' for audit metadata is missing in reading 2.",
+   "decision": "Included: round events, round indices and a statistics hash are written to the chain.",
+   "page": 10
+  },
+  {
+   "field": "checks",
+   "difference": "Server checks: update concealed not explained (reading 1) or read by the verifier (reading 2, sheet).",
+   "decision": "Not explained: scoring needs individual updates, yet the server is said to see only masked sums; this is never reconciled.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Reputation threshold: update concealed yes (reading 1) or does not apply (reading 2).",
+   "decision": "Yes: the contract sees only the score, not the update; 'does not apply' is reserved for checks of the aggregate.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists the client-side quality metric Qi as a check.",
+   "decision": "No row: it is a self-reported score of the sender, and neither algorithm verifies or uses it.",
+   "page": 5
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Two rows (reading 1) or one row (reading 2); attackers 4 of 5 or 2 of 5.",
+   "decision": "One row: same attack on two data sets; labels were flipped at four of five clients.",
+   "page": 9
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet lists about 10 tx/s; the readings list no cost.",
+   "decision": "Empty: the rate is calculated from a formula, not measured.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Incentive and staking logic is a separate row in reading 1 and sheet, merged in reading 2.",
+   "decision": "Separate row: it is a distinct item of future work.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet adds limits on trust, scale, hiding and checking.",
+   "decision": "Left out: these are reviewers' observations or assumptions, not limitations stated by the authors.",
+   "page": 11
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "id": "r0252",
+ "kind": "design",
+ "title": "Research on User Data Protection for Electric-driven Bicycle",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Shared electric-driven bicycle network (Internet of Vehicles, edge)",
+  "learning arrangement": "Mixed: macro base station does global aggregation, with a described peer-to-peer asynchronous (random rumour) update among bicycles",
+  "ledger type": "Permissioned (licensed) blockchain",
+  "platform": "Hyperledger Fabric (federated learning on FATE)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local differential-privacy noise on training; SM2 encryption and negotiated keys for data in transit; data kept on bicycles; cryptographic protection of identity. Updates are not encrypted against the aggregating party. Key holders are mostly not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (to protect model privacy)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "raw data",
+      "from whom": "not stated (leakage during data sharing and content caching); sent to the roadside unit",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "not stated (secures later data transmission between app, TBOX and TSP)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "others, since data are stored and processed on the bicycle",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "identity",
+      "from whom": "attackers trying to decrypt identity information offline",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain authenticates identities, distributes the global model, receives local model parameters for base-station aggregation, and supports data storage, retrieval and sharing. Stored items include model parameters, identity information and encrypted data records.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Local model parameters",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model parameters",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Identity authentication blocks (user identity information)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Shared data from multiple bicycles",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted data records",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on a public-security identity system, an identity authentication server issuing certificates, a macro base station that aggregates, a server cipher machine generating keys, and entities maintaining the blockchain. The paper states no explicit trust assumptions.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "National population database / public security authentication service",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Identity authentication server (certificate issuer)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Macro base station (global aggregator)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Server cipher machine (generates Bluetooth key)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Entities maintaining the blockchain",
+      "for what": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Participating bicycles weigh received models by Mean Absolute Error, favouring lower-MAE ones; the MAE is broadcast with the model. Models carry differential-privacy noise. No check of correct training, aggregation or update integrity is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Model quality by MAE; lower-MAE models are chosen for weighted aggregation",
+      "who checks": "Each participating bicycle (the MAE is broadcast with the update)",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims to resist replay attacks, prevent offline decryption of identity information, and mitigate parameter leakage from centralised servers. No attack is carried out experimentally, although the abstract says experimental results show resistance.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "External attackers targeting authentication and identity information",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "decrypting user identity information offline",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "parameter leakage caused by centralized servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Server tests only: a FATE federated logistic regression on shared e-bike company records, and a Caliper benchmark of Hyperledger Fabric (97 tps, 0.77 s average latency). No compared method, attack test or code is given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Servers: FATE/KubeFATE (three servers, 8 cores, 16 GB, 500 GB, 10M; the cluster test uses two machines); blockchain on 40-core Xeon Silver 4210, 64 GB, 2 TB",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 machines, each running one FATE instance",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 peers (2 organisations) and 1 orderer, as listed in the Caliper output",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Shared e-bike company records (user number, order number, track record and other data); size not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average transaction latency",
+      "value": "0.77 s (at 100 tps send rate)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Maximum transaction latency",
+      "value": "1.49 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Minimum transaction latency",
+      "value": "0.15 s",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain throughput",
+      "value": "97 tps",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Peer CPU use (highest peer, peer0.org1)",
+      "value": "865.95% average, 1158.92% maximum",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Peer memory use (highest peer, peer0.org1)",
+      "value": "80.1 MB average, 91.1 MB maximum",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Orderer network traffic",
+      "value": "4.2 MB in, 15.4 MB out",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations; they propose national cryptography throughout federated learning, cross-domain data sharing, and adaptation to changing networks. The evidence shows untested attacks, no compared method, and server-only measurements.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Resistance to replay and offline decryption is claimed, but the experiments only cover FATE binning and prediction and blockchain performance",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Study how the blockchain and federated learning scheme adapts to changing network environments and works in practice",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Overheads are measured on servers, not on bicycles or roadside units",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Cross-domain sharing with real-time monitoring of access and immediate revocation of permissions is proposed",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Adopt the national secret algorithm in federated learning to localise the whole process",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A macro base station still performs global aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Quality checking relies only on the MAE broadcast along with each model",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "The federated learning cluster test uses only two machines",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

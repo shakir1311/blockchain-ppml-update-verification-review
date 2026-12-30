@@ -1,0 +1,434 @@
+{
+ "id": "C0201",
+ "kind": "design",
+ "title": "6G network security via federated AI and trust-aware access control for privacy preservation",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "6G networks / IoT intrusion detection (CIC-IDS2018)",
+  "learning arrangement": "central server (aggregation server) federated learning with trust-weighting; PBFT validators",
+  "ledger type": "permissioned blockchain",
+  "platform": "Hyperledger Fabric + TensorFlow Federated",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on the device. Updates go to the server in plaintext with a signature. Clipping and optional DP noise give only partial protection. Secure aggregation is optional and disabled in all experiments.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregation server",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregation server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other ledger readers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records update hashes, trust scores and signatures, runs a smart contract that admits or rejects updates and keeps reputation. Model parameters stay off-chain. Only metadata is stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of local model update",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trust score per node",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "pseudonymous node ID and signature",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of global model and round metadata",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregation server must be trusted: it sees plaintext updates and computes trust scores. The validator set is a small trusted group. The paper does not claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "aggregation server",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "party": "validator nodes (PBFT, four-node set)",
+      "for what": "correctness",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation server checks each update's accuracy on a held-out set and its gradient divergence, and feeds a fuzzy trust score. It sees updates fully. A smart contract enforces the threshold and checks signatures.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy on held-out set, gradient divergence, latency, giving fuzzy trust score",
+      "who checks": "aggregation server (fuzzy inference engine)",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trust score at least T_min, otherwise update rejected",
+      "who checks": "validator smart contract",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature and trust threshold before recording",
+      "who checks": "smart contract submit_update",
+      "sees the update": "partly",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims resistance to poisoning, backdoor and untrusted nodes. Only label-flipping and gradient-scaling at 20% malicious clients are tested. Backdoor and privacy attacks are not tested. Inference risk is acknowledged.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious or unreliable clients",
+      "behaviour": "malicious",
+      "how many": "20% of clients",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "observers of model updates (inference)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of clients",
+      "result": "accuracy 96.3% under attack vs 97.0% clean (0.7 pp drop); FedAvg 3.4 pp drop",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "gradient scaling",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of clients",
+      "result": "tested together with label flipping; 96.3% accuracy, 3.2% FPR",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference or reconstruction attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failures",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation with 5 to 100 clients, CIC-IDS2018, 50 rounds, ten runs, a four-validator PBFT set. Compared with FedAvg, Krum, Trimmed Mean, Bulyan and FLTrust. Energy is computed analytically. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one workstation: Intel i9-12900K, 64 GB RAM, RTX 4080",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 edge servers (scaled to 50 and 100)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 validators (also 7 and 10 in the PBFT test)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global rounds",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC-IDS2018",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, Krum, Trimmed Mean, Bulyan",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLTrust",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total time to convergence",
+      "value": "7.41 s (FedAvg 9.87 s)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "PBFT consensus delay, 4 validators",
+      "value": "120 ms (260 ms with 10)",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "PBFT throughput, 4 validators",
+      "value": "950 tx/s (540 with 10)",
+      "measured on": "server",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication per client per round",
+      "value": "11.8 MB (FedAvg 12.5 MB)",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "energy per client per round",
+      "value": "2.5 J (FedAvg 2.8 J)",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "time per round",
+      "value": "195 ms (FedAvg 210 ms)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "DP accuracy cost at sigma=1.0",
+      "value": "2.8 percentage points (epsilon 7.8)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit evaluation is a single operating point. Updates travel unencrypted, secure aggregation is off, and the server sees them. Backdoor resistance is untested. Energy is computed, not measured. Future work covers more data sets and ratios.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "evaluation limited to one dataset, one heterogeneity level and one malicious ratio",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "updates are neither encrypted nor secret from the server; secure aggregation disabled because it conflicts with trust evaluation",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "backdoor resistance claimed but not yet assessed",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "all trust checking is done at the aggregation server which needs to see updates",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "energy computed analytically, not measured on hardware",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "extend to IoT/IIoT datasets, stronger heterogeneity, adversarial ratios, stragglers",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "energy-aware trust modeling and cross-layer adaptive consensus",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "id": "3455",
+ "kind": "design",
+ "title": "Causal Blockchain-Governed Explainable Federated Learning for Trust-Calibrated and Privacy-Preserving Smart Healthcare Ecosystems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "smart healthcare / Internet of Medical Things (hospitals and wearable devices)",
+  "learning arrangement": "central server (FedAvg, trust-weighted) with a blockchain verification layer",
+  "ledger type": "not stated",
+  "platform": "Ethereum-based (Ganache simulation)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw patient data stays on clients. Figure 1 shows encrypted gradients sent to the smart contracts, but the scheme, key holder and whether the aggregating server can read updates are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; only model parameters are shared (federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum-based ledger with smart contracts verifies gradient integrity, flags malicious updates and immutably logs model changes. A central server aggregates. The exact on-chain format of the records is not stated.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "record of model changes (format not stated)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "log of malicious or tainted updates",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central aggregating server, the blockchain and its smart contracts, and clients reporting their own trust scores must behave. The paper claims no dependence on one trusted authority, not that nobody is trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregation server",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain network and its smart contracts",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "clients (compute and report their own trust scores)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check gradient integrity and reject malicious updates; how, and what they can read, is not stated. A trust score (accuracy, causal stability, divergence), computed in the client loop, weights aggregation.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity_check of each client's weights; rejected updates are excluded",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "whether updates are malicious or tainted (test not specified)",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trust score from local accuracy, causal stability and update divergence; used as aggregation weight",
+      "who checks": "each client, within its own training loop (per the algorithm)",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to resist poisoning, adversarial attacks, privacy threats and record tampering. Reports a 95.8% attack detection rate, but describes no attack type, attacker share or attack set-up.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "clients submitting malicious or poisoned updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks / malicious updates",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "attack detection rate 95.8% (attack type and set-up not described)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy threats",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with the ledger of transactions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with PyTorch, Flower and Ganache on heart disease and wearable data: 96.1% accuracy, 13.2 MB/round, 31.9 J/round, 256 ms latency. Clients, nodes, rounds and equipment are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (Python, PyTorch, Flower, SHAP, Ganache); equipment not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "heart disease data (name not stated)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "wearable sensor / wearable IoMT data (name not stated)",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized Deep Learning",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard Federated Learning",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated + Blockchain",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated + Secure Aggregation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication overhead",
+      "value": "13.2 MB/round",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy consumption",
+      "value": "31.9 J/round",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "training latency",
+      "value": "256 ms",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "reduction in communication and energy versus standard FL",
+      "value": "about 29% (communication) and 25% (energy)",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose larger multi-institution deployment, heterogeneous data, lighter consensus, homomorphic encryption and clinical validation. The paper also shows a central aggregator, undescribed attacks and a cost table repeating security results.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Add privacy-preserving algorithms such as homomorphic encryption",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Clinical validation in practice for regulatory compliance and implementation",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Large-scale multi-institutional deployment with heterogeneous data, and lightweight consensus to reduce latency",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack detection rate is reported without describing the attacks or attacker share",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single central server still performs aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The integrity check that accepts or rejects updates is not defined",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Table 3, captioned as communication and energy, repeats the security metrics; no device measurements are described",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

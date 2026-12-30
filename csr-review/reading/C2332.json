@@ -1,0 +1,603 @@
+{
+ "id": "C2332",
+ "kind": "design",
+ "title": "VFL-Chain: Bulletproofing Federated Learning in the V2X environments",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Vehicle-to-Everything (V2X) / Internet of Vehicles with intelligent connected vehicles",
+  "learning arrangement": "decentralised (blockchain nodes verify and aggregate; no central server)",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "own blockchain with PPoV implemented in Go; smart contracts",
+  "consensus": "Parallel Proof of Vote (PPoV), adapted"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on vehicles. Updates get Laplace noise (local differential privacy) before broadcast, so aggregators still read noisy quantized updates. Bulletproofs are claimed to prove validity without revealing values, although the update is also submitted.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server and other participants (local training; only model updates are shared)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "an adversary seeing the broadcast updates, inferring training data",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "verifiers (commissioners) checking the Bulletproof",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain records updates, proofs, signatures and verification results; its contracts check proofs, aggregate, reach consensus, manage registration, reputation, rewards and disputes, replacing a central coordinator.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Quantized differentially private local model updates",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Bulletproof proofs",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Digital signatures of the vehicles",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Metadata: verification results, update timestamp and version number",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Vehicles' public keys",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Incentive/penalty transactions: receiver address, amount, reputation score, reason",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Block header: previous hash, Merkle root, timestamp, version",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Registration data (vehicle ID, public key, insurance and ownership proof); on-chain storage not explicit",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Vehicles and commissioners are assumed semi-honest; roadside units, the blockchain network and the dispute auditor are trusted to function correctly and fairly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Vehicles (ICVs)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Commissioners (voting and verifying nodes)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Roadside units",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Dispute Resolution Auditor",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "NTP time server",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Commissioners, through smart contracts, check Bulletproof range proofs, commitments, signatures, timestamps and versions; a dispute auditor can re-examine. The noisy quantized updates are submitted alongside; verification is described as not revealing values.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Bulletproof range proof that the quantized noisy update lies in a range",
+      "who checks": "commissioners (smart contract; also described as off-chain)",
+      "sees the update": "with noise",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Pedersen commitments are consistent with the claimed vector commitment",
+      "who checks": "commissioners",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature: sender identity and no tampering",
+      "who checks": "blockchain network using stored public keys",
+      "sees the update": "with noise",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "timestamp within the allowed time window",
+      "who checks": "commissioners via PPoV",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "version number is the latest",
+      "who checks": "commissioners' smart contract",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "disputed verdict: update, proof, signature and earlier results re-examined",
+      "who checks": "Dispute Resolution Auditor",
+      "sees the update": "with noise",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "deviations in vehicle behaviour",
+      "who checks": "smart contracts",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to data and model poisoning, inference, tampering and forgery. Only a Byzantine data-poisoning scenario (about 30% of participating vehicles) is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Vehicles (ICVs)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Commissioners",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine vehicles (experimental scenario)",
+      "behaviour": "malicious",
+      "how many": "about 30% of participating vehicles",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External attackers submitting manipulated models",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attacks (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "about 30% of participating vehicles",
+      "result": "Accuracy from 50 to 250 vehicles: text gives MNIST 94% to 85% (original FL 70% to 60%); the other dataset figure shows 89% to 82%.",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer sensitive information about the training data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation / forged signature",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "post-synchronization timestamp tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "rational behavior (wrong models to save resources)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated with modelled vehicles on PC-class hardware using MNIST and BelgiumTS, against original FL and zk-SNARK-based BV-ICVs; measured verification time, runtime, communication, proof storage, CPU and memory.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: vehicles modelled on Intel i7, 16 GB, GPU; commissioners i5-6600, 8 GB; butlers i7-7800X; Go blockchain, PyTorch, pybulletproofs",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 to 250 (accuracy, 20% per round); up to 1000 (verification time)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 butlers and 8 commissioners",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 (quantization test); 35 (CPU, runtime, memory); not stated for accuracy",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60000 train / 10000 test, 10 classes)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BelgiumTS (4575 train / 2520 test, 62 classes)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Original FL (no security mechanisms)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BV-ICVs (zk-SNARKs)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total Bulletproof verification time",
+      "value": "about 1.04 at 1000 vehicles, about 0.1 at 100 (axis unit not given)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Vehicle runtime per round",
+      "value": "1.056 to 1.080 s",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Vehicle CPU usage",
+      "value": "0.4% to 0.9%",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Vehicle memory usage",
+      "value": "about 3016.5 KB to 3022.1 KB",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof storage",
+      "value": "about 1.5 kB at 1 transaction, 2.5 kB at 10,000 (BV-ICVs: 0.2 kB to about 2000 kB)",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication overhead",
+      "value": "about 14 at 10,000 transactions versus about 10^4 for original FL and BV-ICVs (unit not given)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Running time under dropout rates 0–30%",
+      "value": "about 10^2.9 to 10^3.18, below BV-ICVs, above original FL (unit not given)",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note linearly growing verification time, incomplete attack immunity and hardware-dependent CPU results, and propose privacy-preserving identity management. The paper also shows placeholder contract verification and limited attack testing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Contract functions for proof, signature, timestamp and commitment checks are placeholders that return true",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Verification time grows linearly with vehicles and could become a bottleneck",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Not completely immune to Byzantine attacks; accuracy falls as the network grows",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes semi-honest entities that do not disrupt operation",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Enhance privacy-preserving identity management",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "CPU results may vary with the vehicle's hardware",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Vehicles are modelled on PC-class processors with a dedicated GPU, not vehicle hardware",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Noisy quantized updates are broadcast to the blockchain, protected only by differential privacy noise",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

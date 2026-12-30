@@ -1,0 +1,454 @@
+{
+ "id": "3394",
+ "kind": "design",
+ "title": "PPFL-IIoT: A Blockchain-Integrated Privacy-Preserving Federated Learning Framework for Anomaly Detection in Industrial Internet of Things",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial IoT anomaly and intrusion detection",
+  "learning arrangement": "central (blockchain-enabled) aggregator with federated clients",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric-based emulator",
+  "consensus": "adaptive Proof-of-Work"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Paillier encryption hides client updates from the blockchain aggregator; the private-key holder is not stated. The global model is symmetrically encrypted with a key shared by clients and aggregator. Raw data stays on devices.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain-enabled aggregator, external attackers, unauthorized participants",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated (described as preserving end-to-end security)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "clients and the aggregator (symmetric key)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the aggregator and other parties (data stays on local clients)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores encrypted updates with signatures, dataset size and epoch, validates them by adaptive proof-of-work, admits only authenticated clients' updates, and serves as the aggregator that combines them.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted local model update",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "client's digital signature",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "local dataset size",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local training epoch information",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No trust assumptions are stated. The design relies on an unnamed holder of the Paillier private key, the aggregator (which shares the global-model key), and the proof-of-work nodes that validate updates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "holder of the Paillier private key (not named)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain-enabled aggregator",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain nodes running adaptive proof-of-work",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The blockchain verifies client signatures, detects tampering by hashes, and validates encrypted updates through adaptive proof-of-work. No content-quality test is described, and no check of training or aggregation correctness.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client's digital signature on the encrypted update",
+      "who checks": "blockchain network",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "modification of stored updates or transaction metadata (hash mismatch)",
+      "who checks": "blockchain consensus",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "validity of encrypted updates, said to exclude malicious, unauthenticated or tampered ones; test criterion not stated",
+      "who checks": "adaptive proof-of-work consensus",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop observation of client updates and to block malicious, unauthenticated or tampered updates. No attack is carried out experimentally; tests measure detection performance, latency, throughput and a \"privacy level\".",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "blockchain-enabled aggregator",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attackers and unauthorized participants",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "senders of malicious, unauthenticated or tampered updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "sensitive information inferred from transmitted updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthenticated updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on a GPU workstation with a Fabric-based emulator, 50 clients, 50 rounds, five IIoT intrusion datasets, six baselines. Overheads reported: round latency (1005 ms at round 50) and throughput (12.5 Mbps).",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a workstation: four NVIDIA RTX 4090 GPUs, 64 GB RAM, Intel i9; Hyperledger Fabric-based emulator",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 (also varied 10 to 50)",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TON_IoT",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "X-IIoTID",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Edge-IIoTset",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "WUSTL-IIOT-2021",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Bot-IoT",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN-LSTM",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PIGNUS",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CRSF",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MFGAN",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ET-DCANET",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CFL-IDS",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "latency at rounds 10, 20, 30, 40, 50",
+      "value": "1130, 1075, 1035, 1015, 1005 ms",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput at round 50",
+      "value": "12.5 Mbps",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note Paillier and proof-of-work overhead and deployment constraints; they propose proof-of-authority, functional encryption, asynchronous learning, more threat detection and real-time deployment. No attack is tested and the key holder is unnamed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Paillier enlarges updates and adds encryption, decryption and aggregation work",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain validation and adaptive proof-of-work add latency",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Replace Paillier with lightweight functional encryption (and proof-of-work with proof-of-authority)",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Extend the network to detect false data injection and zero-day exploits",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluate by real-time deployment across datasets; current tests are simulated",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The holder of the Paillier private key is not named",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Asynchronous federated learning so slower edge nodes do not delay global updates",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

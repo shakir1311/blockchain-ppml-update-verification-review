@@ -1,0 +1,516 @@
+{
+ "id": "C2943",
+ "kind": "design",
+ "title": "A blockchain-based audit approach for encrypted data in federated learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT and cyber-physical devices sharing data with a service provider (tested on image recognition)",
+  "learning arrangement": "central service provider with many devices; aggregation and audit carried out by an audit chain",
+  "ledger type": "consortium blockchain (two chains: behaviour chain and audit chain)",
+  "platform": "Hyperledger",
+  "consensus": "Hyperledger endorsement policy: majority of endorsing peers, with orderers generating blocks"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients are BCP-encrypted by devices, then masked with zero-sum noise by the behaviour chain, hiding individual values from the audit chain. The audit chain holds the master key; raw data stays on devices.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "behaviour chain and other third parties; not the audit chain, which holds the master key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each device (private key) and the audit chain (master key)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "audit chain and other parties (zero-sum noise added by the behaviour chain)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "behaviour chain (generates the noise); the device can also recover its noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "service provider (data stays on devices for local training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two chains: the behaviour chain records encrypted gradients and adds noise; the audit chain aggregates and audits them. Blocks hold gradient hashes, quality statements, device lists, audit results, the model and buffer pointers.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes of encrypted gradients (behaviour chain)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted and noisy gradients (the text says in blocks; also says they sit in a private buffer, with only hashes in the block)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of devices",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data quality statements (device-reported losses)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data quality audit results",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated gradient (audit chain block)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Current model Wt",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Data proofs (behaviour chain block)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Pointer to the private buffer",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The service provider (honest but curious), honest endorsing peers on both chains, the behaviour chain's noise, the master-key-holding audit chain, at least two-thirds of devices, and devices keeping private keys secret.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Endorsing peers (majority) running the smart contracts",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Behaviour chain",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Audit chain (holds the master key)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Service provider",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "At least two-thirds of the participating devices",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Devices (keeping their private keys secret)",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The audit chain checks quality by comparing losses of global, row and column aggregates with device claims, seeing individual gradients only on appeal. Endorsing peers verify signatures and compare aggregates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Loss of the global aggregate against the average of device-stated losses",
+      "who checks": "audit chain",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Loss of row and column aggregates of the gradient matrix, to locate malicious or free-riding devices",
+      "who checks": "audit chain",
+      "sees the update": "partly",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Individual gradient of a suspected device that appeals, after noise removal",
+      "who checks": "audit chain",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Legality of endorsing peers' signatures on gradient transactions",
+      "who checks": "behaviour chain peers",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Whether the aggregates computed by the endorsing peers are identical (taken to show noise is removed)",
+      "who checks": "audit chain endorsing peers",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of the encrypted gradient, recorded before the gradient is sent",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist data poisoning, free-riding and privacy leakage during auditing. Only poisoning and free-riding were tested, each with one malicious device among nine.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Physical devices",
+      "behaviour": "malicious",
+      "how many": "less than 1/3",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Service provider",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Audit chain (noise is added so it cannot read individual gradients)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 9 devices (PD 1, uploads a large negative gradient)",
+      "result": "Accuracy 90.75% vs 92.28% baseline (CelebA), 94.47% vs 95.52% (MNIST); PD 1 located via Row 1 and Column 1",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 9 devices (PD 1, uploads a zero gradient)",
+      "result": "PD 1 poor between epochs 10 and 15; Row 1 and Column 1 below global accuracy, especially epochs 10-20; no accuracy figure stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage during quality auditing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "complicity of malicious attackers / multiple malicious physical devices",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype on a GPU server, nine PCs and six CPU servers, using CelebA and MNIST over 50 epochs. Measured costs are BCP encryption and decryption time; blockchain overhead is not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Prototype simulation: 1 GPU server (8 NVIDIA Tesla T4) and 9 PCs as service provider and devices; chain functions on 6 CPU servers",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "9 PCs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated (chain functions deployed on 6 CPU servers)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global epochs, 1 local iteration",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CelebA",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier decryption",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Original BCP decryption",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "BCP encryption time, 30-bit groups, 1×10^3 groups",
+      "value": "5.03 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "BCP encryption time, 30-bit groups, 3×10^3 groups",
+      "value": "15.22 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "BCP encryption time, 300-bit groups, 3×10^3 groups",
+      "value": "16.40 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Decryption time, revised BCP, 1.5×10^5 parameters",
+      "value": "38.33 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Decryption time, Paillier and original BCP, 1.5×10^5 parameters",
+      "value": "24.29 s (Paillier); 25.44 s and 51.17 s (original BCP)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design assumes an honest two-thirds of devices and capable hardware. Testing used one attacker, simulated devices and crypto timings only. The audit chain holds the master key. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Audit chain holds a master key that can decrypt any gradient; privacy depends on the behaviour chain's noise",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Assumes at least two-thirds of participants are honest",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Assumes every device can train and run the cryptographic algorithms; device cost is not measured",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments use only a single malicious device; the multiple-attacker case is not tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Revised BCP decryption is slower than Paillier; measured overhead covers encryption and decryption, not blockchain latency",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Honest devices with poorer data may damage the model and be flagged, needing an appeal in which their gradient is recovered",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,542 @@
+{
+ "id": "C3631",
+ "kind": "design",
+ "title": "FedServing: A federated prediction serving framework based on incentive mechanism",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Prediction serving by model owners in an open setting (e.g. sentiment analysis, image and text prediction); IoT not stated",
+  "learning arrangement": "Central TEE-based server aggregates predictions from locally deployed models, with a smart contract; not model training",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Solidity, Ropsten Test Network)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Models stay on providers' devices. Predictions are aggregated inside a TEE, so users see only the aggregate, which is encrypted under the user's public key before going on-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "trusted execution environment",
+      "what": "other",
+      "from whom": "users and external observers of the TEE (providers' individual predictions)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "anyone but the user reading the blockchain (aggregated predictions)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the user (private key)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "the server and users (providers' models are kept on local devices)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "not stated (input data and predictions sent off-chain)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum smart contract takes requests and deposits, relays them, receives encrypted aggregated predictions and pays or penalises providers. On-chain are model profiles, task descriptions, deposits, encrypted predictions and signatures.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Non-private model profiles (e.g. service APIs)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User's transaction with task description",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Deposits of users and providers",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated predictions encrypted with the user's public key",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "TEE response transaction: outputs, output attributes and signatures",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The TEE is trusted for confidentiality and integrity, the blockchain and smart contract for integrity, availability and faithful execution, and participating providers are assumed not to collude.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "TEE (e.g. Intel SGX) on the aggregation server",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contract",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participating providers (assumed not to collude)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The TEE sees each prediction in full, scores it against a random peer's prediction and weights it by distance from the aggregate. Predictions arrive over authenticated channels, and the TEE's response carries signatures.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Truthfulness of each prediction, scored by label match and divergence against a randomly selected provider's prediction",
+      "who checks": "TEE-based server",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Distance of each provider's predictions from the aggregate, setting its weight in truth discovery",
+      "who checks": "TEE (running Algorithm 1)",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Predictions arrive over an authenticated channel",
+      "who checks": "TEE",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signatures on the TEE's aggregated output",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: truthful predictions from selfish providers, protected aggregation, Sybil deterrence and less membership inference. Tested: perturbed predictions and two membership inference adversaries; only adversary 1 was reduced.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating prediction providers (rational, self-interested, non-colluding)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Provider using multiple fake accounts (Sybil)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External party observing or manipulating the TEE",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Membership inference attacker using a model's predictions",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "free riding",
+      "named in the paper": "meaningless predictions",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "case (b): no more than M/2 models perturbed; case (c): more than M/2",
+      "result": "Case (a), no perturbation, always more accurate than (b) and (c); case (c) accuracy never better than 0.5",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack (adversary 1)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Single CNN vs ensemble: precision 0.996 to 0.056, recall 0.503 to 0.054",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack (adversary 2)",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "No effect: precision 0.997 single vs 0.987 ensemble, recall 0.504 vs 0.499",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "external observation and manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "side-channel attacks and rollback attacks on TEEs",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial examples",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one Ubuntu server with SGX SDK and a contract on Ropsten, using MNIST, ImageNet, 20 Newsgroups and simulated providers. Measured accuracy, TEE aggregation time, gas and membership inference performance.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server (Ubuntu 16.04, 3.40GHz CPU, 32 GB RAM, GTX-1080), SGX SDK 2.5, contract on Ropsten test network; providers simulated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "6, 10 and 15 models as providers (MNIST, 20 Newsgroups, ImageNet)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ImageNet",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "20 Newsgroups",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Averaging ensemble",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Single CNN model (in membership inference attacks)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/H-W-Huang/FedServing",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas, PS contract execution (total)",
+      "value": "510,815 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, Deposit",
+      "value": "389,373 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, Request",
+      "value": "102,200 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, sending the TEE's response transaction",
+      "value": "about 74,370 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "TEE aggregation time, ImageNet, 16000 queries",
+      "value": "about 11.4 s (read from Fig. 4)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "TEE aggregation time, 20 Newsgroups, 5000 queries",
+      "value": "about 0.044-0.048 s (read from Fig. 4)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "TEE aggregation time, MNIST, 7000 queries",
+      "value": "about 0.023 s (read from Fig. 4)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Signature size in response transaction",
+      "value": "2 × 70 bytes",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note unsupported text outputs and no defence against adversarial examples, and plan to use model diversity. The design also assumes no collusion, trusts TEEs, and one membership inference adversary was unaffected.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Adversarial examples are not considered; benign input data is assumed",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "TEEs are trusted; side-channel and rollback attacks on them are out of scope",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Aggregation did not reduce membership inference by adversary 2",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Truth discovery fails when most predictions are inaccurate",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Text outputs, such as translation in NLP tasks, are not supported; future work on model diversity is proposed separately for adversarial examples",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Use model diversity to refine the incentive mechanism, towards robustness against adversarial examples",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Gas costs were tested only with 6 simulated providers on MNIST, though they grow with provider numbers",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Dishonest providers are simulated by adding uniform random perturbations to predictions",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

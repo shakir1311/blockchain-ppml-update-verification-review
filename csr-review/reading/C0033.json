@@ -1,0 +1,451 @@
+{
+ "id": "C0033",
+ "kind": "design",
+ "title": "A Blockchain-Enabled Federated Neuro-Symbolic Framework for Secure Wearable Biosensor-Based Health Monitoring",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Wearable biosensor smart healthcare (IoMT/Internet of Disease), anomaly detection",
+  "learning arrangement": "Federated learning across Fog clients with a Cloud coordinator (Edge–Fog–Cloud)",
+  "ledger type": "Permissioned consortium sharded Tangle DAG audit ledger (simulated)",
+  "platform": "Python simulation on Google Colab Pro (Flower, TenSEAL CKKS, PyTorch); not a deployed blockchain",
+  "consensus": "Not stated beyond trusted Cloud validators verifying signatures (tip approval in DAG)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted with additive CKKS homomorphic encryption so the Cloud aggregates ciphertexts; the secret key sits in a separate key-management service. Honey Encryption is conceptual only. Raw data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Cloud coordinator that aggregates",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Key-management service (KMS)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "Cloud and other parties (data locality via FL)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "adversary brute-forcing sensitive healthcare data at Fog nodes",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "eavesdroppers on links",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "communicating parties (symmetric session key)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Tangle ledger is a tamper-evident audit layer for anomaly events and model-update records. It stores only hashes, signatures, timestamps, pseudonymized IDs and references, not raw records or model parameters.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Transaction metadata: event ID, timestamp, pseudonymized patient/device ID, event type, data hash, Fog-node ID, signature",
+      "personal data": "yes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local model-update hashes and references (not full parameters)",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trusted parties are the Cloud validators, the KMS that holds the HomEnc secret key, and the Cloud FL coordinator. Fog nodes also sign transactions. Trust is not removed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Cloud blockchain validators (trusted healthcare actors)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Key-management service holding HomEnc secret key",
+      "for what": "privacy",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud FL coordinator (global aggregation)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Signatures and hashes on ledger transactions are verified by Cloud validators and the Fog ledger verifier, which see only metadata, not the updates. No check of update quality is described beyond FedProx and gradient clipping defences.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transaction signature and hash consistency of update metadata",
+      "who checks": "Cloud validators and Fog ledger verifier",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "replay of transactions via hash, timestamp and transaction ID",
+      "who checks": "sharded Tangle validation",
+      "sees the update": "no",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The threat model covers a polynomial-time adversary compromising devices, infrastructure and links. Stress tests simulate label-flip poisoning, replay, false alerts, a membership-inference proxy and Byzantine clients. Backdoor resistance is not claimed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Probabilistic polynomial-time adversary compromising IoMT devices, hospital infrastructure, service interfaces and links",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning with label flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% label flipping",
+      "result": "0.5-point accuracy decrease",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "flagged by hash, timestamp and transaction-ID checks",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "false-alert injection",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "200 fake records",
+      "result": "precision fell from 0.9993 to 0.9352",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership-inference proxy",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "confidence gap -0.085, no formal guarantee",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine Fog client",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "estimated 1–2 point F1 decrease",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "record tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one modified stored hash",
+      "result": "detected by hash mismatch",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "brute-force guessing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "FGSM adversarial perturbation",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "10% feature scale",
+      "result": "accuracy 99.2%",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Controlled Python simulation on Colab (T4 GPU) with synthetic EHR-like data. Reached 99.22% accuracy, about 50 ms Fog latency, about 500 TPS, and a CKKS microbenchmark with 38.87 MB payload per client. No real devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on Google Colab Pro, NVIDIA T4 16 GB; Python-based Tangle simulation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic multimodal data in the manner of health records; 20,000 raw training records (Table 3, p. 12)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Three Fog clients (HomEnc benchmark); count in FL runs not stated",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "1, 2, 4, 8 shard workers (simulated)",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 FL rounds",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, FedProx, FedOpt, Scaffold; baseline model",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Fog inference latency (batch size 1)",
+      "value": "approx. 50 ms vs 185 ms baseline",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ledger throughput",
+      "value": "approx. 500 TPS; up to 1964.3 TPS with 4 shards and 1000 transactions",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction validation latency",
+      "value": "approx. 5–6 ms",
+      "measured on": "server",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Ledger storage",
+      "value": "below 1 MB for 500 transactions",
+      "measured on": "server",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "HomEnc uplink payload",
+      "value": "38.87 MB per client; 116.62 MB total",
+      "measured on": "server",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CKKS encryption, aggregation, decryption time",
+      "value": "6.74 s, 0.13 s, 1.60 s",
+      "measured on": "server",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "FL training time per round",
+      "value": "82.1 s FedAvg; 83.6 s FedProx",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Evaluation uses synthetic data and simulation only; encrypted FL is validated only as a microbenchmark; HoneyEnc is not evaluated; backdoor attacks are untested. Future work covers real data, Edge-Fog hardware tests, and clinician-refined rules.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Synthetic data and simulation only; no real wearable or clinical data",
+      "who says so": "the authors: a limitation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "HomEnc validated only as a component microbenchmark, not end-to-end encrypted FL",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No backdoor evaluation; planned as future work",
+      "who says so": "the authors: future work",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "HoneyEnc not quantitatively evaluated",
+      "who says so": "the authors: future work",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Latency, throughput and bandwidth need testing on dedicated Edge-Fog hardware",
+      "who says so": "the authors: future work",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Ledger validation is limited to trusted Cloud validators and a permissioned setting",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Symbolic rules need clinician validation",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "id": "C2843",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "STFS",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "industry and manufacturing",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "group administrator uv, a client with a high reputation; the role can be rotated among clients",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "(t, n) polynomial secret sharing (SS); decomposed shares form masks on the gradient sums",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "group administrator holds only sa, the sum of the clients' shares, which removes the mask from the aggregate, not from a single update",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ethereum private chain; Solidity contract called through web3.py",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "hash h1 of the model M combined with the timestamp and the aggregated signature",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "threshold aggregation signature δG of the client group",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reward, the price of the model",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "keyword index I(0) for retrieving the model, and timestamp tδ",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The group administrator verifies each client's signature over its masked gradient sums and rejects them if it is invalid.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "The group administrator checks that the unmasked sums H and G times the curve generator P equal the sums of the clients' proofs HiP and GiP.",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 3,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Mushroom Classification",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "43.5 min overall FedXGBoost running time (3 clients, 6513 samples, tree depth 10)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "about 1 s average response time of a single retrieval",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "figure only",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients jointly train XGBoost, masking gradient sums with secret shares; a client administrator aggregates them and verifies signatures and elliptic-curve proofs, while a blockchain records model ownership and handles paid access.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On the Mushroom data with three clients, FedXGBoost lost about 1.5% accuracy compared with traditional XGBoost; training on 6513 samples at tree depth 10 took 43.5 minutes.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "Fairer federated learning and data sharing that balances the rights of participants is the next step.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Secret sharing (reading 1, sheet) versus masking (reading 2).",
+   "decision": "One scheme, one row: masks are built from (t,n) secret shares, and the paper names the technique SS.",
+   "page": 5
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Each participant holds its share (reading 1) versus nobody (reading 2).",
+   "decision": "Nobody: the administrator's sa removes only the summed mask; shares are never joined to unmask a single update.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 and the sheet add encryption with proxy re-encryption.",
+   "decision": "Omitted: it protects the finished model for storage and sale, not updates or training data.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 and the sheet record that the blockchain checks the updates; reading 1 does not.",
+   "decision": "Omitted: the nodes evaluate predictions of the finished model for pricing, never individual updates.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Both readings list the model evaluation as an update quality check; the sheet calls it a finished-model check.",
+   "decision": "Omitted: it takes place after all iterations to set the price; no update undergoes it.",
+   "page": 6
+  },
+  {
+   "field": "checks.who",
+   "difference": "Aggregator (reading 1) versus participants (reading 2).",
+   "decision": "Aggregator: Protocol 1 runs both verifications on uv, the client acting as aggregating group administrator.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Four separate items (reading 1) versus one combined item (reading 2, sheet).",
+   "decision": "Split: the transaction holds a model hash, group signature, reward, and index with timestamp, which are different kinds.",
+   "page": 7
+  }
+ ]
+}

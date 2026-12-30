@@ -1,0 +1,325 @@
+{
+ "id": "C2388",
+ "kind": "design",
+ "title": "A Blockchain-Reinforced Federated Intrusion Detection Architecture for IIoT",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Industrial IoT intrusion detection (edge-cloud IIoT)",
+  "learning arrangement": "central server (parameter server, horizontal FL, FedAvg) with edge servers as clients",
+  "ledger type": "private Ethereum blockchain",
+  "platform": "Ethereum (Geth), Solidity smart contract, Flower, PyTorch, Docker",
+  "consensus": "Proof of Work (Ethash)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Nothing is concealed. Parameters go to the parameter server in plaintext; only an MD5 hash goes on-chain. The authors admit plaintext sharing may disclose information. Raw data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other clients and the parameter server (data stays local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "none (sent in plaintext)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The smart contract on a private Ethereum chain stores an MD5 hash of each client's parameters per round, and the server queries it to verify them. It also gives traceability. No personal data is stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "MD5 hash (128-bit) of each client's parameters per round, keyed by round",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The parameter server must be trusted: it controls the FL process, deploys the contract, aggregates and does the checking. The private chain's miners must also be trusted to record honestly. The paper does not state this as a trust assumption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Parameter server (cloud) controlling aggregation and verification",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miners/nodes of the private chain (consensus)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The parameter server verifies each client's parameter by comparing its MD5 hash with the on-chain record before aggregating. It sees the full parameters, and mismatches are dropped.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "MD5 hash of received parameters against the hash recorded on the blockchain",
+      "who checks": "Parameter server via smart contract query",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to prevent man-in-the-middle tampering of parameters. It tests this by label tampering on one and two of three clients; with two attacked, accuracy is 0.829 versus 0.167 for FedAvg. Privacy attacks, collusion and a dishonest server are not covered.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Man-in-the-middle attacker tampering client parameters, simulated as attacked clients",
+      "behaviour": "malicious",
+      "how many": "one of three clients, then two of three clients",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "MITM attack (tampered parameters)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 3 clients (two-thirds)",
+      "result": "accuracy 0.829 vs 0.167 for FedAvg; more than threefold improvement",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "MITM attack (tampered parameters)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 3 clients",
+      "result": "FL with plain averaging mitigated it; the proposed scheme was not tested at this setting",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "message content modification and malicious node access",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in Docker containers on one PC using Edge-IIoTset with three clients. It was compared with FedAvg and standalone training. Blockchain added 37.45% CPU overhead, and the contract costs 171049 gas per record.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Docker containers on one PC, Intel i9-13900HX, 32 GB RAM, RTX4060; private Ethereum",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated (100 epochs shown)",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Edge-IIoTset",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "standalone (centralized) training per client",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "additional CPU overhead from blockchain",
+      "value": "37.45 %",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas to record one hash",
+      "value": "171049 gas (0.000171049 ether)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas for contract deployment",
+      "value": "688450 gas (0.0068845 ether)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas per training round, 3 clients",
+      "value": "about 0.5M gas",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas to flush stored records",
+      "value": "761012 gas",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Parameters are sent in plaintext, which may leak information. The authors plan better aggregation and more secure parameter sharing. Only simulated on one PC with three clients, and only label-tampering was tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Parameters are sent in plaintext, risking information disclosure; more secure sharing is future work",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "More refined and efficient aggregation approaches to improve detection accuracy",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain adds overhead that grows with difficulty and number of nodes",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated only in a simulated environment on one PC with three clients",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-tampering simulating MITM was tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "One parameter server deploys the contract and does all verification",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

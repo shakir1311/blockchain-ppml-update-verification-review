@@ -1,0 +1,263 @@
+{
+ "id": "C1647",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SecureBFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Nodes",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "additive secret sharing MPC",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "fragments are shared within the cluster; no single device can reconstruct the complete model updates; only summed shares are combined",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "Reference to the storage location and hash of the global model weights",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Reference to the storage location and hash of each cluster model, which is the aggregate of a cluster's local models",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Loss of each cluster model compared with the global model's loss, using threshold T and ceiling C",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "The newly aggregated global model is validated through consensus of the nodes; the criterion is not explained",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hash of the externally stored model weights is kept on the blockchain to ensure integrity",
+    "who": "not stated",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "random poisoning",
+    "attackers": "6 of 18 clients (CIFAR-10); 15 of 45 clients (CIFAR-100)",
+    "result": "CIFAR-10 accuracy 81.32% against 17.12% for centralized FL; CIFAR-100 accuracy 45.86% against 44.47%",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "targeted poisoning",
+    "attackers": "6 of 18 clients (CIFAR-10); 15 of 45 clients (CIFAR-100)",
+    "result": "CIFAR-10 accuracy 84.28% against 75.51% for centralized FL; CIFAR-100 accuracy 47.98% against 50.43%",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 45,
+   "page": 5,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR-10",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-100",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "communication volume",
+    "value": "48133.65 Mo (CIFAR-10) and 71315.45 Mo (CIFAR-100) without poisoning",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "0.94 MJ (CIFAR-10) and 1.5 MJ (CIFAR-100) without poisoning",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Devices in random clusters split local models into additive secret shares that are summed into cluster models; private blockchain nodes check these by a loss threshold and aggregate them into a global model through consensus.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 6 of 18 clients randomly poisoned on CIFAR-10, the design reached 81.32% accuracy, against 17.12% for centralized federated learning and 81.83% for its verified variant, with about six times the communication volume.",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Resilience comes at the expense of much higher communication overhead and energy consumption.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: hierarchical",
+   "decision": "Blockchain nodes combine cluster models by consensus and no central server exists; no edge or fog servers act as an intermediate level.",
+   "page": 3
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: all nodes; reading 2: elected leader or committee",
+   "decision": "The paper says the nodes aggregate; no leader, miner or committee is chosen for a round.",
+   "page": 3
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits records the training",
+   "decision": "Kept: the blockchain maintains a sequential record of cluster and global models.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists only the global model reference and hash",
+   "decision": "The record covers both cluster and global models, each stored as reference and hash, so two rows.",
+   "page": 4
+  },
+  {
+   "field": "checks: loss threshold, who",
+   "difference": "Reading 1: not stated; reading 2 and sheet: blockchain nodes",
+   "decision": "The consensus mechanism validates these models before they are added to the blockchain, so the nodes check.",
+   "page": 4
+  },
+  {
+   "field": "checks: global model",
+   "difference": "Reading 1: quality; reading 2: no row; sheet: correct aggregation",
+   "decision": "A separate consensus step validates the newly aggregated global model, so it concerns the aggregation; its criterion is not explained.",
+   "page": 4
+  },
+  {
+   "field": "checks: hash",
+   "difference": "Reading 2 has no integrity row",
+   "decision": "Kept: the paper says the stored hash of model weights ensures integrity; the verifying party is not named.",
+   "page": 4
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges random and targeted poisoning",
+   "decision": "Two rows: Table 1 reports the two attacks separately with different results.",
+   "page": 5
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2: none; reading 1: overhead; sheet adds minimum cluster size and untested attacks",
+   "decision": "Authors concede only the overhead; minimum cluster size is a design requirement, and untested attacks are the reader's view.",
+   "page": 5
+  },
+  {
+   "field": "limits: aspect",
+   "difference": "Reading 1: speed or scale; sheet: cost on small devices",
+   "decision": "The overhead is stated for the architecture as a whole; small devices are not mentioned.",
+   "page": 5
+  }
+ ]
+}

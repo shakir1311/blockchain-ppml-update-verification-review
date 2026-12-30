@@ -1,0 +1,336 @@
+{
+ "id": "6388",
+ "kind": "design",
+ "title": "HBFL: A hierarchical blockchain-based federated learning framework for collaborative IoT intrusion detection",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT intrusion detection, inter-organisational cyber threat intelligence sharing",
+  "learning arrangement": "hierarchical (endpoints, combiners per organisation, reducer on blockchain)",
+  "ledger type": "permissioned blockchain",
+  "platform": "not stated (cloud-hosted options such as Blockchain on AWS or Azure Blockchain mentioned; prototype not on a blockchain)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No cryptographic hiding of updates. Endpoint updates stay inside the organisation's combiner and are never shared externally. Organisation-level aggregates go to the blockchain reducer unencrypted; secure aggregation is deemed unnecessary there.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "external organisations and the reducer (endpoint-level updates kept inside the organisational perimeter)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "outsiders on communication between organisations",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The smart contract replaces the global server (reducer): it enrols organisations, monitors task conformance, aggregates and returns the global model, and keeps an audit log. Locally aggregated weights are stored in blocks as transactions.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "locally aggregated model weights from each organisation (transactions)",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "task execution status and monitoring records",
+      "personal data": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trusted third party is needed. It still relies on the smart contract and permissioned blockchain nodes, on each organisation to run its own endpoints honestly (not monitored), and on the combiner within each organisation.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Each organisation for its endpoints and combiner (endpoints not monitored by the smart contract)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Smart contract and permissioned blockchain nodes (shared agreement)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract monitor is said to check organisation-level parameters for anomalies and conformance. Anomaly detection by K-means is future work. Signatures and hashes ensure origin and integrity. The checker sees the aggregated weights in the clear.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "locally aggregated parameters scanned for anomalies and discarded if adversarial (technique not yet implemented)",
+      "who checks": "smart contract monitor",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "authenticity and integrity of data and participant identity",
+      "who checks": "permissioned blockchain via digital signatures and public-key cryptography",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "conformance of executed tasks to the agreed process",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to free-riding, poisoning, model inversion, forged uploads and a single point of failure by argument only. No attack is tested; the experiments only measure detection accuracy against non-CTI baselines.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participating organisation uploading forged or poisoned parameters",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data/model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstructing model updates to the training data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "forged parameter / manipulating recorded transactions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point-of-failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Python/TensorFlow prototype with two organisations and four endpoints was trained on NF-BoT-IoT-v2 for 10 rounds and compared with non-CTI federated learning. Detection accuracy was reported. No blockchain, communication or time overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Python prototype with TensorFlow and Pandas; hardware not stated; no blockchain deployment described",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 endpoints in 2 organisations",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 federated learning rounds",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NF-BoT-IoT-v2",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Non-CTI federated learning (scenarios 1 and 2)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Anomaly or adversary detection is not yet implemented (K-means is future work). Endpoints are unmonitored, evaluation uses one data set and no attacks or overhead are tested. Future work covers more data sets and other applications.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Model weight anomaly detection, such as K-means, is not yet implemented",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Endpoints are not monitored by the smart contract; endpoint health checking is left to future work",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security claims are argued only; no attack was experimentally evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated on a single data set with two organisations; wider data sets planned",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Application of HBFL to other uses such as Big Data and endpoint fault detection",
+      "who says so": "the authors: future work",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "No blockchain overhead (latency, communication, cost) was measured",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

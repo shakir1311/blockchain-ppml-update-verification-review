@@ -1,0 +1,469 @@
+{
+ "id": "C1323",
+ "kind": "design",
+ "title": "πFL: Private, atomic, incentive mechanism for federated learning based on blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning (mobile and IoT devices, hospitals mentioned); no specific domain",
+  "learning arrangement": "central server",
+  "ledger type": "public (Ethereum testnet used)",
+  "platform": "Ethereum",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client data are processed by secure multi-party computation during valuation, and updates go through secure aggregation so the server obtains a weighted sum. However, clients send a small data share to the server. Key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "server and other parties, during data quality valuation (a 10% share is still given to the server)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the server, which receives the weighted sum",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An Ethereum smart contract locks the reward, records client accounts and weights, collects client confirmations and, above a threshold, pays each client in proportion to its weight.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "client accounts",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "client weights (from Shapley values)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "locked reward",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "signature threshold",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "per-client confirmation status and confirmation count",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design assumes an honest majority of clients, for both privacy and payment. The server is treated as malicious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of clients",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Client contributions are scored by Shapley value, with the server coordinating under multi-party computation, and clients verify the contract holding the weights. No proof of correct training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "each client's contribution/data quality (Shapley value), used as aggregation weight",
+      "who checks": "server, through the multi-party computation protocol",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "the contract with the assigned client weights",
+      "who checks": "all clients",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "correctness of the multi-party computation output (abort on detected error)",
+      "who checks": "the computation protocol's honest parties",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against gradient stealing and payment refusal by a malicious server, and against noisy contributions. Only noisy or mislabelled data is tested experimentally; privacy and payment attacks are not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "server",
+      "behaviour": "malicious",
+      "how many": "the single server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "clients (also described as honest-but-curious)",
+      "behaviour": "both",
+      "how many": "a corrupted minority (honest majority); t colluding clients",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "stealing the client-side gradient",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "refusing to make payments",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collaborates with the malicious server",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "clients collaborate to trick the server",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "noisy labels / mislabeled data",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20 clients given noisy data (of 100); flipping ratio 10% MNIST/FMNIST, 3% CIFAR-10",
+      "result": "higher accuracy than FedAvg and Fair; no specific figure in the results text (abstract: at least 8% accuracy improvement)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated federated learning on MNIST, FMNIST and CIFAR-10, with smart contracts on an Ethereum testnet. Only gas costs are reported as measured overhead; no computation time or communication figures.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (MPC circuits, SPDZ library) and Ethereum testnet; equipment not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 (10 selected per round for MNIST); 500 in an extended gas test",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 to 200 (CIFAR-10)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FMNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fair",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Random selection",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Leave-one-out (LOO-SV)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "truncated Monte Carlo Shapley value (TMC-SV)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "contract deployment gas, 100 clients (threshold 60)",
+      "value": "3429511 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "contract deployment gas, 500 clients (threshold 300)",
+      "value": "13026332 gas in Table 3 (the text says 130,263,200 gas)",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "token lock gas",
+      "value": "68338 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "one confirmation gas",
+      "value": "72850 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "all confirmations gas (100 / 500 clients)",
+      "value": "3360367 / 16740367 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "reward allocation gas",
+      "value": "59838 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "final-phase commitment and transfers gas",
+      "value": "approximately 132,688 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas with 500 clients",
+      "value": "approximately 132,273,558 gas",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note slow multi-party computation for Shapley valuation and propose faster protocols. The paper also shows an honest-majority assumption, data shared with the server, gas-only cost measurement and only noisy-data testing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "multi-party computation of the utility model is slow and grows quadratically with clients; square activation replaces ReLU",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "design protocols that compute Shapley values faster without losing accuracy",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "assumes an honest majority of clients",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "each client gives 10% of its data to the server to train the utility model",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "experiments inject only noise into client data; privacy and payment attacks are not run",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "the measured computational cost is on-chain gas only; client-side cost is not reported",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "gas for all confirmations grows with the number of clients",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "other",
+      "what": "convergence verification assumes a convex objective",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "id": "C0329",
+ "kind": "design",
+ "title": "BLEND blockchain and federated learning enabled data sharing network",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare, IIoT, smart cities, cloud data sharing",
+  "learning arrangement": "decentralised, blockchain-validated aggregation by validator-side aggregator and smart contract",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric (TensorFlow Federated, AWS)",
+  "consensus": "PBFT-based federated-learning-aware (performance-gated) consensus"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted (homomorphic/SMPC named, AES-GCM with ECDH keys) and sent over TLS. The validator-side aggregator derives the keys and decrypts before aggregating, so the combiner can read updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "network eavesdroppers and outsiders",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "validator-side aggregator (derives session keys from its ephemeral secret)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "eavesdroppers during transmission",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "network adversaries (MITM)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned ledger records encrypted update transactions, validates blocks through consensus, triggers smart-contract aggregation, enforces access control and keeps an audit trail. It stores updates, access events, weights, public keys and threat logs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted model updates as transactions",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "access events (user, data, time) audit trail",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "node weights",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "public keys and authorization events",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "attack and threat logs",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The validator-side aggregator must be trusted, since it decrypts updates (possibly in a TEE). A Byzantine validator quorum and the permissioned membership must also be trusted. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validator-side aggregator",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validator quorum (PBFT)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "permissioned membership authority",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check integrity and recompute update quality on a held-out set after decrypting. A deviation test flags outliers, and the smart contract verifies a proof per update. Validators and the aggregator see updates fully.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validators recompute performance on a held-out validation set",
+      "who checks": "validator nodes",
+      "sees the update": "fully",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "deviation of node metric from the average flags outliers",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "cryptographic proof per update verified before aggregation",
+      "who checks": "smart contract",
+      "sees the update": "fully",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "AEAD tag, nonce and associated data bound to identity and round",
+      "who checks": "validator-side aggregator",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes malicious clients, Sybil identities, MITM and colluding cartels. Poisoning (20% of nodes), Sybil (10 identities) and MITM are tested. Backdoor is simulated in the setup, but membership inference and model inversion are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (poisoning)",
+      "behaviour": "malicious",
+      "how many": "20% of nodes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Sybil controller",
+      "behaviour": "malicious",
+      "how many": "10 identities",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "network adversary (MITM)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "colluding cartel of clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of nodes",
+      "result": "accuracy retained vs large drop without BLEND (numbers shown only in figure)",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10 identities",
+      "result": "accuracy maintained with BLEND; drops sharply unsecured",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "man-in-the-middle (MITM)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy maintained; Traditional FL shows largest drop",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "targeted backdoor",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "trigger on 5% of samples",
+      "result": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion / cartel",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference, model inversion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on AWS EC2 VMs with Hyperledger Fabric and TensorFlow Federated, on healthcare and synthetic IIoT data, 10–20 rounds. BLEND reached 91.6% accuracy, 145 ms latency and 12.4% communication overhead, beating SecureBoost, TrustFed and VFChain.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on AWS EC2 VMs, 16-core CPU, 64 GB RAM, NVIDIA T4 GPU",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10–20 training rounds",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "healthcare diabetes risk dataset",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "synthetic IIoT sensor dataset",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecureBoost",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TrustFed",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VFChain",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional FL, Blockchain-Based FL, centralised training",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (on request from corresponding author)",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "latency",
+      "value": "145 ms (SecureBoost 210, TrustFed 195, VFChain 230)",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication overhead",
+      "value": "12.4%",
+      "measured on": "simulation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "computational overhead (CPU usage) rising with encryption level",
+      "value": "not stated numerically",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors list scalability to ultra-large datasets and many nodes, unknown resistance to new attacks, and computational burden on energy-constrained devices. Real-world deployment is future work. Evidence: simulation only, with code on request.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "scalability for ultra-large datasets and exponential node growth needs improvement",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "unknown whether defences withstand new attacks; membership inference and model inversion not covered",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "blockchain validation and aggregation burden for energy-constrained devices",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "differential privacy, ZKPs and TEEs proposed as additions",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "only a controlled simulation; large-scale real-world deployment is future work",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "one validator-side aggregator decrypts all updates",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

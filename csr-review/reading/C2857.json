@@ -1,0 +1,438 @@
+{
+ "id": "C2857",
+ "kind": "design",
+ "title": "Enhancing Security and Privacy in Federated Learning for Connected Autonomous Vehicles With Lightweight Blockchain and Binius ZeroKnowledge Proofs",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "connected autonomous vehicle networks",
+  "learning arrangement": "decentralised (peer-to-peer federated learning)",
+  "ledger type": "lightweight blockchain (permissioned or public not stated)",
+  "platform": "not stated",
+  "consensus": "Practical Byzantine Fault Tolerance (PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Differential privacy noises updates before peers receive them; AES-256 encrypts them in transit; Binius proofs verify without revealing sensitive data. Receiving peers aggregate the noisy updates. AES key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "peers and adversaries who see the shared updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers during exchange between peers (AES-256)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "peers that verify the update",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A lightweight PBFT blockchain stores each model update with its zero-knowledge proof, giving an immutable record; peers vote so only valid updates are added, removing the central aggregator.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "model updates",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zero-knowledge proof of each update",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Correctness of the ledger rests on a majority of PBFT peers voting honestly. The paper states no other trusted party; who issues or distributes the AES and RSA keys is not stated.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of peer vehicles in PBFT consensus",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Receiving peers verify each update's Binius proof (range, gradient distribution) and RSA signature, vote through PBFT, and apply robust aggregation. They receive the update itself, with differential-privacy noise.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Binius proof that the update meets predefined conditions, such as a range or expected gradient distribution",
+      "who checks": "neighbouring peer vehicles",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "proposal to add an update to the blockchain, validated and voted on under PBFT",
+      "who checks": "peers in PBFT consensus",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "RSA signature over the SHA-256 hash of the encrypted update (authenticity, modification)",
+      "who checks": "receiving peers",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "outlier updates, via Krum, trimmed mean or geometric median chosen by detected Byzantine ratio",
+      "who checks": "each aggregating peer",
+      "sees the update": "with noise",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover Byzantine poisoning, inference from updates, compromised aggregators, tampering, impersonation, eavesdropping and man-in-the-middle. Only Byzantine nodes (0–50%) are simulated; their attack behaviour is not described.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine peer vehicles submitting tampered or faulty updates",
+      "behaviour": "malicious",
+      "how many": "not stated as a bound; aggregation rule switches at ratios 0.2 and 0.3, including above 0.3",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversaries trying to infer information from shared updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious nodes on the exchange channel (impersonation, modification)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "compromised aggregators",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning / Byzantine attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0% to 50% Byzantine nodes; 10, 50, 100 and 200 participants",
+      "result": "accuracy about 0.99 at every ratio and participant count (Figures 3 and 4)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring sensitive information from updates (model inversion)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "compromised aggregators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation with Gazebo data, 10–200 participants. Reported: privacy-accuracy trade-off, Byzantine resilience, latency, throughput, accepted updates and verification time. Text says 0.75 s verification; figure axis shows about 10^-5 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one machine: AMD 7950XD CPU, 64 GB RAM, Nvidia RTX 4090 (24 GB), Linux; Python, PyTorch",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 50, 100 and 200 nodes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 communication rounds (privacy test: five rounds per configuration)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Gazebo simulator data, indoor navigation with a simulated mobile robot, 66,806 samples",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "centralized verification",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "the system without lightweight blockchain (stated in text; Figure 5 plots no separate baseline)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "verification time, decentralized (as stated in text)",
+      "value": "about 0.75 seconds per verification",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "verification time, decentralized (as plotted)",
+      "value": "about 0.6×10^-5 s; first round about 2.2×10^-5 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "verification time, centralized baseline",
+      "value": "about 0.6×10^-5 s; spike about 1.0×10^-5 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "latency per round",
+      "value": "about 0.5–0.7×10^-5 s; first round about 2.2×10^-5 s",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "throughput",
+      "value": "mostly about 1.5–2.3×10^8 updates/s; first round about 0.5×10^8",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose adaptive privacy budgets, better Byzantine detection, more scalable consensus and broader comparisons. The evidence shows simulation only, on one workstation, with undescribed Byzantine behaviour.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only Byzantine-ratio tests are run; what the Byzantine nodes do is not described, and inference attacks are not tested",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation rests on simulated indoor mobile-robot data, not real vehicles",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "More sophisticated Byzantine detection mechanisms",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Dynamic, real-time adjustment of privacy budgets",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "More scalable and efficient consensus for CAV networks to reduce latency and overhead",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Measurements come from a high-end CPU and GPU workstation, not vehicle hardware",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "More comprehensive comparison with other federated learning frameworks and security mechanisms",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

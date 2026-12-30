@@ -1,0 +1,359 @@
+{
+ "id": "2977",
+ "kind": "design",
+ "title": "Robust federated learning for cloud environments using evolutionary optimization and blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "cloud-based FL; healthcare, IoT, finance named as applications",
+  "learning arrangement": "central server aggregator with blockchain verification (clients are blockchain nodes)",
+  "ledger type": "private permissioned blockchain",
+  "platform": "not stated",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients send a hash of the update to the chain and apply DP-SGD (clipping plus Gaussian noise) before transmission. Noise only partly hides updates from the server. Raw data stays local. No key holder applies.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "server",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "blockchain validators",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger verifies client update transactions by PBFT, updates trust scores, and keeps an immutable audit trail. It stores update hashes, metadata, signatures and trust scores, about 1 KB per update.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of model update, metadata (round, timestamp), digital signature",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "client trust/reputation scores",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "lightweight update objects (client ID, hash, timestamp, signature)",
+      "personal data": "yes",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on a supermajority (at least 2/3) of PBFT validators being honest, and on a central server that initialises and aggregates. The paper does not claim that nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PBFT validator nodes (clients), at least 2/3 honest",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "central server (initialisation and FedAvg aggregation)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check signatures, timestamp freshness and behaviour against history. A gradient-deviation threshold filters anomalous updates before aggregation. Validators appear to see only hashes, but the paper is not clear on this.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client signature and timestamp freshness",
+      "who checks": "PBFT validator nodes",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient deviation from the average, against threshold tau",
+      "who checks": "blockchain verification",
+      "sees the update": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "behavioural patterns compared with historical behaviour",
+      "who checks": "PBFT validator nodes",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist poisoning, free-riding, model inversion and replay. Only label-flipping data poisoning is tested, with 10–30% malicious clients: 3.1% accuracy drop on EMNIST. Dishonest-party assumptions are loosely stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients / validators",
+      "behaviour": "malicious",
+      "how many": "up to 30% of clients in tests; PBFT tolerates f < N/3",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Data Poisoning Attacks (incorrect labels)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30% of clients",
+      "result": "EMNIST max drop 3.1%; CIFAR-10 3.3%; Fashion-MNIST 2.4%",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation-style tests on EMNIST, CIFAR-10 and Fashion-MNIST against FL, Krum, GA, FedCSGA, FedBL, FedMP and Basalt. PBFT latency was measured on AWS EC2 servers: about 0.5 s per update and 1 KB storage. No real IoT devices.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "PBFT run on AWS EC2 c5.2xlarge instances in one availability zone",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3400 (EMNIST), 100 (CIFAR-10), 200 (Fashion-MNIST); 100 in timing test",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100 to 200 validators (up to 500 in scaling table)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 15,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "EMNIST, CIFAR-10, Fashion-MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL(FedAvg), FL-RA(Krum), BO, RL, DE, FL-GA, FedCSGA, FedBL, FedMP, Basalt",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "blockchain latency per update",
+      "value": "0.5 s (489 ms at 100 nodes)",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "storage per update on chain",
+      "value": "1 KB",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total time per round",
+      "value": "66.8 s (consensus 0.5 s, 0.7%)",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "GA time per round",
+      "value": "2.3 s",
+      "measured on": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "consensus latency, 200 nodes",
+      "value": "498 ms",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "GA communication per generation",
+      "value": "about 18 MB",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan lighter consensus (DAG, PoA) and real multi-institution deployment. Evidence shows only poisoning is tested, no IoT device costs, and the server still aggregates. Privacy is only DP noise, and the paper's FHE claim is not implemented.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "investigate lightweight, scalable consensus such as DAG or PoA",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "extend to real-world multi-institution deployments",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only data poisoning tested, though free-riding and inversion are claimed",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "consensus measured on cloud servers, not on IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

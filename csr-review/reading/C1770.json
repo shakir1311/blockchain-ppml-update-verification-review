@@ -1,0 +1,570 @@
+{
+ "id": "C1770",
+ "kind": "design",
+ "title": "TrustFL: Robustness-Enhanced Privacy-Preserving Federated Learning Based on Blockchain",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT environments (general federated learning; tested on image classification)",
+  "learning arrangement": "decentralised: aggregator picked from a blockchain committee, with a Model Owner and System Manager",
+  "ledger type": "not stated",
+  "platform": "Algorand (Sandbox mode), with a distributed file system for off-chain storage",
+  "consensus": "Algorand proof-of-stake with Byzantine agreement (BA*) and VRF committee selection"
+ },
+ "answers": {
+  "r1": {
+   "answer": "CKKS homomorphic encryption hides local gradients from the Model Owner and aggregator; the trusted System Manager holds the secret key. The aggregate is re-encrypted under the Model Owner's key, which participants also hold.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "Model Owner, aggregator and others handling the ciphertexts in the DFS",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "System Manager (secret key sks)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties without the task secret key skx (the aggregated gradient after re-encryption)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "Model Owner and participants (skx)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "Model Owner computing gradient norms and cosine weights, and the aggregator using the weights",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "System Manager (sks)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "parties other than sender and receiver (channel used to send key sets)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the sender and receiver key pairs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Algorand records training and signed hashes of off-chain (DFS) files, registers accounts, selects an aggregator, has a committee verify aggregation, and rewards the aggregator. Gradients themselves stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Account data: public key, identifier, wallet address and deposit",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task transaction: model id, hash of initial model, Model Owner signature, learning rate, keywords",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data asset transaction: dataset index, dataset hash, participant signature",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of each participant's encrypted gradient, with signature",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of each encrypted gradient norm, signed by the Model Owner",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the list of honestly normalising participants",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted weight sum and hash of per-participant encrypted weights",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of the aggregated gradient ciphertexts (before and after re-encryption)",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A fully trusted, non-colluding System Manager holding the secret keys; more than two-thirds honest consensus nodes; and a semi-honest Model Owner that follows the protocol.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "System Manager",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consensus nodes (more than two-thirds honest)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Model Owner",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Consensus nodes check signatures; the Model Owner computes norms and cosine similarity on ciphertexts; the System Manager decrypts only norms; a committee verifies aggregation. None reads an individual gradient while checking.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Digital signature on the update transaction (from a legal participant)",
+      "who checks": "Consensus nodes",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Gradient norm equals 1 (correct normalisation)",
+      "who checks": "Model Owner computes under encryption; System Manager decrypts the norm and decides",
+      "sees the update": "partly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity to the Model Owner's root-dataset gradient, used to set weights",
+      "who checks": "Model Owner",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Whether the aggregator's operations and result are correct; accepted by more than 2/3 of signatures",
+      "who checks": "Algorand committee members",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Accuracy of the updated model, to decide when to stop",
+      "who checks": "Model Owner",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, gradient privacy inference, malicious aggregation and collusion. Only label-flipping (targeted) and random-gradient (untargeted) poisoning are tested, with 20–50% malicious participants.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious participants (may collude)",
+      "behaviour": "malicious",
+      "how many": "k of N; tested at 20% to 50%",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Model Owner",
+      "behaviour": "follows the rules but curious",
+      "how many": "one per task",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Consensus nodes",
+      "behaviour": "malicious",
+      "how many": "below one-third",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious aggregators",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted attacks (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 30%, 40%, 50% of participants",
+      "result": "Non-IID: accuracy close to 90%; IID: high accuracy, no figure given in text",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted attacks (random gradients)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%, 30%, 40%, 50% of participants",
+      "result": "Accuracy nearly unaffected by attacker share; close to 90% in non-IID",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "non-normalized gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer private information from gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Malicious Aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attack (MO with malicious participants)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "malicious participants collude and coordinate",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on a Linux workstation with Fashion-MNIST, 50 participants, 50 rounds, IID and non-IID, Algorand Sandbox. Initial round 93.04 s; 50 rounds 82.43 minutes; gradient ciphertext 15421 KB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server: Linux workstation, 2 Intel Xeon Silver 4110 CPUs, 128 GB RAM; Algorand in Sandbox mode",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FL, Krum, PEFL, ShieldFL",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFL (computation time)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total computation time, 50 participants and 50 rounds",
+      "value": "82.43 minutes",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total computation, initial and later rounds",
+      "value": "93.0443 s initial; 90.6913 s subsequent",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Participant encryption and decryption time",
+      "value": "165.4 ms encryption; 44.7 ms decryption",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Weight computation time (initial round)",
+      "value": "58151.5 ms",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregation time",
+      "value": "27948.1 ms",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication: gradient ciphertext file size",
+      "value": "15421 KB (plaintext 447 KB)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Algorand consensus time",
+      "value": "3.9 s",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain storage: listed transactions and block, total",
+      "value": "9.98 KB",
+      "measured on": "emulation",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design relies on a trusted System Manager and adds computation, storage and communication cost. Testing covers two poisoning attacks, one data set and one workstation. The authors propose no future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes a trusted, non-colluding System Manager that stores the secret keys",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Encrypted multiplication makes weight computation and aggregation slow; high-performance servers are assumed",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Blockchain integration adds computational and storage costs",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Ciphertext communication overhead is higher than PEFL",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping and random-gradient poisoning are tested; aggregation forgery, collusion and privacy attacks are not",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated on a single image data set, Fashion-MNIST",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

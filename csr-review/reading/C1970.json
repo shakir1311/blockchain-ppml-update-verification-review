@@ -1,0 +1,620 @@
+{
+ "id": "C1970",
+ "kind": "design",
+ "title": "Zkfhed: A Verifiable and Scalable Blockchain-Enhanced Federated Learning System",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "General blockchain-based federated learning, aimed at critical uses such as disease diagnosis and government data analysis; not IoT-specific",
+  "learning arrangement": "Decentralised: smart contracts schedule, off-chain workers train, a validator committee aggregates with FedAvg",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Remix VM, Solidity)",
+  "consensus": "Cross consensus contract selecting the most frequent validator model hash; underlying blockchain consensus not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "FHE (BGV) hides training data and updates from workers; the data owner holds the secret key. Data owners then decrypt updates and upload them, so aggregating validators see them. ZKPs and two-party computation keep raw data from the requester.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "workers who train on it (and outsiders intercepting it)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "data owner",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "workers; not from validators, who receive the data owner's decrypted models",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "data owner",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifier of data attributes (server/requester)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "requester, who holds half of the session key during the data request",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "data owner (receives the requester's key slice after committing to the response)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "global model",
+      "from whom": "parties other than the requester (optional noise on the initial model)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts replace the central server: registration and staking, task publishing and scheduling, worker resource records, selecting the most frequent global model hash, and paying rewards. Data, models and proofs sit on IPFS; aggregation is off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Registration information of participants",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Validators' staked tokens",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Requester's training data needs and fee payment",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verified metadata: IPFS location of encrypted data, data owner's address, task parameters",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Workers' machine resources and historical states",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task allocation results (events)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model hashes and CIDs",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Participants' addresses",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The blockchain and IPFS are assumed secure; validators holding over two-thirds of deposits must be honest; the requester is assumed to have no reason to cheat; application servers are the trusted data source.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Underlying blockchain",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "IPFS storage system",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest validators holding more than two-thirds of total deposits",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Requester",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Application servers / organisations supplying the data",
+      "for what": "correctness",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The requester verifies data-request proofs; a committee of validators verifies training and decryption proofs, seeing the decrypted updates, then aggregates. A contract takes the most frequent global model hash. Data owners check returned updates with zk-decrypt.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "request-proof: data source and attributes of the encrypted training data",
+      "who checks": "requester",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "zk-train circuit checks hashes of the encrypted data and public key, so only verified data is used",
+      "who checks": "zk-train circuit run by workers",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity of the returned encrypted model update, using the zk-decrypt circuit",
+      "who checks": "data owner",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "train-proofs: model training followed the circuit",
+      "who checks": "randomly selected validator committee",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "decrypt-proofs: data owner did not alter or forge the decryption",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "most frequent global model hash among validator submissions",
+      "who checks": "cross consensus smart contract",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to poisoning, forged proofs, privacy attacks, collusion, backdoors, outsider tampering and dishonest servers. Only label flipping and random-perturbation model poisoning are tested experimentally; the rest rest on arguments or bare claims.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data owners",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Workers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Validators",
+      "behaviour": "malicious",
+      "how many": "honest validators must hold more than two-thirds of total deposits",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious outsider",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning (full-label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "IRIS: 1 of 3 workers; breast cancer: α = 10%, 20%, 40%",
+      "result": "IRIS: accuracy drop 4% with audit vs 20%. Breast cancer: label flipping 82.5/76.6/65.5%; Zkfhed column 93.0/87.1/83.4% (benchmark 98.2%)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning attack (random perturbations)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "α = 10%, 20%, 40% of 10 workers (α described as number of malicious clients)",
+      "result": "Model poisoning column 84.8/71.0/64.3%; Zkfhed column 93.0/87.1/83.4% (benchmark 98.2%)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forged request-proof / tampered purported data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "invalid Zero-Knowledge Proofs (tampered model update)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "RA / IA; recovering private data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "CA; workers cooperating to recover data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "outsider tampering with data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on Alibaba Cloud servers with IRIS, breast-cancer and Twitter message data, plus Ethereum Remix VM. Measured proof times, proof size, RAM, running and online time, communication, gas and calculated throughput. EOS figures come from its paper.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: Alibaba Cloud instances (workers: 104-core Xeon, 192 GB; others: 4-core Xeon, 32 GB); contracts in Remix VM",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 workers (IRIS), 10 workers (breast cancer); 2 or 4 delegated workers in delegation tests",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 iterations for ML proof timing; number of FL rounds not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Twitter private messages",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IRIS (100 samples)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "breast-cancer-wisconsin (699 samples)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg without attackers or audit (benchmark); FL under attack without audit",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "EOS (figures taken from its paper, not replicated)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local training and proving by data owner",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/GuangguangLu/Zkfhed",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Train-proof generation time (LR to NN)",
+      "value": "17.31 to 539.89 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Train-proof verification time",
+      "value": "5.53 to 21.41 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Request-proof generation time (1 KB to 20 KB data)",
+      "value": "6.06 to 12.48 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Request-proof size",
+      "value": "0.21 to 0.6 MB",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "RAM for zk-train circuits (2^16 to 2^23 constraints)",
+      "value": "0.38 to 36.07 GB",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Data owner online time, HEDL×2",
+      "value": "about 1/45 of local training",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Data owner communication, HEDL vs EOS",
+      "value": "about 1/3 of EOS",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas for cross consensus contract call",
+      "value": "207052 gas (4 validators, about $6.5); 228896 gas (6 validators)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Gradient leakage from public storage is out of scope; FHE delegation adds computation; blockchain and IPFS are assumed secure; testing is small. Authors propose other cryptographic tools, more scenarios and faster proof generation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Gradient leakage in public storage layers is not addressed; differential privacy could be added",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "FHE-based delegation adds computation; HEDL×2 has the longest running time and needs more workers",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Security assumes a secure blockchain and IPFS",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping and random-perturbation poisoning are tested; privacy, collusion and backdoor attacks are not",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Poisoning tests use small data sets and few workers",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Improve efficiency of zk-proof generation for model training to cut execution costs",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add other cryptographic tools (functional encryption, TEE) for scenarios with different privacy needs",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "id": "C1916",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Aggregator (central server), which performs the blind computation using the Nillion network and alone decrypts the final result",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Nil-MPC of the Nillion network (blind computation)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "Only the authorized aggregator can decrypt the final result; who could open a single update is not said",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "HTTPS",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "central aggregator, as the receiving end of the HTTPS transfer",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Only the federated learning component was tested, in a local Flower simulation; no blockchain platform is named",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof of stake (named only for the staking by clients)",
+   "page": 2,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS content identifier (CID) of each new global model; the smart contract also records the initial and new model hash",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Per client: participation time, round number, dataset size, parameters trained and accuracy of the model update; also incentive transactions",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Client identifiers in the smart contract deployed with the round information",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Round number and timestamp in the smart contract, and metadata of the new model",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "A reputation score computed from the average past accuracy of each client's models on the ledger is compared with a minimum threshold before selection",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The accuracy of each client's model in the current round is determined, recorded and given the highest weight in the reward; the test data are not described",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Smart contracts record and verify the results of the off-chain aggregation; the way of verification is not described",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 20,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Databricks Dolly",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "name": "Alpaca-GPT4",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "name": "DrugBank",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "name": "Medical QA",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients fine-tune language models locally with QLoRA, a server aggregates encrypted updates through multi-party computation on Nillion, and a blockchain records model hashes, client accuracy and rewards, from which reputation scores filter clients.",
+   "page": 9,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On Medical QA, federated fine-tuning of Llama 2 13B (16-bit) reached a mean perplexity of 1.930 against 2.567 for traditional fine-tuning, with variance 0.0237 against 0.0403; blockchain and blind computation were not measured.",
+   "page": 7,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "hiding the updates",
+    "what": "The privacy-utility trade-off of the blind computation component has yet to be assessed empirically.",
+    "kind": "future work",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Only the core learning method was validated; full implementation of the proposed architecture is still to come.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Reduce communication overhead, improve aggregation efficiency and make client selection more adaptive.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Examine how varying and highly skewed data distributions affect training stability and accuracy.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Run long-term experiments to see how models adapt to shifting data patterns.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Explore combinations of federated learning with traditional fine-tuning or centralized training.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: healthcare.",
+   "decision": "No particular domain: abstract and introduction name healthcare and finance only as examples of sensitive fields; general conversational data are also used.",
+   "page": 1
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: central server; reading 2: other (Nillion nodes).",
+   "decision": "Central server: the paper says the aggregator runs FedAvg, uses Nillion for it, and alone obtains the decrypted combination.",
+   "page": 2
+  },
+  {
+   "field": "methods: key holder of MPC",
+   "difference": "Reading 1: not stated; reading 2: another named party; sheet: aggregator decrypts the aggregate only.",
+   "decision": "Not stated: the aggregator's decryption is described only for the final result, not for a single update.",
+   "page": 3
+  },
+  {
+   "field": "methods: HTTPS",
+   "difference": "Reading 1 and the sheet list it; reading 2 omits it.",
+   "decision": "Kept as other encryption, not concealed from the combiner, because the weights are sent over HTTPS to the aggregator.",
+   "page": 2
+  },
+  {
+   "field": "methods: differential privacy",
+   "difference": "Claimed in the abstract; no reading lists it.",
+   "decision": "No row: the abstract attributes it to blind computation, and no noise mechanism or privacy budget is described.",
+   "page": 1
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits client identifiers, round number and timestamp.",
+   "decision": "Included: Algorithm 1 deploys the smart contract with these items and records the model hash and metadata.",
+   "page": 4
+  },
+  {
+   "field": "checks: accuracy of the update",
+   "difference": "Only reading 1 lists it.",
+   "decision": "Kept: each update's accuracy is recorded every round and weighs most in the reward; who measures it is not stated.",
+   "page": 3
+  },
+  {
+   "field": "checks: aggregation",
+   "difference": "Reading 1: correct aggregation; sheet: integrity of the update; reading 2 omits it.",
+   "decision": "Correct aggregation: smart contracts are said to verify the aggregation results, not single updates; the method is not described.",
+   "page": 1
+  },
+  {
+   "field": "checks: concealment in reputation check",
+   "difference": "Reading 1: not explained; reading 2: does not apply; sheet: fully seen.",
+   "decision": "Not explained: the score rests on update accuracy, but the paper never says how accuracy is obtained from encrypted updates.",
+   "page": 3
+  },
+  {
+   "field": "result",
+   "difference": "The readings cite different models from Table I.",
+   "decision": "Both sets of numbers are correct; Llama 2 13B 16-bit kept because both its perplexity and variance are lower.",
+   "page": 7
+  },
+  {
+   "field": "limits: partial validation",
+   "difference": "Reading 1: future work; reading 2 and the sheet: limitation.",
+   "decision": "Future work: the authors call the test a first step that paves the way for full implementation.",
+   "page": 9
+  },
+  {
+   "field": "limits: number of rows",
+   "difference": "Reading 2 omits long-term evaluation and hybrid learning.",
+   "decision": "Both included: they are listed explicitly in the Future Work section.",
+   "page": 10
+  }
+ ]
+}

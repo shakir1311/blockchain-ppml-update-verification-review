@@ -1,0 +1,440 @@
+{
+ "id": "C1825",
+ "kind": "design",
+ "title": "ZkFL :Zero-Knowledge Proof-Based Gradient Aggregation for Federated Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-device federated learning in Big Data (clients such as smartphones, tablets, computers)",
+  "learning arrangement": "central server (one aggregator), with proof verification by blockchain miners",
+  "ledger type": "not stated",
+  "platform": "Ethereum and Bitcoin, used as examples for finality and cost",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Pedersen commitments and zero-knowledge proofs hide individual and aggregated updates from blockchain miners. The aggregator receives every update in plaintext with its random number. Raw data stay on client devices.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "blockchain miners (Pedersen commitments of local and global updates)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each client holds its random number and sends it, with the plaintext update, to the aggregator",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "blockchain miners (local updates and global update, used as the proof's witness)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "In the blockchain variant, miners verify the aggregator's zero-knowledge proof and append a hash of the encrypted global update, which the next round's clients check. Client public keys correspond to on-chain addresses.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of the encrypted (committed) aggregated model update, H(Enc(w))",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregator need not be trusted for correct aggregation but sees plaintext updates, so privacy depends on it. Miners must verify proofs correctly; the basic variant may rely on a public key infrastructure.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central aggregator (not to exploit the plaintext updates it receives, e.g. by model inversion)",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miners and the chain's finality",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Public key infrastructure for distributing client public keys (basic zkFL)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Clients (basic zkFL) or miners (blockchain variant) verify a zero-knowledge proof of correct summation, commitments and signatures, without seeing local updates. Update quality and client training are not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Proof that the global update is the sum of the clients' local updates (basic zkFL)",
+      "who checks": "clients",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Proof that the global update is the sum of the clients' local updates (blockchain-based zkFL)",
+      "who checks": "blockchain miners",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Each encrypted update is signed by its client and not tampered with (condition inside the proof circuit)",
+      "who checks": "clients or miners, through the proof",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Each commitment Enc(wi) matches the update and random number used by the aggregator (condition inside the proof circuit)",
+      "who checks": "clients or miners, through the proof",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "The hash of the encrypted global update has been appended on-chain before training starts",
+      "who checks": "newly selected clients",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop a malicious aggregator dropping, replacing or inserting updates, and to hide updates from miners. Model inversion by the aggregator is left for future study. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Central aggregator",
+      "behaviour": "malicious",
+      "how many": "the single aggregator",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Abandoning the updates of honest clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Replacing honest clients' updates with fake ones",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "Inserting fake model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack (aggregator simulating fake client devices)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Compromising the confidentiality of clients' models (by miners)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks (by the aggregator)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Rust/Python prototype on a Tesla T4 GPU used CIFAR-10 and Penn Treebank with 1–32 clients. Proof generation reached about 54.72 minutes and ResNet50 traffic about 982.61 MB per client; gas was estimated analytically.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Prototype run on an NVIDIA Tesla T4 GPU (16 GB); no real client devices reported",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1, 4, 8, 16 and 32",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (image classification; ResNet and DenseNet)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Penn Treebank (word prediction; LSTM)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional FL (FedAvg) without zkFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain-based FL of Dong et al. [21] (analytical on-chain cost)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZKP generation time (ResNet50, longest)",
+      "value": "54.72 ± 0.12 min",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP verification time",
+      "value": "about half of generation time",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client encryption (commitment) time",
+      "value": "ResNet18 10–20 min; ResNet34 25–45 min",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication per client (ResNet50)",
+      "value": "982.61 MB (491 MB + 491 MB + 628 KB); Table II lists 497 MB per update",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication latency at 1 Gbps (calculated)",
+      "value": "7.86 s, about 2× plain FL",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP proof size (estimated)",
+      "value": "186 KB to 628 KB",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage gas (calculated)",
+      "value": "20,000 gas, versus 625M gas for a 1 MB model in [21]",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The aggregator can still see updates, proofs add heavy computation, and large commitments cost bandwidth. Authors propose studying model inversion, recursive proofs, decentralised storage and power consumption. No attacks were tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The aggregator could run model inversion on clients' updates; to be studied later",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Proof generation and verification add computation; recursive proofs are proposed",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure overhead and training performance; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Scope is aggregation integrity against a malicious aggregator; content of client updates is not checked",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured on a Tesla T4 GPU only, not on client devices such as phones",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Sending Enc(w) to miners costs bandwidth; IPFS or Filecoin storage is proposed",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "More clients increase synchronisation and aggregation time and the aggregator's burden",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "System power consumption is out of scope and left for future work",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

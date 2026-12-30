@@ -1,0 +1,478 @@
+{
+ "id": "6278",
+ "kind": "design",
+ "title": "A Verifiable Privacy-Preserving Outsourced Prediction Scheme Based on Blockchain in Smart Healthcare",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "smart healthcare (intelligent wearable devices, medical data)",
+  "learning arrangement": "outsourced training and encrypted prediction by one committee-selected model trainer, coordinated via blockchain; no federated aggregation",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "CKKS encryption hides the outsourcer's prediction data and results; only the task outsourcer holds the private key. The trainer also encrypts model parameters with that public key. There is no update aggregation; the trainer's training data stay local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "model trainer and others reading the blockchain (outsourcer's medical prediction data, CKKS)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "task outsourcer (private key)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "parties other than the outsourcer who see the on-chain encrypted prediction results",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "task outsourcer (private key)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "not stated (trainer encrypts its own model parameters with the outsourcer's public key)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "task outsourcer (private key)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records tasks, applications, encrypted data and results, commitments and trainer reputation; it verifies applicants, forms the training committee, picks the trainer, and its smart contracts update reputation and distribute rewards.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task release information Taski (task ID, description, thresholds, reward, deadline, outsourcer's signature)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task request information Questi (node ID, computing power, reputation, deposit, signature)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted prediction data ⟨X⟩",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment Com(⟨X⟩) to the encrypted data",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted prediction results ⟨Y⟩",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitment Com(⟨Y⟩) to the encrypted results",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reputation value of the model trainer",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The model trainer is assumed trustworthy and honest; most committee nodes are assumed honest; task outsourcers are assumed not to send false requests; the blockchain is treated as a trusted, tamper-proof platform.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Model trainer (committee node with highest reputation)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of training committee nodes",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task outsourcer",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain (ledger and smart contracts)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No model updates exist. The trainer checks the encrypted input's Pedersen commitment; the outsourcer checks the encrypted result's commitment, then evaluates the trainer from the decrypted result. Correctness of training or computation is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Integrity of the encrypted prediction data against its Pedersen commitment",
+      "who checks": "model trainer",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Integrity of the encrypted prediction results against their Pedersen commitment",
+      "who checks": "task outsourcer",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "The trainer is evaluated from the decrypted prediction result (criterion not stated)",
+      "who checks": "task outsourcer",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to tampering with data, results and models, reputation forging, privacy breaches and untrustworthy cloud results, using arguments or proofs. No attack is carried out experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Minority of training committee nodes (may manipulate reputation to get tasks and access prediction data)",
+      "behaviour": "malicious",
+      "how many": "less than half ('the rest' after an honest majority)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary A who tries to tamper with on-chain encrypted data and results",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper with encrypted data and encrypted results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "falsification of outsourced data and learning models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "forging reputation values",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "destroy the privacy of X (IND-CPA)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious cloud services",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulations on one Windows 10 PC with two medical datasets measured committee construction, encryption and commitment times, plus plaintext versus ciphertext accuracy. No communication, gas or storage costs were measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one Windows 10 PC (Intel i5-7500U, 8GB RAM, 1TB disk, Python 3.8)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Epochs; accuracy reported at epoch=10",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Diabetes (UCI)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Heart disease dataset (HDDS, UCI)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Yang [13] (feature comparison only)",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Zhang [14] (feature comparison only)",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hu [15] (feature comparison only)",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Plaintext prediction (accuracy)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "CKKS encryption time, dataset size 1000",
+      "value": "1500 ms",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Pedersen commitment construction time, dataset size 1000",
+      "value": "40 ms",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Committee construction time, 5 to 25 nodes",
+      "value": "about 6 to 45 ms",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Committee construction time, reputation threshold 60 to 95",
+      "value": "about 19.5 to 3.4 ms",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors assume a trustworthy trainer and honest outsourcers, and propose studying training with malicious models and training privacy. Testing is a single-PC simulation without attacks, and checks cover tampering only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes the selected model trainer is trustworthy (and that outsourcers send no false requests).",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Study outsourced data training in the presence of malicious models.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Explore privacy concerns in the training process.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Verification of results only shows they were not altered after commitment; it does not check that the computation was correct.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is simulation on a single PC.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Encrypted medical data and results are written to the chain as non-tamperable transactions.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Encryption time grows as the dataset gets larger.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

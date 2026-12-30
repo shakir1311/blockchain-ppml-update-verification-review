@@ -1,0 +1,713 @@
+{
+ "id": "N019",
+ "kind": "design",
+ "title": "HHB-FL: Privacy-Preserving Federated Learning via Hierarchical Encryption and Blockchain for Maritime IoT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "maritime IoT (Internet of Maritime Things, AIS vessel trajectory data)",
+  "learning arrangement": "decentralised: smart-contract aggregator instead of a central server, with optional regional shard chains and a global index chain",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "not stated (smart contracts written in Solidity)",
+  "consensus": "PBFT-style (HotStuff-class or Raft also mentioned)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Weight updates get Laplace noise and Paillier encryption, bias updates CKKS; raw data stay local. Who holds the decryption keys is not stated, and Algorithm 2 shows each device's update being decrypted during aggregation.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator, blockchain nodes and interceptors (Paillier, weight updates)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated (optional (t,n)-threshold Paillier; Algorithm 2 decrypts each device's update during aggregation)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator, blockchain nodes and interceptors (CKKS, bias updates)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "anyone who sees or decrypts the weight updates; biases get no noise",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data stay on the client)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers on the communication links",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties other than the clients, during distribution",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated (clients are said to decrypt)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned chain's smart contracts replace the server: they verify, deduplicate and aggregate encrypted updates, and keep an audit trail. The paper variously stores compact ciphertexts, or only hashes and metadata, with raw ciphertexts off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Compact ciphertexts of updates and essential metadata (per-client updates pruned after finalisation)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Commitments: batch anchor of Merkle root or hashes plus metadata",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed update transactions bound to sender key, round, timestamp and nonce",
+      "personal data": "yes",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregation parameters",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final and round-level aggregated ciphertexts and commitments (also anchored to a global index chain)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "No trusted server is claimed, but clients and blockchain nodes are assumed to follow the protocol, adversarial validators to stay below one third, and a CA issues identities. The decryption key holder is not named.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validator committee / blockchain nodes (fewer than 1/3 adversarial)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participating clients and blockchain nodes (follow the protocol)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Certificate authority issuing identities",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and validators check signatures, hashes, freshness, format and policy on encrypted updates, and consensus is said to enforce correct aggregation. Content checks (norm attestations, robust aggregation) are only optional or suggested.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature and hash (authenticity, integrity)",
+      "who checks": "smart contracts",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "freshness and replay: round, timestamp window, duplicate nonce",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "schema, size limits and policy constraints (quota, reputation)",
+      "who checks": "smart contracts",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "correctness, ordering and finality of updates and aggregation",
+      "who checks": "validators through consensus",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "optional attestations of the clipping bound and valid noise sampling",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "outliers and coordinated behaviour, by optional encrypted robust aggregation (not evaluated)",
+      "who checks": "not stated",
+      "sees the update": "partly",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist inference, leakage, replay, tampering, forgery, Byzantine clients, collusion and validator compromise. Only inference, data leakage and replay are tested experimentally; the number of attackers is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participating clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain nodes",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine and colluding clients",
+      "behaviour": "malicious",
+      "how many": "fraction f < fmax",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversarial validators",
+      "behaviour": "malicious",
+      "how many": "fraction below 1/3",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Outside attackers who intercept, alter or resend updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack (gradient inversion, membership inference)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate 92.59% unprotected vs 41.61% with HHB-FL",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leakage",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate 52.64% unprotected vs 42.96% with HHB-FL (DP alone 36.62%)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success rate 53.22% unprotected vs 45.04% with HHB-FL",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "update forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Byzantine clients (arbitrarily crafted encrypted updates)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding parties",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "adversarial nodes controlling the consensus",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one desktop-class computer with AIS data, 10 participants and 100 rounds; accuracy 87.9%, attack success, encryption time and communication measured. Blockchain latency and gas are not reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "One computer: Intel i9-11900K, RTX 3070 Ti GPU, 8 GB memory; no maritime devices described",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Great Lakes Tracks AIS (100 vessels, 1000 records each)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Ocean-of-Things",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Edge-IIoTset",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPFLHE",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier-HE",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP only",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RFLPV",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VerifyNet",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LSBlocFL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP + Paillier [36]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier PHE [49]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Non-HHB-FL (traditional encryption)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LLM-IoT-HFE",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HS-BC-IoT",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method of reference [47] (accuracy, Table II)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "No protection (attack success rates)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PEPFL (functional comparison, Table I)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPFDL (functional comparison, Table I)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HAPPFL (functional comparison, Table I)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecProbe (functional comparison, Table I)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFL (functional comparison, Table I)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time, 1 to 10 clients",
+      "value": "389.5 to 3891.4 s in Fig. 9 (text says 110 to 3891.4 s)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Decryption time, 1 to 10 clients",
+      "value": "110.0 to 1098.6 s in Fig. 9 (text says 389.5 to 1098.6 s)",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication per round per client",
+      "value": "300 kB",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption and decryption per round per client (Table III)",
+      "value": "0.3 s + 0.2 s = 0.5 s",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Per-round single-client computation (AIS / Ocean-of-Things / Edge-IIoTset)",
+      "value": "0.5 / 0.6 / 0.7 s",
+      "measured on": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CKKS ciphertext size (typical parameters, not a measurement)",
+      "value": "about 0.4–0.5 MB per packed ciphertext",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors leave Byzantine and collusion studies, threshold decryption, tests on real VHF/satellite links and tighter privacy accounting to future work. The paper is also inconsistent about decryption, on-chain storage and timings.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Byzantine and collusion scenarios, including encrypted robust aggregation, still need systematic study",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Algorithm 2 decrypts each device's encrypted update during aggregation, and no key holder is named",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Threshold decryption, which would remove single-point decryption, is not yet implemented or measured",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Batching, scheduling and compression still need assessment over real VHF/satellite links",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Resilience measures carry accuracy and latency overheads under severe non-IID data or many adversaries",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Encryption time reaches 3891.4 s with 10 clients, measured on a desktop-class computer",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Privacy accounting uses basic composition; tighter multiround accounting is planned",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Descriptions conflict: ciphertexts recorded on-chain in one passage, kept off-chain with only anchors on-chain in another",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

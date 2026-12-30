@@ -1,0 +1,268 @@
+{
+ "id": "C0702",
+ "kind": "design",
+ "title": "FreeFL: Privacy-Preserving Cross-Silo Federated Learning Without Third Party",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "cross-silo federated learning between organisations (e.g. hospitals, banks); not IoT-specific",
+  "learning arrangement": "decentralised, no aggregator; clients broadcast to each other",
+  "ledger type": "none (no blockchain used)",
+  "platform": "C++ DMSE implementation; PyTorch 1.6.0 for training",
+  "consensus": "none"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Each client's gradients are encrypted with a decentralised symmetric RLWE scheme. Other clients see only ciphertexts. The decryption key is the sum of all clients' secrets, so no single party holds it. There is no aggregator.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "other clients and external parties; no aggregator exists",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client holds only its own secret si; only the sum s is known to all clients",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "other",
+      "from whom": "other clients (the seeds of the keys)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client holds its own seed; pairwise masks cancel in the sum",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The paper uses no blockchain or ledger. FreeFL works peer-to-peer among clients, with no aggregator and no on-chain data.",
+   "tables": {
+    "Its jobs": [],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "No TTP or aggregator is needed. Clients must follow the protocol honestly but may be curious. Privacy holds if at least two clients are honest, since any n-1 clients can deduce the last client's gradients.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "all clients (honest-but-curious; at least two must stay honest)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The design verifies no updates. It assumes honest-but-curious clients. Zero-knowledge proofs and signatures are only suggested as possible extensions.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "Only passive, honest-but-curious clients are assumed, with collusion of up to n-2 clients. Privacy against them is argued by a simulation proof. No attack is run in experiments, and malicious behaviour is out of scope.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "clients (insiders), including colluding ones",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to n-2 clients",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks between insiders and the aggregator; collusion of up to n-2 participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage / inference of training data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on two PCs with a GPU and 200 Mbps link, with 10 clients on MNIST and CIFAR10. Accuracy matched the baseline. It was compared with BatchCrypt, POSEIDON and Tran et al., and was 5-16 times faster in computation than the first and last.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "two computers (GTX 1080Ti GPU, Core i7-6700 CPU), 200 Mbps link, emulating client-to-client communication",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 epochs (FCN, Lenet-5); 400 epochs (AlexNet); 30 iterations for comparison",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BatchCrypt",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "POSEIDON",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Tran et al.",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encrypt time versus BatchCrypt",
+      "value": "BatchCrypt takes 5.8x-6.6x more",
+      "measured on": "real device",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "aggregate-and-decrypt time versus BatchCrypt",
+      "value": "BatchCrypt takes 9x-15.7x more",
+      "measured on": "real device",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per client per iteration",
+      "value": "(n-1)(ls + aK + 2N log q) bits",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit the honest-but-curious assumption, that non-i.i.d. data and the cross-device setting are not studied, and that traffic grows linearly with clients. Dropouts are not handled. Malicious security would add rounds and cost.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only honest-but-curious clients are covered; malicious deviation is not handled",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Proofs, signatures and robust aggregation would add rounds and computation",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Traffic grows linearly with the number of clients",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Client dropouts are not handled; all clients must be online and synchronised",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Non-i.i.d. data not sufficiently studied",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Applying FreeFL to the cross-device setting is proposed as further work",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

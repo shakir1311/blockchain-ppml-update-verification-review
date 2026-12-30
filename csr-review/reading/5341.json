@@ -1,0 +1,314 @@
+{
+ "id": "5341",
+ "kind": "design",
+ "title": "HSADR: A New Highly Secure Aggregation and Dropout-Resilient Federated Learning Scheme for Radio Access Networks with Edge Computing Systems",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Open RAN / edge computing IoT (smart city, healthcare)",
+  "learning arrangement": "hierarchical (clients, edge servers, cloud server)",
+  "ledger type": "consortium blockchain",
+  "platform": "not stated",
+  "consensus": "proof of work (like PoW)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are perturbed with Gaussian noise and ElGamal-style ECC encrypted by clients. Edge servers and cloud server aggregate ciphertexts; the cloud server holds the key and decrypts only the aggregate sum, with noise protecting individual models.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "edge servers, cloud server, attackers",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "edge servers, eavesdroppers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "cloud server (xCS); edge server holds its own key xESj and can strip the outer layer",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The consortium blockchain records the global model and each edge server's aggregation pair, making the global model tamper-evident and traceable. Edge servers and the cloud server act as miners. Clients fetch the global model from it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model per round",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated ciphertext pair (Bj,1, Bj,2) per edge server",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Edge servers and cloud server are assumed honest-but-curious: they follow the protocol. Privacy holds against at most nj−2 colluding clients with the cloud server. No claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "edge servers and cloud server (follow protocol)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Edge servers and the cloud server check message integrity and timestamps with hashes. The edge server decrypts the outer layer but sees only the noised, still-encrypted update. No check of update quality or poisoning.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash Bi,4 and timestamp of client message",
+      "who checks": "edge server",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash Bj,6 of the edge server message and timestamp",
+      "who checks": "cloud server",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes honest-but-curious nodes plus a channel attacker; claims resistance to forgery, input and model privacy leakage, collusion, and global-model tampering. Only dropouts (not an attack) were tested; no attack experiments, only proofs.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "edge servers, cloud server (and clients colluding)",
+      "behaviour": "follows the rules but curious",
+      "how many": "at most nj−2 clients collude with the cloud server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attacker controlling the channel",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "forgery attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "input privacy / model privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion of clients with CS",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modification of global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in Python/PyTorch on MNIST and Fashion-MNIST with 100 users and 50 epochs, plus cryptographic timings; compared with three schemes for time and communication, and FedAvg for accuracy under 0–30% dropouts. No blockchain overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation in python 3.10 and pytorch 2.0 under Spyder; crypto timings under hardware of [43] with Ubuntu 22.04",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 users; at most 20 clients per edge server, up to 10 edge servers",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global epochs, 5 local epochs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Li et al. [25], Fan et al. [31], Feng et al. [32]",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg (accuracy)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "client time reduction vs [25]",
+      "value": "35.50%",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total communication, 50,000 gradients, 10 edge servers x 20 clients",
+      "value": "about 130 to 204 MB",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "scalar multiplication time",
+      "value": "0.264564 ms",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security rests on honest-but-curious servers; no attack experiments or blockchain costs are reported; tests are simulations only. Authors suggest only stronger encryption against attacks such as man-in-the-middle in ORAN as the next aim.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security shown by proof and argument; experiments cover only dropout, accuracy and cost",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "All nodes assumed honest-but-curious",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Future: stronger encryption to protect ORAN against attacks such as MITM",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

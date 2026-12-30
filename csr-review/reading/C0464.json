@@ -1,0 +1,345 @@
+{
+ "id": "C0464",
+ "kind": "design",
+ "title": "PoFEL: Energy-Efficient Consensus for Blockchain-Based Hierarchical Federated Learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Mobile edge computing / hierarchical federated learning (generic edge, IoT mentioned)",
+  "learning arrangement": "hierarchical (clients - edge servers on blockchain, no cloud server)",
+  "ledger type": "permissioned consortium blockchain among edge servers",
+  "platform": "not stated (simulated in Python on Google Colab)",
+  "consensus": "PoFEL (Proof of Federated Edge Learning): leader by model cosine similarity, BTS-weighted voting, hash commitment and signatures"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No confidentiality method is used. Edge servers broadcast their intermediate models in the clear to all blockchain nodes; the hash commitment only hides a model until the reveal stage, to stop plagiarism, not to protect privacy.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other edge servers (until reveal stage)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The permissioned chain among edge servers replaces the cloud server: it records task requests and blocks holding all FEL models and the global model, and a smart contract tallies votes. Models are stored in the clear on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "All edge-server FEL models (intermediate models)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Updated global model",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Leader node identity",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task publisher identity and task description",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust rests on honest-majority assumptions: fewer than half of nodes are corruptible. The paper does not claim that nobody need be trusted. It also relies on the task publisher's budget and on signature keys.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of BCFL (edge server) nodes honest for voting",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Every edge server checks all other servers' models in the clear: hash commitment and signature checks for origin, and cosine similarity to the global model for leader voting. A smart contract scores the votes.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digest, nonce and model match the commitment, and signature is valid",
+      "who checks": "every BCFL node (edge server)",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity between each FEL model and the updated global model, used to vote for the leader",
+      "who checks": "every BCFL node (edge server)",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "honesty of votes via Bayesian Truth Serum scores and weights",
+      "who checks": "vote-tally smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to mitigate model plagiarism (HCDS) and bribery voting (BTSV). Only bribery voting is tested, with targeted and random attacks. Plagiarism is argued, not tested. Poisoning is not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious BCFL nodes (plagiarism)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious BCFL nodes (bribery voting)",
+      "behaviour": "malicious",
+      "how many": "under 50%",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Model plagiarism",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Bribery voting: Targeted Attack (TA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "proportion of malicious nodes varied; exact share not stated in text",
+      "result": "MN voting weight falls below HN; TA is harder to restrict than RA; numbers not stated in text",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Bribery voting: Random Attack (RA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "proportion of malicious nodes varied; exact share not stated in text",
+      "result": "differences in weight clear after several rounds; steeper than TA",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on Google Colab with 50 (and 100) edge nodes, 5 clients each, on MNIST and CIFAR-10. Overheads of hashing, signing, model evaluation and voting are small, but the paper gives no numbers in text. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Google Colab, single-core Xeon 2.3 GHz, Tesla T4 GPU, 13 GB memory (simulation)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "five local clients per FEL cluster",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "50 by default, 100 in the scalability test",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (IID and non-IID)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (IID and non-IID)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated (no baseline consensus compared experimentally)",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Commit-stage computation time vs nonce length",
+      "value": "increases linearly (no numbers in text)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "DVerify time vs number of nodes",
+      "value": "linear in number of nodes",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Model Evaluation time vs number of nodes",
+      "value": "linear in number of nodes",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PoFEL extra communication (complexity)",
+      "value": "O(N^2 t) system-wide for HCDS; O(N^2) for BTSV",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Leader election is less fair under non-IID data, which the authors plan to address. Models are unprotected on-chain and only simulated on one Colab machine. Only bribery voting is tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "other",
+      "what": "Fairer leader election with non-IID data",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only bribery voting is tested; plagiarism is argued only",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "All experiments run on one Colab machine, no real devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Extra computation and communication are quadratic in nodes",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Intermediate models are broadcast and stored on-chain in the clear",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,324 @@
+{
+ "id": "C1916",
+ "kind": "design",
+ "title": "Fine-Tuning Large-Language-Models using Federated Learning & Blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "healthcare and finance LLM fine-tuning (medical institutions)",
+  "learning arrangement": "central server (aggregator) federated learning with blockchain audit; proposed MPC blind aggregation",
+  "ledger type": "not stated",
+  "platform": "Flower framework; smart contracts; Nillion Nil-MPC; IPFS",
+  "consensus": "proof-of-stake (client staking) mentioned; consensus not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Proposed Nillion Nil-MPC blind computation keeps individual client updates encrypted from the aggregation nodes; only the authorized aggregator decrypts the final result. Transit uses HTTPS. The blind computation is not implemented or tested.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "Nillion nodes computing the aggregation; individual updates hidden",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "authorized aggregator decrypts only the final aggregate",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "network eavesdroppers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger gives an immutable record of client contributions, supports reputation scoring and smart-contract rewards, and holds the model hash/IPFS CID. Stored items are metadata, not raw data or weights.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Per-client contribution metrics (participation time, round, dataset size, parameters trained, accuracy)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round info: client identifiers, round number, timestamp, initial model hash",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS content identifier of each global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central aggregator must be trusted: it runs FedAvg, selects clients, and decrypts the final result. The Nil-MPC nodes are trusted for confidentiality. The paper claims it removes single points of failure but keeps the central server.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central aggregator (runs FedAvg off-chain, selects clients, decrypts result)",
+      "for what": "both",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Nillion Nil-MPC network",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator filters clients by an on-chain reputation score from past accuracy, and smart contracts record and verify results. Reputation uses recorded accuracy; the aggregator sees plaintext updates in the base design.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "client reputation from historical accuracy; clients below threshold are excluded",
+      "who checks": "Aggregator using ledger data",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "aggregation results recorded and verified by smart contracts",
+      "who checks": "smart contracts",
+      "sees the update": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper names free-riders, low-quality or malicious clients, and single points of failure, and claims mitigation by reputation, staking and blind computation. No attacks are tested; experiments only compare FL with non-FL fine-tuning.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "low-quality or free-rider clients",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "free riding",
+      "named in the paper": "free-rider",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "revealing individual gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Only the FL component was simulated with Flower on one NVIDIA A100 (20 supernodes, 50 rounds), comparing FL with non-FL fine-tuning on four datasets. No blockchain, MPC or IPFS overhead was measured; no code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation with Flower on one NVIDIA A100 GPU",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 supernodes (simulated)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Alpaca-GPT4",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Databricks Dolly",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "DrugBank",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Medical QA",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional (non-FL) fine-tuning",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Blind computation, blockchain and IPFS are not yet implemented or tested; only FL training was validated. Authors propose communication and aggregation efficiency, non-IID data, long-term evaluation and hybrid approaches. No attack tests or overhead measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy-utility trade-off of blind computation not yet assessed",
+      "who says so": "the authors: future work",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only the core FL component was validated; full architecture not implemented",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Reduce communication overhead, improve aggregation efficiency and client selection",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Non-IID data impact not examined",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Long-term evaluation under shifting data",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregation runs on a central server",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack experiments; only FL vs non-FL loss compared",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

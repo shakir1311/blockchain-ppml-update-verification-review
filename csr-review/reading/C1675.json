@@ -1,0 +1,427 @@
+{
+ "id": "C1675",
+ "kind": "design",
+ "title": "FedDLD: Dual-Level Federated Distillation With Adaptive Knowledge Transfer for DAG-Secured IoVs",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles (connected autonomous vehicles and roadside units)",
+  "learning arrangement": "hierarchical (vehicles to RSUs, RSUs share via DAG), with vehicle-to-vehicle mutual distillation",
+  "ledger type": "DAG-based blockchain",
+  "platform": "not stated",
+  "consensus": "a lightweight consensus mechanism, not named"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Only raw data is withheld, by training locally. No encryption, masking or noise is described, despite a mention of secure aggregation; the RSU reads model parameters and gradients.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "RSUs and other parties (only model parameters and knowledge are exchanged)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A DAG blockchain of RSU validators shares edge models as tip transactions, verifies transactions, holds training configurations in a smart contract and issues RSU certificates. Model parameters are stored on it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Edge model parameters (body of each new tip transaction)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local CAV models submitted for validation and aggregation",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated knowledge",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transaction header: two previous hashes, version number, timestamp, nonce",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training configurations in the smart contract",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Pre-trained initial model (first tip)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "RSUs must be honest to filter and aggregate correctly; the external agent must set up training properly; malicious vehicles are expected to be fewer than benign ones.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "RSU (aggregator)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "External agent (creates genesis transaction, configurations and initial model)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of CAVs (benign)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The RSU clusters gradients to exclude malicious vehicles and tests DAG tips for accuracy; vehicles compare distilled models on local data; RSU validators verify transactions. Checkers read models in the clear.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Gradients of potential source and target classes, K-means clustered; cluster scored by density, size and reputation",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of existing DAG tips (edge models) on the RSU's local test set; two best are averaged",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of the received MD model against the FD model; decides which is uploaded and changes reputation",
+      "who checks": "CAVs",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "DAG transactions; the content of the verification is not stated",
+      "who checks": "RSUs as validator nodes",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design targets label-flipping poisoning by malicious vehicles, alone or colluding. Only this attack is tested, at 10–50% attackers, where source-class accuracy stays roughly stable.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious CAVs (M-CAVs), individually or in coalition",
+      "behaviour": "malicious",
+      "how many": "typically fewer than benign CAVs; tested at 10% to 50%",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping (LF) attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50% attack ratio; class 0 flipped to class 1",
+      "result": "FedDLD source-class accuracy about 52–57% on CIFAR-10 and 73–78% on TSP across ratios (read from Fig. 10)",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "PyTorch simulation with 10, 20 and 50 vehicles on CIFAR-10 and traffic signs, against four FL methods. Training time and energy are plotted without units; no blockchain overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on PyTorch 2.0; hardware not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 20 and 50 CAVs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 communication rounds (5 FD and 5 MD rounds)",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Traffic Signs Preprocessed (TSP), 43 classes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedMD",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedHKD",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDLD-Static (ablation, without DAMD)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedDLD-Pairwise (ablation, without hierarchical clustering)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication overhead versus state of the art",
+      "value": "35.7% lower",
+      "measured on": "simulation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Energy consumption, CIFAR-10 (Fig. 6c)",
+      "value": "FedDLD about 28; FedHKD and FedMD about 43; unit not stated",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Training time bar, CIFAR-10 (Fig. 6c, stacked)",
+      "value": "bar top: FedDLD about 34, FedHKD about 47, FedMD about 54; unit not stated",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Energy consumption, TSP (Fig. 6d)",
+      "value": "FedDLD about 28; FedHKD and FedMD about 43; unit not stated",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Training time bar, TSP (Fig. 6d, stacked)",
+      "value": "bar top: FedDLD about 38, FedHKD about 51, FedMD about 64; unit not stated",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Energy, ablation on CIFAR-10 (Fig. 9c)",
+      "value": "FedDLD about 28; Static and Pairwise about 428; unit not stated",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Training time, ablation on CIFAR-10 (Fig. 9c)",
+      "value": "FedDLD about 52, Static about 54, Pairwise about 457; unit not stated",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The paper states assumptions (honest RSU, reliable connectivity) but no future work. Evidently, updates are not hidden, only label flipping is tested, evaluation is simulated and blockchain overhead is unmeasured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The RSU is assumed honest and uncompromised",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The RSU examines vehicles' gradients directly; no protection of updates is described",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping of one class pair is tested",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Detection relies on malicious vehicles being fewer than benign ones",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is by simulation with partitioned image data sets, not on vehicles or a network",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Suitability for real-time use is stated for reliable connectivity; blockchain latency and throughput are not measured",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Full edge model parameters are stored in DAG transactions; no storage cost is reported",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

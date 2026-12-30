@@ -1,0 +1,512 @@
+{
+ "id": "C1391",
+ "kind": "design",
+ "title": "EDVFL: An evaluable and decentralized privacy-preserving VFL for secure data sharing in ATM",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Civil aviation air traffic management: sharing flight operation data for flight delay prediction",
+  "learning arrangement": "Decentralised vertical federated learning with tree-structured secret-sharing aggregation among trainers, plus evaluators",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "No named algorithm; the highest-contribution trainer is leader, builds the block, and the network verifies it"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Intermediate results are masked with pairwise random numbers from aggregating trainers. Differential privacy noise hides local models and gradients from evaluators; these are also encrypted and signed, key holder not stated. Raw data stays with providers.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "other",
+      "from whom": "The aggregating trainer nodes (a and c), for other trainers' intermediate results θᵀx",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "The pair of nodes that negotiated the random number",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "Evaluators, who receive only noisy local models and gradient updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated; the noisy models and gradients are broadcast to the evaluators",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated; contribution scores are encrypted before broadcast to the blockchain",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "Data requester; providers share models instead of raw data (vertical federated learning)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers providers, takes model requests and deposits, records noisy models, gradients and contributions in verified blocks, and supports reward sharing, replacing a central coordinator. Training and aggregation are done by trainers.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Noisy (differentially private) local models",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Noisy gradient updates",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Trainers' contribution scores",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Registration records: provider ID, public key, dataset profile (type, size, hashed sample IDs, features, computing resources, historical contribution)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model request transaction: wanted model, total budget, division ratio",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Evaluators are assumed trustworthy for contribution evaluation and model verification. Trainers are semi-honest and assumed not to collude. Blocks are verified by the blockchain network, with no majority or fault threshold stated for the design.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Evaluators",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trainers / data providers (assumed not to collude)",
+      "for what": "privacy",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain network that verifies blocks",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Trusted evaluators score each trainer's noisy update (Shapley value) and check the submitted model by cosine similarity against a reweighted reference. Updates are signed, and the blockchain network verifies blocks.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Each trainer's per-epoch contribution, from noisy gradient and validation gradient (Shapley value); negative contributions get zero weight",
+      "who checks": "Evaluators",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Cosine similarity between submitted local model and reweighted reference model; below threshold it is replaced",
+      "who checks": "Evaluators",
+      "sees the update": "with noise",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Trainer's signature on the encrypted noisy models and gradients (verification step not described)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "The leader's block of transaction records, including updates and contributions (criteria not stated)",
+      "who checks": "Blockchain network",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to reconstruction, data poisoning, manipulated models and untrustworthy central servers. Only data poisoning by low-quality trainers (25%, 50%, 75%) is tested experimentally. Collusion is not considered.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Data providers (trainers) inferring others' raw data",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Passive data providers training on low-quality data",
+      "behaviour": "malicious",
+      "how many": "not stated (tests use 25%, 50% and 75% of 4 trainers)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Trainers submitting malicious local models or manipulating reweighting",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning (low-quality training nodes, wrong sample labels)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "25%, 50%, 75% of 4 trainers (1, 2, 3 nodes)",
+      "result": "Final accuracy with vs without reweighting, read from plots: about 0.83 vs 0.80, 0.82 vs 0.64, 0.65 vs 0.40",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious trainers manipulating their reweighting process",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "untrustworthy central servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on merged BTS and ASOS flight data (8,000 records), 4 trainers and 4 evaluators, 100 epochs; hardware and blockchain setup not stated. About 15 s per epoch, versus 100 s for homomorphic encryption.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Numerical experiments on real datasets; equipment and environment not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "8 data providers (4 trainers, 4 evaluators) and 1 requester",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 training epochs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "BTS airline on-time performance (merged with ASOS; 8,000 records)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ASOS airport weather observations",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HE-based [24], DP-based [27] and MPC-based [31] VFL",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TMC-Shapley and GT-Shapley",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Same scheme without reweighting",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "(ε, δ)-DP algorithm of [27] (privacy budget analysis)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time per epoch (4 trainers)",
+      "value": "about 15 s (DP 5.1 s, MPC 10 s, HE 100 s)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Shapley value estimation time",
+      "value": "about 17 s (TMC-Shapley 600 s, GT-Shapley 480 s)",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication rounds per epoch",
+      "value": "about 17 rounds at 4 trainers to about 137 at 28, highest of the schemes compared",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Total communication complexity (analytical)",
+      "value": "O(N(L+S)τ), versus O(2N(L+S)τ) for [40]",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total computational complexity (analytical)",
+      "value": "O((d+N)(L+S)τ), versus O((d+2N)(L+S)τ) for [40]",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Reweighting overhead per epoch (analytical)",
+      "value": "O(N) communication, O(d) computation",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Evaluators are assumed trustworthy, collusion is excluded, training is synchronous with providers always online, and communication rounds are highest among compared schemes. Future work: efficient asynchronous VFL and collusion attacks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Evaluators are assumed trustworthy",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Collusion attacks are not considered",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Synchronous training may be inefficient with unequal resources; asynchronous VFL is future work",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Study collusion attacks in the cooperative learning process",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Assumes data providers stay online throughout; aimed at non-real-time, offline tasks",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Highest number of communication rounds per epoch among compared schemes",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Resistance to reconstruction is argued by analysis only, not tested by an attack",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoning tests use only 4 trainers and one kind of perturbation (features matched to wrong labels)",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

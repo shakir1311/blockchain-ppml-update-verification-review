@@ -1,0 +1,499 @@
+{
+ "id": "3009",
+ "kind": "design",
+ "title": "Blockchain-enabled federated learning framework with hybrid CNN-LSTM anomaly detection for secure edge IoT networks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Edge computing and IoT/industrial IoT cybersecurity anomaly detection",
+  "learning arrangement": "decentralised, with trust-based rotating aggregation (one passage also names a central aggregator)",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Raft (figures 1 and 2 show Raft / PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local. Updates get Gaussian noise, then homomorphic encryption with SMPC against the aggregator. No key holder is named, yet the aggregation layer decrypts the aggregate.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the edge device (local training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "aggregation layer and anyone who could infer data from updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator and intermediary nodes (claimed)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not named; the aggregation layer itself decrypts the aggregated result",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "aggregator and intermediary nodes (claimed); no protocol or shares described",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned Hyperledger Fabric ledger and smart contracts record node activity, update and trust scores, validate nodes, and carry encrypted updates. Trust scores, logs and update hashes are stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "trust scores",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model update hashes",
+      "personal data": "unclear",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "records of participating node activities and trust metadata",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted model updates shared through the blockchain layer (on-chain storage not made explicit)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregator or trusted coordinator nodes (which decrypt the aggregate), the Trust Manager scoring nodes, and the permissioned blockchain network must be trusted. The paper does not state these as explicit assumptions.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "aggregator: trusted nodes acting as temporary coordinators (elsewhere a central aggregator)",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trust Manager that scores the nodes",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "permissioned blockchain network running Raft consensus",
+      "for what": "correctness",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and a Trust Manager score nodes on behaviour, validation accuracy and abnormal updates; update hashes are recorded. How encrypted updates are inspected is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "node behaviour, validation accuracy and penalty for abnormal updates, giving a trust score",
+      "who checks": "Federated Trust Layer (smart contracts, Trust Manager)",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "abnormal updates or large deviation from the global model gradient",
+      "who checks": "trust score mechanism",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "model update hashes stored immutably",
+      "who checks": "smart contracts",
+      "sees the update": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "accuracy of the aggregated global model before redistribution",
+      "who checks": "Secure Aggregation Controller",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against poisoning, Byzantine nodes, leakage, inference, eavesdropping and tampering. None of these attacks on the design is tested; experiments only measure detection of attack traffic in datasets.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious or Byzantine edge nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "aggregator and intermediary nodes",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "eavesdropper intercepting model updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine attacks / malicious participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks, model inversion, data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated with Docker clients on one PC using Edge-IIoTset and TON_IoT against three baselines. Reported: communication 10.0 GB versus 12.3 GB, blockchain latency about 3.5–4.0 s, training 120–145 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: Docker containers on one machine (i7-10700K, 32 GB RAM, RTX 3060, 1 TB SSD); Flower, Hyperledger Fabric",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 simulated edge nodes; 5, 10 and 20 in the scalability test",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Edge-IIoTset",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TON_IoT",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg-CNN",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LSTM-FedSGD",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Transformer-FedTrust",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total communication overhead",
+      "value": "10.0 GB (FedAvg-CNN 12.3 GB), 18.6% less",
+      "measured on": "emulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication overhead as a percentage",
+      "value": "10.0% (baselines 10.6–12.3%)",
+      "measured on": "emulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain latency",
+      "value": "3.5–3.7 s (5 nodes); up to 4.0 s (20 nodes)",
+      "measured on": "emulation",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "training time",
+      "value": "120–145 s for 5–20 nodes (FedAvg-CNN 100–125 s)",
+      "measured on": "emulation",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "transaction throughput",
+      "value": "about 110–125 transactions per second",
+      "measured on": "emulation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "smart contract execution time",
+      "value": "about 120–150 ms per transaction",
+      "measured on": "emulation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note ledger growth, communication, resource, latency, erasure-law and energy limits, and untested real-world heterogeneity. They propose adaptive privacy and trust, drift handling, identity credentials and testbeds. Attacks on the design are untested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Claimed defences against poisoning, Byzantine and inference attacks are not tested with attackers; the evaluation criteria are performance and classification measures.",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Benchmark datasets and simulation; real deployments are non-IID, drifting and uneven in resources; practical testbeds are proposed.",
+      "who says so": "the authors: future work",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Ledger copies grow with the system, raising storage and synchronisation load; consensus adds communication and latency.",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Smart contracts and consensus may exceed constrained devices; energy use remains open.",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Immutability may conflict with data protection rights to modify or delete personal data.",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Noise trades off against accuracy; adaptive privacy budgets are proposed.",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Adaptive trust scoring with behavioural analytics and zero-trust principles.",
+      "who says so": "the authors: future work",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Handle concept drift, dynamic client selection and cross-domain transfer learning.",
+      "who says so": "the authors: future work",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

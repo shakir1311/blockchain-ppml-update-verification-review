@@ -1,0 +1,495 @@
+{
+ "id": "C0324",
+ "kind": "design",
+ "title": "FinSecure-FL: a blockchain-secured federated support vector regression framework with adaptive aggregation for privacy-preserving financial market prediction",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "financial market prediction across institutions (commercial bank, central bank, hedge fund); not IoT",
+  "learning arrangement": "federated, blockchain-coordinated aggregation without a trusted central server (three simulated nodes)",
+  "ledger type": "permissioned consortium",
+  "platform": "not stated (Python implementation with SHA-256 hash chain via hashlib)",
+  "consensus": "Proof-of-Authority"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay at each institution. Weight vectors get Laplace noise before being recorded, hiding them only partly, from ledger observers and others. No encryption or key is used.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions and regulators (data stay local under federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "an adversary observing the blockchain record; inference of single observations from shared updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A Proof-of-Authority ledger clips, noises and validates weight vectors, records them in a SHA-256 hash chain, coordinates aggregation without a trusted server, and gives an audit trail. Blocks hold sanitised weights and metadata.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "sanitised (clipped, noised) local weight vectors",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "node identifier (of an institution) and block index",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trust score",
+      "personal data": "no",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "UTC timestamp",
+      "personal data": "no",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of the preceding block",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated global weight vector",
+      "personal data": "no",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A pre-approved Proof-of-Authority validator consortium must be trusted to create blocks. Participating institutions are assumed known, audited and trusted, especially before cosine validation activates. No trusted central server is claimed necessary.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Proof-of-Authority validator consortium (commercial banks, central banks, SEC/ESMA representatives)",
+      "for what": "correctness",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participating institutions, admitted as known participants",
+      "for what": "correctness",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The blockchain pipeline clips weight norms and, after three prior blocks, rejects vectors by cosine similarity, seeing noised vectors. A hash-chain routine verifies integrity. Cosine validation never activated in the experiment.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 norm of the weight vector, clipped to a maximum threshold",
+      "who checks": "blockchain security pipeline under Proof-of-Authority",
+      "sees the update": "fully",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity to the mean of previously accepted weights (after at least three)",
+      "who checks": "blockchain ledger (cosine BFT layer)",
+      "sees the update": "with noise",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hashes of the chain are recomputed and compared after each round",
+      "who checks": "validate_chain() routine on the ledger",
+      "sees the update": "with noise",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover model poisoning, gradient manipulation, inference or reconstruction from updates, ledger tampering and outside actors. No attack was carried out experimentally; cosine validation was deferred in the single round.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious participating node submitting weight vectors",
+      "behaviour": "malicious",
+      "how many": "a bound is given for BFT tolerance, but its value is not readable (inline formula)",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "potential adversary observing the blockchain record",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "a consortium institution trying to alter the ledger retroactively",
+      "behaviour": "malicious",
+      "how many": "a single institution",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "magnitude-based model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "gradient manipulation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference of single observations / reconstruction of the weight vector",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "retroactive tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "anonymous or pseudonymous actor injecting a malicious update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one PC: three nodes, one round, NASDAQ data, compared with ARIMA, LSTM, FedAvg variants and published models. The full blockchain pipeline averaged 0.264 ms aggregation latency. No attacks were run.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a single machine (Intel Core i7 7th Gen 2.7 GHz, 32 GB RAM, Windows 10)",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "1",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "NASDAQ Composite daily data, 2015–2024, 2,264 observations in three temporal partitions",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ARIMA(5,1,0)",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "two-layer LSTM",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "plain FedAvg (latency)",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "reputation-weighted FedAvg (latency)",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "SMPC, TEE (Intel SGX) and DP-only aggregation (qualitative)",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "published centralised NASDAQ models [75], [76], [77], [78], [80]",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "federated model with data augmentation [58]",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "full blockchain pipeline aggregation latency (mean of 100 runs)",
+      "value": "0.264 ms",
+      "measured on": "simulation",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "plain FedAvg aggregation latency (baseline)",
+      "value": "0.0152 ms",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "combined weighted FedAvg aggregation latency",
+      "value": "0.0106 ms",
+      "measured on": "simulation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "reputation-weighted FedAvg aggregation latency",
+      "value": "0.0232 ms",
+      "measured on": "simulation",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "local SVR training time per node",
+      "value": "20–30 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "mean training time, FinSecure-FL (SVR)",
+      "value": "1.47 s",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "mean training time, ARIMA baseline",
+      "value": "29.14 s",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "mean training time, LSTM baseline",
+      "value": "6.84 s",
+      "measured on": "simulation",
+      "page": 33,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Cosine validation never activated; one round, one index, one machine. No attack was run. Authors propose multi-round training, more assets, adaptive privacy budgets, genesis-phase checks, other models and explainability.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Cosine BFT needs three prior blocks, so it was deferred for all submissions and not fully exercised.",
+      "who says so": "the authors: a limitation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Federation is simulated on one machine; network latency, firewalls and heterogeneous hardware are not captured.",
+      "who says so": "the authors: a limitation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Only one round; convergence and security across multiple rounds under non-IID drift are uncharacterised.",
+      "who says so": "the authors: a limitation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Evaluation uses a single smooth index; evaluate on more volatile and diverse assets and markets.",
+      "who says so": "the authors: a limitation",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No poisoning attack was carried out; the run only shows that none was present.",
+      "who says so": "the evidence in the paper",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Genesis-phase protection leans on known consortium participants; a trusted initialisation or zero-knowledge weight attestation is proposed.",
+      "who says so": "the authors: future work",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The privacy budget is fixed for all submissions; adaptive budgets and Rényi accounting are proposed.",
+      "who says so": "the authors: future work",
+      "page": 36,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

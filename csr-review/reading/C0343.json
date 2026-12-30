@@ -1,0 +1,622 @@
+{
+ "id": "C0343",
+ "kind": "design",
+ "title": "IIN-Health: A Dual-Chain Federated Learning Framework with Adaptive BFT Consensus for Auditable Medical Data Sharing",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare; medical data (EHR) sharing across institutions",
+  "learning arrangement": "central coordinator (researcher) aggregating updates from multiple institutions",
+  "ledger type": "permissioned, dual-chain (Consent-Chain and Provenance-Chain)",
+  "platform": "not stated",
+  "consensus": "MedBFT-Δ, an adaptive-timeout PBFT variant"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw records stay at each institution. Updates get optional differential-privacy noise, with no encryption from the coordinator. Zero-knowledge proofs hide gradients, noise and policies from verifiers; commitments conceal policy text.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "whoever receives the updates, including the aggregating researcher/coordinator (model inversion and membership inference)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifier (Audit Chain): local gradient values and raw noise",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "parties validating access tokens: sensitive patient policies",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "readers of the commitment: the consent policy plaintext (cryptographic commitment)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the institution (data kept in-domain)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two permissioned chains manage consent, revocation and privacy budgets, and log receipts, update digests and model hashes for audit; proofs are also verified against them. Aggregation is done off-chain by the researcher.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Commitments to patient consent policies, with versions, status and revocations",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Privacy budget accounts per consent",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "FL task record: round schedule, optional participant set, privacy policy, consent anchors",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update digests with signature, timestamp, task id and round index",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Zero-knowledge proofs and spent budget in update receipts",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access receipts and pre-receipts: request id, anchor, token hash, timestamp, signature",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Pointer or hash of the aggregated model, optionally evaluation-metric digests",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is still needed in a two-thirds honest validator majority, institutional gateways and compute domains, the researcher who aggregates, and auditors who detect violations.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Ledger validators (fewer than one third faulty)",
+      "for what": "correctness",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Institution gateway (H.GW): commits policies and issues signed tokens",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Institution data/compute domain (H.DC): holds raw data, verifies tokens, executes and writes receipts",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Researcher/FL coordinator who aggregates",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Auditors who detect violations",
+      "for what": "both",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Zero-knowledge proofs attest clipping and noise; the researcher checks signatures and round consistency and may filter outliers; auditors check consent and budgets. No check of aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Gradient clipping, noise addition and budget consumption, by zero-knowledge proof",
+      "who checks": "Audit Chain (verifier); auditor",
+      "sees the update": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signatures, task/round consistency, minimum number of valid updates, staleness",
+      "who checks": "Researcher/coordinator (R)",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Outlier filtering or robust aggregation (median, Krum, anomaly detection)",
+      "who checks": "Researcher/coordinator (R) at aggregation",
+      "sees the update": "with noise",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Token re-validation of updates: scope/purpose match and sufficient budget",
+      "who checks": "ECAT verification (gateway or data/compute domain)",
+      "sees the update": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Active consent at the update's timestamp, budget decrement, signatures and round ordering",
+      "who checks": "Auditor",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims defences against network delay/replay, Byzantine validators, institutional misbehaviour, token forgery, budget abuse, evidence tampering, inference, DP skipping and poisoning. Only poisoning (20% malicious clients) is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Ledger validators",
+      "behaviour": "malicious",
+      "how many": "f < n/3",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "Network adversary on consensus messages",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "Hospitals/sites (bypass consent, omit noise, lie about budget)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "FL clients sending malicious updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "Token forger",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "Party inferring data from gradients",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "denial of service",
+      "named in the paper": "Network delay/replay (delay, drop)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine validators (equivocate or deny service)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Institutional misbehavior",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Token forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Budget attacks (reuse or inflate budget)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Evidence tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model inversion/membership inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion/DP skipping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Poisoning/Byzantine updates",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of clients",
+      "result": "IIN-Health accuracy around 90% with limited variance",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with MNIST: seven-replica consensus, four token modes, and federated learning on an RTX 5080 workstation under normal, poisoned and capped settings. Reported overheads are mainly consensus and token latencies.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: event-driven simulator; FL on a workstation with RTX 5080 GPU, CUDA 12.2, PyTorch 2.4",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 clients randomly selected per round (total not stated)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "7 replicas (f = 2), consensus experiment",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "FL: 50–60 rounds; consensus: 800 commit rounds",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60 000 training, 10 000 test samples)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla FL (federated averaging, no privacy or auditing)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Audit-offchain (off-chain auditing of updates)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fixed-timeout baseline (Δ = 120 ms) for MedBFT-Δ",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Mean commit latency, MedBFT-Δ (fixed timeout)",
+      "value": "70.26 ms (72.54 ms)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "99th percentile commit latency, MedBFT-Δ (fixed timeout)",
+      "value": "199.80 ms (253.93 ms)",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Token issuance latency, Base and Strict",
+      "value": "30–80 ms",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Token verification latency, Base and Strict",
+      "value": "15–30 ms",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "HeavyZK issuance and verification latency",
+      "value": "issuance often above 200 ms; verification up to 40–80 ms",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "NoZK issuance and verification latency (lower bound)",
+      "value": "about 5–10 ms and 8–15 ms",
+      "measured on": "simulation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof and token communication size (stated as typical, not measured)",
+      "value": "a few KB to tens of KB",
+      "measured on": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit MNIST-only evaluation, added dual-chain complexity and slightly lower accuracy from budget enforcement. They propose non-IID medical imaging tests and HL7/FHIR adaptors. Only poisoning is attack-tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "MNIST does not reflect real medical data; validation on non-IID medical imaging data is future work",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only poisoning is carried out experimentally; other listed threats are argued, not tested",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Two consensus planes and cross-chain anchoring add complexity, resource management and monitoring",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Conservative DP budget enforcement gives slightly lower final accuracy than Vanilla FL",
+      "who says so": "the authors: a limitation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single coordinator aggregates, and posting even a hash of the result is optional",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Outlier filtering or robust weighting at aggregation is only optional",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Training experiments run on a GPU workstation; no small or real devices are measured",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Integration with legacy hospital IT; plan lightweight HL7/FHIR API adaptors",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

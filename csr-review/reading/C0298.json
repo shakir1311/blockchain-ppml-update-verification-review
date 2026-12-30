@@ -1,0 +1,580 @@
+{
+ "id": "C0298",
+ "kind": "design",
+ "title": "BHPEC: A PRIVACY-PRESERVING AND FORMALLY VERIFIED BLOCKCHAIN FRAMEWORK FOR SCALABLE HEALTHCARE DATA MANAGEMENT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare data management (hospitals, IoMT wearables, mHealth gateways, cloud)",
+  "learning arrangement": "federated learning across institutions with an aggregator; on-chain aggregation also mentioned",
+  "ledger type": "permissioned consortium blockchain with adaptive sidechains/shards",
+  "platform": "Hyperledger Fabric (benchmarked with Hyperledger Caliper)",
+  "consensus": "Proof of Healthcare Privacy (PoHP), trust-rank-based validator selection"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local; updates are homomorphically encrypted, so the aggregator receives ciphertexts; Gaussian noise protects the aggregate; attribute-based encryption controls record access; zero-knowledge proofs hide witnesses. Who holds the SHBE decryption key is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator and validators",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "global model",
+      "from whom": "recipients of the released model (single-participant inference)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "users whose attributes do not satisfy the access policy",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "holders of DABE-HC keys issued by institutional credentialing authorities",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "validators/verifier (the witness behind ownership or access-policy statements)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions and the aggregator (federated learning keeps data local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "readers of stored DABE-HC attributes",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger validates zero-knowledge proofs, orders transactions through PoHP, manages access policies, aggregates ciphertexts and logs access and trust decisions. Transactions reference ciphertexts, policy attributes and proofs; bulk clinical data stays off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "job": "other",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "references to SHBE ciphertexts (encrypted model updates)",
+      "personal data": "yes",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "DABE-HC policy attributes",
+      "personal data": "unclear",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zero-knowledge proofs or proof references",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "PoHP consensus log with IPTR/IRR trust decision history",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Institutional credentialing authorities must issue keys and identities honestly; at least 2f+1 of n ≥ 3f+1 validators must be honest; endpoint device integrity is assumed. No trusted third party for key management is assumed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "credentialing authorities of participating institutions (hospital IT/identity providers)",
+      "for what": "privacy",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validator supermajority (at most f faulty of n ≥ 3f + 1)",
+      "for what": "correctness",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "endpoint IoMT devices (physical integrity)",
+      "for what": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators verify a zero-knowledge proof on each transaction, and integrity relies on proofs and SHA-3 hashing over ciphertexts. No check of update quality, correct training or correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "zero-knowledge proof carried by each transaction (e.g. record ownership or access-policy compliance)",
+      "who checks": "validators",
+      "sees the update": "no",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "integrity proofs over ciphertexts in on-chain aggregation",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "transaction tampering and authentication (SHA-3 hashing, ECC-based authentication)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Byzantine validators, Sybil, collusion, man-in-the-middle, tampering and inference. Simulations inject Byzantine, man-in-the-middle and unauthorised-access behaviour (98% success); Sybil, collusion and inference attacks are not clearly tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine minority of validators (invalid proposals, biasing validator selection, inferring patient identity)",
+      "behaviour": "malicious",
+      "how many": "at most f of n, n ≥ 3f + 1",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external adversaries on WAN links, including Sybil registrants",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "consortium participants (hospitals, labs, IoMT gateways, aggregators), mutually distrustful about data confidentiality",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine behaviour",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98% BFT success rate (all injected behaviours together)",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98% BFT success rate (combined with other behaviours)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorised access",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "98% BFT success rate (combined with other behaviours)",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering attempts",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding to bias validator selection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "single-participant inference",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "side-channel and timing leakage (inferring patient identity)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "trust-score gaming",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated 100-node permissioned testbed (MATLAB, Python, OMNeT++, Hyperledger Fabric/Caliper) with synthetic datasets. Reported: 5 ms proof generation, 2 ms verification, 0.51–1.31 ms delay, 1.59 mJ per 10,000 events.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: 100-node permissioned testbed; MATLAB, Python (PyTorch, TensorFlow), OMNeT++, Hyperledger Caliper/Fabric",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "100 (heterogeneous roles; validator count not stated)",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Ownership Proofs (synthetic)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Access Control Requests (synthetic)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BCGeo",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PCTB",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "differentially private federated learning pipeline",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method A (Xu et al., 2024)",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method B (Hafid et al., 2023)",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Method C (Xi et al., 2023)",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZK proof generation time",
+      "value": "5 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZK proof verification time",
+      "value": "2 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication delay",
+      "value": "0.51 ms at 10k events; 1.31 ms at 32k events",
+      "measured on": "simulation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy consumption",
+      "value": "1.59 mJ per 10,000 events",
+      "measured on": "simulation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "end-to-end latency (ICU telemetry simulations)",
+      "value": "under 100 ms",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "latency reduction vs unoptimised control network",
+      "value": "25%",
+      "measured on": "simulation",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput improvement vs unoptimised control network",
+      "value": "20%",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "TLA+ model-checking time (simple transactions / smart contracts)",
+      "value": "12 ms / 120 ms",
+      "measured on": "simulation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Results are simulated only, on 100 nodes; side-channel leakage and device compromise remain; cryptographic soundness is assumed. Future work: post-quantum cryptography, HL7 FHIR/DICOM, explainable AI with secure multi-party methods, live trials.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "All metrics come from simulation; live deployments are needed to validate behaviour under real attacks and long-term trust stability.",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "The 100-node testbed is smaller than national exchanges; latency and throughput may vary at scale.",
+      "who says so": "the authors: a limitation",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Side-channel and timing leakage from ciphertext metadata remain; security arguments are only proof sketches.",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Device-identity spoofing is not explicitly evaluated.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Physical integrity of endpoint devices is outside the guarantees.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Soundness of SHBE, DABE-HC and the proof system is assumed, not formally verified.",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Integrate post-quantum cryptography, with HL7 FHIR/DICOM bindings, explainable AI and secure multi-party methods also planned.",
+      "who says so": "the authors: future work",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Dynamically tune the IPTR trust window and reshape Deep Dyna-Q rewards to prevent over-sharding.",
+      "who says so": "the authors: future work",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

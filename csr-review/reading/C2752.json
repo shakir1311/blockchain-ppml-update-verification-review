@@ -1,0 +1,364 @@
+{
+ "id": "C2752",
+ "kind": "design",
+ "title": "A Privacy-Preserving Byzantine-Aware Swarm Learning Framework for CTI",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Cyber Threat Intelligence sharing among organisations using distributed smart devices",
+  "learning arrangement": "decentralised (Swarm Learning with a rotating aggregator)",
+  "ledger type": "public",
+  "platform": "Ethereum (named as an example deployment target)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local updates are encrypted with multi-key homomorphic encryption; each client holds its own secret key and all must help decrypt the sum. Later global models are symmetrically encrypted. Raw data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "other clients, including the rotating aggregator, and readers of the distributed storage",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client its own secret key; all clients' decryption shares are needed",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the clients (symmetric key; how it is shared is not stated)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties (data stays local under Swarm Learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records model hashes and clients' clustering reports; a smart contract picks the benign group by majority and assigns the aggregator. Models themselves sit on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of the global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes of clients' encrypted local models",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each client's clustering result (benign and malicious reports)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final benign and malicious groups (BE, MA)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A client designated Trusted Party sets up the model and encryption parameters; a majority of clients must be honest; the rotating aggregator is unchecked, and every client must contribute to decryption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted Party (TP), one of the clients",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Rotating aggregator (first benign client to finish training)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "All clients, as holders of decryption shares",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each client clusters others' updates by layer-wise distance (K-means); a smart contract takes the majority verdict. The architecture figure shows encrypted layers being compared. No check of aggregation or training is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Layer-wise Euclidean distance of others' models to own model, clustered with K-means (K = 2); biggest cluster is benign",
+      "who checks": "every client",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Clients' clustering reports; only clients endorsed by a majority stay in the benign group",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning by under half the clients and leakage from shared updates. Only targeted data poisoning (label flipping with Gaussian noise, 10–40% malicious clients) is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients poisoning the model",
+      "behaviour": "malicious",
+      "how many": "up to N/2 − 1",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Any participant controlled by an attack that leaks information from others' updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "targeted data poisoning (label-flipping, with Gaussian noise)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30%, 40% of 10 clients; 20–100% of samples poisoned",
+      "result": "At 40% attackers and 100% poisoning, Source Class Accuracy 0.59% undefended, 88.02% with defence (baseline 87.98%); ASR 89.14% to 9.56%",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "leakage of private data from shared weights or updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one workstation: 10 clients, 50 rounds, CIC-Darknet2020, measuring F1, source class accuracy and attack success. No time, communication, storage or gas overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a workstation: Intel Core i9-10900K, 32 GB RAM, NVIDIA Quadro P2000; PyTorch, TenSEAL",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 global rounds, 5 local epochs each",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIC-Darknet2020",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "No named method; only a no-attacker baseline and the attack without defence",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors note Ethereum's delay and gas costs, and reliance on dedicated hardware for encryption speed. No overhead is measured and only one attack type is tested. Future work: other domains and rewards.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Encryption is said not to affect computation time only if dedicated hardware is used",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only targeted data poisoning is tested; privacy leakage and crafted model updates are not",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Public blockchain has about 12 s transaction times and high gas costs; Layer 2 solutions are suggested",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Defence assumes malicious clients are fewer than half",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Decrypting the aggregate needs a share from every client",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated on one workstation with data split randomly and evenly among 10 clients",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Expand to various domains with a reward-driven approach to encourage quality data and participation",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "id": "C3596",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PFLM",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "cloud server",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Double masking (pairwise masks and a self-mask)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Each user masks with its private key and random seed; shares of these are held by the other users",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir's (t, N)-threshold secret sharing of the mask secrets",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Users hold shares of each other's private key and random seed; t users are needed for reconstruction",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "Variant of ElGamal encryption (result verification)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Users hold the secret key sk for result verification, which the TA generates",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 4,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Smart contract in Solidity v0.4.23; main, test or local network not stated",
+   "page": 18,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Membership proofs of online users: Merkle sibling paths and rightmost leaf over hashed user IDs, hash of the session ID, and the server's signature on the root",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Block height and number of online users",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Each user combines the ElGamal-variant ciphertexts of all online users and checks that the outcome matches the aggregate returned by the server",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Each user verifies the identity-based aggregate signature over the encrypted gradients to confirm their owner and detect tampering",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 120,
+   "page": 15,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "76216 ms per client and 86560 ms for the server (100 users, 100 gradients each, no dropout)",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "2754 KB per client and 57.44 MB for the server (100 users, 100 gradients each, no dropout)",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "about 15 s to record the membership proofs on Ethereum",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "transaction cost 65958 gas (createAllProof) and 156166 gas (createPartProof)",
+    "page": 22,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/JiangChSo/PFLM",
+   "page": 14,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Users double-mask gradients for a cloud server, which records membership proofs of online users on a public blockchain so it cannot misreport dropouts; users check the aggregate through ElGamal-variant ciphertexts and aggregate signatures.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 100 users, 100 gradients each and no dropout, a client needs 76.2 s and 2754 KB, the server 86.6 s and 57.44 MB; PPML and VerifyNet are compared only by operation counts and complexity.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "User and server computation costs are slightly higher than in PPML and VerifyNet, owing to transaction confirmation and membership proof.",
+    "kind": "limitation",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The server must act honestly in its first message, when it forwards the users' public keys.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "With adversarial users, correctness and availability are harder to guarantee; they can submit out-of-range inputs or incorrect shares.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The security analysis covers only gradient confidentiality and deceiving attacks; other security indicators are out of scope.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "on_chain",
+   "difference": "Reading 1: all under other; reading 2: identifiers or signatures plus other.",
+   "decision": "Proofs consist of hashed user IDs and a signature, so identifiers; block height and user count are other.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Aggregation check, update concealed: reading 1 does not apply; reading 2 and sheet concealed.",
+   "decision": "The step tests only the aggregate, so by definition it does not apply.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "Sheet adds verification of membership proofs; the readings omit it.",
+   "decision": "It establishes which users are online, not an update, its training or the aggregation computation; no row.",
+   "page": 8
+  },
+  {
+   "field": "costs",
+   "difference": "Only reading 2 records gas.",
+   "decision": "Figures B.16 and B.17 show executed transactions costing 65958 and 156166 gas; included.",
+   "page": 22
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet adds symmetric encryption of shares and pseudonyms.",
+   "decision": "These protect mask shares and identities, not updates or training data; left out.",
+   "page": 10
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds a bulletin board role as other.",
+   "decision": "Publishing each iteration's membership proofs is covered by records the training; no separate role exists.",
+   "page": 8
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1 uses the 100-user tables; reading 2 the 12 MB example.",
+   "decision": "Tables 2 and 3 give both computation and communication for client and server, so they are the main result.",
+   "page": 17
+  }
+ ]
+}

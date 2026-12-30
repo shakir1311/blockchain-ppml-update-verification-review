@@ -1,0 +1,638 @@
+{
+ "id": "C0360",
+ "kind": "design",
+ "title": "FairAI: A Blockchain- and IPFS-Enabled Framework for Verifiable Ethical Federated Learning with Proof-Based Approval-Gated Aggregation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "General cross-institutional federated learning with group fairness (IoT only mentioned); tested on Adult and COMPAS tabular data",
+  "learning arrangement": "central server (a master process aggregates, gated by on-chain approval)",
+  "ledger type": "not stated",
+  "platform": "Ethereum-compatible local Hardhat network, Solidity smart contracts, Kubo/IPFS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are not concealed: parameters and metrics are published readable. Only raw training records stay local, and Groth16 hides just its witness and auxiliary values. No encryption, masking or differential privacy is used.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "storage, verification and ledger participants (raw records stay with the logical client)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "proof verifiers (only the witness and internal auxiliary values; metrics, thresholds and identifiers are public)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts manage roles, check signed decisions and Groth16 proofs, record approvals and lifecycle events, and supply the approved set to the aggregator. CIDs, identities, context, states and metadata are on-chain; models and proofs stay in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "CIDs of client artifacts (model, metrics, metadata, proof objects, manifests)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CIDs of the global model and summary",
+      "personal data": "yes",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Identities of participants (node, submitter)",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round and policy context",
+      "personal data": "no",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification and approval/decision states",
+      "personal data": "unclear",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Timestamps and lifecycle events/metadata",
+      "personal data": "unclear",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The authorized verifier, the master aggregator, clients computing their metrics honestly, the proving setup and contract code, and off-chain artifact availability must still be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Authorized verifier (EIP-712 signer)",
+      "for what": "correctness",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients (honest derivation of submitted metrics)",
+      "for what": "correctness",
+      "page": 47,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Master process (aggregator)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Proving setup, circuit, generated verifier and contract implementation",
+      "for what": "correctness",
+      "page": 47,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Off-chain storage peers (artifact availability)",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A verification service, authorized verifier, contracts and master check self-reported fairness and accuracy metrics, proofs, hashes, signatures and retrieval. They can read models in plain; training, metric derivation and aggregation correctness are not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Submitted accuracy and fairness gaps against policy thresholds (Groth16 relation)",
+      "who checks": "Policy workflow and Groth16 verifier (off-chain or Solidity)",
+      "sees the update": "partly",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Artifact CIDs, digest bindings, submission context and proof",
+      "who checks": "Verification service",
+      "sees the update": "fully",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Verifier's signed decision: signature, authorization, expiry, replay",
+      "who checks": "Signed-verifier smart contract",
+      "sees the update": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Retrieved approved model is available, matches its CID, decodes and has the expected shape",
+      "who checks": "Master process",
+      "sees the update": "fully",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Duplicate submissions and duplicate CIDs",
+      "who checks": "Smart contracts",
+      "sees the update": "no",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims rejection of bad proofs, unauthorized, altered or replayed decisions, and attack-specific median robustness. Poisoning, fabricated metrics and signer compromise were tested; the last two succeeded. Privacy attacks, backdoors, collusion and sybils were not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients (poisoning)",
+      "behaviour": "malicious",
+      "how many": "2 of 10 (20%) in algorithmic suite; 1 of 5 in complete-path matrix",
+      "page": 28,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Client submitting fabricated metrics",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Authorized verifier with compromised key",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 47,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Unauthorized signer or replayer",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flip",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 (20%); 1 of 5 in complete path",
+      "result": "Accuracy 0.7731 FedAvg vs 0.7671 median; EOdds gap 0.1205 vs 0.0357",
+      "page": 42,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign flip",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 (20%); 1 of 5 in complete path",
+      "result": "All malicious sign-flip submissions passed the fairness gate; accuracy 0.7714 FedAvg vs 0.7676 median",
+      "page": 43,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "random weights",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 (20%); 1 of 5 in complete path",
+      "result": "Accuracy 0.6439 FedAvg vs 0.7725 median (+0.1285); not significant after Holm correction",
+      "page": 42,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "fabricated submitted metrics",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "3-client, 1-round execution; number of attackers not stated",
+      "result": "Attack succeeded: false values proved, approved and aggregated (1 execution)",
+      "page": 43,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "authorized-key compromise",
+      "claimed": "no",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "1 false decision accepted",
+      "page": 47,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorized signing",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Rejected (1 case)",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "mutation of signed fields or bound lifecycle context",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Rejected (10 cases)",
+      "page": 43,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay or nonce reuse",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Rejected (3 cases)",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "malformed or context-inconsistent proofs",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "6 of 6 rejected",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "content modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "duplicate or reused CIDs and submissions",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated (part of 18 contract/lifecycle cases)",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "adaptive backdoors",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil participation",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference, model inversion, reconstruction",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 48,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Logical clients on one host with local Hardhat and two Kubo peers, using Adult and COMPAS. Proving took 257.5 ms, off-chain verification 213.6 ms, and direct on-chain verification 348,811 gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one physical host (macOS ARM64, 12 logical CPUs); local Hardhat network; two Kubo peers over loopback",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 to 50 logical clients (10 in the principal comparisons)",
+      "page": 38,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 in principal comparisons; 3 in scaling and complete-path suites; 1 in trust-boundary tests",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Adult Census Income",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "COMPAS",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic data (three-client consistency check)",
+      "page": 44,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sample-weighted FedAvg (B0), with post hoc fairness assessment (B1)",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FairFed server weighting (B5)",
+      "page": 35,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Coordinate-wise median aggregation (B6)",
+      "page": 42,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (GitHub/Zenodo repository cited as [33] and a commit hash, but no link printed)",
+      "page": 32,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Groth16 proof generation time",
+      "value": "257.512 ms mean",
+      "measured on": "server",
+      "page": 48,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Off-chain proof verification time",
+      "value": "213.591 ms mean",
+      "measured on": "server",
+      "page": 48,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Direct Groth16 verification gas",
+      "value": "348,811 gas per transaction",
+      "measured on": "simulation",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Submit-model gas per model",
+      "value": "467,514.4–483,635.6 gas",
+      "measured on": "simulation",
+      "page": 41,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Publish-global-model gas (1 to 20 participants)",
+      "value": "242,606.2–741,218.8 gas",
+      "measured on": "simulation",
+      "page": 41,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Ledger contract deployment gas",
+      "value": "2,595,352 gas",
+      "measured on": "simulation",
+      "page": 40,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Kubo latency for 1 MiB artifact",
+      "value": "add 81.53 ms; cold retrieval 62.77 ms (means)",
+      "measured on": "server",
+      "page": 41,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "FairFed sequential runtime, 3 to 50 clients",
+      "value": "51.3 ms to 220.1 ms",
+      "measured on": "simulation",
+      "page": 48,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Metric derivation is unverified, updates are unprotected, the signer and setup are trusted, many attacks are untested, and testing used one host. Proposed: verifiable metric derivation, stronger privacy and adversarial safeguards, multi-host evaluation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Neither training/evaluation nor the link between parameters and metrics is proved; verifiable metric derivation is proposed",
+      "who says so": "the authors: a limitation",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "No secure aggregation, differential privacy, encrypted updates or privacy-attack tests",
+      "who says so": "the authors: a limitation",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Depends on the authorized verifier and a single-contributor proving setup",
+      "who says so": "the authors: a limitation",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Backdoors, collusion, sybils, long-horizon attacks and wider storage or verifier failures not evaluated",
+      "who says so": "the authors: a limitation",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Centralised data preparation, logical clients, loopback storage and ephemeral ledger on one host",
+      "who says so": "the authors: a limitation",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Limited external validity: two tabular binary datasets, one protected attribute each, small models",
+      "who says so": "the authors: a limitation",
+      "page": 49,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Design proofs that lower verification and publication cost",
+      "who says so": "the authors: future work",
+      "page": 51,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

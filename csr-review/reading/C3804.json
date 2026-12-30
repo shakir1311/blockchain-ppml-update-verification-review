@@ -1,0 +1,324 @@
+{
+ "id": "C3804",
+ "kind": "design",
+ "title": "Lattice-based Dynamic Privacy-preserving Cross-chain Payment Scheme",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "cross-chain payment (finance, healthcare mentioned); not IoT",
+  "learning arrangement": "not stated (no machine learning; federated learning only as future work)",
+  "ledger type": "multi-blockchain with sidechain and relay nodes; type not stated",
+  "platform": "not stated (experiments in Java JPBC library)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Transaction amounts are LWE-encrypted and sender identity is hidden by ring signatures. No model updates exist. The regulator holds the master trapdoor and can trace. Relay and chain nodes verify in the ciphertext domain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "blockchain nodes and relays (transaction amounts)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "recipient/user private key; regulator holds master trapdoor",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other users and nodes",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "regulator (master trapdoor) can trace",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain holds encrypted transactions and ledger state, and sidechain contracts detect tampered transactions. An accumulator keeps the global state. Stored items are ciphertexts, ring signatures and hashes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted transaction amount cv with ring signature",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "accumulator of transaction hashes",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The regulator must be trusted, since it holds the master key and trapdoor for tracing. Relay nodes must be trusted to coordinate and keep cross-chain consistency. The paper gives no explicit trust assumptions.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Regulator",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cross-chain relay nodes",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Relay nodes and chains verify transaction amount consistency in the ciphertext domain without reading amounts. Side-chain contracts check SoK proofs for tampering. A public audit checks the accumulator. These cover transactions, not ML updates.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "cross-chain consistency of the transaction amount via scalar product",
+      "who checks": "chain A with relay challenge",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "SoK proof to detect tampered transactions",
+      "who checks": "side-chain contracts",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "accumulator global consistency",
+      "who checks": "public audit module",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Quantum adversaries, curious observers and malicious users are assumed. Security is argued by proofs, covering anonymity, traceability and key migration. The only experiment simulates a Shor attack on key recovery.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "quantum polynomial-time adversary",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious users (revoked via regulator)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "quantum (Shor) attack on private key",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Private key recovery probability under 0.001% for LDPCPS; Paillier 98.7%, HTLC-PPSP 83.5%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "sender deanonymisation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "forged traceability evidence",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "double-spend",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Single-server benchmarks (Xeon E5-2678 v3, Java JPBC) compared LDPCPS with Paillier, Kyber-512, HTLC-PPSP and ZeroCross. They covered quantum resistance, verification time, trace time and audit throughput. No real devices or network were used.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single server: Intel Xeon E5-2678 v3, 64GB RAM, Ubuntu 22.04, OpenJDK 17 with JPBC",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier-PPSP, Kyber-512, HTLC-PPSP, ZeroCross",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "computation time vs Paillier (single thread)",
+      "value": "15.6 times faster",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "multi-thread speedup (4 cores)",
+      "value": "3.2x",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "median single trace time",
+      "value": "7.1 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "full audit throughput",
+      "value": "12500 TPS (N=10^5)",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name future work on optimising lattice parameter adjustment and extending the scheme to federated learning. Evidence shows tests ran on one server only. No blockchain deployment was tested, and security rests on proofs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "optimise lattice parameter adjustment",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments run on one server; no real devices or blockchain network",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Regulator holds the master key and can trace",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

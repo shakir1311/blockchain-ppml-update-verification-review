@@ -1,0 +1,547 @@
+{
+ "id": "3376",
+ "kind": "design",
+ "title": "Blockchain-enabled identity management for IoT: a multi-layered defense against adversarial AI",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT identity management, including critical infrastructure",
+  "learning arrangement": "central server (the authors refer to centralized FL)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Solidity, Truffle, local Ganache instance)",
+  "consensus": "Byzantine fault tolerant validator voting (N ≥ 3f+1); the listed contracts require 2 votes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No method hides the model updates from whoever combines them. Zero-knowledge proofs protect device private keys, hashing conceals on-chain identifiers, and secret sharing protects a threshold signing key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifier (smart contract, validators): the device's private key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "identity",
+      "from whom": "readers of the chain: identifiers stored as bytes32 hashes",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any group of fewer than t participants: the signing key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "any t participants together; a trusted dealer creates the shares",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ethereum smart contracts register and verify devices and users, check zero-knowledge proofs, record validator votes and states, and reportedly audit gradients. On-chain: hashed identifiers and attributes, proof values, owner addresses, votes and states.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of device or user public key",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashed device ID and user ID",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashed liveness biometric or nonce",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Hashes of user name, role and email",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "ZKP commitment R and response s",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Account address of the registering owner",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Validator vote count and lifecycle state of each record",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Registry of validator addresses",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Despite claiming to eliminate single points of trust, it relies on honest validators (N≥3f+1), honest majority-like FL clients, trusted gateways or edge nodes, a trusted key dealer and enough honest signers.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validator committee (at most f malicious, N ≥ 3f+1)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Local gateways or edge nodes that run ZKPs and blockchain state validation",
+      "for what": "both",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted dealer of the threshold signing key",
+      "for what": "both",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Threshold signers (fewer than t colluding)",
+      "for what": "both",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Honest FL clients (n ≥ 2f+3 with at most f Byzantine)",
+      "for what": "correctness",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract is said to bound gradient L2 norms and verify a proof-of-learning; Krum selects the gradient closest to others, its executor unstated. Gradients are apparently read unprotected.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 norm of the weight gradient is at most ϵ",
+      "who checks": "smart contract",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Proof-of-learning: ZKP that the gradient was accurately computed",
+      "who checks": "smart contract (SCFL)",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Krum: pairwise Euclidean distances between gradients; the minimum-score gradient is selected",
+      "who checks": "not stated",
+      "sees the update": "fully",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover spoofing, poisoning, replay, transaction tampering, contract exploits and more. Tests report GAN spoofing, label-flipping poisoning, transaction tampering, contract analysis, ZKP replay and validator equivocation; several other claims are untested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Validator nodes",
+      "behaviour": "malicious",
+      "how many": "f, with N ≥ 3f+1",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "FL clients",
+      "behaviour": "malicious",
+      "how many": "up to f, with n ≥ 2f+3; 20% in the experiment",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Spoofing attacker with GAN-generated biometric signals",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary forging registration proofs",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Group of threshold participants seeking the signing key",
+      "behaviour": "not stated",
+      "how many": "fewer than t",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker with access to a wallet",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (label flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% of participating nodes",
+      "result": "accuracy drop 1.5%; 1.05% after optimising Krum's f",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "GAN-based spoofing",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "FAR 0.07%; 0.035% with heart rate added",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "transaction tampering (adversarial MetaMask transactions)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "fraudulent transaction success rate 0%",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "smart contract exploits (including reentrancy)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "success criterion 0 vulnerabilities found; fuzzing unearthed reentrancy and DoS weaknesses",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "ZKP replay attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "did not pass Registration state without valid proofs and endorsements; no number",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "validator equivocation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "did not pass Registration state without required endorsements; no number",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "deepfake UI phishing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "transaction flooding / gas fee manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A proof-of-concept on a local Ganache Ethereum chain with adversarial experiments in PyTorch/TensorFlow. It reports 142 ms ZKP verification and gas use; client, node, round and dataset details are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: local Ganache blockchain, Truffle, PyTorch, TensorFlow, ART; ZKP latency on an unnamed edge-class IoT device",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kaviani et al. (ZKP verification 150-200 ms, as reported)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Revuelta et al. (200-250 ms, as reported)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pure model baseline (for accuracy loss)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (no link; simulation scripts on request)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZKP verification latency (average)",
+      "value": "142 ms",
+      "measured on": "real device",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP verification latency standard deviation",
+      "value": "5 ms",
+      "measured on": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas to deploy UserID contract",
+      "value": "653626 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Gas for the other contract creation shown (apparently DeviceID)",
+      "value": "1679899 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Gas for a contract call shown in Ganache",
+      "value": "190623 gas",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Total deployment cost of two contracts",
+      "value": "0.005833869140536581 ETH",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note assumed device capability and network, centralised FL, and Krum's assumptions; they propose decentralised learning, post-quantum cryptography and edge/autonomous extensions. Evidence shows only local simulation and no update hiding.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Relies on centralised FL; fully decentralised learning is left to future work",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Krum needs the bound f on malicious clients known in advance, n ≥ 2f+3, and i.i.d. honest gradients",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Assumes devices can run ZKPs and signatures and that the network is reliable",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Proof-of-concept on a local Ganache chain; field deployment still to be analysed",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "System-level privacy is to be raised through fully decentralised learning",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Post-quantum cryptography and extension to edge computing and autonomous systems",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The listed contract code lets any caller add validators; access control is left for production",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "id": "C3491",
+ "kind": "design",
+ "title": "Implementation framework for a blockchain-based federated learning model for classification problems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general image classification problems (no specific IoT domain)",
+  "learning arrangement": "federated learning with a parameter server, combined with blockchain smart contracts",
+  "ledger type": "public",
+  "platform": "Ethereum",
+  "consensus": "proof of work (PoW)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "zk-SNARKs are said to keep gradients, data and identities private from other nodes. Nodes encrypt results with the parameter server's public key, so the combining server can read them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "the rest of the nodes",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "non-authorized parties, including validators",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties other than the parameter server (computation results, including model accuracy)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "parameter server (its private key)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants (data stay local under federated learning, though the paper also mentions data on the server)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ethereum smart contracts verify zk-SNARK proofs, handle gradient trading and parameter updates, log results and pay token rewards. Blocks hold problem definitions, test datasets, hashes, proofs' hashes and node positions.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Problem blocks: block number, problem definition, test datasets, parent hash",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Validator blocks: block number, parent hash, ZKP hash, block hash",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Stochastic gradients, hashed with ZKPs, added to the trading contract",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Accuracy scores of submitted models",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node position and wallet-address identity, used for rewards",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims a completely trustless environment, so no rows are given, although its design uses a parameter server that decrypts results and averages them, plus validators and Ethereum consensus.",
+   "tables": {
+    "Trusted": []
+   }
+  },
+  "r4": {
+   "answer": "The parameter server checks whether a submitted accuracy score beats the ledger's; validators then use zero-knowledge proofs to confirm it. Summed gradients are also said to be confirmed by proofs.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "whether the submitted accuracy score is higher than the current one on the ledger",
+      "who checks": "parameter server",
+      "sees the update": "fully",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "that the submitted score or model accuracy is true",
+      "who checks": "validators, using zero-knowledge proofs",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "outputs of the summed stochastic gradients",
+      "who checks": "not stated (confirmed via ZKPs)",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "proof correctness through a verification hash, said to expose one node using multiple accounts",
+      "who checks": "verifier, enforced in the processing contract",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter a malicious server, data leakage, label access, inaccurate submissions, Sybil accounts and record tampering. No attack is carried out experimentally; only accuracy, cipher size and throughput are reported.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "parameter server",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "participating users or nodes",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious parameter server (dropping gradients, incorrect updates)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks; obtaining personal data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "access to test labels to cheat",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unfair or dishonest submission of inaccurate models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "modification of logged data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A prototype on one laptop used Fashion-MNIST with one to five users. It reports accuracy of about 80–88%, a roughly constant cipher size near 1000 bytes, and throughput falling as gradients increase.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "laptop PC (Core i7 2.2 GHz, Radeon RX Vega, 4 GB RAM)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1 to 5 users",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST (also called MNIST in the paper)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (said to check security; no result reported)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "model of Eugene et al. [34] (claimed better; no figures)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "cipher size, 4,000 to 20,000 gradients",
+      "value": "about 1000 bytes (about 1020 in Figure 5), roughly constant",
+      "measured on": "real device",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "system throughput, 4,000 to 20,000 gradients",
+      "value": "falls from about 34,000 byte/s to about 7,000 byte/s",
+      "measured on": "real device",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note falling throughput, Ethereum's scaling and public-ledger privacy limits, and propose comparing other blockchain frameworks. The evidence shows a server that decrypts results, no attack experiments and very small-scale testing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Throughput falls as gradients increase, attributed to Ethereum's performance limits.",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Using a public blockchain inherits its limits and likely privacy challenges, which the authors address with ZKPs.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Find which blockchain framework (NEM, Hyperledger Fabric or Corda) best suits deep learning applications.",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The parameter server can decrypt what nodes send.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A parameter server still performs the federated averaging used to verify accuracy improvements.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Sybil resistance is argued only; the reported evaluation covers no attack.",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Tested with at most five users, each step using a test sample of a benchmark image set.",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Measurements come from a single laptop only; no constrained devices.",
+      "who says so": "the evidence in the paper",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

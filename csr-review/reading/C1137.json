@@ -1,0 +1,399 @@
+{
+ "id": "C1137",
+ "kind": "design",
+ "title": "LPV-FL: A Lightweight Privacy-Preserving and Verifiable Federated Learning Scheme",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT edge computing",
+  "learning arrangement": "central aggregation server, with a loosely coupled blockchain for storage and relay",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client gradients are additively masked with pairwise PRG seeds so the aggregation server sees only masked values; a trusted authority assigns the seeds. Gradient-fragment hashes go on-chain. The aggregated model is unmasked.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "aggregation server",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "trusted authority (assigns all pairwise seeds)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "not stated (hashes of gradient fragments are posted on the blockchain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores the global model and clients' gradient-fragment hashes, relays verification messages and serves every client the same model. It does not aggregate or verify; no smart contract role is described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Aggregated global model (and initial model)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Each client's homomorphic hash of its raw gradient fragment (verification parameters)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verification messages relayed between clients",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted authority issues mask seeds, fragment indices and hash parameters. The blockchain is trusted for storage and relay. Clients are assumed honest-but-curious and non-colluding. The aggregation server is not trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted authority (TA)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participating clients (including the selected verifier), honest and non-colluding",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Clients, typically one randomly selected, check the server's aggregation by comparing a hash of an aggregated-gradient fragment with the combined client hashes. They see the aggregate, not individual updates. Update quality is not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Hash of a fragment of the aggregated result equals the combination of all clients' fragment hashes",
+      "who checks": "a randomly selected client (the paper also says any client can)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist a dishonest server's tampering, inconsistent model distribution and inference from updates. No attack is tested experimentally; security is argued theoretically. Poisoning, membership inference and client collusion are excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregation server (or an adversary controlling it)",
+      "behaviour": "both",
+      "how many": "the single aggregation server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Participating clients (non-colluding)",
+      "behaviour": "follows the rules but curious",
+      "how many": "all participating clients",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "dishonest server",
+      "named in the paper": "tampered aggregation result / forged aggregation result",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "inconsistent results (model inconsistency)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "infer private training data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python experiments on one Xeon server with MNIST and CIFAR-10, against VCC and VeriFL. LPV-FL verification took about 3.3–3.4 s and 1.28 KB per round; preparation about 90 s. No blockchain costs are reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: 128 GB RAM, Intel Xeon E5-2686 v4 @ 2.30 GHz, 72 cores; Python, PyTorch",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "MNIST: 20 total, 10 participating; CIFAR-10: 50 total, 10 participating",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "MNIST: 50; CIFAR-10: 3500",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VCC",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VeriFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Verification time, MNIST",
+      "value": "3.3134 s (VCC 9.0000 s; VeriFL 3.1240 s)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification time, CIFAR-10",
+      "value": "3.4216 s (VCC 9.6424 s; VeriFL 3.1290 s)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification preparation time (LHH precomputation), MNIST",
+      "value": "88.2518 s (VCC 219.2615 s; VeriFL 3.1240 s)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification preparation time, CIFAR-10",
+      "value": "89.7809 s (VCC 517.7264 s; VeriFL 3.1290 s)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification communication per round, both data sets",
+      "value": "1.28 KB (VCC 4.16 KB; VeriFL 100.4120 KB)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Verification time across 8-, 16- and 64-bit precision, MNIST",
+      "value": "3.1290, 3.2348, 3.4434 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Poisoning, membership inference and collusion are outside the threat model; a trusted authority is needed; only gradient fragments are verified; no attack is tested. Authors propose optimisation for more adversarial settings and relaxed trust.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Membership inference and data poisoning attacks are not considered",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes honest-but-curious clients that do not collude",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Depends on a trusted authority to assign mask seeds, fragment indices and hash parameters",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Only a fixed-length gradient fragment is verified, not the whole gradient",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure accuracy and overhead only; no tampering or privacy attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The global model put on-chain is the unmasked aggregate",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Optimise performance in more adversarial federated settings and improve robustness under relaxed trust assumptions",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

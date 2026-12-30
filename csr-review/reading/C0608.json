@@ -1,0 +1,238 @@
+{
+ "id": "C0608",
+ "kind": "design",
+ "title": "Zero-Knowledge Inspired Provenance for Trustless Federated Learning in Decentralized IoT Systems",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "IoT / edge (HAR wearable sensors, keyword spotting audio)",
+  "learning arrangement": "central server (cross-device FL); decentralised coordinators listed as future work",
+  "ledger type": "optional provenance layer; ledger type not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Nothing is concealed from the server. Clients send the plain update with its hash and token. The paper claims no exposure of data, gradients or parameters but gives no mechanism for it.",
+   "tables": {
+    "Hidden": []
+   }
+  },
+  "r2": {
+   "answer": "The ledger is only an optional provenance layer that records verified proofs for auditability. The paper does not describe it further, and the experiments do not use it. What is stored on it is not detailed.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "verified proofs (hash-based proof tokens)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server must be trusted to verify honestly and aggregate correctly, and to see the plain updates. The paper claims verification is trustless, but the server does all the checking.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregation server (verifies hashes and aggregates)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The central server recomputes the hash of each received update and accepts it only if it matches the committed hash. It sees the full update. This checks integrity in transit, not update quality.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the update matches the transmitted commitment",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "No adversary model is stated. The design claims to detect tampering or corruption of updates in transit. No attack is tested. Adversarial update behaviour is left as future work.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modification of model updates during transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated cross-device FL with 100 clients and 100 rounds on HAR and KWS, IID and Non-IID, compared with FedAvg. ZK-FL showed higher accuracy and lower training time (e.g. 3.50 s vs 7.80 s on HAR IID). No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Identical hardware for all runs, not described further; no real devices or blockchain.",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HAR",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "KWS",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training time over 100 rounds, HAR IID (ZK-FL vs FedAvg)",
+      "value": "3.50 s vs 7.80 s",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Training time over 100 rounds, KWS Non-IID (ZK-FL vs FedAvg)",
+      "value": "1.49 s vs 10.40 s",
+      "measured on": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication rounds to reach 95% of final accuracy, HAR IID",
+      "value": "45 vs 78 (FedAvg)",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Additional communication rounds",
+      "value": "none",
+      "measured on": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors plan stronger integrity and robustness (anomaly detection, robust aggregation), fully decentralised coordinators, and real edge tests of provenance overhead. The design relies on one server, hides nothing from it, and tests no attack.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Add anomaly detection and robust aggregation against adversarial updates",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Extend to fully decentralised coordinators",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Provenance overhead not evaluated in real edge deployments",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "No cryptographic zero-knowledge proofs; hash-based only, and the server receives plain updates",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is experimentally tested",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

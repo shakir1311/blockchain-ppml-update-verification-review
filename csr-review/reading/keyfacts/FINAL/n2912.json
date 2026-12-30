@@ -1,0 +1,371 @@
+{
+ "id": "n2912",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "SF-FLBC",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Consensus committee of randomly sampled satellite nodes (SNs), after regional aggregation by roadside units (RSUs)",
+   "page": 9,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "secure aggregation protocol Π_SA (masked payload; concrete protocol not named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Hierarchical adaptive Gaussian mechanism at OBU and RSU with Rényi DP accounting",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 15,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Event-driven dual-chain control plane in a Python 3.12 and PyTorch simulation; no blockchain platform named",
+   "page": 17,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash digests of the noisy OBU updates and of their evaluations, on the reputation chain",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of the final model with validation digest on the model data chain; the initial model digest is also submitted",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Satellite node identifier and public key binding, authentication results, and anonymous identities",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation states, valid contributions and audit scores on the reputation chain",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Task request and configuration, validation-set hash, handover records, UAV audit results, aggregation digests and satellite coordination states",
+    "page": 18,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "UAV applies the noisy OBU update to the global model and measures accuracy or normalized prediction error on a public validation subset",
+    "who": "other",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "UAV measures the mean output deviation of the candidate model from the current global model",
+    "who": "other",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "UAV checks timestamp freshness, sender identity and message integrity, and compares the submission with the on-chain hash commitment",
+    "who": "other",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Smart contract screens candidate OBUs by reputation computed from past public validation records of their updates and protocol compliance",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Satellite nodes score each noisy regional model on the public validation set to set its aggregation weight",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Satellite node verifies task identifier, time state, digest and signature of every forwarded shard before reconstruction",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Verification node checks the submitter's signature over the digest of a model submission before on-chain recording",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Abnormal gradients uploaded by malicious clients",
+    "attackers": "10% to 60% malicious nodes",
+    "result": "F1-score about 88.40% at 60% malicious nodes, against 55.30% for FedAvg",
+    "page": 21,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Adversarial collaborative training with malicious participants or abnormal model updates",
+    "attackers": "not stated for this experiment; settings table lists a malicious share of 0.20",
+    "result": "Attack success rate 51.89% (Car-Hacking), 52.22% (CIFAR-10), 51.58% (PeMSD4), against about 71.03%–74.35% for FedAvg",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Malicious updates submitted to UAV-assisted auditing",
+    "attackers": "not stated for this experiment; settings table lists a malicious share of 0.20",
+    "result": "Full UAV audit rejected 87.33% of malicious updates with 2.81% false rejections; F1-score 95.61% against 88.61% without audit",
+    "page": 21,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 26,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Car-Hacking",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "name": "PeMSD4",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "146.26 ms computation latency (FATChain 178.60 ms, FedAvg 116.84 ms); ZKP signing 0.35 ms, verification 0.52 ms",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "1.21 MB per round (FATChain 1.41 MB, FedAvg 0.99 MB); about 126 MB with 100 clients",
+    "page": 26,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "On-chain state update about 22 ms at 160 events/round (single chain about 34 ms)",
+    "page": 22,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles send noisy update copies to drones for auditing on public data and masked updates to roadside units for secure aggregation; satellites fuse noisy regional models, while two blockchains record digests, audits, identities and reputation.",
+   "page": 10,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On Car-Hacking the design reached 80.24% accuracy and 96.35% F1-score, against 72.43% and 92.60% for FedAvg; on PeMSD4 its MAE was 33.08, about 23.78% below FedAvg.",
+   "page": 18,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "Airborne and vehicular nodes remain constrained in computation, storage and communication, which makes large-scale deployment more demanding.",
+    "kind": "limitation",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Joint optimization of computation, communication and privacy budgets across tiers for multimodal sensing tasks.",
+    "kind": "future work",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "System-level validation in environments closer to practical deployment.",
+    "kind": "future work",
+    "page": 27,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: elected committee; reading 2: other",
+   "decision": "Satellite nodes sampled into a consensus committee perform global fusion and maintain the ledger, so the committee value applies.",
+   "page": 9
+  },
+  {
+   "field": "methods: key_holder of secure aggregation",
+   "difference": "Reading 1 and sheet: not stated; reading 2: nobody",
+   "decision": "The paper names no concrete protocol and does not say whether masks cancel or who holds keys.",
+   "page": 8
+  },
+  {
+   "field": "methods: key_holder of differential privacy",
+   "difference": "Reading 1 and sheet: nobody; reading 2: not stated",
+   "decision": "Noise is added irreversibly; no party is given means to remove it.",
+   "page": 8
+  },
+  {
+   "field": "methods: zero-knowledge proof",
+   "difference": "Sheet lists it as hiding; readings do not",
+   "decision": "Schnorr proof authenticates satellites and hides only a private key, not updates or data.",
+   "page": 12
+  },
+  {
+   "field": "roles",
+   "difference": "Neither reading lists combining or checking updates",
+   "decision": "Added: the satellite consensus committee, which maintains the ledger, screens regional models and fuses them.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 lists update hashes and other records",
+   "decision": "Evaluation proof contains the hash of the noisy update and goes on the reputation chain; page 18 lists handover and audit records.",
+   "page": 8
+  },
+  {
+   "field": "checks: Schnorr authentication",
+   "difference": "Reading 2 lists it; reading 1 does not",
+   "decision": "Omitted: it authenticates satellite nodes, a log-in, and examines no update.",
+   "page": 12
+  },
+  {
+   "field": "checks: further rows",
+   "difference": "Only reading 1 lists deviation, reputation and shard checks; none lists signature check before recording",
+   "decision": "All are design steps; the page 15 verification node checks signatures on model submissions, so a row was added.",
+   "page": 15
+  },
+  {
+   "field": "checks: concealment of regional models",
+   "difference": "Reading 1: does not apply; reading 2: noise only",
+   "decision": "Satellites read regional models, which are inputs to the final combination and carry RSU noise.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 has one test; reading 1 three; sheet calls Fig. 7 a privacy attack",
+   "decision": "Three experiments use malicious updates. Text for Fig. 7 describes abnormal updates, with no inference or inversion, so poisoning.",
+   "page": 20
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 puts ZKP time under latency; sheet lists on-chain events",
+   "decision": "ZKP signing and verification are computation time; event counts match no cost kind.",
+   "page": 22
+  }
+ ]
+}

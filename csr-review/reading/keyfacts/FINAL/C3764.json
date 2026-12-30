@@ -1,0 +1,201 @@
+{
+ "id": "C3764",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BDVFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 9,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "randomly selected training node (TNode) acting as the active party A",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "blinding factor (pairwise, derived from Diffie-Hellman-type shared keys; factors sum to zero)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each passive party computes shared keys with the other passive parties; the blinding factors cancel when the TNodes sum the intermediate results",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "FISCO BCOS",
+   "detail": "10 blockchain nodes, 5 randomly selected as training nodes; version and network not stated",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "intermediate results of the passive parties with blinding factors",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "public keys of all passive parties",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "trained model parameters, added as blocks at the end of training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "task requirements, initial models and hyperparameters",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Training nodes compare the loss with and without each passive party's intermediate result and exclude parties whose removal lowers the loss.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 6,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "costs": [],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Selected blockchain nodes holding labels replace the server in vertical federated learning, sum intermediate results hidden by cancelling blinding factors, and exclude parties whose removal lowers the loss.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Test accuracy was 93.97% on MNIST and 85.95% on FMNIST, against 78.86% and 73.86% for centralized Pyvertical and 94.33% and 86.12% for centralized C_VFL.",
+   "page": 7,
+   "quote": ""
+  },
+  "limits": []
+ },
+ "decisions": [
+  {
+   "field": "access",
+   "difference": "Reading 1: not stated; reading 2: permissioned.",
+   "decision": "Not stated. The paper calls FISCO BCOS enterprise-level but never says consortium, private or permissioned.",
+   "page": 7
+  },
+  {
+   "field": "checks.update_stays_concealed",
+   "difference": "Reading 1: yes; reading 2: verifier reads the update; sheet: partly.",
+   "decision": "Yes. TNodes work on blinded results and see unblinded sums only; the paper does not discuss that subtracting the two sums reveals one result.",
+   "page": 6
+  },
+  {
+   "field": "methods.concealed_from_combiner",
+   "difference": "Readings: yes; sheet: partly.",
+   "decision": "Yes. The training node receives each result blinded, and the paper states it cannot infer the local features.",
+   "page": 2
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Readings: nobody; sheet: passive parties.",
+   "decision": "Nobody, because the masks sum to zero and cancel; pairwise keys stay with the passive parties.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits records the training.",
+   "decision": "Included. Non-training nodes are explicitly given the role of recording the trained models.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits task request and initial model; only the sheet lists hyperparameters.",
+   "decision": "Included as one row: requirements and initial models are published to the blockchain, and hyperparameters are downloaded from it.",
+   "page": 2
+  },
+  {
+   "field": "limits",
+   "difference": "Readings: none; sheet lists assumptions as limitations.",
+   "decision": "Empty. Honest training nodes, private channels and aligned data are stated as assumptions or scope, not as limitations or future work.",
+   "page": 3
+  }
+ ]
+}

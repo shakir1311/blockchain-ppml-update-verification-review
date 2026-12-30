@@ -1,0 +1,466 @@
+{
+ "id": "C2349",
+ "kind": "design",
+ "title": "Smart contract assisted secure aggregation scheme for model update in federated learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "mobile and edge computing; mobile clients, including scenarios with multiple sensors",
+  "learning arrangement": "hierarchical (cloud server, edge servers, mobile clients)",
+  "ledger type": "edge blockchain maintained by edge servers; tested on a local private test chain",
+  "platform": "Ethereum (Ganache, Truffle, Solidity)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are double-masked from the edge server; clients hold the masks, shared among peers. Masks are stored encrypted under client public keys. Messages use session keys. Regional sums carry a shield the cloud can retrieve.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "edge server (and other parties) receiving each client's parameters",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the mobile client; its masks can be rebuilt from shares held by a threshold of peer clients",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "edge server, which should obtain only one of each client's two masks",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "a threshold of the selected peer mobile clients",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "anyone but the owning client (security mask stored on the chain)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the mobile client (its private key)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "cloud server receiving the regional aggregate (shield added)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "cloud server can query the regional shield from the blockchain",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "third parties without the session key (message content)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the two mutually authenticated entities",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "An edge blockchain's smart contracts distribute regional shields and client masks, support dropout recovery through queries, and record registrations, participants, submissions and intermediate results for traceability.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "A semi-trusted key generating centre, honest-but-curious edge and cloud servers, and clients assumed to upload correct updates and reveal only one share type must be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Generating Center (KGC)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge servers",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud server",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Mobile clients (correct updates)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Mobile clients holding secret shares",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of update quality, training or aggregation correctness. Only hashes, with session keys, check message integrity and origin, on masked values; registered clients are assumed to upload correct parameters.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "messages between entities (including masked parameters) not tampered with, using a hash that includes the session key",
+      "who checks": "the receiving entity (edge server or cloud server)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to Sybil, tampering, collusion, denial-of-service, inference and internal malicious nodes, by argument only. No attack is run experimentally; only client dropout (not an attack) is simulated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "All participants (clients, edge servers, cloud server)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External adversary (forges identities, intercepts and alters data, exploits protocols)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Edge server colluding with some mobile clients",
+      "behaviour": "malicious",
+      "how many": "a select group of mobile clients; number not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Key Generating Center",
+      "behaviour": "not stated",
+      "how many": "one (semi-trusted)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Tampering Attacks (data alteration, false data injection in transit)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring private information from updated parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial of Service (DoS)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious nodes / internal malicious endpoints",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in virtual machines with PyTorch (MNIST) and a Ganache Ethereum test chain, up to 5000 clients; measured mask generation, per-client time and communication, secret sharing/reconstruction and authentication cost. No gas reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on virtual machines (VMware, Ubuntu 20.04, i7-10700 host); client 1 core/1 GB, edge 2 cores/2 GB, cloud 8 cores/4 GB; Ganache test chain",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5000 terminals in partition tests; 100–500 per region in single-region tests",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (three-layer CNN)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional cloud-client architecture (5000 clients, one region)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sun et al. [42] authentication",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Cheng et al. [43] authentication",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Yang et al. [44] authentication",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ma et al. [45] authentication",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Mutual authentication computation (one execution)",
+      "value": "8.27 ms (others 9.48–14.16 ms)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Shield and mask generation, whole process, 5000 clients, 500K vector",
+      "value": "about 107 s (1 region) vs about 27 s (100 regions)",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Total running time per client, 500 clients in a region",
+      "value": "about 87 s, of which mutual authentication about 64 s",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Communication per client, 500 clients in a region",
+      "value": "about 1,010 KB",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Secret sharing time per client, 500 clients, 500K vector",
+      "value": "about 18 s",
+      "measured on": "emulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Edge server secret reconstruction time, 500 clients, 40% dropout, 500K",
+      "value": "about 3,600 s (about 2,500 s with no dropout)",
+      "measured on": "emulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Secret reconstruction communication, 500 clients, 40% dropout",
+      "value": "about 180 KB",
+      "measured on": "emulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Assumes honest clients and no update checking; attacks are only argued; testing is simulated; authentication cost is notable. Authors propose optimal region partitioning, faster secret reconstruction and real-world application.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Registered entities are assumed honest and to upload correct parameters",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Privacy relies on honest clients releasing only one of the two mask shares",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security against the attacks is shown only by theoretical argument; the experiments run no attack",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Client time spent on authentication is significant",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Study and identify the optimal region partitioning scheme",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Improve secret reconstruction efficiency by refining the secret sharing algorithm",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Apply the scheme to real-world scenarios",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Dropout tolerance is limited to 40% of users",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

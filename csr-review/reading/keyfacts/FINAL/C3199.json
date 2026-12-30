@@ -1,0 +1,202 @@
+{
+ "id": "C3199",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "security monitoring",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "cloud server (MEC orchestrator), which obtains and decrypts the global model after the secure aggregators have combined the shares",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "secure multi-party computation (SMPC); encrypted parameters split into N shares",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each secure aggregator holds one share of an update; the server decrypts only the revised global model",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "The experiments are described with PySyft on PyTorch only; no blockchain platform or blockchain measurement is reported",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "other",
+    "detail": "All model updates; whether in plaintext, encrypted or hashed form is not stated",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation scores of the participating peers",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Each local model is scored by the accuracy difference between the global model with and without it, on private data",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Local and global reputation of each data owner, derived from model quality scores, are combined into a composite reputation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "UNSW-NB15",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "figure only",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "IoT devices train intrusion detection models and split encrypted updates into shares that secure aggregators combine by multi-party computation; a blockchain records updates and reputation scores, which aggregators derive from each model's effect on global accuracy.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On UNSW-NB15 the framework reaches 99% accuracy and F1-score, against 92% to 96% accuracy for four centralized schemes, and its total training time is shorter than that of federated learning with homomorphic encryption.",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": []
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1 security monitoring; reading 2 IoT in general",
+   "decision": "The stated use is intrusion detection, and IoT networks alone are not another place of use.",
+   "page": 1
+  },
+  {
+   "field": "methods: concealed_from_combiner",
+   "difference": "Reading 1 and sheet yes; reading 2 no",
+   "decision": "Aggregators receive single shares; the server decrypts only the aggregated global model, never a single update.",
+   "page": 3
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Reading 1 and sheet not stated; reading 2 the combining party",
+   "decision": "Algorithm 1 joins only aggregated shares before decryption; shares of a single update are never joined, so nobody.",
+   "page": 5
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1 not stated; reading 2 no blockchain was run",
+   "decision": "The implementation section describes PySyft training only and reports no blockchain component or measurement.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: model updates",
+   "difference": "Reading 1 and sheet list updates; reading 2 omits them",
+   "decision": "The paper says the ledger records all model updates; their form is not stated, so recorded as other.",
+   "page": 2
+  },
+  {
+   "field": "checks: who and concealment",
+   "difference": "Reading 1 aggregator, not explained; reading 2 participants, verifier reads the update",
+   "decision": "The paper names the model aggregator as evaluator and does not explain how evaluation works with shared, encrypted updates.",
+   "page": 4
+  },
+  {
+   "field": "checks: reputation",
+   "difference": "Reading 1 has a reputation row; reading 2 and sheet omit it",
+   "decision": "Kept: composite reputation is computed from the quality scores of the local models.",
+   "page": 5
+  },
+  {
+   "field": "checks: ledger integrity",
+   "difference": "Reading 1 has an integrity row; reading 2 and sheet omit it",
+   "decision": "Removed: this is a general property of the ledger; no step in which a party examines an update is described.",
+   "page": 2
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists delay; reading 2 none; sheet lists reviewers' own views",
+   "decision": "Delay is stated by the authors about their system; the sheet's entries are not author statements.",
+   "page": 3
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "id": "C1306",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FLock",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "the aggregators: peers who volunteer for a task and form a multi-party state channel with a channel leader",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir's secret sharing-based MPC",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each aggregator holds one share of every client gradient; only the aggregated gradient is reconstructed in the channel, never a single update",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "smart contracts in Solidity 0.8.0; test network or local chain not stated; PMSBFT implemented separately in Go 1.22.1",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PMSBFT (pipelined multi-signature BFT consensus) within the state channel",
+   "page": 4,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "the channel leader submits the current model to the smart contract once it satisfies the task issuer's requirements",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "the task issuer's deposit, paid out by the contract to aggregators uniformly and to clients by their scores",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "task description: requirements, expected accuracy, constraints, bonus and expiry time",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "creation and closing of the multi-party state channel",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Aggregators verify the validity of the gradient shares received from clients against polynomial commitments, in batches.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Aggregators jointly test on the shares that every gradient element is 0 or 1 and discard gradients that fail.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Aggregators compute on shares the Hamming distance of each gradient to the element-wise majority gradient and derive a score that weights the update.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Gaussian attack",
+    "attackers": "10%, 20%, 30% and 40% of the clients",
+    "result": "LeNet on MNIST: best accuracy 0.9998, 0.9972, 0.9494 and 0.9122 at 10%, 20%, 30% and 40%; FLOD reaches 0.9935 and 0.9928 at 30% and 40%",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 3,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "less than 120 s for one secure aggregation of ResNet with 25 aggregators and 100 clients (simulated WAN)",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "around 5 GB for one secure aggregation of ResNet with 25 aggregators and 100 clients",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "227.8k gas ($4.138) for channel create and close with 7 participants; 558.9k gas ($7.765) with 37",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "PMSBFT consensus off-chain: 0.620 s with 7 aggregators to 13.370 s with 37",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients secret-share sign-quantized gradients among aggregators in an off-chain state channel, who verify the shares, weight updates by Hamming distance to the majority gradient under MPC and reconstruct only the aggregate; a smart contract pays rewards.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 100 clients and 7 aggregators on ResNet, secure aggregation used 76.26 times less communication and ran about 54.16 times faster than FLOD, counting FLOD's online and offline phases.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "With 30% and 40% malicious clients, test accuracy is less stable than that of FLOD.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The sum of the client scores is revealed to avoid costly secure division, a trade-off between efficiency and security.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The MPC protocol does not protect data before it enters the channel.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Aggregators in the state channel are assumed to be semi-honest and to follow the protocol.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "An honest majority of clients is required, in exchange for not needing a clean root dataset.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The work covers only horizontal federated learning with independent and identically distributed data.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: committee; reading 2: other.",
+   "decision": "Only the peers who form the task's state channel, with a leader and BFT consensus, combine; that is a committee.",
+   "page": 7
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Readings: nobody; sheet: a threshold of aggregators.",
+   "decision": "Only the aggregate is reconstructed; shares of a single update are never joined, so nobody by the definition.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits combining, checking and replacing the server; the sheet omits checking.",
+   "decision": "The whole aggregation, including share verification, runs in the blockchain state channel without a server, so all three roles are recorded.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 puts the task under payment; reading 1 and the sheet list it separately.",
+   "decision": "The appendix says the task description itself is published on the chain, so it gets its own row.",
+   "page": 11
+  },
+  {
+   "field": "checks.who",
+   "difference": "Reading 1: committee; reading 2: the participants.",
+   "decision": "The aggregators in the channel check, not the training clients; they are the committee.",
+   "page": 6
+  },
+  {
+   "field": "checks.how (0/1 test)",
+   "difference": "Reading 1: norm or range; reading 2: other.",
+   "decision": "The test confirms every element lies in {0,1}, which is a range check.",
+   "page": 6
+  },
+  {
+   "field": "checks (multi-signature, final accuracy)",
+   "difference": "The sheet adds a consensus signature check and a final model check; the readings do not.",
+   "decision": "Left out: one is general consensus validation, the other examines the finished model, not an update or the aggregation.",
+   "page": 10
+  },
+  {
+   "field": "result",
+   "difference": "Reading 2 adds absolute costs and accuracy; reading 1 gives only the FLOD comparison.",
+   "decision": "Kept the FLOD comparison; Table 6 shows the factors combine FLOD's online and offline costs.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits the honest-majority trade-off and i.i.d. scope; the sheet adds evidence-based points.",
+   "decision": "Kept the two restrictions the authors state themselves; dropped points inferred only from the evidence.",
+   "page": 5
+  }
+ ]
+}

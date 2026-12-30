@@ -1,0 +1,452 @@
+{
+ "id": "N004",
+ "kind": "design",
+ "title": "Blockchain-Based Federated Learning with SMPC Model Verification Against Poisoning Attack for Healthcare Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare / Internet of Medical Things (smart hospitals, medical image classification)",
+  "learning arrangement": "cross-silo federated learning; cloud verifier, then aggregation on blockchain nodes (decentralised)",
+  "ledger type": "private blockchain",
+  "platform": "custom private blockchain written in Python, deployed on AWS EC2",
+  "consensus": "proof of work (with majority match of global model hashes)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are secret-shared (SMPC/FSS) so the cloud verifier and blockchain nodes cannot read them; hospital and share-holding parties jointly compute. The global model is called encrypted on-chain, but its key holder is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "cloud service provider (verifier), during encrypted inference",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "hospital and cloud service provider jointly (each holds a share)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "blockchain nodes that aggregate",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "blockchain node and hospital together (shares)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "hospital (the verifier's test images are shared between hospital and CSP)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "hospital and cloud service provider jointly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A private blockchain's nodes aggregate the verified model shares, agree on the global model by matching hashes, store it in tamper-proof storage and send it back to hospitals. No smart contracts are described for this design.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model (described as encrypted)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash of the global model",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted third party supplies the SMPC variables; the cloud service provider runs poisoning checks with its own test data and threshold; a majority of blockchain nodes must agree on the global model.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted Third Party (T)",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Cloud Service Provider (model verifier)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of blockchain nodes",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The cloud provider tests each secret-shared local model by encrypted inference against a threshold; blockchain nodes compare global-model hashes; hospitals check signatures and hashes of the global model.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "inference output of each local model on verified test images, against a threshold",
+      "who checks": "Cloud Service Provider",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "whether a majority of hashes of the aggregated global model match",
+      "who checks": "blockchain nodes (consensus)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "integrity of the global model via signatures and hashes",
+      "who checks": "participating hospitals",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, membership inference, model inversion, parameter stealing and tampering with aggregation or the global model. Only label-flipping poisoning is tested, with 10% to 50% malicious clients.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "participating hospitals (clients)",
+      "behaviour": "malicious",
+      "how many": "10% to 50% of participants in experiments",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attacker who intercepts and alters the global model",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attacker seeking data from local models during verification",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attacker who infers private data from, or steals the parameters of, a local model (membership inference, model inversion, parameter stealing",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 50% of 10 clients",
+      "result": "All poisoned models eliminated; global accuracy recovered by up to 25% with 50% malicious clients",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "parameter stealing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper with or alter the global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tamper with the aggregation process",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on AWS EC2 with virtual blockchain nodes, 10 hospital clients, OCTMNIST and TissueMNIST. Measured encrypted versus plain inference time, and global-model verification and deployment time for 5 to 20 nodes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server/cloud: AWS EC2 ml.p3.8xlarge (4 V100 GPUs), g4dn.12xlarge (4 T4 GPUs), t2.2xlarge running virtual blockchain nodes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 hospitals",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 to 20",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "25 (two local epochs each)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TissueMNIST (236,386 kidney cortex cell images)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "OCTMNIST (109,309 retinal OCT images)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "single (centralised) deep learning model, replicating MedMNIST [27]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "unencrypted inference",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "the same FL architecture without the secure model verifier (no defence), under label flipping with 10% and 50% malicious clients",
+      "page": 9,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encrypted vs unencrypted inference time difference",
+      "value": "about 200 s average",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encrypted inference time, 30 images (plot reading)",
+      "value": "about 1,550 s (about 1,300 s unencrypted)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "global model deployment time, 5 to 20 nodes",
+      "value": "about 140 ms to 270 ms",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "global model verification time, 5 to 20 nodes",
+      "value": "100 ms to 220 ms",
+      "measured on": "emulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note costly consensus and SMPC/FL communication and assume identical models; they propose efficient consensus and heterogeneous models. The evidence also shows a trusted third party, one tested attack and cloud-only testing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus and synchronisation use much computation; an efficient consensus mechanism is needed",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "SMPC and federated learning need many communication rounds; a communication-efficient mechanism is needed",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Assumes all hospitals use the same model and setup; heterogeneous models are planned",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Encrypted inference depends on a trusted third party",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping poisoning is carried out experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Poisoning detection rests on the cloud provider's test data and threshold",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

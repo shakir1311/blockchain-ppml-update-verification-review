@@ -1,0 +1,490 @@
+{
+ "id": "C1399",
+ "kind": "design",
+ "title": "DMAFL: Effective defense against malicious attacker federated learning framework via blockchain and TFHE",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised (smart contract on blockchain replaces the central aggregator), with a trusted Key Generation Center",
+  "ledger type": "permissioned blockchain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "PBFT (pluggable BFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted with threshold CKKS homomorphic encryption, so the smart-contract aggregator sees only ciphertext. A trusted Key Generation Center issues keys; any t clients can jointly decrypt. The final global model becomes plaintext on-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the smart-contract aggregator (service provider) on the blockchain",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "any t clients jointly (threshold); the trusted KGC generates and distributes the keys",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any group of fewer than t clients (the decryption secret key is split into shares)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "any t clients together; the KGC distributes the shares",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: it stores encrypted client models, its smart contract filters and aggregates them, performs final decryption, and records the aggregated global model.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted local model updates",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "partially decrypted aggregated model",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated global model (plaintext after final decryption)",
+      "personal data": "unclear",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted, non-colluding Key Generation Center must be relied on for keys and the root model; fewer than one-third of blockchain nodes may be malicious; a strict majority of clients must be honest for threshold decryption.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Key Generation Center (KGC): creates keys and shares, trains the root model",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "at least two-thirds of blockchain nodes (PBFT)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "a strict majority of clients (threshold t)",
+      "for what": "both",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract checks encrypted updates by cosine similarity against a KGC-trained root model and drops negative ones. Clients verify secret-share commitments to authenticate participants. No check of correct training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "cosine similarity of each normalised update with the root model; non-positive values are set to zero",
+      "who checks": "smart contract on the blockchain",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "committed secret shares (verifiable secret sharing) to authenticate clients before updates are submitted",
+      "who checks": "clients",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to poisoning, inference, collusion, tampering and single-point failure, but experimentally tests only label-flipping poisoning at 20% and 40% attack rates. Stealth poisoning is acknowledged as unresolved.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (poisoning)",
+      "behaviour": "malicious",
+      "how many": "not stated in the threat model; 20% and 40% attack rates in experiments",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "untrusted entities such as the central server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "colluding clients",
+      "behaviour": "malicious",
+      "how many": "not stated; a strict majority of parties assumed honest",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "blockchain nodes",
+      "behaviour": "malicious",
+      "how many": "less than one-third",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external adversary on communications",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% and 40% attack rates",
+      "result": "at 40%, IID accuracy 0.9412 MNIST, 0.7283 CIFAR-10; non-IID 0.8932, 0.6992. Reported drops 2.32% and 7.44%",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "stealth poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks / leakage of local dataset privacy (including eavesdropping)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "malicious client-server collusion / insider collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine threats",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "fact test"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious server attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one GPU PC with MNIST and CIFAR-10 against FedAvg, PPVFL and threshold Paillier. MNIST rounds take about 36 s (IID) and 43 s (non-IID); chain writes add 1.75 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a single computer (GTX 4090 16GB, i7-14500H, 16 GB RAM, Windows 11, Python 3.11, PyTorch), with a Hyperledger-based blockchain",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30 (also varied: 10, 30, 50)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (MNIST), 100 (CIFAR-10)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPVFL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Threshold Paillier",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "average time per round, MNIST IID",
+      "value": "about 36 s (FedAvg 17 s, PPVFL 45 s, threshold Paillier 59 s)",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "average time per round, MNIST non-IID",
+      "value": "about 43 s (FedAvg 25 s, PPVFL 52 s, threshold Paillier 67 s)",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption time (peak, over increasing gradient numbers)",
+      "value": "about 75 s (threshold Paillier over 100 s)",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain write of encrypted updates",
+      "value": "1.75 s average delay",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "smart-contract aggregation per round",
+      "value": "2.34 s (centralised FedAvg server: 0.37 s)",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "key generation time at 2048-bit (one-time)",
+      "value": "24.39 s (threshold Paillier 26.82 s)",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "encryption and decryption overhead reduction",
+      "value": "up to 28.4% lower than baselines",
+      "measured on": "server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors acknowledge KGC compromise and stealth poisoning, and propose distributed key generation, stronger defences, adaptive thresholds and scalability optimisations. Evidence also shows only label flipping tested, on one PC.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "compromise of the trusted KGC remains a challenge; distributed key generation is left to future work",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "stealth poisoning with non-negative cosine similarity may evade the filter; addressing it is future work",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "only up to 50 clients tested; batch writing, aggregation scheduling or hybrid on/off-chain designs proposed",
+      "who says so": "the authors: future work",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "adaptive threshold tuning based on client availability and trust assumptions",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "the experiments carry out only label-flipping attacks",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "the global model is obtained in plaintext by the blockchain after final decryption",
+      "who says so": "the evidence in the paper",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

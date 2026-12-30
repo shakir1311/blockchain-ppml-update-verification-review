@@ -1,0 +1,380 @@
+{
+ "id": "4965",
+ "kind": "design",
+ "title": "Verifiable Blockchain-Empowered Federated Learning for Secure Data Sharing in the Internet of Medical Things",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things, hospital data sharing",
+  "learning arrangement": "hierarchical (hospital edge servers, base-station aggregation, blockchain leader node)",
+  "ledger type": "consortium chain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Proof of Contribution (PoC), committee-based, BFT with two-thirds agreement"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Hospital edge servers normalise local gradients and encrypt them with additive homomorphic encryption, so aggregation runs on ciphertext at base stations. Key holder is not stated. The aggregated global gradient is stored encrypted on a cloud server.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "base stations / blockchain nodes aggregating",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "cloud server",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records transactions, aggregation and access logs, runs smart contracts for tasks and rewards, and elects leaders by PoC. It stores model transactions, MAE, training time and cloud links; the encrypted model sits off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "links to encrypted global model on cloud",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model exchange transactions, aggregated global models, training time, MAE",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hospital access logs and registration records",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not state a trust model. The design relies on an honest majority of committee and base-station nodes, on an elected leader that aggregates, and on consortium members.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Consensus committee (two-thirds of nodes honest)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Elected leader node (weights and aggregates global gradient)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium members",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Base stations discard poor-quality gradients using pretraining results. Base-station servers evaluate aggregated models on local data, and the leader compares them with median and mean accuracy (50% threshold). Hospitals check the global model signature. Committee nodes verify blocks.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of hospital models against 50% of cluster mean; base-station results against 50% of median",
+      "who checks": "base station servers and leader node",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "base station filters poor-quality parameters",
+      "who checks": "base station",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "digital signature on global model",
+      "who checks": "hospital edge server",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "candidate block with aggregated model",
+      "who checks": "consensus committee nodes",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist Byzantine, poisoning, malicious-server and single-point-failure attacks. Tests cover only label-flipping poisoning with 10% and 30% malicious clients, and 3 of 20 malicious nodes for consensus.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (hospitals)",
+      "behaviour": "malicious",
+      "how many": "10% and 30%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious aggregation server / nodes",
+      "behaviour": "malicious",
+      "how many": "3 of 20 nodes in consensus test",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label flipping / Byzantine attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% and 30% of 20 clients",
+      "result": "VBFL maintains robust performance at 30% while BFL degrades considerably; no numbers given",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious fabrication / customized returns",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference or scrutiny",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious clients",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "fact test"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one virtual machine (RTX 4080 GPU, i7-13700KF), with ResNet-18 on TissueMNIST and OCTMNIST, compared with FedAvg and BFL. Overhead is shown only as cumulative block-generation time (PoC vs PoW) in a figure, with no numbers in the text.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "virtual machine, RTX 4080 GPU, i7-13700KF CPU, 64 GB RAM; Hyperledger Fabric for consensus",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 in secure scenario; 20 in poisoning scenario",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "20 nodes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 communication rounds, 5 local epochs each",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "TissueMNIST (236,386 samples)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "OCTMNIST (109,309 images)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFL (blockchained on-device FL; BFL-PoW)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "cumulative block generation time, PoC vs PoW",
+      "value": "PoC much smaller than PoW (no numbers in text)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note that VBFL needs considerable participant computing power and plan dynamic resource management. Evidence shows only label flipping is tested, the setup is a single virtual machine, no device costs are measured, and the key holder is unspecified.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "VBFL requires considerable computational power from participants",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Plan dynamic resource allocation based on CPU, memory and bandwidth",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label-flipping poisoning and malicious nodes tested; no inference or server attack experiments",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Performance and security deteriorate once the share of malicious clients exceeds a threshold",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

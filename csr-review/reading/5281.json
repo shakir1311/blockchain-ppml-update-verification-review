@@ -1,0 +1,318 @@
+{
+ "id": "5281",
+ "kind": "design",
+ "title": "A Privacy-Preserving Federated Learning Framework for IoT Environment Based on Secure Multi-party Computation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT networks (example scenarios: smart cities, healthcare, farm networks)",
+  "learning arrangement": "decentralised: a blockchain-elected group of aggregators replaces the single central server",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "Delegated Proof of Secret Sharing (DPoSS)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are secret-shared and public-key encrypted against other parties, but the elected aggregators (dealers) can decrypt and rebuild each client's update. Raw data stays on devices. One passage contradicts this, claiming aggregators never access individual contributions.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single party other than the aggregators",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregators (elected dealer group), who reconstruct each update",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "parties without the private key (public-key encryption of the shares)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregators (dealers)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the aggregator or any central server (data stays on the device during local training)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain elects aggregators, carries encrypted update shares as transactions, records the global model and process, decentralises aggregation, and runs smart contracts for rewards and data-sharing policies.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted secret shares of clients' model updates (as transactions)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Updated global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Transaction records of the federated learning process",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The elected aggregator group must be trusted: it knows all clients' private keys, can decrypt and rebuild individual updates, verifies them, aggregates them and writes the global model to blocks.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregators (dealer group elected by DPoSS)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregators verify updates using verifiable secret sharing and attached cryptographic proofs, and can decrypt the updates. Rewards also consider update quality, but no quality-checking method is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Updates are genuine and not tampered with, using cryptographic proofs and verifiable secret sharing",
+      "who checks": "the aggregators",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Quality of each client's updates as a reward criterion; method not described",
+      "who checks": "not stated (incentive mechanism in smart contracts)",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter model inversion, data poisoning and central aggregation failure, including tampering with updates. None is tested experimentally; only a brief argued security analysis is given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "IoT devices (clients)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversaries reverse-engineering training data from model updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion (gradient inversion)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "central aggregation failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "There is no experiment, simulation or measured overhead; the design is assessed only by a brief security analysis. Evaluating a prototype is left to future work.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "no experiment",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors propose studying privacy, transparency and security trade-offs and evaluating a prototype. The paper also shows no experiments, aggregators able to decrypt every update, and unspecified verification proofs.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluate the performance of a prototype in suitable application scenarios",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Investigate trade-offs between privacy, transparency and security",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregators know all clients' private keys and so can decrypt each client's update",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security is supported only by a brief analysis of three threats, with no experiment",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The cryptographic proofs attached to updates are not specified beyond their stated purpose",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

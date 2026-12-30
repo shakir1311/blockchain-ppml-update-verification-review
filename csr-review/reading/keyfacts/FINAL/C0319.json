@@ -1,0 +1,234 @@
+{
+ "id": "C0319",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "MASH",
+   "page": 6,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "aggregator",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "group-based mask shuffling: one-time masks from an extended homomorphic hash of seeds; seeds protected by layered ECIES and Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "masks cancel in aggregation; each client keeps its own seed, and the last client Pn decrypts only the sum of seeds",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 11,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Ethereum test network (not named)",
+   "page": 11,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "additive vector commitment Ci of each client's gradient",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "additive vector commitment C of the aggregated gradient z",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Paillier and ECIES public keys of the clients",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "The commitment of the aggregated gradient is compared with the product of all clients' additive vector commitments, in batches of random sub-vector sums.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10000,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 0.35 s per client and 242 s for the aggregator (10^4 clients, 10^5 dimensions); about one hour each with 10 clients and 10^10 dimensions",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "2.0 MB sent per client and 20028.6 MB received by the aggregator (10^4 clients, 10^5 dimensions)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "9×10^9 gas with 10^4 clients; 10^7 gas with 10 clients (both 10^5 dimensions)",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/AIParadigm/Mask_Shuffle",
+   "page": 11,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients in small groups pass on encrypted mask seeds so that all gradient masks cancel at the aggregator, and a smart contract compares commitments of the clients' gradients with that of the aggregate to verify the aggregation.",
+   "page": 12,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "For 10^8-dimensional gradients, the batch commitment takes 0.6 s, against 160 s for e-SeaFL and 130 s for SVFL; with 10^4 clients and 10^5 dimensions, a client needs about 0.35 s and the aggregator 242 s.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Resisting forgery or poisoning attacks by clients in malicious settings is left to future work.",
+    "kind": "future work",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Input gradients are assumed authentic, because fully resisting forged inputs remains an open problem.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Clients are assumed to be honest-but-curious and not to collude with each other.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Collusion of all but one member of a group reveals the gradients of the remaining client.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list Paillier and ECIES separately; reading 2 has one masking row.",
+   "decision": "One row: Paillier and ECIES protect only mask seeds within the mask-shuffling scheme, not the updates themselves.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet also lists anonymity, commitments and gradient offsets.",
+   "decision": "Excluded: anonymity hides identity, commitments serve verification, and offsets are an optional extension whose details are omitted.",
+   "page": 7
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1 permissioned, reading 2 public.",
+   "decision": "Permissioned: the evaluation says the Ethereum test network stands for the consortium blockchain.",
+   "page": 11
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 'checks proofs'; reading 2 and the sheet 'checks the updates'.",
+   "decision": "Checks the updates: the contract compares commitments; no zero-knowledge proofs are used.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds randomness beacon as 'other'.",
+   "decision": "Left out: the paper gives this role, but no permitted category covers it.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 merges the aggregate's commitment with the clients' commitments.",
+   "decision": "Separate rows: commitment C of the aggregated gradient is a different kind of item from client commitments Ci.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet adds a second check by each client.",
+   "decision": "One row: it is the same equation (5), mentioned for clients only in a proof; the contract performs it.",
+   "page": 9
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 gives communication as figure only and omits gas.",
+   "decision": "Tables IV, V and VII give values: 2.0 MB per client, 20028.6 MB aggregator, 9×10^9 gas.",
+   "page": 11
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists input authenticity and group collusion separately; the sheet adds gas cost and reviewers' views.",
+   "decision": "Four author-stated items kept; gas cost only motivates commitments, and the other sheet items are not stated as limitations.",
+   "page": 9
+  }
+ ]
+}

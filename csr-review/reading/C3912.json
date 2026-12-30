@@ -1,0 +1,325 @@
+{
+ "id": "C3912",
+ "kind": "design",
+ "title": "A Blockchain-based Solution for Reputation Management in IoV",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles reputation management",
+  "learning arrangement": "not stated (no machine learning; hierarchical cloud/fog/vehicle architecture)",
+  "ledger type": "private blockchains BC_AA (fog) and BC_EA (cloud)",
+  "platform": "not stated (Ethereum mining time referenced; simulation only)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Watchdog metrics are Paillier-encrypted so BC_AA nodes compute on them without reading them. EA holds the private key and BC_EA nodes decrypt the aggregated sums. Vehicle identities are hidden by temporary IDs.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "BC_AA blockchain nodes (aggregating nodes)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "EA (Enrollment Authority) keeps sk secret",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "AA, blockchain nodes and unauthorized entities",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "EA is the only entity able to link temporary IDs to real identity",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two private blockchains run smart contracts: BC_AA stores encrypted metrics and homomorphically aggregates them; BC_EA decrypts, computes score and reputation. They store encrypted metric transactions and reputations under temporary IDs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Transactions with Paillier-encrypted metric vectors, temporary ID, nonce, timestamp",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated encrypted metrics G and Epk(K) with temporary ID",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Current reputation of each vehicle with its credential ID (IDcred)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Watchdogs, the EA (sole holder of the decryption key and identity mapping), the root CA and BC_EA nodes must be trusted. AAs are called low-trusted. No claim that nobody needs trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Watchdog vehicles",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Enrollment Authority (holds Paillier private key, links IDs to identity)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Root Certificate Authority",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "BC_AA nodes verify signatures of watchdogs and AA, then run the analysis on encrypted metrics without reading them. BC_EA nodes decrypt aggregates and compute the score and reputation. Watchdogs themselves compute metrics against thresholds.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signatures of watchdog and AA on transactions",
+      "who checks": "each BC_AA node",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "metric analysis and reputation score from decrypted summed observations versus reference values",
+      "who checks": "BC_EA nodes",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design targets routing attacks by vehicles, detected via watchdog metrics, and claims replay and sybil protection. Experiments only measure overhead and detection time of a reputation drop, not attacks on the design.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious vehicles (routing attackers)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain nodes / AAs (low-trusted, curious about metrics)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "routing attacks (blackhole, rushing, delay, etc.)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "tracking / metric content disclosure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation only, of a three-lane highway with 802.11p. It measures traffic overhead rate and mean detection time of reputation drop. No real devices, no comparison, no blockchain or crypto cost measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation of a three-lane highway, 802.11p, 512-byte packets, 20 packet/s",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "No data set; synthetic Poisson vehicle arrivals",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "not stated (no comparison)",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Traffic overhead rate (TO) of generated vectors U versus useful traffic",
+      "value": "plotted against watchdog probability, speed, range; no numeric value in text",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Mean detection time of behavior change",
+      "value": "decreases with watchdog probability, plateaus near 0.35; no numeric value in text",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors state only future work: a machine learning attack detector using the metrics. The paper shows no attack tests, no device-level or crypto costs, and trust placed in watchdogs and the EA.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Machine learning solution to detect attacks using the metrics planned",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Simulations measure only overhead and detection time; no attack detection accuracy tested",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Watchdogs are assumed trusted",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

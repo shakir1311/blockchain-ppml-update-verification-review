@@ -1,0 +1,329 @@
+{
+ "id": "C2835",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "A-BFL",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 8,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Computing Platform (CP)",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random numbers added to the model (obscured model), the same set for all participants in an iteration",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Task requester (TR), who generates the random numbers and removes them from each local model; every participant also holds the same numbers",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "public key encryption (RSA in the experiment; RSA or ElGamal named for the design)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "Computing platform (CP) decrypts submissions with its private key, then re-encrypts the obscured models for the task requester (TR)",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Only attack and defense algorithms are described as implemented, in Python with TensorFlow and sklearn on one PC; no blockchain platform is named",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Obscured local models with their signatures, encrypted for CP; then the set of obscured models re-encrypted by CP for TR",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Obscured global model encrypted with the public keys of TR and each participant; also the encrypted initial global model",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public key lists of participants who submitted a model and of those aggregated",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Economic rewards stored in advance and the deposit of TR",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Accuracy and loss of each local model and of the global model on the test dataset",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Random numbers for obscuring the models, encrypted with the participants' public keys",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Training task and parameters, hash of the test dataset, and at the end information such as a link to the test dataset",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "CP verifies the digital signature over the hash of each obscured local model to confirm who submitted it",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "CP compares the hash of a local model with that of the previous iteration to detect resubmission",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "CP computes distances between obscured local models and compares them with the average to select models for aggregation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The task requester (TR) recovers each local model and tests its accuracy and loss; CP compares the results with averages",
+    "who": "other",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "With the MT setting, CP excludes a participant whose models fail the requirement in MT consecutive iterations, judged from the recorded history",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "After training, participants recompute accuracy and loss of submitted models, compare them with TR's uploaded results and vote on the aggregation process",
+    "who": "the participants",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label flipping attack",
+    "attackers": "30% of 20 participants; the proportion of poisoners and the attack intensity are also varied",
+    "result": "Accuracy comparable to the baseline and total misjudgment rate almost 0; attacked federated averaging dropped by nearly 10% in the first few iterations",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 5,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Decrypt 48.11 s, encrypt 2.28 s, train 17.32 s, test 0.47 s; hash 8.07 ms, sign 1.71 ms, verify 8.51 ms",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Participants mask local models with random numbers, sign and encrypt them, and submit them to a blockchain; a task requester tests the unmasked models, while a computing platform filters by distance, accuracy and loss and averages the masked ones.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 30% of 20 participants flipping labels, accuracy was comparable to the federated averaging baseline and total misjudgment almost 0, whereas attacked federated averaging lost nearly 10% accuracy in the first few iterations.",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Decrypting the models takes relatively long because of asymmetric encryption and signature verification.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Combine public key and symmetric encryption to shorten the task requester's decryption time.",
+    "kind": "future work",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Only label flipping was considered; backdoor and adaptive poisoning attacks were not.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Accuracy is seriously reduced when more than half of the participants are poisoners.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The assumption that the computing platform computes exactly as required may be too strong.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Use non-interactive zero-knowledge proofs to ensure that the computing platform aggregates correctly.",
+    "kind": "future work",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "on_chain",
+   "difference": "Accuracy and loss: reading 1 \"training data or records\", reading 2 \"other\".",
+   "decision": "\"other\": these are evaluation results of models, not training data.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Training task and parameters: missing in reading 1, present in reading 2 and the sheet.",
+   "decision": "Included; the paper says the requester uploads them to the blockchain.",
+   "page": 3
+  },
+  {
+   "field": "checks",
+   "difference": "Exclusion after MT consecutive failures: only in reading 1.",
+   "decision": "Included; CP judges from the aggregation history, which derives from evaluating the updates, and the setting is tested.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Final check by participants: sheet \"other\", both readings \"correct aggregation\".",
+   "decision": "\"Correct aggregation\": participants recompute results and vote on whether the aggregation process had a problem.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet has four rows, separating local and global models; readings have two.",
+   "decision": "Two rows; one scheme is not split, and both rows concern the updates.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Sheet splits label flipping into four rows and lists untested attacks; readings give one row.",
+   "decision": "One row; only label flipping is carried out, with varied proportion and intensity.",
+   "page": 5
+  },
+  {
+   "field": "limits",
+   "difference": "Zero-knowledge proof future work: reading 1 \"checking the updates\", reading 2 \"who must be trusted\".",
+   "decision": "\"Who must be trusted\": the authors propose it to rely less on the platform being reliable; it checks no update.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet adds the deposit of the requester as \"other\"; readings omit it.",
+   "decision": "No separate row; no such category exists, and the deposit is recorded under on_chain payment.",
+   "page": 4
+  }
+ ]
+}

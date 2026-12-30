@@ -1,0 +1,481 @@
+{
+ "id": "C1262",
+ "kind": "design",
+ "title": "A hierarchical federated learning-based health stack for future pandemic preparedness",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare / medical data for pandemic preparedness (hospitals, healthcare units)",
+  "learning arrangement": "hierarchical (clients, local servers, central server)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates and aggregates are homomorphically encrypted from local and central servers; a key-generating authority issues each client's key pair. Cited ByITFL secret sharing, commitments and noise are also proposed. Raw data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "local servers, central server and interceptors",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "clients (private keys); issued by a key-generating authority",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "central and local servers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "clients (private keys); issued by a key-generating authority",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "attackers attempting inversion (FedML-HE selective encryption of sensitive gradients)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "semi-honest or curious server (ByITFL)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "other",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "global model",
+      "from whom": "parties attempting gradient memorisation or reverse engineering (Gaussian re-randomisation noise)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server (data kept on the client by federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Blockchain smart contracts are said to give transparent, verifiable coordination and digital trust among participants. The paper does not say what is stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "The design relies on a key-generating authority, the local and central aggregation servers, a server holding a clean root dataset (ByITFL), and enough honest clients (N ≥ 3t + 1).",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "key-generating authority",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "central server (ideally owned by the UN or WHO)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "local or regional servers",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "server holding the root dataset (ByITFL)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "honest clients (at least N ≥ 3t + 1 in total for t malicious)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Under ByITFL, the server scores encoded client gradients against a root-data reference and can discard low scorers; Pedersen commitments check gradient consistency. Neither is run in the experiments.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trust score: directional similarity of each encoded gradient to a root-dataset reference gradient; scores below 0.1 can be discarded",
+      "who checks": "server (ByITFL)",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "consistency of encoded gradients, using Pedersen commitments (verifiable secret sharing)",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims protection against poisoning, Byzantine clients, gradient inversion, sniffing, tampering and a curious server, plus smart-contract vulnerability detection. No attack is carried out against the design experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "clients",
+      "behaviour": "malicious",
+      "how many": "up to t, where total clients N ≥ 3t + 1",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attackers on the communication",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoned updates (label-flipping, trimmed mean)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "packet sniffing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "interception or tampering in transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "semi-honest or curious server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference attacks (GAN-augmented FL)",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "smart contract vulnerabilities (suicidal, prodigal, greedy)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated with Flower and TenSEAL on MNIST, 12 and 21 clients, 30 rounds, against FedAvg. Accuracy and training time per round were measured; communication and computation costs are only big-O analysis.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation (Flower framework, TenSEAL CKKS, Python 3.10.12, Jupyter); hardware not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "12 (4 local servers × 3) and 21 (3 local servers × 7)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "training time per round, hierarchical, 12 clients",
+      "value": "about 1.1 s (spikes to about 1.75 s)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "training time per round, hierarchical, 21 clients",
+      "value": "about 1.5 s (spike to about 2.0 s)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "training time per round, FedAvg, 12 clients",
+      "value": "about 1.6 s (spike to about 2.35 s)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "training time per round, FedAvg, 21 clients",
+      "value": "about 2.2 s (spike to about 2.6 s)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "total communication cost (analytical)",
+      "value": "p·|Gij| + n·|Gi| + p·|pkij| + n·|pki| (big-O; no measured bytes)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total computation cost (analytical)",
+      "value": "O(p·(|Dij|·M + Enc + Dec + n·Tadd)); no measured time",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Testing is a simulation on MNIST, with no attacks or blockchain evaluated. Authors note smart-contract vulnerabilities and unresolved non-IID, GAN privacy and system heterogeneity problems needing further research.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Only a simulation on MNIST as a proxy for medical data; no real devices or medical data in the FL experiment.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments monitor only training time and accuracy; no attack or defence is tested.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single key-generating authority creates every client's public and secret keys.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "System heterogeneity lengthens training, raises dropout and adds latency; further research needed.",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "GAN-based remedy for non-IID medical data still loses accuracy and raises privacy concerns.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Blockchain smart contracts, used for trust and transparency, have their own vulnerabilities.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "The implemented framework covers FedAvg and hierarchical FL; no blockchain component is evaluated.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

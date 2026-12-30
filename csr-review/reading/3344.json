@@ -1,0 +1,459 @@
+{
+ "id": "3344",
+ "kind": "design",
+ "title": "Privacy-Preserving Machine Learning Algorithms for Distributed Smart Grid Systems Using Blockchain Technology",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Distributed smart grid (smart meters, prosumers); load forecasting",
+  "learning arrangement": "Federated learning with a central Aggregation Server (three-tier)",
+  "ledger type": "Consortium blockchain",
+  "platform": "Hyperledger Fabric v2.4",
+  "consensus": "Raft"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local; model updates are Paillier-encrypted. The Aggregation Server holds the private key, so it could decrypt individual updates; Shamir splitting among validators is suggested only as an ideal.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "validators, ledger readers and adversaries without the secret key; claimed also against a compromised Aggregation Server",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "Aggregation Server (ideally split among validator nodes; assumed held by the AS)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; data stays on the clients' devices",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "raw data",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium chain verifies client identity and transaction integrity, logs encrypted updates, distributes the public key and stores global models. The Aggregation Server does the aggregation off-chain, although one passage credits the blockchain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted client model updates",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client's local data size |Di|",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client digital signature",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model (initial and each round's new model)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Paillier public key",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round number",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The Aggregation Server holds the decryption key and computes the global model; the validators are described as trusted utility operators or regional aggregators. The paper nevertheless claims no trusted third party is needed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregation Server",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Validator nodes (utility operators or regional aggregators)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validator nodes check client identity and transaction integrity on encrypted updates, which they cannot read. No check of update quality, training correctness or aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Client identity and integrity of the transaction carrying the encrypted update",
+      "who checks": "Validator nodes",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, tampering, data injection, collusion, reconstruction of individual updates and a compromised Aggregation Server. No attack is carried out experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregation Server (compromised)",
+      "behaviour": "not stated",
+      "how many": "one server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary observing shared updates without the secret key",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary injecting, modifying or excluding submissions",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adversarial data injection, modification, or exclusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "compromised Aggregation Server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with 50 clients, 10 per round, 100 rounds and five Fabric validators on household power data. Communication was 2.5 MB per round versus 0.9 unencrypted; no timing, latency or energy figures.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation (Python 3.9, TensorFlow 2.x, Hyperledger Fabric v2.4); hardware not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 (10 per round)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 validator nodes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Individual Household Electric Power Consumption (non-IID)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized LSTM (non-private)",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local-Only LSTM",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-DP (ε = 1.0)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL (unencrypted)",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication overhead, BA-FL-HE",
+      "value": "2.5 MB/round",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead, unencrypted FL",
+      "value": "0.9 MB/round",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication overhead, FL-DP",
+      "value": "0.9 MB/round",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication increase over unencrypted FL",
+      "value": "2.7 times",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The server is assumed to hold the decryption key, and encryption adds communication. Authors propose intrusion detection and more efficient, distributed-key HE. No attacks were tested and no timing was reported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "The Aggregation Server is assumed to hold the whole Paillier key pair, so key splitting is not part of the described protocol.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Distribute the Paillier decryption key using secure multi-party computation, with more communication-efficient HE schemes.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation covers accuracy, privacy leakage and communication only; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Validators check only identity and transaction integrity; no check of update content is described.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Cryptographic operations add communication cost.",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Privacy is scored by a metric based on Paillier modulus length, not measured leakage.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated only in simulation of a distributed smart grid.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Apply the model to real-time security tasks such as intrusion detection.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

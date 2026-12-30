@@ -1,0 +1,361 @@
+{
+ "id": "C0210",
+ "kind": "design",
+ "title": "PQS-BFL: A post-quantum secure blockchain-based federated learning framework",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare research networks / permissioned consortia (generic FL)",
+  "learning arrangement": "central aggregator (server) with blockchain verification; decentralised aggregation possible",
+  "ledger type": "permissioned consortium (private Ethereum, simulated)",
+  "platform": "Ethereum via local Ganache; Solidity 0.8.0; liboqs ML-DSA-65",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design hides nothing: no update confidentiality method is used. Only hashes and signatures go on-chain; full updates go off-chain to the aggregator in the clear. Privacy techniques are left as future work.",
+   "tables": {
+    "Hidden": []
+   }
+  },
+  "r2": {
+   "answer": "The smart contract stores client PQC public keys, verifies ML-DSA-65 signatures on update hashes and records verified hashes. Only hashes, signatures and keys are on-chain; full updates stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client ML-DSA-65 public keys",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Update hashes and signatures",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Optional aggregated-model hash and aggregator signature",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregator (central in the tests) must be trusted to aggregate correctly. The blockchain platform's consensus and finality must also hold, and ML-DSA-65 and SHA3-256 must stay secure. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain platform / consensus nodes",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator (central server in experiments)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract verifies each client's ML-DSA-65 signature on the update hash, so it checks origin and integrity. It sees only the hash and signature, not the update. No quality or poisoning check exists.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ML-DSA-65 signature on the update hash against the registered public key",
+      "who checks": "Smart contract on the blockchain",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "A quantum adversary who forges signatures, tampers with messages or corrupts clients is claimed to be defeated, by proof sketch only. No attack is tested experimentally. Poisoning and privacy attacks are not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Quantum polynomial-time network adversary that can corrupt some FL clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "signature forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "update tampering / integrity violation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one desktop with a local Ganache chain. It used MNIST, SVHN and HAR with 3, 10 and 30 clients over 50 rounds, against ECDSA and a hash-only baseline. Measured sign, verify, gas and round time. PQC gas was estimated, not measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Desktop Intel Core i5-11500, 32 GB RAM, Ubuntu 24.04; blockchain simulated locally with Ganache",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3, 10 and 30",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SVHN",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HAR",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ECDSA (SECP256k1)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "NONE baseline (SHA-256 hashing only)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/dcommey/PQS-BFL",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ML-DSA-65 sign time",
+      "value": "about 0.65 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ML-DSA-65 verify time",
+      "value": "about 0.53 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Signature size (communication/storage)",
+      "value": "3309 B (ECDSA 71 B)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas per PQC update verification (estimated)",
+      "value": "about 1.72e6 gas (ECDSA 1.89e5)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Transaction confirmation time",
+      "value": "0.32 to 0.37 s PQC (ECDSA 0.12 s)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Round time with 3, 10, 30 clients (MNIST PQC+BC)",
+      "value": "9.01 s, 10.30 s, 14.85 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Crypto overhead ratio",
+      "value": "0.0167% to 0.19% of transaction time",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Round time increase from blockchain",
+      "value": "6.88 s to 9.01 s (about 31%)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors name high gas cost, scalability limits, on-chain storage growth, simulated network, estimated PQC verification cost and a simple aggregation. Future work covers gas optimisation, decentralised aggregation, privacy techniques and real-network tests.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "PQC verification gas is about 1.7e6 per update, a cost barrier on public chains",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Local Ganache bypasses real network latency; PQC verification gas only estimated",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Hashes stored for every update grow chain state over time",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "No update confidentiality; privacy techniques like differential privacy or secure aggregation proposed as future work",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Single aggregator does aggregation; decentralised aggregation and verification proposed",
+      "who says so": "the authors: future work",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only signature-based integrity is covered; no attack was run experimentally",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Ledger's own classical cryptography may not resist quantum attacks",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs measured on one desktop only, not on IoT or edge devices",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

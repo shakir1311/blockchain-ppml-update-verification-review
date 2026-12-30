@@ -1,0 +1,363 @@
+{
+ "id": "C2797",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "Voltran",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "enclave",
+   "detail": "Contract Enclave (Conencl) running in Intel SGX on the execution nodes N",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "trusted execution environment",
+    "scheme": "Intel SGX",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Only the enclave processes the plaintext models; the host execution node N cannot read them",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "AES-GCM with a 128-bit key",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "Session key ssk shared between each client C and its SGX enclave, which decrypts before aggregating",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Fabric V2.4.6 with Fabric Java SDK (Voltran-Fabric); latency also measured on an Ethereum private chain and Tendermint",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "Ciphertext of the global model of each round, encrypted with the clients' master key msk",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Public verification key pkvk and the enclave's signature on the encrypted global model",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "The enclave's ECDSA signature on the encrypted global model is verified before the transaction enters a block",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "attestation of an enclave",
+    "what": "Remote attestation of the aggregating enclave's identity and integrity by each client before training",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "backdoor",
+    "named": "backdoor attack, defended with CRFL run in Voltran",
+    "attackers": "10% to 40% of 100 clients",
+    "result": "At 40% attackers, attack success rate 0.72% (MNIST) and 3.05% (FMNIST), against 0.74% and 3.04% for CRFL in vanilla FL",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Byzantine attack without collusion, defended with the SEAR algorithm run in Voltran",
+    "attackers": "20 of 100 clients",
+    "result": "Difference between Voltran and native SEAR is negligible (figure only)",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "Byzantine attack with colluding adversaries, defended with the SEAR algorithm run in Voltran",
+    "attackers": "20 of 100 clients",
+    "result": "Performs equally well as native SEAR (figure only)",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "three confidentiality attacks",
+    "attackers": "not stated",
+    "result": "Not reported in the main text; details referred to Appendix D-F",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 500,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Adult",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "CelebA",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "THUCNews",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "FMNIST",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "name": "MNIST-1-7",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Aggregation 10.21 s and total 279.6 s per round for ResNet18 with 500 clients",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "ResNet50 with 500 clients: 4,064,060 against 4,060,000 for vanilla FL (unit not printed in the table)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Blockchain overhead below 1 s per round on Tendermint; Fabric and Ethereum figure only",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/W-ScorPioN/Voltran",
+   "page": 9,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients encrypt local models for attested SGX enclaves, which decrypt and aggregate them off-chain, then encrypt and sign the global model; blockchain nodes verify the signature before storing the encrypted result.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Accuracy stayed within 1% of vanilla FL; aggregation was 6.194 times faster than BatchCrypt (AlexNet, 50 clients) and 199.78 times faster than a secret-sharing scheme (ResNet18, 500 clients).",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The design does not itself withstand side-channel attacks on SGX; existing defences would have to be integrated.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "The committee is assumed secure and trusted; 51% and Sybil attacks are not considered.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Privacy leakage by clients or task owners is not considered.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The scheme depends on hardware support because it uses a TEE.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Apply Voltran to larger tasks such as GPT, with model compression and further optimised parallel TEE execution.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Consider potential threats to TEE and integrate more types of TEE.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "SGX concealed from combiner: yes (reading 1, sheet) or no (reading 2); key holder differs",
+   "decision": "Host node cannot read the update and only the enclave handles plaintext, so concealed is yes and key holder is nobody by the clarification.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "AES-GCM key holder: combining party, shared participant key, or client and enclave; sheet says concealed",
+   "decision": "Local models are encrypted with ssk, which the enclave uses to decrypt; msk protects only the global model. Hence combining party and no.",
+   "page": 5
+  },
+  {
+   "field": "access",
+   "difference": "Reading 2 permissioned; reading 1 not stated",
+   "decision": "Paper never states the access type and says any smart contract blockchain suffices; permissioned was only inferred from Fabric.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "All record checks proofs; replaces the server missing in reading 2; combining missing everywhere",
+   "decision": "Nodes verify a signature, not zero-knowledge proofs, so checks the updates. Page 2 says blockchain nodes aggregate and the single server is abolished.",
+   "page": 2
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 files the ciphertext under encrypted updates; reading 1 under global model",
+   "decision": "The stored item is the encrypted global model of each round; local updates are never written to the chain.",
+   "page": 8
+  },
+  {
+   "field": "checks",
+   "difference": "Signature check: correct aggregation (reading 1) or integrity of update (reading 2, sheet)",
+   "decision": "The signature covers the enclave's aggregate and serves to verify correct off-chain execution, not a client's update.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Attestation: correct aggregation (reading 1), correct training (reading 2), other (sheet)",
+   "decision": "Attestation concerns the aggregating enclave; client training is never tested or proven.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and sheet list attack detection; sheet lists transit integrity",
+   "decision": "Attack detection is marked optional, so not every update undergoes it; no separate transit integrity step is described.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Byzantine attack: malicious participants (reading 1) or poisoning (reading 2, sheet)",
+   "decision": "Byzantine clients send harmful updates countered by robust aggregation, hence poisoning; the colluding case is tested separately and gets its own row.",
+   "page": 13
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Confidentiality attacks listed by reading 1 and sheet, missing in reading 2",
+   "decision": "Authors say they evaluate Voltran on three confidentiality attacks; kept, with result unreported because details sit in an appendix not supplied.",
+   "page": 12
+  },
+  {
+   "field": "data_sets",
+   "difference": "Reading 2 lists only MNIST and FMNIST",
+   "decision": "Table I names Adult, MNIST, CIFAR-10, CelebA and THUCNews; page 13 adds FMNIST and MNIST-1-7.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Sheet adds trusted committee and leakage by clients; readings omit them",
+   "decision": "Both exclusions are stated by the authors; added, with future speed and scale items merged to stay within six.",
+   "page": 5
+  }
+ ]
+}

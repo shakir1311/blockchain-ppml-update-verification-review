@@ -1,0 +1,295 @@
+{
+ "id": "N004",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "blockchain nodes Bn, jointly with the hospitals' edge servers Sn through SMPC-based secure aggregation",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Function Secret Sharing (FSS) with additive input shares and random masks, for encrypted inference",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "CSP and hospital each hold function shares; only the inference output is reconstructed; trusted third party T generates shares and masks",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Additive secret sharing, for secure aggregation",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "blockchain node Bn and the hospital hold the shares; only sums of shares are joined",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 7,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Customized private blockchain in Python; several virtual peer-to-peer nodes inside one AWS EC2 t2.2xlarge instance",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "proof of work",
+   "page": 7,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "The aggregated global model MG is added as a block once the majority of model hashes agree",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Encrypted inference of each local model on verified test images; the output is compared with the threshold of the Cloud Service Provider before aggregation",
+    "who": "other",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Blockchain nodes compare hashes of the global models they produced; the model is accepted when the majority match",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Hospitals check signatures and hashes of the global model received from the blockchain before using it",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping attack",
+    "attackers": "10% to 50% of 10 clients",
+    "result": "At 50% malicious clients, undefended global accuracy fell by up to 22% (OCTMNIST) and 26% (TissueMNIST); filtering with the secure model verifier recovered up to 25%",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 10,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "TissueMNIST (MedMNIST)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "OCTMNIST (MedMNIST)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Encrypted versus unencrypted inference: average time difference 200 seconds, growing linearly",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "Adding the global model to the blockchain with 5 to 20 nodes: deployment about 140 to 270 ms, verification 100 to 220 ms",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "A cloud provider tests hospitals' secret-shared local models by encrypted inference and drops poisoned ones; blockchain nodes and hospitals then aggregate additive shares, compare hashes of the result and store the global model on the blockchain.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With half of ten clients flipping labels, filtering out the detected models recovered up to 25% global model accuracy on OCTMNIST and TissueMNIST compared with unfiltered aggregation; encrypted and plain inference differed by 200 seconds on average.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The consensus mechanism and synchronization consume substantial computational power.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "SMPC needs several communication rounds among multiple parties, which makes communication expensive.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "All hospitals are assumed to use the same model and the same training setup.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Develop an efficient consensus mechanism for blockchain-based aggregation.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Develop a communication-efficient mechanism for FL and SMPC in practical use.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Support heterogeneous models in blockchain-based federated learning.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: all blockchain nodes; reading 2: elected leader or committee.",
+   "decision": "Page 4 says every blockchain node aggregates; no election or committee is described.",
+   "page": 4
+  },
+  {
+   "field": "methods: FSS, conceals",
+   "difference": "Reading 1: updates; reading 2: both.",
+   "decision": "It hides the local model and the CSP's test images; no participant's training data enter the inference.",
+   "page": 6
+  },
+  {
+   "field": "methods: FSS, concealed_from_combiner",
+   "difference": "Reading 1: yes; reading 2: not stated.",
+   "decision": "The CSP forwards only a verified share to the blockchain nodes, which cannot reconstruct the model from it.",
+   "page": 6
+  },
+  {
+   "field": "methods: FSS, key_holder",
+   "difference": "Reading 1: each participant's share; reading 2: trusted authority.",
+   "decision": "Model shares stay with CSP and hospital and are never joined; only the output is reconstructed. T supplies shares and masks.",
+   "page": 6
+  },
+  {
+   "field": "methods: additive sharing, key_holder",
+   "difference": "Reading 1: each participant's share; reading 2: nobody.",
+   "decision": "Parties add their shares locally and only the sums are joined, so a single update's shares are never joined.",
+   "page": 7
+  },
+  {
+   "field": "methods: global model encryption",
+   "difference": "Earlier sheet lists other encryption of the global model; readings omit it.",
+   "decision": "It concerns the global model, not updates or training data, and no scheme is named.",
+   "page": 4
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Earlier sheet lists it; both readings omit it.",
+   "decision": "No aggregation server exists; the paper moves aggregation to the blockchain to avoid a single point of failure. The CSP only verifies.",
+   "page": 3
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Earlier sheet lists it; both readings omit it.",
+   "decision": "Consensus compares hashes of the global model, not updates; the CSP examines the updates.",
+   "page": 7
+  },
+  {
+   "field": "on_chain: hash of global model",
+   "difference": "Earlier sheet lists it; both readings omit it.",
+   "decision": "Hashes are compared and checked, but the paper never says that they are written to the chain as an item.",
+   "page": 10
+  },
+  {
+   "field": "checks: quality, who",
+   "difference": "Both readings: central server or aggregator.",
+   "decision": "The Cloud Service Provider only verifies and does not aggregate, so it is recorded as other.",
+   "page": 6
+  },
+  {
+   "field": "checks: correct aggregation, how",
+   "difference": "Reading 1: comparison of results; reading 2: hash.",
+   "decision": "Each node's own aggregate is compared by majority; hashes are only the means of comparison.",
+   "page": 7
+  }
+ ]
+}

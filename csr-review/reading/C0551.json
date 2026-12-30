@@ -1,0 +1,533 @@
+{
+ "id": "C0551",
+ "kind": "design",
+ "title": "BDFL: a blockchain-based decentralized federated learning security framework",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised",
+  "ledger type": "consortium",
+  "platform": "FISCO BCOS v2.7.2",
+  "consensus": "PBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Individual updates are hidden by additive secret sharing within small random groups; only group aggregates reach the chain and committee. Raw data stays local. No key holder exists; colluding group members can still infer updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "committee nodes, other nodes and chain readers; group members receive only shares",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "parties receiving parameter increments (Adam momentum terms) who try to recover raw gradients",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all other parties (data stays on the client; training is local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain replaces the central server: smart contracts group clients, select committees, aggregate selected group updates and manage reputation. It stores global models, grouping information, member information, group updates, committee scores and reputations.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Initial and aggregated global model",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Group model updates (parameter increments)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Group identifier and member information",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Committee nodes' evaluation scores of the groups",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node reputation scores",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Grouping information",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Training round number",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Despite calling the chain trust-free, the design relies on an honest committee majority, group members not colluding against a peer, a limited share of malicious clients (about 30%), and Byzantine-fault-tolerant consensus.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Majority of committee nodes",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Members of a client's group (not all malicious or colluding)",
+      "for what": "privacy",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients (malicious share not above roughly 30%)",
+      "for what": "both",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants contributing the initial global model that seeds grouping",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consensus nodes (PBFT, the committee)",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Reputation-selected committee nodes score each group's aggregated update by accuracy on local test data; a smart contract takes median scores and clusters them to select groups. Individual updates are not observed.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Accuracy of each group's aggregated update",
+      "who checks": "committee nodes",
+      "sees the update": "partly",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Median group scores, clustered; only the highest-scoring cluster is aggregated",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Group update blocks are synchronised and verified (criteria not stated)",
+      "who checks": "other nodes",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist inference and poisoning attacks, including by a minority of malicious committee members. Experiments test poisoning, gradient observation and malicious committee ratios; grouping manipulation and ledger tampering are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious client/training nodes (may collude)",
+      "behaviour": "both",
+      "how many": "20% in the main tests; assumed not to exceed roughly 30%",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious committee nodes",
+      "behaviour": "malicious",
+      "how many": "below one-half",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks (training on tampered datasets)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20%; sensitivity test 20% to 40%",
+      "result": "About 97.5% accuracy at 20% (MNIST); falls to about 51.5% at 40% (Fig. 19)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious committee scores / rating manipulation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0% to 60% of committee nodes",
+      "result": "About 96.5% accuracy at 0-20%; about 83% at 50%; about 68% at 60%",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks (observable proportion of attack samples)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10% to 60% malicious nodes",
+      "result": "Attack sample ratio about 0 at 10-20%, about 0.11 (MNIST) and 0.10 (Speech) at 60%",
+      "page": 15,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "cross-round observation chains / engineered co-grouping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "0% to 50% malicious nodes",
+      "result": "Observable Gradient Ratio about 0.04 at 50% with random grouping (about 0.93 with similarity grouping)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "manipulation of grouping results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper with data or model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "dynamic infiltration",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "51% attacks or Sybil attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tests ran on an Intel i5 Ubuntu setup with FISCO BCOS, mainly 30 clients and 100 rounds, on MNIST, Speech Commands and CIFAR-10, against BFLC and BFLSP. Round time grows roughly linearly, reaching 81-126 s.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Ubuntu 22.04, Intel i5-8265U CPU, 16 GB RAM, FISCO BCOS v2.7.2, PyTorch",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "clients",
+      "value": "30 (3 per group); 10 to 80 in scalability test",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (non-IID 0.5; also 0.8)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Google Speech Commands v0.01",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (weight coefficient test)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLC",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFLSP",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Average execution time per round, MNIST, 10 to 80 participants",
+      "value": "about 40 s to 81 s",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average execution time per round, Speech Commands, 10 to 80 participants",
+      "value": "about 46 s to 126 s",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Local training share of round time",
+      "value": "about 80-90%",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SMPC phase share of round time",
+      "value": "about 6-12%",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain model update writing share of round time",
+      "value": "about 3-8%",
+      "measured on": "server",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication complexity per round (analytical)",
+      "value": "O(N) messages",
+      "measured on": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security depends on honest majorities and fails under high or dynamic attacker ratios; training is slower and blockchain adds overhead. Authors propose cross-committee validation, verifiable scoring, TEEs and better efficiency.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Median aggregation needs an honest committee majority",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Malicious ratios above about 35-40% and dynamic infiltration are out of scope; future work",
+      "who says so": "the authors: a limitation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "With more malicious nodes, repeated all-malicious grouping lets attackers infer a node's gradients over rounds",
+      "who says so": "the authors: a limitation",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Secure computation, scoring and consensus reduce training efficiency; improvement left for future",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Possible extensions: cross-committee validation, multi-round screening, commit-and-prove verifiable scoring and TEEs",
+      "who says so": "the authors: future work",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Blockchain itself is exposed to 51% and Sybil attacks, contract flaws and quantum threats",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Blockchain adds communication, storage and consensus overhead, more so at large scale",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

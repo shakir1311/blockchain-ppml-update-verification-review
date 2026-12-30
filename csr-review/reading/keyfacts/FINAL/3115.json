@@ -1,0 +1,352 @@
+{
+ "id": "3115",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BlockFed",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Aggregation Server (AS)",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (additive homomorphic encryption)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Each healthcare entity decrypts the global weights itself; key generation and distribution are not described",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "transport-layer encryption over the 5G-uRLLC network",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 18,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Sepolia test network",
+   "page": 19,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Practical Byzantine Fault Tolerance (PBFT)",
+   "page": 18,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 20,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "IPFS content identifier and hash of each encrypted update",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS content identifier of the aggregated global weights",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "signatures and wallet addresses of healthcare entities; access control list of registered entities",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "historical behaviour of each healthcare entity, including update quality and consistency",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "round ID, timestamp and nonce of each update transaction",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Euclidean distance between model weights, or between the previous two updates, is compared with a threshold; an update above it is rejected",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Recorded update quality and consistency of each healthcare entity weight its influence during aggregation",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Signature and timestamp of each submitted update are verified",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "Nonce and round freshness of each update transaction are checked so that replayed updates are rejected",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The original content identifier on the blockchain is used to retrieve the unaltered encrypted update from IPFS",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 50000,
+   "page": 17,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Brain MRI Images for Brain Tumor Detection (Kaggle)",
+    "page": 22,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 309 ms per update transaction, excluding local training and aggregation",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "about 107 KB overhead (pure FL about 100 KB); on-chain 512 bytes per client per round, about 51 KB for 10 clients over 10 rounds",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "about 4 s for reading and writing on the Sepolia test network",
+    "page": 19,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "193.96 USD to store 1000 content identifiers",
+    "page": 18,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Healthcare entities encrypt local updates with Paillier and store them in IPFS; smart contracts record content identifiers and check signatures, timestamps and nonces, while an aggregation server combines the ciphertexts without decryption.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On brain MRI classification, BlockFed reached 95.1% accuracy, compared with 96.3% for centralized learning and 95.7% for federated learning without encryption or blockchain; computation delay was about 309 ms per update transaction.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Homomorphic encryption and blockchain operations add significant computational overhead that may reduce efficiency and responsiveness.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The blockchain used for logging updates may face scalability constraints in high-frequency federated learning.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Poisoning, collusion among nodes and interception of IPFS data remain a concern.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Regulatory compliance under decentralized and cross-border data handling poses legal and ethical challenges.",
+    "kind": "limitation",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "A consensus algorithm tailored to federated learning or Layer-2 solutions could improve logging speed and scalability.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Pilot implementations in real healthcare environments to evaluate performance, usability and regulatory compliance.",
+    "kind": "future work",
+    "page": 20,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "iot",
+   "difference": "Reading 1 yes; reading 2 no.",
+   "decision": "Yes: the contributions place the records and training at edge devices, although the entities are hospitals, clinics or mobile diagnostic units.",
+   "page": 7
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Reading 1 not stated; reading 2 each its own key; sheet healthcare entities.",
+   "decision": "Each entity decrypts the common aggregate alone, with no threshold step, so by definition they share one key; distribution is not described.",
+   "page": 9
+  },
+  {
+   "field": "methods: transport encryption",
+   "difference": "Reading 1 and sheet list it; reading 2 omits it.",
+   "decision": "Kept: the paper says it protects updates in transit; it does not conceal them from the aggregation server.",
+   "page": 14
+  },
+  {
+   "field": "methods: local training",
+   "difference": "Sheet lists keeping records local as a hiding method.",
+   "decision": "Left out: keeping data local is federated learning itself, not a concealing technique.",
+   "page": 7
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Reading 1 and sheet list it; reading 2 omits it.",
+   "decision": "Kept: smart contracts verify signatures and timestamps of all submitted updates.",
+   "page": 19
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits global model address, reputation and round metadata.",
+   "decision": "All kept: the paper states that each is recorded on the blockchain or by its smart contract.",
+   "page": 11
+  },
+  {
+   "field": "checks: quality",
+   "difference": "Reading 1 lists three quality checks, the sheet two, reading 2 none.",
+   "decision": "Distance threshold and reputation kept; consensus-based anomaly detection left out because no separate procedure is described.",
+   "page": 13
+  },
+  {
+   "field": "checks: integrity",
+   "difference": "Reading 2 lists only signature and timestamp; others add nonce and content identifier.",
+   "decision": "All three kept: the paper describes nonce checking by contract and retrieval by the original identifier.",
+   "page": 14
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1 gives 1000; reading 2 gives 10; sheet 5, 10 and 1000.",
+   "decision": "1000 entities in the packet-loss experiment is the largest number; training itself is shown for only 5 entities.",
+   "page": 17
+  },
+  {
+   "field": "costs: latency",
+   "difference": "Reading 1 and sheet list 4 s; reading 2 omits it.",
+   "decision": "Kept: reading and writing on Sepolia is reported as about 4 s, although 300 ms is given elsewhere.",
+   "page": 19
+  },
+  {
+   "field": "costs: communication volume",
+   "difference": "Sheet adds 107 KB; the readings give only on-chain volume.",
+   "decision": "Both included: the table image shows about 107 KB for BlockFed and 100 KB for pure FL.",
+   "page": 16
+  },
+  {
+   "field": "consensus",
+   "difference": "Readings agree on PBFT, but Table 5 lists proof of stake.",
+   "decision": "PBFT is the consensus named for the design; proof of stake belongs to the Ethereum test network.",
+   "page": 18
+  },
+  {
+   "field": "limits: overhead aspect",
+   "difference": "Reading 1 speed or scale; reading 2 and sheet cost on small devices.",
+   "decision": "Speed or scale: the authors speak of system efficiency and responsiveness, not of small devices.",
+   "page": 20
+  }
+ ]
+}

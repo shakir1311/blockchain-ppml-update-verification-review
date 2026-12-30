@@ -1,0 +1,378 @@
+{
+ "id": "3975",
+ "kind": "design",
+ "title": "Reputation-Aware Incentives for Multi-Task Federated Learning in IoT via a Coupled Stackelberg Evolutionary Game",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Things, multitask federated learning",
+  "learning arrangement": "Decentralised, multiple task publishers; smart contracts coordinate off-chain encrypted aggregation",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates and the global model are Paillier-encrypted, so aggregation works on ciphertexts without exposing raw data. The paper does not state who holds the decryption key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "not stated (aggregation runs on encrypted updates)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts coordinate aggregation, verify strategies, distribute rewards and the blockchain broadcasts prices and reputations. Encrypted updates are uploaded and essential verification information recorded on-chain; aggregation computation runs off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Paillier-encrypted model updates",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Essential verification information (contents not specified)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Strategy timestamps",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Publishers' pricing strategies (broadcast via blockchain)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Population reputation set (broadcast by blockchain)",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Population participation strategies (broadcast to publishers via blockchain)",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust assumptions are not stated explicitly. The design relies on task publishers to detect dishonest behaviour, an unnamed off-chain aggregator, and publisher-hired edge servers running consensus and smart contracts.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Task publishers (evaluate device behaviour)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Off-chain aggregator (not named)",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge servers hired by publishers (consensus and smart contracts)",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Each task publisher evaluates device behaviour from submitted updates, detecting dishonesty with an assumed probability, then updates reputation. The detection method, and whether the publisher can read the encrypted updates, are not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Dishonest behaviour (reduced data or effort, low-quality or outdated parameters); detection method not given",
+      "who checks": "Task publisher",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It targets dishonest devices (less data or effort, poor or falsified updates) and gradient-based privacy leakage. Only generic dishonest behaviour is simulated, with reputation converging to 1; privacy attacks are not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "IoT devices (participants)",
+      "behaviour": "malicious",
+      "how many": "Per-population proportion randomly distributed within [0, 1] (simulation)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "free riding",
+      "named in the paper": "dishonest behaviors",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "Proportion per population randomly distributed within [0, 1]",
+      "result": "Average reputation drops early, then recovers and converges to 1 (dishonest devices removed)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "uploading low-quality data or falsiﬁed model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient-based attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation with CIFAR-10, 90 devices by default, against three incentive schemes. It reports utility, accuracy and cost per data unit; no encryption, blockchain, latency, communication, energy or gas overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Python 3.13.9 and CUDA 12.4; hardware not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "90 IoT devices by default (range up to 180)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 global rounds (FL performance plots)",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (heterogeneous-size, approximately IID split)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Random Fixed Pricing",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Exact Multileader Stackelberg Equilibrium Mechanism (EMSM)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Reputation-Based Hybrid Contract Mechanism (RHCM)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Publisher cost per unit of data contribution (monetary; unit not stated)",
+      "value": "Proposed 0.7389; RHCM 0.8222; EMSM 0.9199; Fixed 0.9792",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Iterations for pricing to converge",
+      "value": "Align after about 30 iterations; fully converge after about 75 iterations",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors propose no future work; they note simplifying assumptions. The paper shows no measured encryption or blockchain overhead, assumed detection probability, simulation-only testing, untested privacy protection and unspecified key holder.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Encryption cost is a set parameter; Paillier training and aggregation overhead is not measured",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Detection of dishonesty is modelled only as a probability; no detection method is given",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Devices in a population are assumed to have identical computing capability and data set size",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated only by simulation, with an approximately IID split of CIFAR-10",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy rests on Paillier encryption, but no key holder or decryption step is described",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Each task publisher alone judges device behaviour, which drives reputation and removal",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus and contract costs are reduced to a constant; blockchain performance is not evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Publisher pricing analysis assumes followers are fully rational, although devices are modelled as boundedly rational",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

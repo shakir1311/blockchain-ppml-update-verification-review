@@ -1,0 +1,555 @@
+{
+ "id": "C0868",
+ "kind": "design",
+ "title": "A secure cross-domain federated learning scheme based on blockchain fair payment",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-domain federated learning; no specific IoT application stated",
+  "learning arrangement": "central server, with a central server in each domain for cross-domain trust",
+  "ledger type": "not stated",
+  "platform": "Ethereum 2.0 with Solidity smart contracts; payment based on Bitcoin timed commitments",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local, but model updates reach the central server with no described protection. Reputation values are secret-shared; zero-knowledge proofs hide a secret; ECC key pairs are generated. Key holders are mostly not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; data owners train locally without sharing data",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "attackers holding fewer than the threshold of trustworthiness (reputation) fragments",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifier of the task completion proof; the client's secret sk and task output content are not revealed",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "each client and the central server hold their own private keys",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers client public keys, records hashes and zero-knowledge proofs of task completion, carries reward commitments and penalties, supports reputation updates, and synchronises the federation through smart contracts.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client public keys",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task completion proof: hash of the updated local model and zero-knowledge proof",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Payment transactions (TxCommit, TxOpen, TxFine) with reward amounts",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client reputation values (on-chain storage not explicit)",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A central server must be trusted to aggregate readable updates, score contributions and verify work; domain central servers handle and share reputation values. Payment penalties guard only against the server failing to pay.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central server of each domain (splits and observes trust values)",
+      "for what": "both",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The central server verifies updates and task completion, and receives the models in readable form. Clients supply a model hash and zero-knowledge proof; the server also scores each update's improvement quality.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "that the client completed the task, via model updates and the task completion proof",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "zero-knowledge proof that the client knows a secret whose SHA-256 hash equals the output hash",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "SHA-256 hash of the updated local model parameters",
+      "who checks": "the client itself; later verifier not stated",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "model improvement quality and data volume, used to weight each client's model",
+      "who checks": "central server",
+      "sees the update": "fully",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims robustness to data tampering, data and model poisoning, malicious, Sybil and delay attacks (tested in simulation), and argues that reputation fragments resist recovery and timed commitments penalise non-payment (not tested).",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attackers trying to manipulate trust weights or recover reputation from fragments",
+      "behaviour": "malicious",
+      "how many": "fewer fragments than Km (t < km)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacked client whose data is tampered with",
+      "behaviour": "malicious",
+      "how many": "one client",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Central server that does not pay as committed",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one client of 10, 20 or 50",
+      "result": "accuracy drop less than 3% (50-client scenario, abstract)",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "final accuracy about 97.2% (10), 98.5% (20), 98.6% (50 clients), Fig. 11 (attack types not separated)",
+      "page": 24,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "final accuracy about 97.2% (10), 98.5% (20), 98.6% (50 clients), Fig. 11 (attack types not separated)",
+      "page": 25,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious client",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 85.4–90.5% versus 92.1–96.7% without attack (trust weight 0.5–2.0)",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 88.0–91.0% versus 92.1–96.7% without attack",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "delay attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 90.2–93.5% versus 92.1–96.7% without attack",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "linear combination attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "central server fails to make the payment",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a GPU server with an Ethereum 2.0 network, using image datasets and 10–100 clients over 20 rounds. Reported gas 2,000–6,000 units, latency 0.75–2.50 s and computational overhead 20–100 units.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a GPU server (Ubuntu 20.04, 2 NVIDIA TITAN RTX 24GB, Python 3.8, TensorFlow 2.x, Ethereum 2.0)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 20, 50 and 100; also three domains of 10 clients",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "six organizations, each with three peer nodes",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "FEMNIST",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SCAFFOLD",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Hyperledger-based federated learning (HL-FL)",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Ethereum-based federated learning (Eth-FL)",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Data quality reputation method",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Computational ability reputation method",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Historical behavior reputation method",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://doi.org/10.5281/zenodo.15210778",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas cost",
+      "value": "2,000 / 3,000 / 4,500 / 6,000 units for 10 / 20 / 50 / 100 clients",
+      "measured on": "server",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Transaction latency",
+      "value": "0.75 / 1.00 / 1.50 / 2.50 s for 10 / 20 / 50 / 100 clients",
+      "measured on": "server",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Computational overhead",
+      "value": "20 / 40 / 60 / 100 units for 10 / 20 / 50 / 100 clients",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Convergence speed, proposed (Native) algorithm",
+      "value": "18 (MNIST), 23 (FEMNIST); unit not stated in table",
+      "measured on": "server",
+      "page": 26,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Convergence speed, optimization-based reputation method",
+      "value": "26 rounds (baselines 28–32)",
+      "measured on": "server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note deployment bottlenecks, blockchain overheads and trust-weight assumptions, and propose optimising blockchain operations, privacy protection, reputation weighting, trust alignment and GDPR compliance. Updates reach the server unprotected.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain and smart-contract overheads may limit scalability as clients increase",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "More efficient and improved privacy protection is needed",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Clients send their models to the central server with no described encryption or masking",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Real-world deployment may face compatibility, cross-domain collaboration and communication bottleneck problems",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumed reliability of cross-domain trust weights may not hold universally",
+      "who says so": "the authors: a limitation",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Optimise blockchain operations, improve privacy and address scalability of cross-domain trust alignment",
+      "who says so": "the authors: future work",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Refine these aspects and ensure regulatory and GDPR compliance",
+      "who says so": "the authors: future work",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The data-tampering experiment attacks only one client",
+      "who says so": "the evidence in the paper",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

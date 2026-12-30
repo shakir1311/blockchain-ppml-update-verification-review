@@ -1,0 +1,294 @@
+{
+ "id": "C1133",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FL-BC-SMPC-SMOTE",
+   "page": 16,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 6,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Smart contract on Hyperledger Fabric, which decrypts and averages the clients' partial sums",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir's Secret Sharing (threshold t = K-1)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Shares of a single update are never joined in the protocol; K-1 colluding clients could reconstruct it",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "RSA-2048 public-key encryption of the shares",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Only the intended recipient client decrypts its share with its private key",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 2,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "One ordering service node and 3-10 peer nodes, measured with Hyperledger Caliper; version not given",
+   "page": 14,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Raft",
+   "page": 14,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "SHA-256 hashes and IPFS content identifiers of the encrypted shares and partial sums",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Round number, content identifier and hash of the encrypted global model",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The hash of each encrypted partial sum fetched from IPFS is compared with the on-chain hash; a mismatch aborts the aggregation",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The encrypted shares are verified with blockchain hashes and signatures such as ECDSA",
+    "who": "not stated",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "APTOS 2019 Blindness Detection",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "Blockchain latency at 10 clients: average 0.32 s, maximum 2.09 s",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "18.9 TPS at a send rate of 20 TPS (3-10 clients)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Measured as CPU use, not time: maximum 0.87% (3 clients) to 3.27% (10 clients)",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "Measured as traffic rate: inbound 4.51 to 7.10 MB/s, outbound 2.49 to 3.14 MB/s (3 to 10 clients)",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "Memory: maximum 0.12-0.18 MB, average 0.12-0.17 MB",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clinics train retinal image models locally with SMOTE and split updates into Shamir shares encrypted for each recipient; a Hyperledger Fabric contract checks hashes of the partial sums stored on IPFS and averages them.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On APTOS 2019, accuracy peaked at 91.65% with ResNet-18 and 90.08% with EfficientNet-B0, compared with 70.88% for ResNet-18 without SMOTE and 52.18% for EfficientNet-B0 with differential privacy.",
+   "page": 15,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Hash logging cannot detect malicious content in shares, so poisoned updates can enter the global model.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Clients that do not contribute can stall aggregation or skew the model; no fallback exists.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "K-1 colluding clients could reconstruct the update of another client.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Explicit evaluations with non-IID data were not conducted.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Privacy should be quantified through attack simulations such as model inversion and poisoning.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Scalability should be validated with larger cohorts, for example 20-50 clients.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: key_holder of secret sharing",
+   "difference": "Reading 1: each participant; reading 2: nobody; sheet: coalition of K-1 clients.",
+   "decision": "Nobody: clients only sum shares of different updates, so shares of one update are never joined. Collusion is noted in the detail.",
+   "page": 6
+  },
+  {
+   "field": "methods: differential privacy",
+   "difference": "Reading 2 has a row; reading 1 and the sheet have none.",
+   "decision": "No row: noise is used only in the variant FL-BC-SMPC-DP, included for comparison; the design itself is noise-free.",
+   "page": 10
+  },
+  {
+   "field": "methods: encryption of partial sums and global model",
+   "difference": "The sheet has extra rows; the readings have none.",
+   "decision": "No rows: this encryption protects aggregates, not single updates, and the contract itself decrypts the partial sums.",
+   "page": 9
+  },
+  {
+   "field": "roles: checks the updates",
+   "difference": "Reading 1 and the sheet record it; reading 2 omits it.",
+   "decision": "Recorded: the smart contract verifies the integrity of partial sums against on-chain hashes.",
+   "page": 6
+  },
+  {
+   "field": "checks: encrypted shares",
+   "difference": "Reading 1 and the sheet have a second check of the shares; reading 2 omits it.",
+   "decision": "Kept: the text states that share integrity is verified by hashes and signatures; the verifying party is not named.",
+   "page": 7
+  },
+  {
+   "field": "costs: CPU use",
+   "difference": "Reading 1: computation time; reading 2: energy.",
+   "decision": "Computation time is the nearest category, with a note that CPU percentage was measured; energy was never measured.",
+   "page": 15
+  },
+  {
+   "field": "costs: round time and on-chain storage",
+   "difference": "The sheet lists 48 s per round and 100 KB; the readings do not.",
+   "decision": "Left out: round time is a theoretical estimate, IPFS time comes from a reference, and 100 KB is not reported as a measurement.",
+   "page": 9
+  },
+  {
+   "field": "consensus",
+   "difference": "The sheet cites PBFT for fault tolerance; the readings give Raft.",
+   "decision": "Raft: the deployed network uses it; PBFT appears only as an example in the theoretical analysis.",
+   "page": 14
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits collusion and files poisoning under attacks and non-contribution under speed.",
+   "decision": "Collusion is stated by the author; poisoning concerns missing checks of updates; non-contribution fits none of the named aspects.",
+   "page": 16
+  }
+ ]
+}

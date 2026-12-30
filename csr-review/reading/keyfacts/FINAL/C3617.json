@@ -1,0 +1,282 @@
+{
+ "id": "C3617",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 10,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Leader, selected from the miners by stake with Algorand",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Pairwise random masks (Diffie–Hellman shared keys as PRG seeds), with verifiable secret sharing of clients' private keys for dropouts",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Masks cancel in the sum; for dropped or invalid clients only, more than threshold miners of the reserve committee reconstruct the private key; the Trusted Authority generates the keys",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 8,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "Only a consortium blockchain is mentioned; no platform is named",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Algorand (stake-based leader and committee selection by verifiable random function), with majority vote of the candidate committee on the block",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Polynomial commitments to the valid local gradients",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Global gradient of each iteration; initial model parameters in the genesis block",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Initial stake distribution and stake update function in the genesis block",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Random seed for the next iteration, VRF proof of leader selection, and public training and cryptographic parameters in the genesis block",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The associated miner authenticates the client's digital signature on the uploaded masked gradient and commitment",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Candidate committee miners check that the commitment to the global gradient equals the product of the commitments to the local gradients",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 30,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR10",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "name": "20newsgroup",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "CIFAR10, 0% dropout, per iteration: 19,256 ms client side and 18,825 ms blockchain side (31,429 ms blockchain side at 30% dropout)",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "CIFAR10, 0% dropout, per iteration: 14.7 MB client side and 425 MB blockchain side",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients hide gradients with pairwise masks that cancel in the sum, a stake-selected miner aggregates them, and committee miners verify the global gradient against polynomial commitments to the local gradients stored in the block.",
+   "page": 10,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 30 clients on CIFAR10, the text reports 91.5% accuracy, against 90.8% for original federated learning and 87.3% for BlockFL; running time was below BlockFL's at dropout rates under 20%.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The scheme cannot resist poisoning attacks; this is left for future improvement.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Running time loses its advantage over BlockFL when the dropout rate rises beyond 20%.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Communication overhead remains slightly larger than that of BlockFL despite gradient compression.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "data stored on the blockchain",
+    "what": "Use of IPFS will be considered to reduce communication overhead further.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "A more efficient consensus algorithm is to be designed.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Reading 1: no particular domain; reading 2: IoT in general.",
+   "decision": "Title, abstract and introduction name no place of use for the design; IoT appears only in related work and examples of miners.",
+   "page": 1
+  },
+  {
+   "field": "iot",
+   "difference": "Reading 1: yes; reading 2: no.",
+   "decision": "Yes: clients may be smartphones, which are mobile devices, connected by wired or wireless links.",
+   "page": 3
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 and the sheet give secret sharing its own row; the sheet also lists commitments.",
+   "decision": "One row: secret sharing protects mask keys within the same protocol, not updates. The commitment serves verification.",
+   "page": 6
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: another named party; reading 2: nobody.",
+   "decision": "Nobody: masks cancel in the sum. The committee reconstructs keys only of dropped or invalid clients.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 1 adds checks proofs; the sheet adds identity management.",
+   "decision": "Both left out: no zero-knowledge proofs are used, and the signature check is recorded as checking updates.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits the stake records.",
+   "decision": "Included: the genesis block contains the initial stake distribution and stake update function.",
+   "page": 4
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 adds verification of secret shares.",
+   "decision": "Left out: it examines key shares of dropped clients, not an update, its training or the aggregation.",
+   "page": 6
+  },
+  {
+   "field": "costs",
+   "difference": "Readings give different phases or sides.",
+   "decision": "Per-iteration totals of both sides at 0% dropout taken from Tables 2 and 3.",
+   "page": 9
+  },
+  {
+   "field": "result",
+   "difference": "Readings follow the text; Fig. 6 shows original FL slightly above the scheme on CIFAR10.",
+   "decision": "Text values kept and attributed to the text; the paper's text and figure appear to swap 91.5% and 90.8%.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 files the communication overhead under cost on small devices; reading 1 separates limitation and IPFS plan.",
+   "decision": "Two rows: the paper states both, and says nothing of small devices there.",
+   "page": 9
+  }
+ ]
+}

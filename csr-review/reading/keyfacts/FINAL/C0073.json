@@ -1,0 +1,346 @@
+{
+ "id": "C0073",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "security monitoring",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 23,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 9,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "clients: each sums received shares, broadcasts the partial sum and independently computes the global model; a smart contract is named as alternative recipient",
+   "page": 12,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "additive secret sharing (SMPC)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each client holds one share and only partial sums are joined; all clients colluding would obtain only the masked update",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random mask vector added to the local update",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "only the owner knows its mask, which it later submits so that the sum of masks can be removed",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "lightweight Byzantine Fault Tolerant (BFT)-style protocol derived from Practical BFT",
+   "page": 10,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash or address of the global model",
+    "detail": "consensus hash of the global model and, when IPFS is used, its content identifier or link",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "commitment: signed SHA-256 hash of each client's unmasked local model",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "each client's proof of its masked local update",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Algorithm 5 stores the public signals (masked model, shares, commitment) with the proof; pages 5 and 23 say only hashes, commitments and proofs are stored",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "registration record with client identifier, public key and metadata",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "zero-knowledge proof",
+    "what": "that the masked model, its additive shares and the signed hash commitment derive correctly from the client's local model",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "signed hashes of the global model computed independently by each client are compared and the majority hash is accepted",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "hash of the downloaded global model is compared with the hash on the blockchain",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "other",
+    "named": "adversarial example (evasion) attacks on the classifier: FGSM, PGD and CW",
+    "attackers": "not stated",
+    "result": "Accuracy on MalImg, BiG, Malevis: PGD 98.30%, 98.93%, 95.72%; FGSM 98.57%, 99.16%, 96.08%; CW 90.26%, 90.85%, 85.44%",
+    "page": 25,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 20,
+   "page": 23,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MalImg",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "Microsoft BIG 2015",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "Malevis",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "proof generation 180 ms and proof verification 5 ms per client",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "151.0 MB upload per client and 3,020 MB total per round with 20 clients (baseline 15.0 MB and 300 MB)",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "6.20 s per round with 20 clients (baseline 4.80 s); 1.95 s with 3 clients (baseline 1.12 s)",
+    "page": 24,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "7.0 GB memory per node with 20 clients (baseline 5.4 GB); highest 8.0 GB with 9 clients",
+    "page": 24,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients train vision transformers on malware images, mask and additively share their updates for serverless aggregation, while blockchain nodes verify zero-knowledge proofs of the masked updates and agree on the global model hash.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With three clients, accuracy was 98.30% on MalImg, 98.93% on BIG 2015 and 95.72% on Malevis, against 98.38%, 99.42% and 95.82% for federated adversarial training with central aggregation.",
+   "page": 21,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "Aggregation needs all clients to take part; one missing share can stall it, and dropout handling is not implemented.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Full-mesh secret sharing is prohibitive for low-bandwidth, battery-limited clients.",
+    "kind": "limitation",
+    "page": 23,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Cryptographic operations and blockchain transactions increase communication and computation overhead.",
+    "kind": "limitation",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Optimise SMPC protocols, consensus and communication efficiency for large-scale deployments.",
+    "kind": "future work",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "cost on small devices",
+    "what": "Design lightweight ViT variants and decentralised aggregation for edge and IoT devices with limited resources.",
+    "kind": "future work",
+    "page": 27,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Apply the framework in real-time cloud and enterprise settings against emerging, unseen malware families.",
+    "kind": "future work",
+    "page": 27,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "iot",
+   "difference": "Reading 1 yes, reading 2 no",
+   "decision": "Yes: the intended deployment is stated as edge servers, enterprise endpoints and mobile-class devices.",
+   "page": 23
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list the zero-knowledge proof as a concealing method; reading 2 does not",
+   "decision": "Left out: the proof accompanies an already masked update as evidence, so it is a check.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists other encryption of shares and local raw data",
+   "decision": "Left out: 'encrypted shares' means the additive shares; no separate cipher is given, and keeping data local is no technique.",
+   "page": 9
+  },
+  {
+   "field": "methods: key_holder of secret sharing",
+   "difference": "Reading 1 each participant, reading 2 nobody",
+   "decision": "Nobody: shares of a single update are never joined; only partial sums over all clients are combined.",
+   "page": 9
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits combining the updates and recording the training",
+   "decision": "Both kept: a smart contract may receive and add partial sums; the ledger records hashes, commitments and proofs.",
+   "page": 10
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits update commitments and masked updates",
+   "decision": "Both kept: commitments go to the blockchain, and Algorithm 5 stores public signals containing masked model and shares, despite contrary prose.",
+   "page": 8
+  },
+  {
+   "field": "checks: zero-knowledge proof",
+   "difference": "Reading 2 records correct training; reading 1 records both; the sheet records integrity",
+   "decision": "Integrity only: the three circuit constraints cover masking, sharing and commitment, not the training itself.",
+   "page": 8
+  },
+  {
+   "field": "checks: global model hashes",
+   "difference": "Reading 2 integrity of the update; reading 1 and the sheet correct aggregation",
+   "decision": "Correct aggregation: independently computed global models are compared by hash and the majority hash is accepted.",
+   "page": 12
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 lists none; reading 1 and the sheet list FGSM, PGD and CW",
+   "decision": "Kept as one 'other' row: Table 14 reports accuracy under these evasion attacks; no poisoning or privacy attack is run.",
+   "page": 25
+  },
+  {
+   "field": "costs: memory",
+   "difference": "Reading 1 gives 8.0 GB (9 clients), reading 2 gives 7.0 GB (20 clients)",
+   "decision": "Both are in Table 7; the 20-client value is the main one for consistency, and the maximum is noted.",
+   "page": 24
+  },
+  {
+   "field": "clients",
+   "difference": "Readings quote Table 9 or the traffic sentence placed on page 24",
+   "decision": "20 confirmed; the traffic sentence stands on page 23, not 24.",
+   "page": 23
+  }
+ ]
+}

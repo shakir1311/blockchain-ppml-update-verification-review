@@ -1,0 +1,409 @@
+{
+ "id": "C2754",
+ "kind": "design",
+ "title": "Privacy-Preserving Federated Learning Framework for Open Radio Access Networks (ORAN)",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Open RAN (ORAN) base stations in Beyond 5G/6G networks",
+  "learning arrangement": "Decentralised: blockchain-based FL with an aggregator rApp randomly selected each round",
+  "ledger type": "consortium",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model updates are additively masked with elliptic-curve-derived pairwise values, hiding them from the aggregator and eavesdroppers; mask commitments are encrypted to the aggregator. Training data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the aggregator rApp, intruders and man-in-the-middle attackers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the xApps and aggregator jointly: each mask needs contributions from all xApps and the aggregator; each xApp computes its own",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "parties other than the selected aggregator (mask commitments, encrypted under its public key)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the selected aggregator rApp",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A Hyperledger Fabric consortium chain relays and records parameters, masking commitments, masked models and aggregated models, supports aggregator selection, and lets participants verify aggregation; the aggregator rApp does the combining.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Elliptic curve domain parameters",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial ML models",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed EC points (R0, Ri) with round identifier",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted and signed mask commitments (M2)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of participating xApps and their contributions",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Masked local models with model commitments and signatures (M3)",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated model and aggregator commitment",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "List of xApps that sent incorrect masked models",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumption. The design relies on the selected aggregator to validate masked models and name offenders, on the consortium ledger staying immutable, and on management nodes distributing initial models.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Selected aggregator rApp",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium blockchain network (its nodes)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator cross-checks mask commitments and validates masked models against commitments without seeing plain updates; xApps can check the aggregated model against the summed commitments. No quality or poisoning check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Pairwise mask commitments of operators match (equation 6)",
+      "who checks": "the selected aggregator rApp",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Masked model is consistent with the model commitment and the earlier mask commitments, i.e. the committed masks were used (equation 11)",
+      "who checks": "the selected aggregator rApp (the paper also says individuals in the network can)",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "EC point of the aggregated model matches the sum of the operators' commitments",
+      "who checks": "all xApps in the network",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claimed: protection against inference and deep-leakage attacks, detection of wrong aggregation and wrong masks, and tamper-proof records. Only deep leakage (DLG, iDLG) is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregator",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "xApps (base station workers)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "External adversary (intruder, man-in-the-middle, AD in the formal analysis)",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "deep leakage attack, DLG",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "a man-in-the-middle attacker; share not stated",
+      "result": "Training image not recovered from masked updates within 70 iterations; reconstructed from unmasked traditional FL (Fig. 7)",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "improved DLG (iDLG)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "a man-in-the-middle attacker; share not stated",
+      "result": "Masked: image not recovered within 70 iterations; unmasked: reconstructed in fewer iterations than with DLG (Fig. 7)",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious model aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious xApps using different masking values",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized alterations",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "obtaining the secret data / session key from exchanged messages (ROR analysis)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Hyperledger Fabric prototype on one server, with 2–5 base stations, compared accuracy, precision and recall with traditional FL and tested deep leakage resistance. No time, communication or other overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Prototype on a server (20 CPU cores, 128 GB RAM) with a Hyperledger Fabric network",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 to 5 base stations",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "5G-NIDD (DoS, port scan and benign traffic)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR100 (deep leakage experiment)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional FL sharing unmasked models",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitation of their design; they propose extending it to public blockchains. The paper shows no overhead measurements, at most five base stations, and only deep leakage attacks tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "No time, communication or ledger overhead is reported; performance results are accuracy, precision and recall",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only deep leakage attacks are tested; aggregator and xApp misbehaviour are argued, not run",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The check on a participant's update covers consistent use of masks, not the quality of the model",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The selected aggregator performs the validation of the masked models and names offending xApps",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Improve the framework to operate in public blockchain networks",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

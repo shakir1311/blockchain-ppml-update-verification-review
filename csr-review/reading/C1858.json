@@ -1,0 +1,566 @@
+{
+ "id": "C1858",
+ "kind": "design",
+ "title": "Privacy-Preserving Approach to Edge Federated Learning Based on Blockchain and Fully Homomorphic Encryption",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "edge federated learning (no specific application domain stated)",
+  "learning arrangement": "central server with edge servers; a randomly selected edge server aggregates each round",
+  "ledger type": "private blockchain",
+  "platform": "Solidity smart contract deployed on a private blockchain using Truffle",
+  "consensus": "Proof of Authority (modified: central server picks the aggregating edge server)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "CKKS encryption hides local model parameters from the central server and edge servers; each edge server keeps its own key. Identification results are encrypted under a second key pair shared with the central server.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central server and edge servers (CKKS-encrypted local model parameters)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each edge server j holds its own key pair (pk_y, sk_y)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "edge servers, which decrypt the global model with sk_y (the aggregator is itself an edge server)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "parties other than the central server and edge servers holding the key (Euclidean distances and computation time)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "central server and the edge server concerned (pk_x, sk_x)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records encrypted parameters, global models and transactions for audit, holds public keys, takes deposits, and runs a smart contract computing identification data; aggregation is done by a selected edge server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Genesis block: initial global model parameters and training settings",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Edge servers' public signature keys",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted local model parameters of each edge server (signed transactions)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated global model for each round",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hessian vector product for the round",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted identification results (Euclidean distances) and local computation time",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central server is assumed trustworthy though curious; a selected good edge server must validate and aggregate correctly; SGX must secure computation; edge servers must not all collude against one.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Central server (registers servers, verifies signatures, picks the aggregator, identifies and removes malicious servers)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Randomly selected good edge server (validator, aggregator, block packer)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Intel SGX trusted hardware",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge servers as a group (not fully colluding)",
+      "for what": "privacy",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The central server and selected edge server verify signatures on encrypted transactions. An SGX-backed contract on each edge server measures update deviation from a prediction; the central server clusters these distances. Aggregation is not verified.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA signature on the encrypted model parameter transaction",
+      "who checks": "central server",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Second validation of the transactions before aggregation",
+      "who checks": "randomly selected good edge server",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance between actual and predicted gradient update, averaged over N rounds and clustered",
+      "who checks": "smart contract on each edge server computes the distance; central server classifies (sees distances only)",
+      "sees the update": "partly",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Computation time and signature of the uploaded identification results, to ensure the computation was genuine",
+      "who checks": "central server, relying on SGX time proof",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, backdoors, inversion, tampering, collusion and single-point failure. Only untargeted, label reversal and backdoor attacks are tested, with 10–70% malicious edge servers.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious edge servers",
+      "behaviour": "malicious",
+      "how many": "not stated as a bound; 10%–70% tested; privacy analysis considers k < n colluding",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Central server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "untargeted (non-targeted) attack, arbitrary updates",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50%, 70% of edge servers",
+      "result": "100% identification; accuracy 96.97–97.05% (MNIST), 77.63–78.10% (Fashion-MNIST)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "label reversal attack (label-flipping)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50%, 70% of edge servers",
+      "result": "100% identification; accuracy 97.00–97.06% (MNIST), 77.72–78.81% (Fashion-MNIST)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 30%, 50%, 70% of edge servers",
+      "result": "100% identification; accuracy 96.97–97.04% (MNIST), 77.83–78.13% (Fashion-MNIST)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "scaling attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy leakage / inversion from model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "conspiracy attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "pretending to be good edge servers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "uploading forged data or not uploading data (identification stage)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point failure attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "malicious data tampering attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious aggregation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments on one GPU server with 100 edge servers, MNIST and Fashion-MNIST, against FedAvg, Krum, FLTrust and Paillier. Measured accuracy, identification, encryption time, throughput and communication cost.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: Ubuntu 20.04, Intel E5-2640 CPU, six GTX1080T GPUs, 256G RAM; private blockchain",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 edge servers (20–100 in timing tests)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg (no attack), Krum, FLTrust",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Paillier encryption",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption/decryption time, CKKS vs Paillier, MNIST (20–100 servers)",
+      "value": "45–53% faster",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption/decryption time, CKKS vs Paillier, Fashion-MNIST",
+      "value": "37–45% faster",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Blockchain throughput with identification, MNIST",
+      "value": "3.21–3.73 transactions per second (20–100 devices)",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain throughput with identification, Fashion-MNIST",
+      "value": "2.60–2.97 transactions per second (20–100 devices)",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Throughput drop from malicious identification at 100 devices",
+      "value": "6%",
+      "measured on": "server",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Single-round communication cost versus FedAvg (100 edge servers)",
+      "value": "large; number not stated in text",
+      "measured on": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total experiment time",
+      "value": "about 2 h",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Resource utilisation",
+      "value": "CPU about 28%, memory about 30%, GPU about 99%",
+      "measured on": "server",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Communication cost is high; the central server is assumed trustworthy; testing is simulated on one server with simple datasets. The authors propose schemes with lower communication cost and higher security.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Communication cost is large due to ciphertext length, ledger size and number of edge servers",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The central server is assumed trustworthy (though curious)",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Design schemes with lower communication costs and higher security",
+      "who says so": "the authors: future work",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Proof of Authority weakens the blockchain's decentralisation",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "With n−1 colluding edge servers, a good server's parameters can be derived from the aggregate",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Data are split randomly and uniformly among simulated edge servers; non-IID data are not set up",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs are measured on a multi-GPU server, not on edge devices",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Accuracy fluctuates briefly when poisoning starts, before malicious servers are removed",
+      "who says so": "the evidence in the paper",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

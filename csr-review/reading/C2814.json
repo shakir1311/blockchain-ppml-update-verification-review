@@ -1,0 +1,308 @@
+{
+ "id": "C2814",
+ "kind": "design",
+ "title": "Multi-Region Asynchronous Swarm Learning for Data Sharing in Large-Scale Internet of Vehicles",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Internet of Vehicles (traffic sign data sharing)",
+  "learning arrangement": "decentralised swarm learning, hierarchical multi-region (RSU/BS edge nodes, no central server)",
+  "ledger type": "hierarchical blockchain: DAG sub-chains per region plus PBFT main-chain (permissioned)",
+  "platform": "not stated",
+  "consensus": "simple PoW on DAG sub-chains (RSUs); PBFT on main-chain (BSs)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No concealment of updates is designed. Vehicles share models rather than raw data, and signatures and hashes give integrity only. Models are recorded in the DAG in readable form, with no encryption, masking or noise.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "RSUs, BSs and other vehicles",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records all model sharing as DAG sites, links sites for verification and aggregation, and records and validates cross-regional sharing on a PBFT main-chain. It holds models, hashes, addresses and signatures.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Sites: vehicle model ω′, request vectors with vehicle and RSU blockchain addresses, tip hashes, signature",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Main-chain blocks: hashes of CR site and two tips, region, BS signature",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is placed in RSUs, which evaluate accuracy and add sites, and in the BS majority running PBFT on the main-chain. Nothing claims that nobody needs to be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "RSUs (validate sites, evaluate accuracy on small dataset D0)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "BSs forming the PBFT main-chain",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "RSUs check each uploaded site and score its accuracy on a small dataset, and vehicles check tips and pick them by accuracy. BSs validate cross-regional sites via PBFT. Signatures protect integrity. Checkers read the model in full.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy of uploaded model on small dataset D0, used as benchmark for tip selection",
+      "who checks": "RSU",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy-weighted selection of tips to aggregate",
+      "who checks": "vehicle",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "request integrity via vehicle signature",
+      "who checks": "RSU/BS",
+      "sees the update": "fully",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity of cross-regional site using the main-chain block, with invalid identities isolated",
+      "who checks": "BSs via PBFT",
+      "sees the update": "partly",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist poisoning and malicious vehicles, and it covers invalid identities and single-point failure. Only poisoning was tested: with 10% poisoners MASL stayed accurate, and above 40% performance dropped sharply.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious vehicles that poison their local data",
+      "behaviour": "malicious",
+      "how many": "10% to over 40% in tests; proportion δ in the analysis",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, and varied proportions up to over 40%",
+      "result": "MASL avoids the impact at 10%, while FL and BlockFL do not converge. Performance drops significantly above 40%.",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "vehicles with invalid identities",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point failures",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with 100 vehicles in two regions on GTSRB with LeNet, compared with five baselines, plus a hardware testbed of 2 servers and 10 onboard computers. Communication cost was measured as a trend only, with no numbers. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation platform, plus hardware testbed with two servers and ten onboard computers",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 vehicles in simulation, 10 onboard computers in testbed",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Traffic Signs Pre-processed (GTSRB), LeNet CNN",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL, BlockFL, DAG-FL, PermiDAG, WU-layered FL",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication cost per iteration versus p (CR share)",
+      "value": "increases with p; no numbers in text",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication cost versus number of vehicles",
+      "value": "slight increase for MASL; larger for DAG-FL, PermiDAG, BlockFL",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The paper has no explicit limitations or future-work section. The evidence shows accuracy falling above 40% poisoners, convergence that is not the fastest, only poisoning tested, and costs without device-level numbers.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "MASL degrades significantly when poisoners exceed 40%",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Convergence is not the fastest, and more cross-regional sharing raises latency and communication cost",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only poisoning is tested; identity attacks and other attacks are not evaluated",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Models are shared without any stated concealment of updates",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

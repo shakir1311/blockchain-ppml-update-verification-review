@@ -1,0 +1,517 @@
+{
+ "id": "C3996",
+ "kind": "design",
+ "title": "Secure Hierarchical Asynchronous Federated Learning with Shuffle Model and Mask-DP",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT and Internet of Vehicles; tested partly on an IoMT heart disease data set",
+  "learning arrangement": "hierarchical, asynchronous (training nodes, gateways, committee)",
+  "ledger type": "consortium blockchain",
+  "platform": "not stated",
+  "consensus": "PBFT among committee nodes"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Masks hide individual updates from gateways and committee; Paillier encryption under the committee's key hides them from gateways and other trainers; the global model is encrypted for trainers; shuffling and dummy layers add anonymity and privacy.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "gateways and committee nodes (masks cancel only in the group sum)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "gateways and other training nodes",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "committee nodes (shared Paillier private key usk); they aggregate and decrypt",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "everyone except training nodes (and the committee that computes it)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "training nodes (shared private key csk)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "committee nodes (link between messages and training nodes)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "gateway (performs the shuffle)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "the server side at aggregation (layer subsampling with Gaussian dummy layers)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A consortium blockchain holds the initial model and rewards, gateways' encrypted group updates, the encrypted global model and scores, passing them between parties and restricting access to authorised nodes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "initial global model w0",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "rewards",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted group updates uploaded by gateways",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "gateway signatures on the updates",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted global model of each turn",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "scores of the group updates",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hyperparameters",
+      "personal data": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Gateways must follow the protocol honestly though curious; committee nodes must reach honest consensus on scores and hold the decryption key; the primary committee node scores and aggregates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "gateways",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "committee nodes (PBFT majority; threshold not stated)",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "primary committee node",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "committee nodes holding the shared private key",
+      "for what": "privacy",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The primary committee node decrypts each gateway's group update, scores its test accuracy and delay; other committee nodes re-score and agree by PBFT. Stale updates are discarded; gateways sign uploads.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "test accuracy of each decrypted group update on Dtest, weighted with delay",
+      "who checks": "primary committee node",
+      "sees the update": "fully",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "scores of the group updates, re-computed and agreed by PBFT",
+      "who checks": "other committee nodes",
+      "sees the update": "fully",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "staleness: delay above τmax",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "gateway's signature on its uploaded update (verification step not described)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist inference, reconstruction, poisoning, malicious committee behaviour and collusion. Only Byzantine behaviour by 20% or 40% malicious training nodes is tested; the attack type is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "training nodes",
+      "behaviour": "both",
+      "how many": "not stated (tests use 0, 0.2, 0.4; n−1 collusion considered)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "gateways",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "committee nodes",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data reconstruction attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning / Byzantine attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "χ = 0.2 and 0.4 of training nodes",
+      "result": "MNIST, χ=0.4: accuracy above FedAvg by 12.75%, PBFL 34.26%, PPAFL 16.62%, RAFLS 5.07%",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "discarding local updates (malicious committee nodes)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "release a malicious global model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "N−1 collusion attacks among training nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "gateway and committee node collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "privacy threats from external nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python/PyTorch experiments on one PC with three data sets, 20 training nodes, 10 committee nodes, 50 rounds, against seven baselines. No time, communication or other overhead was measured; only computational complexity is compared.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "one computer (Intel i5-12400F, NVIDIA 3060Ti), Python 3.9, PyTorch 2.1.0",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 training nodes",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 committee nodes",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Heart Disease",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FedAvg",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSDP",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "MSFL",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFL",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPAFL",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RAFLS",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors admit high Paillier computation cost and IID-only experiments; they propose reducing cost and handling non-IID data. The paper also shows no measured overhead and no privacy attack tests.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Paillier encryption causes high computational overhead; authors plan to reduce it under the same security assumptions",
+      "who says so": "the authors: a limitation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Only IID data used; effect of non-IID data not considered, left for future aggregation design",
+      "who says so": "the authors: a limitation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack experiments only vary the share of malicious nodes for Byzantine resistance; no privacy attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Gateways are assumed honest-but-curious, following the protocol and submitting correct results",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Scoring relies on a globally shared test data set held for the committee",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Overhead is compared only as computational complexity, where the scheme is significantly higher than most; no timings reported",
+      "who says so": "the evidence in the paper",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

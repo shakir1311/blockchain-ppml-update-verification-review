@@ -1,0 +1,526 @@
+{
+ "id": "C1028",
+ "kind": "design",
+ "title": "BeDaSH+: A Comprehensive Framework for Blockchain-Enabled Data-Driven Telehealth Security With Federated Learning, TinyML, and GDPR Compliance",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Telehealth / Internet of Medical Things (wearable ECG monitoring)",
+  "learning arrangement": "central server (FedAvg aggregator across three hospital nodes)",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "Hyperledger Fabric 2.5.15",
+  "consensus": "RAFT (crash fault tolerant)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Health data are AES-256-GCM encrypted against the cloud; raw ECG stays on hospital nodes. Model updates reach the aggregator unprotected, with no differential privacy. Caregiver identity is committed; patient PII is kept off-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "aggregator and channel eavesdroppers (ECG stays on each hospital node; only weight updates are sent)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "cloud storage provider (AES-256-GCM per-packet keys)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not the cloud; key derived per packet after TCN inference on the wearable",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "raw data",
+      "from whom": "interceptors on the upload path to cloud storage",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "any holder of fewer than three of the five shares of the patient storage key",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "any three of: primary hospital, legal notary, patient device, insurer, regulator",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "the verifier of caregiver access requests",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "caregiver (private witness on the caregiver device)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "identity",
+      "from whom": "readers of the chain (patient PII off-chain, only a chameleon commitment on-chain)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "GDPR controller (ECDH trapdoor key)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A Hyperledger Fabric ledger handles caregiver access control, session logging and erasable PII commitments, not federated learning. It holds transactions with patient and caregiver IDs, caregiver commitments, session seeds and chameleon commitments.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Transaction records: type, patient ID, caregiver ID, session seed, timestamp",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Caregiver identity commitments and authorised-commitment list per patient",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-session PRNG seed",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Chameleon hash commitment to off-chain patient PII",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is needed in the crash-fault-only RAFT orderers, certified consortium members, the GDPR controller holding the trapdoor key, fewer than three colluding key custodians, and implicitly the aggregator that receives updates.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "RAFT orderer nodes (majority; none Byzantine)",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consortium members certified by Fabric MSP",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "GDPR controller holding the ECDH trapdoor key",
+      "for what": "correctness",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Shamir key custodians (hospital, notary, patient device, insurer, regulator): fewer than three colluding",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Federated learning aggregator",
+      "for what": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No party verifies model updates, local training or aggregation. The zero-knowledge scheme checks caregiver authorisation only, and the chain integrity check concerns ledger records, not updates.",
+   "tables": {
+    "Checks": []
+   }
+  },
+  "r5": {
+   "answer": "Claims cover eavesdropping, replay, impersonation, collusion, ledger tampering and unauthorised erasure. Only forged caregiver proofs and two-share key reconstruction are tested. Gradient inversion and Byzantine orderers are acknowledged as undefended; poisoning is not addressed.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Dolev-Yao network adversary (intercepts, replays, impersonates, submits fraudulent erasure requests)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Terminated caregivers and colluding caregivers",
+      "behaviour": "malicious",
+      "how many": "two caregivers in the collusion case; otherwise not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversary with access to federated learning gradient updates",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Impersonation (forged proof)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "100 simulated attack trials; share not stated",
+      "result": "100/100 blocked; 0 identity leaks",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "100 simulated attacks; share not stated",
+      "result": "100/100 blocked",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Reconstruction from fewer than three Shamir shares",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "all 10 two-of-five share combinations",
+      "result": "10/10 failed (blocked)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Blockchain tamper",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Fraudulent erasure requests / unauthorized commitment mutation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model inversion / gradient inversion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Byzantine (malicious) orderer nodes",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on one Windows machine with three simulated hospital nodes, MIT-BIH ECG and a Docker Fabric test network. Microcontroller figures are scaled estimates. Fabric commit (63.3 ms) dominates latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one Windows 11 AMD64 machine (16 CPUs, 7.47 GB RAM); Fabric 2.5.15 in Docker on WSL2; Cortex-M4 figures scaled, not measured",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 simulated hospital nodes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "Two-organisation RAFT network; number of nodes not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIT-BIH Arrhythmia ECG, records 100–118 split over three nodes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BeDaSH (Ethereum, LSTM)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-HMChain (qualitative capability coverage only)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Representative blockchain-FL healthcare system from the survey [14] (qualitative)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Fabric block commit latency",
+      "value": "63.3±4.1 ms",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "End-to-end latency (two paths summed analytically)",
+      "value": "66.0 ms at N=10; 68.4 ms at N=200",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Cryptographic pipeline latency and throughput (N=10)",
+      "value": "P50 2.7 ms; 317.5 TPS",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Federated learning round time",
+      "value": "5.7–7.4 s; median 5.8 s",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "TCN INT8 key generation latency and energy (scaled Cortex-M4 estimate)",
+      "value": "1.75±1.04 µs; 0.06 µJ",
+      "measured on": "simulation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZK proof generation and verification time",
+      "value": "1.19 ms; 0.46 ms",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZK proof size",
+      "value": "265 bytes",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Chameleon hash erasure time per patient",
+      "value": "449.6±71.7 µs",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Key gaps: no formal gradient privacy or update checking, scaled rather than hardware measurements, single-database simulation, crash-only consensus and split latency measurement. Future work includes differential privacy, hardware tests, Byzantine ordering and post-quantum primitives.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "No formal gradient privacy against inversion; differential privacy is future work",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "TinyML latency and energy are scaled estimates; no Cortex-M4 hardware measurement",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "One database split over three nodes on one host; ECG only; cross-institutional validation needed",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "RAFT tolerates crashes only; Byzantine fault-tolerant ordering is future work",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Zero-knowledge techniques cover caregiver identity, not model updates or training",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Latency paths measured separately and summed; TLS handshake not measured",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The transaction algorithm puts patient and caregiver IDs in on-chain transactions despite the off-chain PII claim",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Migrate ZK and chameleon hash constructions to post-quantum primitives",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

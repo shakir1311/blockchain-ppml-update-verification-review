@@ -1,0 +1,332 @@
+{
+ "id": "6934",
+ "kind": "design",
+ "title": "Integration of federated machine learning and blockchain for the provision of secure big data analytics for Internet of Things",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Pharmaceutical/healthcare supply chain IoT (edge computing)",
+  "learning arrangement": "central AI server (edge-based) with optional TTP distribution; or peer-to-peer; federated",
+  "ledger type": "private blockchain of selected edge nodes",
+  "platform": "Simulated in Cooja and NS-3 (no real platform); Caffe models; ssdeep",
+  "consensus": "Proof-of-Work (assumed)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local weights are sent to the AI server under TLS with a symmetric key shared by trainers and server, so the server can read them. Only one-way fuzzy hashes of models go on the blockchain; training data stays local.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "network eavesdroppers (not the AI server)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "trainers and AI server share the symmetric key",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "blockchain readers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain keeps an immutable record of local and global models, via fuzzy hashes, so tampering or poisoning is detected. Smart contracts and a TTP are mentioned. Fuzzy hashes and FedAvg models are stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "fuzzy hashes of local/global models",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "federated (FedAvg) models",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A Trusted Third Party controls access and distributes the model. The AI server merges updates and holds the shared key. Edge nodes are assumed to build up trust in each other.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Trusted Third Party",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "AI server (aggregator, shares symmetric key)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Fuzzy-hash comparison of consecutive models against a similarity threshold flags poisoning. The checker sees only hashes, not the weights. Blocks are validated by edge nodes. Hashes on-chain also give integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "fuzzy hash difference between subsequent/benign models versus threshold",
+      "who checks": "comparison of hashes recorded on blockchain (edge nodes/FL entities)",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "model hash immutably recorded to detect later alteration",
+      "who checks": "blockchain",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to mitigate model and data poisoning and trojan backdoors via fuzzy hashing and blockchain immutability. Tested by simulated trojan models (three cases) and simulated fake transactions; all attacks detected with 12 or more nodes. Attacker share not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "attacker controlling local training or model weights of one or a few devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious edge node injecting fake transactions",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (model replacement)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Fuzzy-hash similarity to benign 91/93/97%; thresholds 9/7/3%; all detected with 12+ edge nodes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "trojan attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Face, age, speech trojan models compared to benign via ssdeep; thresholds 3, 7, 9",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "altering hash values on blockchain",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "fake transaction injection by malicious node",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Attack success falls with more edge nodes; all detected at 12 nodes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation only in Cooja and NS-3 with 30 edge nodes, 4 requesters, 60 s, 10 runs, compared with a baseline without FL, contracts or fuzzy hashing. Reports lower delay, energy and packet overhead. No code given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation in Cooja and NS-3 with 6LoWPAN; no real devices",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "4 requesters",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "30 edge computing nodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Trojaned face, age and speech models (Caffe)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "baseline: same transaction flow without FL, smart contracts, fuzzy hashing",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "packet overhead, 5 nodes (proposed)",
+      "value": "800 kB vs baseline 1320 kB",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "end-to-end delay, query-based store",
+      "value": "baseline worst case 33 ms more",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy consumption",
+      "value": "significantly lower than baseline (no number)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note threshold optimisation is needed and plan real-world industrial case studies. Evidence shows only simulation, a shared-key server that reads weights, a trusted third party, and no attacker share given.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "apply architecture to real-world industrial case studies",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "threshold values must be optimised per data set",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "TTP adds cost and latency",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "standard blockchain platforms not used; only simulation",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

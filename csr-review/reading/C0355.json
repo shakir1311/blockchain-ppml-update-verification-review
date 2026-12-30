@@ -1,0 +1,496 @@
+{
+ "id": "C0355",
+ "kind": "design",
+ "title": "Blockchain-enabled differentially private federated learning for secure and trustworthy healthcare data management",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: electronic health records across hospitals in metro, urban, town and rural tiers",
+  "learning arrangement": "central server (off-chain aggregation server, tier-aware weighting)",
+  "ledger type": "permissioned blockchain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Raft ordering service (three nodes)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw records stay local and are de-identified; updates get DP-SGD noise, are encrypted and securely aggregated so the server sees only the aggregate; links use TLS. Key holders are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "anyone who receives the shared gradients or model updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the aggregation server (individual updates are encrypted; only the aggregate is reconstructed)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties: records are de-identified and stay on the hospital's local server",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "not stated (communication between nodes, peers and orderer)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger with smart contracts logs update hashes and metadata, authenticates nodes, validates signatures, privacy budgets, TrustScore and tier quotas, and so decides which updates enter off-chain aggregation.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "SHA-256 hash of the encrypted model update",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "node identity",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "privacy budget used and privacy accounting metadata",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "summarised local training statistics (loss, sample count)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "deployment tier of the node",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "signed transaction (node signature over the metadata)",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trust scores",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not claim trustlessness. It relies on an off-chain aggregation server, a three-node Raft ordering service (crash-tolerant only), endorsing peers, and hospitals that de-identify and apply DP-SGD locally.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "off-chain aggregation server",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "three-node Raft ordering service",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "endorsing blockchain peers",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "participating hospitals (local nodes)",
+      "for what": "privacy",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts and peers check signatures, hashes, privacy budget, TrustScore and tier quota without reading the update. Model-update validation, anomaly filtering and a verification stage are mentioned but not explained.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "node signature and SHA-256 commitment of the update",
+      "who checks": "endorsing peers / smart contract",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "privacy budget within tier limit, TrustScore above threshold, and tier quota not exceeded",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "model-update validation feeding the TrustScore; method not described",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "anomaly filtering; method not described",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "kind": "other",
+      "what is checked": "a verification stage of secure aggregation; what it verifies is not stated",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to gradient leakage/inversion, record tampering and, via anomaly filtering, poisoning. No attack is carried out experimentally, and no formal adversary model is given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious or rogue entities (raised as motivation)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poison the update information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion / gradient leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-evident logging / tamper proof",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Twenty tiered healthcare nodes, 20 rounds, compared with FedAvg, FedProx, SCAFFOLD, FedNova and blockchain-only FL; accuracy 97.12%, total latency 189.8 ms, 48.5 MB per round. Dataset is not named.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "20 distributed nodes: GPU servers (NVIDIA A100) for Tier-1/2, CPU edge servers or IoT gateways for Tier-3/rural; FL orchestration on AWS; no IoMT devices",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 (7 Tier-1, 6 Tier-2, 4 Tier-3, 3 rural)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "20 peers, plus a three-node Raft ordering service",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not named (EHR data; the paper also states no data was used)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "SCAFFOLD",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedNova",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain-Only FL / blockchain-only secure EHR systems",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total end-to-end latency",
+      "value": "189.8 ms (FedAvg 150.1 ms; Blockchain-Only FL 273.2 ms)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain processing latency",
+      "value": "67.4 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per round",
+      "value": "48.5 MB (FedAvg 42.6 MB)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "secure aggregation delay",
+      "value": "90.1 ms total",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption time",
+      "value": "28.6 ms",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "average training time (5 local epochs)",
+      "value": "29.4 s (56.8 s with 10 epochs)",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "mean waiting delay",
+      "value": "139.8 ms overall (118.4 ms Tier-1 to 161.8 ms rural)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note added latency and communication, a privacy-accuracy trade-off, and untested IoMT devices, wider datasets and privacy-budget adaptation. The paper also shows no attack experiments and a server-based aggregation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Implementation on IoMT devices is a possible extension and was not tested.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Scale-out deployment on a wider range of datasets remains untested.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Attack resistance is asserted in a comparison table; the reported experiments carry out no attack.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A server combines the updates, with no described check of its aggregate by another party.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Privacy budget adaptation is left as an extension.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "DP-SGD lowers predictive accuracy (privacy-utility trade-off).",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Processing latency and communication per round are higher than FedAvg.",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The data set is not named, and the data statement says no data was used.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

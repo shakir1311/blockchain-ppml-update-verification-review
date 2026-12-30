@@ -1,0 +1,576 @@
+{
+ "id": "7169",
+ "kind": "design",
+ "title": "A Quantum-Proof Lattice-Blockchain Federated Learning Framework for Secure Medical IoT Sensing",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "setting": "medical IoT sensing",
+  "learning arrangement": "decentralised, no central aggregator; two-tier aggregation by edge validators and an elected leader",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric v2.5",
+  "consensus": "Proof-of-Accuracy with a two-thirds supermajority vote of validators (Byzantine fault tolerant)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Each update gets Gaussian noise and is encrypted under a joint lattice key, so aggregators combine ciphertexts. The validators hold the key only as shares. How validators score an encrypted update individually is not explained.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the validators and the elected leader that aggregate, and outside observers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the M edge validators jointly, each with one threshold share; the full key is never reconstructed",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "other",
+      "from whom": "not stated (intermediate gradient computations sent to the validator ECUs over DTLS)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated (initial model and public parameters, sent by key encapsulation)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger replaces the central aggregator: its validators check updates, aggregate them and record each round. Blocks hold the global model, its aggregate ciphertext, a Merkle root of per-node updates, the leader's signature, a timestamp and the previous hash.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model of each round",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Merkle root over hashes of each node's update, node index and round",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregated global ciphertext, absorbed in the block hash and signed by the leader",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "leader's Dilithium-3 signature on the block",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "previous block hash and timestamp",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "More than two thirds of validators and of sensing nodes must be honest. The network authority sets up parameters, and validator ECUs receive offloaded gradient computations; the paper does not discuss either misbehaving in these roles.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "edge validators: fewer than one third may be Byzantine",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "sensing nodes: fewer than one third may be Byzantine",
+      "for what": "correctness",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "network authority, which with the validators sets up the cryptography and initial model",
+      "for what": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validator ECUs that receive offloaded intermediate gradient computations",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validator ECUs verify a hash tag and signature on the encrypted update, then score its loss on a shared clinical validation set. That score uses the individual update, but the paper does not say how it is read while encrypted.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "SHA3-256 authentication tag and per-node Dilithium signature on the ciphertext",
+      "who checks": "validator ECUs",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validation loss of the model with the node's update applied, turned into a quality score and compared with a threshold",
+      "who checks": "validators",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "the block, by supermajority vote before it is appended",
+      "who checks": "M edge validators",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "block header and Merkle proofs before a node adopts the new global model",
+      "who checks": "each sensing node",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to poisoning, Byzantine validators, quantum attack, forgery, tampering, replay and side channels. Only label flipping and sign flipping were tested, together, with 6 of 20 nodes malicious: resilience score 0.97.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "sensing nodes (Byzantine)",
+      "behaviour": "malicious",
+      "how many": "fewer than one third of the N nodes",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "edge validators (Byzantine)",
+      "behaviour": "malicious",
+      "how many": "fewer than one third of the M validators",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "quantum adversary",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "coordinated label flipping and sign flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% (6 of 20 nodes)",
+      "result": "resilience score 0.97; accuracy 89.7% PathMNIST, 91.5% CXR, 86.2% MIMIC-IV; no separate result per attack",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "semantic poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine validators",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "quantum attack on encryption (IND-CPA against quantum adversaries)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "signature forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampering with the encrypted update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "collision and preimage attacks on ledger hashes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "cross-round replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "timing and power side channels",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one Xeon and RTX 3090 workstation with Hyperledger Fabric and a simulated Wi-Fi network, on three clinical datasets. Latency was 0.98 ms at 20 nodes; cryptographic time is given as both 0.23 and 0.42 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server (Intel Xeon W-2245, NVIDIA RTX 3090, 64 GB RAM) with Hyperledger Fabric v2.5 and simulated IEEE 802.11ax network in NS-3 v3.38",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 in the attack test; 10 to 100 in the latency test",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 (axis of the convergence plot)",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "PathMNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "COVID-19 CXR",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIMIC-IV",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RSA-2048 FL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PQS-BFL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "AFLChain",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lattice-FL",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication latency per round, 20 nodes",
+      "value": "0.98 ms",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication latency per round, 100 nodes",
+      "value": "4.5 ms",
+      "measured on": "simulation",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "total cryptographic time (key generation 0.10, sign/encrypt 0.12, verify/decrypt 0.05 ms in Table III)",
+      "value": "0.23 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "cryptographic overhead as given in Table I",
+      "value": "0.42 ms",
+      "measured on": "server",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "compute-to-communication ratio",
+      "value": "about 0.12 (ratio, no unit)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "size of compressed ciphertext components",
+      "value": "1088 bytes",
+      "measured on": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "signature size per update",
+      "value": "3293 bytes",
+      "measured on": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors list no explicit limitations beyond honest-majority assumptions. Scoring of encrypted updates is unexplained, attack tests are narrow and costs come from a workstation. Next: energy harvesting, semantic compression, multimodal sensing and satellite networks.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "The quality check computes a loss from each node's individual update, although updates arrive encrypted; how validators read it is not explained.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only label flipping and sign flipping are tested, at one share of attackers (6 of 20).",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs come from a Xeon and RTX 3090 workstation, not from medical IoT devices.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Security and consistency hold only while fewer than one third of validators are Byzantine.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The decrypted global model is written permanently to the ledger each round.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Add energy harvesting for battery-constrained wearables.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Use semantic communication to compress gradients.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend the accuracy-based consensus to multimodal sensing and deploy over low-orbit satellite networks for remote healthcare.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

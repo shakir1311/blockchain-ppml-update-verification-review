@@ -1,0 +1,480 @@
+{
+ "id": "3270",
+ "kind": "design",
+ "title": "Blockchain-Based secure V2X communication for Privacy-Preserving vulnerable road user protections",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "V2X communication protecting vulnerable road users (pedestrians, cyclists) in smart-city ITS",
+  "learning arrangement": "Centralised-style: GNN anomaly detector trained offline on datasets and run at RSUs/OBUs; no federated learning",
+  "ledger type": "Permissioned blockchain (consortium)",
+  "platform": "Hyperledger Fabric (libsnark zk-SNARK, PyTorch Geometric, SUMO)",
+  "consensus": "PBFT in the text (f<n/3); RAFT crash-fault-tolerant in Table 7"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Identity and credentials are hidden from verifiers and eavesdroppers by zk-SNARK proofs and rotating pseudonyms. Messages are broadcast in the clear. There is no update aggregation, so no combining party. The setup key is held by a trusted third party.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "identity",
+      "from whom": "verifiers (RSUs, OBUs, validators) and eavesdroppers",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "trusted third party runs KeyGen (proving and verification keys)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "global passive eavesdroppers tracking trajectories",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "the VRU holds credential C; nobody else can link pseudonyms",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger anchors anonymous credentials and revocation handles, logs authenticated messages immutably and asynchronously, runs revocation and governance via smart contracts, and replaces the central PKI. It stores credentials, hashes and revocation data, not full CAMs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "anonymous credential C and revocation handle",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hashed evidence reports of misbehaviour",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hash anchors of messages (not full CAM)",
+      "personal data": "unclear",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "authenticated messages and proofs (Mn, proof)",
+      "personal data": "yes",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is not removed. It rests on an honest validator majority, the registration authority and KYC, the trusted third party for zk-SNARK setup, and RSUs and OBUs doing verification.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "validator consortium (honest majority)",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "trusted third party for zk-SNARK key generation",
+      "for what": "both",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "registration / credential issuer",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "RSUs, OBUs and validators verify each zk-SNARK proof for authenticity, and a spatiotemporal GNN at RSUs scores messages for Sybil, spoofing, replay and DoS. They read the message content, but the identity stays hidden.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "zk-SNARK proof of credential possession and message authenticity",
+      "who checks": "RSUs, OBUs, blockchain validators",
+      "sees the update": "fully",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "anomaly score of messages (Sybil, spoofing, replay, DoS)",
+      "who checks": "spatiotemporal GNN at RSUs/OBUs",
+      "sees the update": "fully",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Sybil, spoofing, replay, DoS, deanonymization and validator collusion are claimed. Tests cover Sybil, spoofing, replay and DoS via VeReMi-based injection, deanonymization by a trajectory-linking attacker, and 20% collusion in simulation. Other threats are argued only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "external wireless attacker (message injection only)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "compromised VRU/vehicle devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine validators",
+      "behaviour": "malicious",
+      "how many": "fewer than f of n validators (f<n/3)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "global passive eavesdropper",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "15–20% of CAM transmissions in stress test",
+      "result": "detection accuracy 97–98% vs 83–91% baselines",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "spoofing",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "part of mixed traffic, share not stated",
+      "result": "detection above 0.95 for accuracy/precision/recall/F1",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "detection above 0.95",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "DoS",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "no degradation in DoS detection under simulated high load",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "deanonymization",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "global passive correlation attacker",
+      "result": "deanonymization probability 15% vs 32% and 39% baselines",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "validator collusion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% collusion",
+      "result": "finality under 150 ms, detection probability over 97%",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "compromised RSU / key theft / side-channel leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 27,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation using SUMO with the INTERACTION and VeReMi data, run on a GPU workstation, plus device profiling on a smartphone and a wearable board. It was compared with three blockchain baselines. Latency is about 125 ms and proof generation 88 ms on a phone.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "SUMO simulation on RTX 3080 workstation; separate profiling on Snapdragon 888 phone and Cortex-A53 wearable",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "INTERACTION (VRU trajectories)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "VeReMi (attack labels)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bala et al. [27]",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Rishiwal et al. [25]",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Gebrezgiher et al. [28]",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "150 VRUs/km2 in high-density tests (20–40 and 60–100 in other tests)",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "7 validators, 4 endorsing peers (Table 7); 15 validators elsewhere",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "200 MBO optimization rounds",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "end-to-end latency",
+      "value": "125 ms average",
+      "measured on": "simulation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof generation time on smartphone",
+      "value": "84–92 ms (mean 88 ms)",
+      "measured on": "real device",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof generation time on wearable",
+      "value": "118–136 ms (mean 127 ms)",
+      "measured on": "real device",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy per proof on smartphone",
+      "value": "11.8–14.6 mJ",
+      "measured on": "real device",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "verification time at RSU/OBU",
+      "value": "24–28 ms",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof size",
+      "value": "about 3 KB",
+      "measured on": "not stated",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "p99 latency under stress",
+      "value": "192 ms",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain throughput",
+      "value": "3,200–3,850 tx/s",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note scalability to 10^5–10^6 nodes is unquantified, zk-SNARK cost on low-power devices, GNN reliance on labelled data, and simulation-only evaluation. Future work covers field tests, hardware acceleration and cross-domain trust. A trusted setup is also required.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is simulation and benchmark datasets only, so it shows feasibility, not readiness",
+      "who says so": "the authors: a limitation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "No quantified limits for 10^5–10^6 nodes; scalability results are only trends",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Few devices profiled; long-term energy not covered; hardware acceleration proposed",
+      "who says so": "the authors: future work",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "GNN needs much labelled data and degrades on new attack patterns",
+      "who says so": "the authors: a limitation",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A trusted third party is needed for zk-SNARK key generation",
+      "who says so": "the evidence in the paper",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Several threats (compromised RSU, key theft, side-channel) are rated moderate residual risk and not tested",
+      "who says so": "the evidence in the paper",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

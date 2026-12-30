@@ -1,0 +1,392 @@
+{
+ "id": "C0930",
+ "kind": "design",
+ "title": "TDML — A Trustworthy Distributed Machine Learning Framework",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Large model training over public remote computing resources (not IoT-specific)",
+  "learning arrangement": "hierarchical: data parallelism across parameter servers plus pipeline model parallelism across remote trainers; no central coordinator",
+  "ledger type": "public blockchain for task publishing and blacklist plus private blockchain for training records",
+  "platform": "not stated",
+  "consensus": "PBFT with PoS-based pool formation, trust score and VRF-based committee selection (analysed only)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Training data batches, model shards, gradients and RPC tensors are encrypted in transit or storage, but the parameter server decrypts the gradients it aggregates. Keys are exchanged between client and servers. No privacy method hides updates from the combiner.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "outsiders on the public network",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "parameter server and trainers (key exchange)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "IPFS file server and public network",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "client, shared with selected parameter servers after key exchange",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain coordinates tasks, registration and rewards, records training and validation results for traceability, and keeps a blacklist. On-chain items include task announcements, UUIDs, encrypted model shards, gradients, local models and validation results.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task announcements with timestamp, client UUID, reward budget",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted model shards and structural graph",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local gradients/models and validation results",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Blacklist of malicious nodes",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not state its trust assumptions. The design relies on the client to pick servers and decide rewards, on validating parameter servers being benign, and on an honest-majority committee for consensus.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validating parameter server (benign)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Consensus committee (below fault threshold)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Client (decides rewards)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Idle parameter servers cross-validate each local model on a test set and read it in full. K-means clustering on projected layer gradients then finds malicious trainers. A validator also replays aggregation to catch a malicious parameter server. Top-K selection filters weak models.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "local model accuracy on test dataset",
+      "who checks": "validating parameter server",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "layer gradients clustered by K-means to find malicious trainers",
+      "who checks": "validating parameter server",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "replicated aggregation compared with the suspicious parameter server's model",
+      "who checks": "validating parameter server",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "top-K best local models averaged, others discarded",
+      "who checks": "validation server",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to resist Byzantine trainers, malicious parameter servers and consensus attacks. Only zero-gradient, mean-shift and Gaussian gradient attacks were tested, and Fig. 8 shows the attackers separated from benign nodes. Consensus resistance is analytic only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "remote trainers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "parameter server",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "committee candidates",
+      "behaviour": "malicious",
+      "how many": "M=10 of pool P=30, attack probability 0.2",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Zero gradient attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Fig. 8(a): method clearly separates malicious from benign nodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Mean shift attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Fig. 8(b): clearly separates malicious from benign nodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gaussian attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Fig. 8(c): effectively separates Gaussian attacks (Σ=30I) from benign nodes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious parameter server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "consensus attack by malicious committee members",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on two GPU servers with ResNet50 on CIFAR-10 against single-node training and FedAvg, using 2, 4 and 8 data-parallel and model-shard setups. Accuracy, loss and malicious-node separation are reported. No time, communication or gas costs are reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Two GPU servers: 2x Xeon 3.4 GHz, 384 GB, 2x A6000; Xeon 3.5 GHz, 128 GB, 1 RTX8000",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 with ResNet50",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Single-node training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2, 4 and 8 data-parallel trainers",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "about 100+ epochs shown",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "epochs to reach 90% accuracy (8 DP+MP)",
+      "value": "100 epochs vs 75 epochs for others",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "FedAvg accuracy",
+      "value": "83% max",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit corrupted models can temporarily hurt convergence. Evidence shows only ResNet50 on CIFAR-10 on two servers, three gradient attacks, no cost measurements, and unencrypted updates visible to validators. No future work is stated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Corrupted local models may enter aggregation and slow convergence",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "More data-parallel groups slow convergence",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated only on ResNet50/CIFAR-10 on two servers, not a large model",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only three gradient attacks tested",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Validators read gradients and models in the clear",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

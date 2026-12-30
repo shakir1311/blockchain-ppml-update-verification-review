@@ -1,0 +1,475 @@
+{
+ "id": "C1306",
+ "kind": "design",
+ "title": "FLock: Robust and Privacy-Preserving Federated Learning based on Practical Blockchain State Channels",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning (Web 3.0 context); no IoT setting stated",
+  "learning arrangement": "decentralised: multiple aggregators in an off-chain multi-party state channel",
+  "ledger type": "public permissionless blockchain (Ethereum compatible) with off-chain state channels",
+  "platform": "Ethereum, Solidity 0.8.0; PMSBFT implemented in Go",
+  "consensus": "PMSBFT, a pipelined multi-signature BFT consensus within the state channel"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Clients' quantised gradients are Shamir secret-shared among several aggregators, hiding individual updates from them. Only a threshold of shares reconstructs a secret. The aggregate and the score sum are opened.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "the aggregators (semi-honest), who each hold only shares of each client's quantised gradient",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "a threshold of the aggregators acting together (at least t valid shares)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts publish tasks, escrow deposits and pay rewards; a multi-party state channel hosts off-chain aggregation by aggregators. Only channel creation and closing, tasks, deposits and, when requirements are met, the model reach the chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task description (requirements, expected accuracy, constraints, bonus, expiry)",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task issuer's signed deposit transaction (reward)",
+      "personal data": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "State channel create and close transactions, including the final channel state",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Final model or aggregated gradient submitted by the leader to the smart contract",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reward distribution to aggregators and clients, the latter based on their scores",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Aggregators must be semi-honest, with at most f corrupted where n≥3f+1, for privacy and consensus. Fewer than half of training clients may be malicious for poisoning robustness.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregators in the state channel (semi-honest; honest majority with n≥3f+1)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of training clients",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Aggregators jointly check share validity, that gradients are binary, and score each by Hamming distance, all on secret shares. They verify multi-signatures in consensus; the smart contract pays once the model meets accuracy requirements.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "validity of received shares against polynomial commitments (SS.Verify)",
+      "who checks": "each aggregator",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "every gradient element lies in {0,1} (probabilistic polynomial test); failing gradients are discarded",
+      "who checks": "the aggregators jointly (ΠBootstrap)",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Hamming distance to the majority gradient, giving a score that weights the update (zero beyond threshold λ)",
+      "who checks": "the aggregators jointly (ΠHM, ΠλScore)",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "aggregated multi-signature on the previous consensus message carrying the aggregated result",
+      "who checks": "non-leader aggregators (PMSBFT)",
+      "sees the update": "partly",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "whether the final model reaches the task's accuracy requirement before rewards are paid",
+      "who checks": "smart contract",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to poisoning by under 50% of clients and to inference by semi-honest aggregators, plus record immutability. Only Gaussian poisoning is tested, with 10–40% malicious clients.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Aggregators in the state channel",
+      "behaviour": "follows the rules but curious",
+      "how many": "all may be semi-honest; n≥3f+1, f the maximum corrupted",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Training clients",
+      "behaviour": "malicious",
+      "how many": "less than 50% (the threat model also says no more than 1/3 of any participants)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Corrupted participants in PMSBFT consensus",
+      "behaviour": "malicious",
+      "how many": "f < n/3",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gaussian attack (poisoning attacks)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30%, 40% of clients",
+      "result": "MNIST/LeNet best accuracy 0.9998, 0.9972, 0.9494, 0.9122; FLOD higher at 30% and 40% (0.9935, 0.9928). CIFAR-10 shown in Figure 3",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "task issuer denying published tasks and promised rewards",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "corrupted participants voting for two messages (PMSBFT safety)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one GPU server with a simulated WAN, on MNIST and CIFAR-10, against FedAvg, Median and FLOD, plus Ethereum contracts. Measured aggregation communication and time, consensus time and gas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server with simulated WAN (400Mbps, 4ms latency via tc); Xeon Silver 4314, 512GB RAM, Nvidia A100; contracts on Ethereum",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10, 50 and 100 in efficiency tests",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "channel aggregators 7, 13, 19, 25 (up to 37 for consensus and gas); Ethereum node count not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (LeNet)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10 (ResNet-20)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Median",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FLOD (accuracy and aggregation overhead)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Full secure aggregation, ResNet, 25 aggregators, 100 clients",
+      "value": "under 120 s, about 5 GB",
+      "measured on": "emulation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ΠHM communication and time, ResNet, 25 aggregators, 100 clients",
+      "value": "3983.620 MB; 78.805 s",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ΠBootstrap communication and time, ResNet, 25 aggregators, 100 clients",
+      "value": "1769.575 MB; 39.352 s",
+      "measured on": "emulation",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total aggregation, ResNet, 19 aggregators, 100 clients",
+      "value": "4357.918 MB; 79.148 s",
+      "measured on": "emulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "PMSBFT off-chain consensus time",
+      "value": "0.620 s (7 aggregators) to 13.370 s (37)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas for channel create and close",
+      "value": "227,815 gas (7 aggregators) to 558,904 gas (37)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain money cost of channel create and close",
+      "value": "$4.138 (7 participants); $7.765 (37)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Saving versus FLOD, ResNet, 100 clients, 7 aggregators",
+      "value": "76.26× less communication; about 54.16× faster",
+      "measured on": "emulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Aggregators are assumed semi-honest, data are unprotected before entering the channel, i.i.d. data are assumed, and accuracy is less stable than FLOD at high attacker shares. No future work is proposed.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Aggregators are assumed semi-honest and never deviate from the protocol",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Less stable than FLOD at 30% and 40% malicious clients",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "MPC does not protect data before it enters the channel",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The sum of client scores is revealed, traded for efficiency",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Only the Gaussian poisoning attack is tested",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Design and optimisation focus on i.i.d. data",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Bootstrap and Hamming distance steps dominate cost, which grows with gradient size",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

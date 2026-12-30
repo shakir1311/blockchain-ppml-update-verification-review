@@ -1,0 +1,372 @@
+{
+ "id": "2959",
+ "kind": "design",
+ "title": "A Privacy-Preserving Consumer-Centric IoMT Framework Using TEE-Enabled Federated Learning, CP-ABE, and Blockchain",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT (consumer-centric IoMT, healthcare)",
+  "learning arrangement": "decentralised (federated learning with blockchain controllers; aggregation inside TEEs)",
+  "ledger type": "Ethereum-based smart contracts; IPFS off-chain storage (permission not stated)",
+  "platform": "Ethereum (Ganache, MetaMask), IPFS",
+  "consensus": "lightweight PoS-BFT with role-based staking"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted with CP-ABE under an attribute policy and stored off-chain on IPFS. Authorised requesters decrypt and aggregate inside TEEs. The key holder is a gateway trust authority; the aggregator's access is not clearly stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "unauthorised parties and storage (IPFS, chain observers)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "blockchain-assisted trust authority at healthcare gateways manages CP-ABE keys; authorised requesters decrypt",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "parties outside the enclave",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain authenticates submissions, enforces access policies, logs access and authentication results, anchors CIDs and hashes, and handles revocation. Encrypted updates sit on IPFS; the chain holds CIDs, hashes, identifiers and logs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "CID of CP-ABE encrypted update (IPFS pointer)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model, encrypted",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "authentication results with pseudonymous requester ID",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "temporary device ID and group key records for enrolment",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design needs trust in TEE hardware and attestation, fewer than a third of validators being compromised, and a trust authority at gateways for CP-ABE keys. The paper claims it removes centralised trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "TEE hardware and attestation",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validator majority (fewer than one third compromised)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain-assisted trust authority at healthcare gateways",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "controller set with threshold quorum",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check TEE attestation proofs, signatures and hash anchors. A controller quorum scores requesters for trust. No check of update content or poisoning is given; the TEE sees updates during aggregation.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the encrypted update fetched from IPFS against the on-chain anchor",
+      "who checks": "authorised requester",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "enclave attestation proof of the device",
+      "who checks": "blockchain validators",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "requester trust score and quorum approval for joining and access",
+      "who checks": "controller set C",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The adversary controls the network and fewer than a third of validators, and can query CP-ABE and attempt side channels. Replay, tampering, forgery, and key recovery are argued by security proof. None are tested experimentally; no poisoning is covered.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "network adversary and compromised validators",
+      "behaviour": "malicious",
+      "how many": "fewer than one third of validators",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "replay and impersonation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with encrypted update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "validator compromise",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "enclave attestation forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated by simulation: Ganache/MetaMask with Ethereum contracts and IPFS on an Intel Core i7, plus a Raspberry Pi 4 for crypto timing. No learning dataset or accuracy is reported. Overheads cover computation, communication, energy, latency and throughput.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "PoS-based simulation with Ethereum smart contracts, IPFS, Ganache and MetaMask on an Intel Core i7; crypto timing on Raspberry Pi 4",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "up to 10,000 simulated devices (50,000 in one run)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "existing schemes [9], [10], [17], [18], [23]",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "owner computation time",
+      "value": "27.45 ms",
+      "measured on": "real device",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication per session",
+      "value": "1,856 bits (1,870 bits elsewhere)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CP-ABE key generation, encryption, decryption",
+      "value": "450 ms, 385 ms, 110 ms",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy per transaction",
+      "value": "0.04 kW",
+      "measured on": "real device",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "transaction latency at 10,000 devices",
+      "value": "115 ms to 136 ms",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Kyber-786 key exchange and decapsulation",
+      "value": "12 ms and 18 ms",
+      "measured on": "real device",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors list future work on post-quantum cryptography, faster federated convergence and interoperability. They note low-cost devices lack hardware TEEs. The evidence shows no attack experiments, no learning accuracy results, and simulation only.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "many low-cost wearables lack advanced hardware support, so software or gateway attestation is used",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "future work: post-quantum cryptography, faster federated convergence and interoperability",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "security is argued by proof only; no attack experiments",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

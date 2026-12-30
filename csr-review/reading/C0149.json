@@ -1,0 +1,649 @@
+{
+ "id": "C0149",
+ "kind": "design",
+ "title": "BFLP: blockchain-based federated learning protocol with verifiable contribution proof",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "cross-institutional federated learning (image classification benchmarks); no specific IoT setting",
+  "learning arrangement": "blockchain-coordinated federated learning with off-chain FedAvg by an aggregator run by an elected committee",
+  "ledger type": "permissioned",
+  "platform": "private Ethereum network simulated with Hardhat 2.22.0 (Solidity contracts)",
+  "consensus": "Q-BFT (quality-weighted Byzantine fault tolerance)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local; zero-knowledge proofs and SHA-256 commitments hide datasets and updates on-chain. The off-chain aggregator receives updates over a secure channel and apparently reads them; secure aggregation is only optional and unspecified.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "everyone outside the participant (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "proof verifiers (dataset and feature-level quality scores)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the chain (SHA-256 commitments to dataset, global model and update)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "not stated (updates travel off-chain over a secure channel)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "not stated (optional; protocol not specified)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts manage registration and tasks, verify proofs, record commitments and model hashes, trigger off-chain aggregation, and score, reward and penalise nodes. Updates stay off-chain; hashes, proofs, identifiers, reputation and contribution records are on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Model update commitments (hash per round and node)",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Local dataset commitments CD",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model hash",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verified contribution proofs",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Node public keys, identifiers and reputation scores",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Contribution records per node (rounds, average data quality, malicious flag)",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task record (publisher, model hash, reward pool, quality threshold, status, participants)",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trusted: an honest supermajority of consensus nodes (under one third faulty), a semi-honest aggregator committee, correct off-chain training execution, and, for quality references and threshold calibration, a trusted authority or task publisher.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain consensus nodes (fewer than one third adversarial)",
+      "for what": "correctness",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator committee of elected nodes (semi-honest)",
+      "for what": "both",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants' off-chain training execution environment",
+      "for what": "correctness",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted authority or trusted historical window supplying reference values for data quality",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Task publisher providing the reference data or pilot cohort that calibrates the threshold",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract verifies data-quality and training proofs without seeing updates. The aggregator reads updates and matches them to commitments. No check of correct aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Local data quality score is at least the public threshold (data, not the update itself)",
+      "who checks": "VerificationAggregator smart contract",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Update results from the prescribed SGD on the committed data and global model",
+      "who checks": "VerificationAggregator smart contract",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Each retrieved update matches its on-chain commitment",
+      "who checks": "Off-chain aggregator",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "ECDSA signature on every on-chain submission",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Consensus on the set of valid submissions for the round",
+      "who checks": "Blockchain validators (Q-BFT)",
+      "sees the update": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Gradient-level inspection against poisoning (mentioned, not described)",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Downloaded global model matches its on-chain hash",
+      "who checks": "Clients",
+      "sees the update": "fully",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, fabricated updates, free-riding, collusion, selective participation and data privacy. Only label-flipping poisoning (10–30% malicious nodes) was tested; BFLP kept 87.1% accuracy at 20% and 79.5% at 30%.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine nodes controlled by a PPT adversary",
+      "behaviour": "malicious",
+      "how many": "f < N/3",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator committee",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Incentive-layer attackers (selective, strategically poisoning or colluding nodes)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "label-flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20%, 30% of 50 nodes",
+      "result": "87.1% accuracy at 20% (89.5% attack-free); 79.5% at 30%; malicious acceptance 3.2% at 20%",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "strategic poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "arbitrary or fabricated update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "free-riding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "selective participation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Data Privacy (extracting private information)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "targeted attacks on high-quality nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one server with Docker nodes, emulated latency and a Hardhat private Ethereum network, on Fashion-MNIST and CIFAR-10. Training proofs took 480–650 s; a 100-node round took 714.8 s, including 114.5 s consensus.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation/emulation on a server (Xeon E5-2690 v4, 64 GB, RTX 3090); Docker nodes, emulated 10–50 ms latency, Hardhat private Ethereum",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 to 100 nodes (50 for attack and ablation tests)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "Up to 100 (consensus latency reported for N = 100)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 (delay, latency, threshold tests); 10 for gas",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-10",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DMAFL",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BPFL-VF",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Fast-CFLB",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PBFT (estimated, not deployed)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Tendermint (estimated, not deployed)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HotStuff (estimated, not deployed)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training-proof generation time (CT)",
+      "value": "480 s (Fashion-MNIST), 650 s (CIFAR-10)",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total round time at N = 100",
+      "value": "714.8 ± 16.1 s",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Q-BFT consensus latency at N = 100",
+      "value": "114.5 ± 6.2 s",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication delay at 100 nodes over FL rounds",
+      "value": "185.3 s (±4.1 s); FedAvg 152.4 s",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time (CT)",
+      "value": "195 ms (Fashion-MNIST), 230 ms (CIFAR-10)",
+      "measured on": "server",
+      "page": 22,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas per submitUpdate",
+      "value": "1,245,000 gas",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total gas for a task (N = 100, R = 20)",
+      "value": "≈2.55 × 10^9 gas (~3.4 ETH)",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput",
+      "value": "998 TPS at 10 nodes, 785 TPS at 100 nodes",
+      "measured on": "simulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Limits: only small deterministic models, costly proving, feature-level quality checks, semi-honest aggregator and slow consensus. Authors propose recursive proofs, TEE-ZKP hybrids and formal UC proofs. Only label flipping was tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Training proofs work only for small deterministic models (≤310K parameters); ResNet-18 would need about 30 minutes per step",
+      "who says so": "the authors: a limitation",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Quality proof misses semantic and distributional flaws, so data passing it may add little utility",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Training circuit fixes learning rate and batch size; adaptive schedules and augmentation cannot be verified",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Semi-honest aggregator, possible leakage from the aggregated model, and assumed correct off-chain execution",
+      "who says so": "the authors: a limitation",
+      "page": 25,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Recursive proof aggregation, TEE-ZKP hybrid architectures and formal UC-security proofs",
+      "who says so": "the authors: future work",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning experiments use only label flipping",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus remains a major bottleneck; a hierarchical consensus is proposed",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation runs on a single server with a simulated private Ethereum network and containerised nodes",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

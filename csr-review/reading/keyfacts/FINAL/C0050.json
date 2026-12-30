@@ -1,0 +1,389 @@
+{
+ "id": "C0050",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "RetFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 6,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "candidate Leader (a client self-elected by VRF)",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS with threshold decryption by Shamir secret sharing",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each client Ci holds one Shamir share si; tdec clients decrypt jointly; the KGC generates and splits the secret at setup",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 13,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum network, Solidity smart contracts; version not stated",
+   "page": 13,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "commitments of the encrypted updates and of the encrypted aggregated update; ciphertexts stay off-chain",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "model commitment (hash of the accepted model) in the round block",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "accepted reputation scores of the clients",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "client VRF public keys; leader identity in the round block",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "VRF output and proof of the leader, round and view, commitment of the signed validation reports, active client set",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Squared L2 norm of each encrypted update, computed in ciphertext and recovered by threshold, must equal 1 within a tolerance",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Clipped inner product (cosine similarity) of each encrypted update with the average update sets its aggregation weight",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Reputation, raised or lowered by each update's normalized distance to the aggregate, weights later updates and removes clients below a threshold",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Each client compares the loss of the candidate model and the previous model on local validation data and signs an approval",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Untargeted attack (Gaussian noise added to the update)",
+    "attackers": "40% of 10 clients",
+    "result": "Accuracy close to clean FedAvg in most settings with up to 40% malicious clients; deteriorates at 45% (curves only)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Label-flip attack",
+    "attackers": "40% of 10 clients",
+    "result": "Accuracy close to clean FedAvg in most settings with up to 40% malicious clients; deteriorates at 45% (curves only)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Sign-flip attack",
+    "attackers": "40% of 10 clients",
+    "result": "Accuracy close to clean FedAvg in most settings with up to 40% malicious clients; deteriorates at 45% (curves only)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Scale attack (factor 20)",
+    "attackers": "40% of 10 clients",
+    "result": "Accuracy close to clean FedAvg in most settings with up to 40% malicious clients; deteriorates at 45% (curves only)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Inner Product Manipulation (IPM) attack",
+    "attackers": "40% of 10 clients",
+    "result": "Accuracy close to clean FedAvg in most settings with up to 40% malicious clients; deteriorates at 45% (curves only)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Min-Max attack",
+    "attackers": "40% of 10 clients",
+    "result": "Accuracy close to clean FedAvg in most settings with up to 40% malicious clients; deteriorates at 45% (curves only)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "Coordinated on-off attack with reputation farming (identical label-flipped updates)",
+    "attackers": "40% of clients",
+    "result": "Stable accuracy during attack periods on CIFAR-10, while a fixed-step reputation strategy drops after each attack begins (curves only)",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 17,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "Fashion-MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "78.384 s in total, of which aggregation 76.291 s",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "figure only",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "4.535 s mean blockchain confirmation latency for an accepted round (P95 4.949 s)",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "3,898,878 gas for an accepted round",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients send CKKS-encrypted normalized updates to a VRF-elected leader, which checks norms and similarity in ciphertext and weights by reputation; clients jointly decrypt the aggregate and validate the model, while smart contracts record commitments and reputation.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With up to 40% malicious clients, accuracy stays close to attack-free FedAvg in most settings on three image data sets, compared with PBFL, Krum and attacked FedAvg; it deteriorates at 45%.",
+   "page": 15,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Performance deteriorates when 45% of the clients are malicious.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Homomorphic aggregation remains the main time cost and the performance bottleneck.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "The released aggregate may leak information with only one unknown honest contribution; a minimum number of contributions is therefore required.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Rejection of a candidate model does not alone prove malicious intent, since data heterogeneity may also raise validation loss.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Analyse system stability under non-IID data distributions.",
+    "kind": "future work",
+    "page": 18,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Strengthen the verifiable aggregation mechanisms.",
+    "kind": "future work",
+    "page": 18,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: elected leader; reading 2: other.",
+   "decision": "The Leader is elected per round by VRF, verified by contract, and publishes the round block; elected leader fits.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Both readings and the sheet give Shamir sharing its own row.",
+   "decision": "Shamir only splits the CKKS decryption secret for threshold recovery; one scheme is not split into several rows.",
+   "page": 7
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: permissioned; reading 2: not stated.",
+   "decision": "Contracts run on a private Ethereum network, and permissioned covers private.",
+   "page": 13
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: not stated; reading 2: VRF self-election with view change.",
+   "decision": "VRF election selects the aggregating client; the consensus protocol of the blockchain is never named.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Readings and sheet list checks proofs; reading 2 omits recording; sheet adds replaces the server.",
+   "decision": "VRF proofs are not zero-knowledge proofs; the chain records rounds; a client Leader, not the chain, does the server's aggregation.",
+   "page": 17
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 lists zero-knowledge proofs and omits model hash and public keys.",
+   "decision": "VRF proofs go under other; model commitment and registered VRF keys are stated to be on-chain.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1: selected validators; reading 2: other, for norm, similarity and reputation checks.",
+   "decision": "The candidate Leader, who is the aggregator, performs these checks.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 adds correct aggregation by contract; sheet adds binding of recovery requests.",
+   "decision": "The contract checks leader eligibility and approvals, not the computation; recovery binding checks requests, not updates.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 lists reputation separately; reading 2 merges it with similarity.",
+   "decision": "Reputation is a separate step, computed from distance to the aggregate and carried across rounds.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges six poisoning attacks; reading 1 separates them; sheet also lists untested attacks.",
+   "decision": "Six attacks are run and plotted separately; attacks only argued are left out.",
+   "page": 14
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 50; reading 2: 10.",
+   "decision": "Training uses 10 clients, but the communication experiment in Figure 11a goes up to 50.",
+   "page": 17
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists four; sheet adds the trusted KGC and the small test.",
+   "decision": "Aggregate leakage and rejection ambiguity are stated by the authors; KGC trust is an assumption, small testing is not their statement.",
+   "page": 10
+  }
+ ]
+}

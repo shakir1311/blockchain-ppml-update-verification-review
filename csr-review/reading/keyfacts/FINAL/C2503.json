@@ -1,0 +1,261 @@
+{
+ "id": "C2503",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "CoPiFL",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "crowdsourcing platform (CSP)",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "matrix-based homomorphic encryption (additive; square matrix Q and noise matrix b)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Workers and boss: all hold the same Q and b within one task; the boss sends b to the workers in private",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 6,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Local private chain set up with Ganache; smart contracts in Solidity; Web3 provider",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Encrypted parameters of each worker with task ID and the worker's CSP-issued pseudo-identity",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated parameters, still encrypted, with the task ID",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Block height at which the model parameters are stored, recorded by the boss with the accuracy",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Pseudo-identities of boss and workers",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Users list, contribution level and final reward",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Accuracy results of the models; task ID and model description; encryption matrix Q as proof of task joining",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The boss, who holds Q and b, tests the accuracy of each worker's model on his own data; the accuracy sets the reward",
+    "who": "other",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The boss decrypts the aggregated parameters and tests their accuracy each iteration; the task may end early at the threshold",
+    "who": "other",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "recomputation or comparison of results",
+    "what": "The CSP compares encrypted submissions; an identical later submission is treated as plagiarism and punished",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 10,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CIFAR10",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Encryption about 4 s (Resnet), 15 s (Alexnet), 397 s (VGG); decryption about 4.5 s, 233 s, 275 s",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "Transaction gas: task publishing 392801, joining 60303, model evaluation 451722, reward distribution 2238544",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 6,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Workers encrypt updates with a shared matrix-based additive scheme; a crowdsourcing platform averages them and compares ciphertexts for plagiarism, the task publisher decrypts and tests accuracy, and smart contracts record results and pay rewards under pseudo-identities.",
+   "page": 5,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Matrix-based encryption took about 4 s (Resnet), 15 s (Alexnet) and 397 s (VGG), against 161 s, 685 s and over 1400 s for the additive homomorphic baseline the paper calls Pillar.",
+   "page": 7,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Investigate more efficient approaches for federated learning tasks.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Investigate further approaches for protecting user privacy and preventing collusion in crowdsourcing.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: participants share one key; reading 2: another named party (boss).",
+   "decision": "Page 6 says workers and boss both compute the inverse of Q, and all hold the same b; each can decrypt alone.",
+   "page": 6
+  },
+  {
+   "field": "access",
+   "difference": "Reading 1: permissioned; reading 2: not stated.",
+   "decision": "The experiment runs on a private chain, and permissioned covers private chains by definition.",
+   "page": 6
+  },
+  {
+   "field": "checks (plagiarism).how",
+   "difference": "Reading 1: distance or similarity; reading 2: comparison of results.",
+   "decision": "The CSP looks for identical encrypted results, an equality comparison, with no distance or similarity measure.",
+   "page": 5
+  },
+  {
+   "field": "checks (accuracy)",
+   "difference": "Reading 1 and sheet: separate rows for individual and aggregated models; reading 2: one row.",
+   "decision": "Two separate steps: aggregate tested each iteration, individual models tested in the last loop for rewards. Two rows kept.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists global model, block height, accuracy and Q; reading 2 omits or merges them.",
+   "decision": "Table 2 and the contract text state each is stored on chain; accuracy, task data and Q are merged under other.",
+   "page": 6
+  },
+  {
+   "field": "costs",
+   "difference": "Readings give different gas and time values; sheet also lists decryption.",
+   "decision": "One row per cost kind; encryption, decryption and contract gas values confirmed in the text.",
+   "page": 7
+  },
+  {
+   "field": "result",
+   "difference": "Reading 1: model accuracy; reading 2: encryption time plus partial accuracy.",
+   "decision": "Encryption time against the homomorphic baseline chosen, as it measures the proposed method; the accuracy compares federated with single-worker training.",
+   "page": 7
+  },
+  {
+   "field": "code",
+   "difference": "Readings: not linked with no page; sheet: not stated.",
+   "decision": "The paper only says \"Open source on Github\" and gives no address, so not linked.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1: two rows; reading 2: one row.",
+   "decision": "The sentence names distinct aspects, efficiency and privacy or collusion, so two rows; the sheet's other items are not the authors' statements.",
+   "page": 9
+  }
+ ]
+}

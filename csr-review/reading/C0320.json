@@ -1,0 +1,297 @@
+{
+ "id": "C0320",
+ "kind": "design",
+ "title": "Quantum-enhanced federated blockchain for privacy-preserving cardiovascular intelligence",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical (cardiovascular risk prediction, multi-hospital)",
+  "learning arrangement": "federated learning with central global server (FedAvg) across institutions, each with own sub-chain",
+  "ledger type": "permissioned, multi-chain (sub-chain per institution)",
+  "platform": "Hyperledger Fabric v2.5+, Solidity smart contracts, Flower, PyTorch, Qiskit",
+  "consensus": "Practical Byzantine Fault Tolerance (adaptive consensus with credibility weights)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw patient data are masked with QKD (BB84) encryption and Gaussian quantum noise before training. Model updates go to a central server in plain form; no protection of updates from the server is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "raw data",
+      "from whom": "unauthorized parties / those accessing raw data",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "unauthorized access",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger holds institutions' tamper-proof records in per-institution sub-chains, validates sources by adaptive consensus, and smart contracts accept or reject model updates. Stored items include medical transaction data; exact on-chain content is vague.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "indelible medical transaction data of patients per institution sub-chain",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "smart contract model update validation records",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The central global server that aggregates updates must be trusted, as must the quantum key distribution setup and the consensus validators. The paper does not state trust assumptions explicitly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central global server (FedAvg aggregator)",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PBFT consensus nodes and credibility weights",
+      "for what": "correctness",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts on the blockchain check each model update against a change threshold and accuracy/convergence criteria, rejecting large changes. Updates are visible to the contract, since it compares parameters.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "change in parameters versus previous below safety threshold; accuracy threshold 95%",
+      "who checks": "smart contracts (decentralized validators)",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "source institutions validated by adaptive consensus with credibility weights",
+      "who checks": "consensus nodes",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper loosely claims resistance to adversarial model tampering, unauthorized changes and eavesdropping. No adversary model is defined and no attack is run experimentally; only a mutual-information privacy score and ablations are reported.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "adversarial model tampering / unauthorized changes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference-based attacks / eavesdropping",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on GPU servers (A100) with Docker/Kubernetes in a federated-blockchain simulation, using Mendeley and IEEE Dataport heart datasets with 10 clients, compared against six baselines. Reported: 195 s convergence, 480 ms validation latency, 28.5% overhead reduction.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "NVIDIA A100 GPU, AMD EPYC 7543-P, Ubuntu servers with Docker/Kubernetes cluster; federated-blockchain simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Mendeley CvD dataset",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "IEEE Dataport CvD dataset",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "RTS-DELM+FLBc, FedEHR, FDEML+Bc, HHABE+Bc, TabNet+FLBc, FLBc",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "convergence/training time",
+      "value": "195 s",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "smart contract validation latency",
+      "value": "480 ms",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain storage and computational overhead reduction",
+      "value": "28.5%",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note QEPM computational load for low-resource hospitals, multi-chain scalability needing optimisation, and format standardisation. Future work: lighter quantum encryption, zero-knowledge proofs, self-learning federated models. No attacks are tested, and testing is simulated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "QEPM processing load may affect low-resource hospitals",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "multi-chain aggregation needs optimisation for global scale",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "add zero-knowledge proofs to the adaptive consensus",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "no attack experiment is reported; only privacy score and ablations",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "results come from a simulation environment on servers",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "id": "C2360",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BTFL (Blockchain-based Trustworthy Federated Learning)",
+   "page": 6,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "miner node, assisted by validators of the verification committee",
+   "page": 4,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "threshold variant of Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "private key distributed among all participating nodes by the Key-Distribution Authority (KDA); at least t partial decryptions are required",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Python 3.7.2 and PyTorch 1.4.0 on an Ubuntu 18.04.1 server; no blockchain platform is named",
+   "page": 5,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PoSV",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "checks the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "global model",
+    "detail": "aggregated global model, still encrypted with threshold Paillier",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "the t−1 partial decryption results of the global model, which clients download from the new block",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Multi-Krum rejects the local updates with the largest summed Euclidean distances; differences are computed on ciphertexts and only the differences are decrypted; run when the global model is abnormal",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Clients judge whether the quality of the decrypted global model is abnormal, which decides whether Multi-Krum is run",
+    "who": "the participants",
+    "update_stays_concealed": "does not apply",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "poisoning attacks by malicious nodes",
+    "attackers": "20% of nodes",
+    "result": "Read from Fig. 4: BTFL ends at about 0.82 accuracy with encryption and 0.87 without; attacked centralized FL ends at about 0.11",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 14,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Shares of time only (Fig. 6): encryption 60.9% and decryption 8.4% of client time; validation 13.7% of validator time, about 50% excluding waiting",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients encrypt local updates with threshold Paillier, a validator committee filters them by Multi-Krum distances computed from ciphertexts when needed, and miners aggregate them into an encrypted global model that is decrypted from key shares.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST, BTFL's accuracy was about 2% to 3% below ideal centralized federated learning; with 20% malicious nodes, encrypted BTFL ended near 0.82 against about 0.11 for centralized federated learning (read from the figure).",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Homomorphic encryption causes most of the time overhead because of its complexity.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Accuracy is about 2% to 3% lower than ideal centralized federated learning, as a price of security.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "A Byzantine coefficient set too large may harm global model quality or discourage misjudged honest clients.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Too few or too many client nodes lower the quality of the global model.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "clients",
+   "difference": "Reading 1 and the sheet give 14; reading 2 gives 0.",
+   "decision": "14: the legend of Fig. 5(b) shows Nc = 12, 13 and 14, and Nc is the number of client nodes.",
+   "page": 6
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 2 expands PoSV as proof of stake value; reading 1 does not.",
+   "decision": "Only PoSV is recorded; the paper never spells out the abbreviation.",
+   "page": 5
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Reading 1 lists it; reading 2 and the sheet do not.",
+   "decision": "Kept: the design has no server, and blockchain miners do the aggregation, which is the server's work.",
+   "page": 2
+  },
+  {
+   "field": "roles: records the training",
+   "difference": "Reading 1 and the sheet list it; reading 2 does not.",
+   "decision": "Kept: the paper says the blockchain stores the checked information in the ledger.",
+   "page": 5
+  },
+  {
+   "field": "roles: manages identity or access",
+   "difference": "Reading 2 lists it; the sheet has role assignment as other; reading 1 omits it.",
+   "decision": "Omitted: the smart contract assigns roles by stake; no management of identities or access rights is described.",
+   "page": 3
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 records encrypted updates; reading 1 records the global model and partial decryptions.",
+   "decision": "Global model plus other: the paper places the aggregated encrypted model and partial decryptions on chain, not local updates.",
+   "page": 5
+  },
+  {
+   "field": "on_chain: block fields and checked information",
+   "difference": "The sheet lists block hashes, transactions and unspecified checked information; the readings do not.",
+   "decision": "Omitted: ordinary block structure and content the paper does not specify.",
+   "page": 3
+  },
+  {
+   "field": "checks: global model quality",
+   "difference": "Reading 1 and the sheet list the clients' check; reading 2 does not.",
+   "decision": "Kept: clients evaluate the global model each round, which triggers Multi-Krum; the measure is unspecified, so how is other.",
+   "page": 5
+  },
+  {
+   "field": "checks: concealment under Multi-Krum",
+   "difference": "Both readings say yes; the sheet says partly.",
+   "decision": "Yes: distances come from ciphertexts and only differences are decrypted. Who decrypts them is not explained.",
+   "page": 4
+  },
+  {
+   "field": "checks: private key proof",
+   "difference": "The sheet lists a zero-knowledge proof of the key share; the readings do not.",
+   "decision": "Omitted: it concerns the key used in decryption, not an update, its training or the aggregation.",
+   "page": 5
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet has separate rows for the global model and for raw data kept locally.",
+   "decision": "One row: the same Paillier scheme covers both models, and local storage is not a concealing technique.",
+   "page": 2
+  },
+  {
+   "field": "attacks_tested: result",
+   "difference": "Reading 1 and the sheet give figure values; reading 2 gives no number.",
+   "decision": "Values read from Fig. 4: about 0.82, 0.87 and 0.11 at the last iteration.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 says figure only plus 50%; reading 1 and the sheet give percentages.",
+   "decision": "Percentages are printed in Fig. 6 and are recorded; no absolute times are given.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists four; reading 2 none; the sheet adds reviewers' own observations.",
+   "decision": "Four statements by the authors are kept; the sheet's own observations are dropped.",
+   "page": 6
+  }
+ ]
+}

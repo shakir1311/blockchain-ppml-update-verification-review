@@ -1,0 +1,561 @@
+{
+ "id": "C1314",
+ "kind": "design",
+ "title": "Secure and incentivized federated learning for resilient telemedicine diagnostics",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Telemedicine (medical): diabetic retinopathy screening across clinics",
+  "learning arrangement": "Decentralised (serverless) federated learning with SMPC and smart-contract aggregation",
+  "ledger type": "Consortium (permissioned) blockchain",
+  "platform": "Hyperledger Fabric, with IPFS for off-chain storage",
+  "consensus": "Raft in the performance evaluation; PBFT in the fault-tolerance analysis"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local. Updates are Shamir-shared among clients and shares encrypted per recipient. Partial sums are encrypted, but aggregation decrypts them with an aggregation key. The global model is encrypted for active clients.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other clients and the aggregation (data are kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "any single participant, and fewer than K_active−1 colluding clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "K_active−1 clients acting together (reconstruction threshold)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "everyone except the client that each share is addressed to (public-key encryption of shares)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "the recipient client (private key)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "parties without the aggregation key (partial sums stored on IPFS)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "holder of the aggregation key Key_agg, used by the aggregation step; owner not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "parties other than the active clients",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the active clients (private keys)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric coordinates SMPC, keeps the client registry, filters and aggregates via smart contracts, logs hashes, CIDs and drift, and awards tokens. Full shares, sums and token records sit on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hashes and CIDs of encrypted update shares, with sender and recipient indices",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hashes and CIDs of encrypted partial sums, per client",
+      "personal data": "unclear",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Partial model sums (the text also says only their hashes are committed)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Registry of active clients, activity logs and contribution histories",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Token awards and token-record CIDs linked to client IDs",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Drift scores",
+      "personal data": "yes",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model CID and hash",
+      "personal data": "unclear",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ECDSA signatures",
+      "personal data": "no",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no single point of trust, but still relies on fewer than K−1 clients colluding, enough honest or live Fabric nodes, an aggregation-key holder, and clients' own accuracy evaluation for tokens.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Clients (fewer than K_active−1 colluding)",
+      "for what": "privacy",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain node majority (PBFT, at most (K−1)/3 failures)",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Holder of the aggregation key used to decrypt partial sums (identity not stated)",
+      "for what": "privacy",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients evaluating the model on local data to earn tokens",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check hashes, apply Krum filtering and KL-divergence drift checks to decrypted partial sums, and verify client eligibility with ECDSA signatures. Clients evaluate the aggregated model locally for token rewards.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Krum outlier filtering of partial sums by Euclidean distance (top 10 % removed)",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "partly",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "KL-divergence drift of filtered sums against the previous global model (threshold 0.5)",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "partly",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of each encrypted partial sum against the on-chain hash",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Local accuracy of the aggregated global model, used to award tokens",
+      "who checks": "each client on its own data",
+      "sees the update": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to poisoning, collusion, data leakage, tampering, unauthorised access and low-effort updates. Only label-flipping poisoning is attacked experimentally (2 of 10 clients; success 25 % unprotected, under 4 % with Krum).",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious clients that poison updates",
+      "behaviour": "malicious",
+      "how many": "not stated as a bound; 2 of 10 (20 %) simulated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Adversarial or colluding clients trying to reconstruct updates",
+      "behaviour": "malicious",
+      "how many": "fewer than K_active−1 (e.g., 8 of 10)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning (label flipping, severe DR to No DR)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2 of 10 clients (20 %)",
+      "result": "Unprotected: 85.20 % accuracy, 25 % attack success; with Krum: 90.50 %, <4 % success",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "access by unauthorized clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "low-eﬀort updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated experiments on APTOS 2019 with 2–10 clients and 10 rounds, against centralised and SMPC/DP federated baselines. Fabric gave 18.9 TPS and about 2 s maximum latency; hardware and code are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation; Hyperledger Fabric with a Raft consensus node and peers simulating clinics; hardware not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2–10 (classification); 3–10, extended to 20 (blockchain)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "One Raft consensus node; number of peers not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "APTOS 2019 (3,662 retinal images, five classes)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralised training (C, C-S with SMOTE, C-DP)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-BC-SMPC and FL-BC-SMPC-DP (own federated variants)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Blockchain throughput",
+      "value": "18.9 TPS (3–10 clients, send rate 20 TPS); 18 TPS at 20 clients with sharding",
+      "measured on": "emulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Maximum transaction latency",
+      "value": "2.03 s (3 clients) to 2.09 s (10 clients); 2.50 s at 20 clients",
+      "measured on": "emulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average transaction latency",
+      "value": "0.20 s (3 clients) to 0.32 s (10 clients) in Table 7; text says 0.35 s",
+      "measured on": "emulation",
+      "page": 17,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "IPFS handling time and traffic per round",
+      "value": "6.573 s per client; 160 MB per round",
+      "measured on": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain storage",
+      "value": "about 100 KB over 10 rounds, versus 64 GB raw (elsewhere stated as 100 KB per round)",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication time per round (analytical estimate)",
+      "value": "about 34 s for 10 clients, versus about 18 s for FedAvg",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Computation time per round (analytical estimate)",
+      "value": "about 18 s for 10 clients, versus about 14 s for FedAvg",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Network traffic in / out",
+      "value": "4.51–7.10 MB/s in; 2.49–3.14 MB/s out",
+      "measured on": "emulation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note an accuracy gap under non-IID data, untested sophisticated attacks, at most 10 clients for classification and accuracy-only incentives. They propose realistic deployment, stronger defences, multi-factor rewards, and larger, sharded or hierarchical setups.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Sophisticated poisoning and unreliable clients are untested; defences were shown only in simulation",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Accuracy gap to centralised training from non-IID data; performance drops beyond 6–8 clients",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Classification experiments limited to 10 clients; larger pools and sharding or hierarchical blockchains are to be explored",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Deploy in realistic healthcare environments to test robustness under advanced attacks",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Add defences such as behaviour monitoring, Bulyan or Median-of-Means, adaptive thresholds and trust weighting",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Incentives use accuracy only; a multi-factor model with data quality and participation consistency is proposed",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "K−1 colluding clients could reconstruct an update; anomaly detection left to the future",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Higher time and storage than FedAvg; real-time deployment in resource-constrained clinics remains to be explored",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

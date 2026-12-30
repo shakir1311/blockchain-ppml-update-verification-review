@@ -1,0 +1,382 @@
+{
+ "id": "3077",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FedDrive-Sec",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Cloud Layer, \"the worldwide consolidator\"; edge servers do the intermediate aggregation. The party computing the global model is not named explicitly.",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "\"authorized parties using the private key\", not identified",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Local differential privacy with Gaussian noise",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "no key; each vehicle adds the noise before transmission",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 1,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Simulated environment with 7 validators; no blockchain platform is named",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "adaptive Practical Byzantine Fault Tolerance (PBFT)",
+   "page": 5,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Encrypted model updates (page 14 instead says only hashed updates are recorded)",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hashed model updates",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Updated global models after consensus (page 14 instead says raw parameters are not stored)",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Aggregation digests",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation scores of vehicles",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Transaction logs and metadata",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Pairwise cosine similarity; updates with low average similarity are marked as suspicious by the edge servers",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Krum score at the edge servers: squared distances to the nearest other updates expose outliers",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Reputation updated each round from the update's distance to the coordinate-wise median; used for weighting and node selection",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Validators verify the integrity of submitted updates in PBFT with message digests and signatures",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Byzantine attacks: model poisoning, gradient manipulation, random update submission",
+    "attackers": "10 %, 20 % and 30 % of vehicles",
+    "result": "Accuracy 84.1 % with 30 % Byzantine vehicles, against 73.4 % for BlockFL and 47.2 % for Vanilla-FL",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Membership inference attack (with a gradient leakage analysis)",
+    "attackers": "not stated",
+    "result": "Attack success rate 18.7 %, against 67.8 % for Vanilla-FL and 23.4 % for SecureFL; gradient leakage rated Low",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 500,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CICIoV2024",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "VeReMi",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "name": "SUMO Traffic Traces (Luxembourg)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "communication volume",
+    "value": "6.8 MB per round; 462 MB in total until convergence",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "127 ms average; 189 ms P95; consensus 98 ms",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "1847 transactions per second",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "energy",
+    "value": "130.4 J in total (called per round on page 14)",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "3.2 MB per round on the blockchain",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Homomorphic encryption: <12 % of processing time per round",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles train locally and send noise-added, Paillier-encrypted updates to edge servers, which filter by cosine similarity and Krum and aggregate; PBFT validators check integrity and record reputation, while a reinforcement learning agent tunes parameters.",
+   "page": 8,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "In simulation on CICIoV2024, intrusion detection accuracy was 94.7 %, against 92.1 % for BlockFL, the next best of five baselines, and 91.3 % for centralized learning.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The blockchain adds moderate overhead, said to be mitigated by adaptive mechanisms.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Federated meta-learning to adapt quickly to new attack patterns.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Quantum-resistant cryptography for long-term security.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Cross-chain interoperability protocols for multi-domain vehicle networks.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Extension to 6G technologies and satellite-based vehicular communications.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Deployment on realistic testbeds.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: cloud; reading 2: edge servers.",
+   "decision": "Cloud: edge servers do only intermediate aggregation; the final level counts, and the cloud is called the worldwide consolidator.",
+   "page": 5
+  },
+  {
+   "field": "methods: homomorphic encryption, concealed_from_combiner",
+   "difference": "Reading 1 and sheet: yes; reading 2: no.",
+   "decision": "Yes: edge servers receive encrypted updates and compute an encrypted aggregate. One sentence placing encryption at edge servers contradicts this.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits identity management.",
+   "decision": "Included: the paper states blockchain-managed decentralized identities and validator-certified authentication.",
+   "page": 14
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits global model, aggregation digests and transaction logs.",
+   "decision": "Included: each is explicitly said to be recorded. The conflict between encrypted and hashed-only storage is noted in detail.",
+   "page": 8
+  },
+  {
+   "field": "checks: cosine and Krum",
+   "difference": "Reading 1 has two rows; reading 2 merges them.",
+   "decision": "Two rows: the paper describes two separate steps with different tests.",
+   "page": 7
+  },
+  {
+   "field": "checks: reputation",
+   "difference": "Reading 1 has two rows, executor not stated; reading 2 has one, by blockchain nodes.",
+   "decision": "One row: selection uses the same score. The computing party is not named; the blockchain only maintains the scores.",
+   "page": 7
+  },
+  {
+   "field": "checks: integrity, who and concealment",
+   "difference": "Reading 1: blockchain nodes, yes; reading 2: selected committee, not explained.",
+   "decision": "Validators are the blockchain's nodes, not chosen per round; digests and signatures are checked over encrypted updates.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested: gradient leakage",
+   "difference": "Reading 1 and sheet: separate row; reading 2: merged.",
+   "decision": "Merged: only a Low rating is given and no reconstruction attack is described.",
+   "page": 12
+  },
+  {
+   "field": "attacks_tested: DoS and spoofing",
+   "difference": "Sheet lists them as tested attacks.",
+   "decision": "Left out: these are traffic classes the intrusion detector recognises in the data, not attacks on the design.",
+   "page": 11
+  },
+  {
+   "field": "costs: computation time",
+   "difference": "Reading 2 omits it.",
+   "decision": "Included: the paper attributes the <12 % share to its experiments, although Section 4 shows no table for it.",
+   "page": 7
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists three; sheet adds the no-collusion assumption.",
+   "decision": "All stated future work included; no-collusion is a test assumption, not presented as a limitation.",
+   "page": 16
+  },
+  {
+   "field": "limits: quantum-resistant cryptography aspect",
+   "difference": "Reading 1: other; reading 2 and sheet: hiding the updates.",
+   "decision": "Other: the paper ties it to long-term security in general, not to concealing updates.",
+   "page": 16
+  }
+ ]
+}

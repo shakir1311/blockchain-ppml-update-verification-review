@@ -1,0 +1,598 @@
+{
+ "id": "3115",
+ "kind": "design",
+ "title": "BlockFed: Blockchain-based privacy preserving federated learning for 5G-assisted healthcare ecosystems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "5G-assisted healthcare (hospitals and diagnostic centres; brain tumour MRI)",
+  "learning arrangement": "central server (one aggregation server, with blockchain and IPFS)",
+  "ledger type": "permissioned (PBFT setting described), though experiments use the public Sepolia testnet",
+  "platform": "Ethereum Sepolia testnet with IPFS",
+  "consensus": "PBFT (Table 5 instead lists Proof-of-Stake, written \"Proof-of-Stack(Merge)\")"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw health records stay local. Updates are Paillier-encrypted, so the aggregation server adds ciphertexts without reading them; healthcare entities decrypt the global model. Transport encryption protects data in transit. Key generation and distribution are not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregation server, interceptors and anyone reading IPFS",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "healthcare entities (they decrypt the global model); key generation not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers on the 5G-uRLLC links",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server and other parties (records are trained on locally)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain and smart contracts log update hashes and metadata, control access, validate signatures, timestamps and nonces, keep reputation, coordinate rounds and pass back the global model. Encrypted weights stay off-chain in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS content identifier / hash of each encrypted update",
+      "personal data": "yes",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "healthcare entity's digital signature",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "round ID and timestamp metadata",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "nonce of each update transaction",
+      "personal data": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "wallet address, network id and gas fee in the transaction",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "access control list of registered healthcare entities",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation record of each entity's historical behaviour",
+      "personal data": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reference to the global model kept in IPFS",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "PBFT validators need an honest supermajority; the aggregation server is relied on to aggregate correctly; decryption-key holders for privacy. The paper claims no trusted authority or single controlling party is needed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PBFT validator nodes (more than two thirds honest)",
+      "for what": "correctness",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "aggregation server",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "authorised holders of the decryption key (healthcare entities)",
+      "for what": "privacy",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts check signatures, timestamps and nonces; content hashes protect integrity; distance thresholds and reputation target bad updates. Who computes distances on encrypted updates is not stated. No mechanism verifying aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature and timestamp of each submitted update",
+      "who checks": "smart contracts",
+      "sees the update": "no",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "nonce is unused and round is fresh (replay)",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "update retrieved from IPFS matches the original content identifier",
+      "who checks": "aggregation server",
+      "sees the update": "no",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance between model weights or successive updates against a threshold",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "update quality and consistency history, used to weight each entity in aggregation",
+      "who checks": "smart contract reputation system",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover poisoning, replay, man-in-the-middle, collusion, reconstruction from updates, tampering, Byzantine nodes, reentrancy and denial of service. None is tested experimentally; defences are only argued.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "external attackers intercepting data over 5G",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious or colluding healthcare entities",
+      "behaviour": "malicious",
+      "how many": "not stated (multiple for collusion)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Byzantine blockchain nodes",
+      "behaviour": "malicious",
+      "how many": "up to about one third (Table 7: 33% of nodes)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Replay Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Man-in-the-Middle Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "PHR viewed or regenerated from model updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Reentrancy Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "Denial-of-Service (DoS) via Malicious HEs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Brain MRI federated training with five clients, personal computers over 4G/5G to an NGINX server, simulated 5G and Sepolia testnet. Reported: 95.1% accuracy, about 309 ms per update, about 107 KB communication.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "personal computers and an NGINX server over 4G and 5G; simulated 5G-uRLLC environment; Ethereum Sepolia testnet",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 in training (10 in the bandwidth figure; up to 1000 in the packet-loss test)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 (Fig. 5b shows 25; bandwidth figure uses 10)",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Brain MRI Images for Brain Tumor Detection (Kaggle; YES/NO classes)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized ML [45]",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Pure FL with FedAvg [46]",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vora et al. [47] (storage cost)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Lone et al. [48] (storage cost)",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mahato et al. [50]",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Yang et al. [51]",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Han et al. PBFL [52]",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kumar et al. [53]",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "total computation delay per update transaction (excluding training and aggregation)",
+      "value": "about 309 ms",
+      "measured on": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "encryption of local weights",
+      "value": "about 2 ms",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "smart contract execution per update transaction",
+      "value": "about 300 ms",
+      "measured on": "network link",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "blockchain read and write on Sepolia",
+      "value": "about 4 s",
+      "measured on": "network link",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "hashing on IPFS",
+      "value": "0.32 ms",
+      "measured on": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication overhead",
+      "value": "about 107 KB (pure FL about 100 KB)",
+      "measured on": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "on-chain data",
+      "value": "512 bytes per client per round; about 51 KB for 10 clients over 10 rounds",
+      "measured on": "simulation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "cost of storing 1000 hashes on Ethereum",
+      "value": "193.96 USD",
+      "measured on": "network link",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note encryption and blockchain overhead, scalability limits, remaining poisoning and collusion vulnerabilities and regulatory challenges. They propose lighter encryption, faster consensus or Layer-2, standard interfaces and real healthcare pilots.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Homomorphic encryption and blockchain operations add significant computational overhead.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Poisoning, node collusion and IPFS interception remain concerns.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Consensus and block intervals may limit scalability and real-time responsiveness.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "A distance threshold rejects updates, but the paper does not say how it is computed on encrypted updates or by whom.",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single aggregation server performs the aggregation; no proof of correct aggregation is described.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Pilot implementations in real healthcare settings to assess performance, usability and compliance.",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Encryption methods with strong security and minimal computation.",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Regulatory compliance (HIPAA, GDPR) under decentralised, cross-border data handling is a challenge.",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,666 @@
+{
+ "id": "C0228",
+ "kind": "design",
+ "title": "Autonomous Trust and Zero-Knowledge Blockchain Framework for Secure Federated Training of Medical Foundation Models",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "healthcare: multi-institutional medical imaging (brain tumour MRI) across hospitals",
+  "learning arrangement": "decentralised (federated peer-to-peer with smart-contract aggregation)",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "Hyperledger Fabric",
+  "consensus": "PBFT with adaptive trust weighting"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local; zk-SNARK proofs hide data and gradients from verification; aggregation is said to use encrypted or masked updates; channels are encrypted. No encryption or masking scheme or key holder is specified.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other institutions (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifying smart contract (private data, gradients, intermediate values)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "not stated (aggregation works on encrypted or masked updates)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "eavesdroppers on communication between participants",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain registers institutions, verifies zk proofs by smart contract, logs trust, aggregates and reaches PBFT consensus. It stores commitments or hashes, proofs, trust scores, verification records and, in places, model updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "model updates",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "cryptographic hashes or commitments of model updates",
+      "personal data": "yes",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "zero-knowledge proofs",
+      "personal data": "yes",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trust scores and trust updates",
+      "personal data": "no",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "verification results and records",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "transaction metadata",
+      "personal data": "unclear",
+      "page": 29,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "At least two thirds of participants must be honest for PBFT consensus, and system initialisation (key generation, smart contract deployment) is assumed secure and uncompromised.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "at least 2N/3 of participants (PBFT honest majority)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "trusted initialisation (key generation and smart contract deployment)",
+      "for what": "both",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts verify zk-SNARK proofs of gradient step, norm bound and commitment without seeing gradients. Trust scoring (accuracy, cosine similarity) and Byzantine deviation detection also screen updates; what these see is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "zk-SNARK proof that the local update follows gradient descent",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "no",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "gradient norm and range bounds inside the proof circuit",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "no",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "commitment consistency and hash of the update",
+      "who checks": "blockchain smart contracts",
+      "sees the update": "no",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validation accuracy contribution and cosine similarity with the global model, for trust scoring",
+      "who checks": "trust computation module (verifier side or secure aggregation)",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "outlier deviation score to detect anomalous or adversarial updates",
+      "who checks": "adaptive Byzantine detection in the aggregation",
+      "sees the update": "not stated",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash consistency of the update after compression and decompression",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 31,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist poisoning, Byzantine behaviour, gradient inference, free-riding and collusion. Experiments cover model poisoning, collusion and trust-metric manipulation; the share of attackers is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Byzantine, possibly colluding participating hospitals",
+      "behaviour": "malicious",
+      "how many": "fewer than N/3 (at least 2N/3 honest)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversaries inferring data from shared gradients or updates",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "free-riding or lazy participants",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversaries (including participants) that infer private data from shared gradients or model updates",
+      "behaviour": "malicious",
+      "how many": "up to f Byzantine participants, f < N/3",
+      "page": 8,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 91.3%, attack success rate 12.5% (static weights: 78.4%, 41.2%)",
+      "page": 33,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 89.7%, attack success rate 15.2% (static weights: 74.9%, 46.7%)",
+      "page": 33,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "trust metric manipulation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 92.1%, false trust inflation 6.8%, detection rate 89.5%",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Gradient Inference Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine Behavior",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "Free-Riding and Lazy Behavior",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized participation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation of eight hospital nodes on GPU servers using BraTS 2020, compared with many federated methods. Reported: 0.8 s proof verification, 4.8 s per round, 18.5 MB per round, 185 TPS.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on distributed GPU-enabled servers",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "8 virtual hospital nodes",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "BraTS 2020",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "external unseen clinical image data (unnamed)",
+      "page": 33,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FeSEC (Standard FL)",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "SplitAVG",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain-Fed",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Standard FedAvg",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PriMIA (Homomorphic FL)",
+      "page": 23,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Scaffold",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedNova",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "MOON",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "q-FedAvg",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "DP-FedAvg",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Byzantine-Robust FL (Krum)",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEE-Based FL",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Public Blockchain FL",
+      "page": 30,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Static Weights (trust)",
+      "page": 33,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "No Defense (Self-Reported Metrics)",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Secure Validation Only",
+      "page": 34,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "ZKP verification time",
+      "value": "about 0.8 s per update",
+      "measured on": "server",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "per-round training latency",
+      "value": "4.8 s",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "total training time",
+      "value": "4.96 min (62 convergence rounds)",
+      "measured on": "server",
+      "page": 24,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "optimised communication per round",
+      "value": "18.5 MB",
+      "measured on": "server",
+      "page": 27,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "raw communication per round without compression",
+      "value": "58 MB",
+      "measured on": "server",
+      "page": 29,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain time and blockchain communication per round",
+      "value": "1.0 s; 2.3 MB",
+      "measured on": "server",
+      "page": 28,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "transaction throughput",
+      "value": "185 TPS",
+      "measured on": "server",
+      "page": 30,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note proof overhead on weak devices, reliance on institutional infrastructure, engineering complexity and limited imaging modalities; they propose cheaper proofs, adaptive trust, fuller decentralisation and longitudinal studies.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Zero-knowledge proof overhead may add latency on low-power systems.",
+      "who says so": "the authors: a limitation",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The circuit does not compute the full gradient; it checks constraints, commitments and hashes instead.",
+      "who says so": "the evidence in the paper",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Permissioned governance presupposes institutional cooperation and infrastructure readiness.",
+      "who says so": "the authors: a limitation",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "External validation covered only specific imaging modalities.",
+      "who says so": "the authors: a limitation",
+      "page": 37,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Cheaper proof generation through lightweight circuits, recursive proofs or hardware acceleration.",
+      "who says so": "the authors: future work",
+      "page": 38,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Trust mechanism is compared under only model poisoning and collusion; attacker share is not given.",
+      "who says so": "the evidence in the paper",
+      "page": 34,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Updates are said to be encrypted or masked, without naming a scheme or key holder.",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Study full decentralisation of aggregation protocols.",
+      "who says so": "the authors: future work",
+      "page": 38,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

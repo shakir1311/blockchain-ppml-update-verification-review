@@ -1,0 +1,419 @@
+{
+ "id": "C1667",
+ "kind": "design",
+ "title": "RzkFL: a Verifiable, Fast and Privacy-Preserving Framework for Federated Learning Inference Using Recursive Zero-Knowledge Proofs and on-Chain Verification",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Federated learning inference for resource-constrained customer devices; healthcare and finance (credit scoring) as examples",
+  "learning arrangement": "central server (aggregator)",
+  "ledger type": "not stated",
+  "platform": "Ethereum (Solidity smart contracts), with IPFS for model storage",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Zero-knowledge proofs hide inference inputs and model parameters from verifiers; training data stay local. No protection of model updates from the aggregator is described, and the aggregator receives inference data.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifier smart contract and third parties; the aggregator still receives inference data",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "global model",
+      "from whom": "verifiers of the inference proof",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "aggregator and others: training data stay on the local devices",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ethereum smart contracts verify inference proofs and store the result, hashes of proofs, parameters or inputs, so applications can act on validated results. Verification keys are embedded in the contracts.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Inference result",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Combined hash of the ZKP and public parameters",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of all inputs",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the recursive proof, H(Proof)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Verifier contracts with embedded public verification keys",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregator (setup, aggregation, delegated proving, receives inference data), the Groth16 trusted setup, and the blockchain's nodes and validators must still be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregator (central server; also delegated prover)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted set-up of each Groth16 circuit",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes and validators",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No check of model updates or aggregation is described. Smart contracts verify zero-knowledge proofs of inference without seeing private inputs, and clients check the global model's IPFS hash.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "Zero-knowledge proof that a client's inference was computed correctly",
+      "who checks": "Verifier smart contract on Ethereum (the aggregator completes the remaining proofs)",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "That the client holds the latest global model, by its IPFS hash",
+      "who checks": "Clients",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop clients or servers returning false inference results and to expose altered models through content hashes, while keeping inputs private. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients (customers) who falsify inference results",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Servers that may return arbitrary inference outputs",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "arbitrary or falsified inference results by malicious clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "servers returning arbitrary outputs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "alteration in the model",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Proof generation was tested on an M3 Pro MacBook with MNIST networks: proving about 3–5 s, off-chain verification 4–5 ms, memory 1195–1677 MB, on-chain gas about 1.1 MGas.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Real device: Apple MacBook, M3 Pro, 18 GB memory",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Halo (qualitative comparison only)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PLONK (qualitative comparison only)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Overall recursive proving time",
+      "value": "about 3 s or 5 s in several regions of the charts",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving time per folding step, 10 neurons",
+      "value": "0.35 s (about 6,194 nonlinear constraints)",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proving time per folding step, 56 neurons",
+      "value": "0.51 s (about 32,872 nonlinear constraints)",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Average peak memory for proof generation",
+      "value": "1195 MB (10 neurons), 1677 MB (56 neurons)",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Off-chain verification time, 10 neurons",
+      "value": "about 4 ms",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Off-chain verification time, 56 neurons",
+      "value": "about 5 ms",
+      "measured on": "real device",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "On-chain gas for recursive proof verification and hash storage",
+      "value": "1.1 MGas",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Only inference is verified; proofs need a trusted setup; large scaling factors raise memory and time; tests use one laptop and MNIST, without attacks. Authors propose fully delegated proving, possibly using homomorphic encryption.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Explore fully delegating proof generation to a trustless third party",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Use homomorphic encryption for delegated proving; support for activation functions may limit it",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Training is not proven; only inference is verified",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Circom with Groth16 needs a trusted setup for each circuit",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Large quantisation scaling factors increase memory use and proof generation time",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Measurements come from a single MacBook, not resource-constrained client devices",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments cover recursive proof performance only; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Recursive hidden-layer circuit requires all hidden layers to have the same size",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

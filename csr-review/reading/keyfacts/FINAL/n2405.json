@@ -1,0 +1,349 @@
+{
+ "id": "n2405",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 3,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 5,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "Vehicles (peers), jointly through the multi-party computation protocol MPC_agg",
+   "page": 8,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "MPC_agg with secret-shared updates (no specific scheme named)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "Each participant secret-shares its update; individual updates are not revealed. Who holds the shares is not described.",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian noise, (ε, δ)-DP",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "Noise is added by each vehicle before transmission",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "Symmetric encryption of knowledge graph sketches with ephemeral session keys",
+    "conceals": "training data",
+    "concealed_from_combiner": "no",
+    "key_holder": "the participants share one key",
+    "key_detail": "Session keys agreed by ECDH with nearby peers or derived from shared round seeds, renewed every round",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 9,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Merkle root h(πi) of the commitment tree of the proof made for each update",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Vehicle identifier Vi stored with each commitment",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Timestamp of each commitment",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "zero-knowledge proof",
+    "what": "Binius proof that a submitted gradient results from legitimate local training and the privacy mechanisms",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Behavioral plausibility check: updates whose change in loss or RMSE exceeds thresholds are rejected",
+    "who": "the participants",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Reputation score from proof validity and loss and RMSE changes; nodes below the threshold are excluded from aggregation",
+    "who": "the participants",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Robust aggregation by coordinate-wise median, geometric median or Krum selection inside the multi-party computation",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Peers consult the proof commitments recorded on the blockchain before accepting an update",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Model poisoning with scaled or flipped gradients (also described as label-flipping and random noise attacks)",
+    "attackers": "20% of 100 nodes",
+    "result": "Attack success 65.15% against 69.94% in standard federated learning; final accuracy 83.9% against 85.2%",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "Stealthy adversaries who act benignly for several rounds",
+    "attackers": "not stated",
+    "result": "Evade detection for up to 8 rounds before falling below the trust threshold",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "Membership inference on encrypted knowledge graphs",
+    "attackers": "not stated",
+    "result": "Success probability below 0.5% under auxiliary knowledge assumptions",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "attack": "fake or malicious participants",
+    "named": "Varied attacker ratios, including above the Byzantine threshold",
+    "attackers": "0.5% and 51% of nodes",
+    "result": "Stable convergence below 1% malicious nodes; divergence and incorrect verification more likely above the one-third threshold",
+    "page": 16,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 3,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "0.123 s for proof generation and 0.123 s for proof verification per model update",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "45 KB per round, against about 35 KB in standard federated learning (28% more)",
+    "page": 15,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles share encrypted knowledge graph sketches and noised updates with Binius proofs; peers check proofs, loss changes and reputation, proof commitments go on a permissioned blockchain, and secret-shared updates are combined by multi-party computation.",
+   "page": 9,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 20% malicious nodes, attack success was 65.15% against 69.94% in standard federated learning and 65.15% with differential privacy alone; final accuracy was 83.9% against 85.2% and 84.5%.",
+   "page": 14,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Only specific attack strategies were evaluated; adaptive or stealthy adversaries within behavioral thresholds could succeed more often.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "An honest majority is needed; beyond the one-third threshold, model divergence and incorrect verification become more likely.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Performance under vehicular churn and mobility has yet to be evaluated.",
+    "kind": "future work",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Communication cost is to be reduced by graph sparsification, compressed signature batching and round-based aggregation.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Adaptive, context-aware behavioral verification that recalibrates detection thresholds is planned.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Knowledge graph compression is to be optimized to balance semantic fidelity, sparsity and robustness against inference attacks.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: zero-knowledge proof",
+   "difference": "Reading 1 and the sheet list it; reading 2 does not.",
+   "decision": "Left out: the proof accompanies the noised update, which is broadcast in the same tuple, so it is a check only.",
+   "page": 9
+  },
+  {
+   "field": "methods: secret sharing, concealed_from_combiner",
+   "difference": "Readings say yes; the sheet says partly.",
+   "decision": "Yes: updates are secret-shared and aggregated without being revealed. The paper also broadcasts the noised update, an inconsistency it does not resolve.",
+   "page": 12
+  },
+  {
+   "field": "methods: secret sharing, key_holder",
+   "difference": "Reading 1 and sheet: not stated; reading 2: nobody.",
+   "decision": "Nobody: aggregation reveals no individual update, so shares of a single update are never joined.",
+   "page": 12
+  },
+  {
+   "field": "methods: other encryption, key_holder",
+   "difference": "Reading 1: participants share one key; reading 2: each holds its own.",
+   "decision": "Shared: session keys come from ECDH with nearby peers or shared round seeds, so peers can decrypt alone.",
+   "page": 8
+  },
+  {
+   "field": "methods: other encryption, concealed_from_combiner",
+   "difference": "Readings: not stated; sheet: no.",
+   "decision": "No: the combining peers are the parties with whom the session keys are agreed.",
+   "page": 8
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 gives one row; reading 1 adds identifiers and timestamps.",
+   "decision": "Three rows: the ledger entry explicitly contains vehicle identifier, commitment and timestamp.",
+   "page": 11
+  },
+  {
+   "field": "checks: loss and RMSE, reputation, update_stays_concealed",
+   "difference": "Reading 1: not explained; reading 2: read by verifier or not explained; sheet: with noise.",
+   "decision": "Noise only: vehicles broadcast differentially privatized updates, and peers compute loss and RMSE changes from them.",
+   "page": 9
+  },
+  {
+   "field": "checks: robust aggregation and blockchain records",
+   "difference": "Reading 2 omits both; reading 1 and the sheet list them.",
+   "decision": "Kept: median or Krum is named as a poisoning defence, and peers consult blockchain records before aggregation.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested: stealthy adversaries",
+   "difference": "Reading 1: malicious participants; sheet: poisoning; reading 2 omits it.",
+   "decision": "Kept as poisoning: evaluated as a strategy with an 8-round result, matching the delayed poisoning named in the design.",
+   "page": 17
+  },
+  {
+   "field": "attacks_tested: attacker ratios",
+   "difference": "Only reading 1 lists it.",
+   "decision": "Kept: the paper simulates 0.5% and 51% adversarial nodes and reports the outcome.",
+   "page": 16
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 2 gives page 9 with a quote; reading 1 gives page 0.",
+   "decision": "Not stated: only reputation-selected validators without proof-of-work are described, and no consensus is named.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Readings list workstation hardware; the sheet also lists knowledge graph compression.",
+   "decision": "With six rows allowed, compression is kept as explicit future work; the hardware remark is one the authors themselves offset.",
+   "page": 17
+  }
+ ]
+}

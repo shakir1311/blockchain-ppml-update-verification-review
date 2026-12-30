@@ -1,0 +1,446 @@
+{
+ "id": "C0099",
+ "kind": "design",
+ "title": "Reliability-aware customer baseline load aggregation for demand response settlement: A blockchain-empowered federated learning framework",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Demand response customer baseline load (CBL) aggregation in smart grid / buildings (PV, ES, EV, HVAC)",
+  "learning arrangement": "central server (load aggregator) federated LightGBM with personalized adaptation; three-layer hierarchy",
+  "ledger type": "permissioned consortium blockchain",
+  "platform": "Ganache v2.7.1, Solidity 0.8.19, Web3.py, Flower 1.11.1, Ray",
+  "consensus": "Proof-of-Authority (PoA)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays local; only signed, encrypted histograms of gradients go to the aggregator, and only hashes go on-chain. No formal cryptographic privacy; the aggregator reads the histograms.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "load aggregator server and other clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "outside eavesdroppers on the channel",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "blockchain observers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "anonymity or pseudonyms",
+      "what": "identity",
+      "from whom": "other ledger participants",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger records hashes and logs of FL rounds, verifies identity and timestamps, audits flagged clients, updates reputation and weights, and stores the verified aggregated CBL for settlement. Raw data stays off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hashes of model updates and meter data",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "pseudonymous identity attributes, timestamps, signatures",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "static physical attributes and dynamic audit values of customers' devices",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "reputation scores and aggregation weights",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "verified aggregated CBL",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The load aggregator's central server must be trusted to aggregate and see histograms. Validator nodes (utility, aggregator, customer representatives) must not collude. The distribution system operator authorises attribute changes. The paper does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "load aggregator (central server)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "validator nodes (utility, load aggregator, customer representatives)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "distribution system operator",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract checks identity, timestamps and hashes on-chain, and audits flagged clients against physical limits. The aggregator's off-chain DTW and RRMSE checks see the histograms in full. The contract sees only hashes and audit values.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature against whitelist (identity) and timestamp against block timestamp",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "submitted records or update versus signed on-chain hash",
+      "who checks": "smart contract",
+      "sees the update": "partly",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "DTW distance of estimated baseline to similar-day/similar-customer references, plus RRMSE for reputation",
+      "who checks": "load aggregator (off-chain optimisation)",
+      "sees the update": "fully",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "audit values against anchored physical limits (rated power, ramp rate)",
+      "who checks": "smart contract",
+      "sees the update": "partly",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The design claims to defend against identity spoofing (Sybil), false data injection, model poisoning and timestamp tampering. All four were simulated, plus combined, adaptive stealthy and on-off attacks. Stealthy attacks below the threshold evade detection, and the design gives no formal privacy guarantee.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "customers/clients (strategic malicious)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "identity spoofing (Sybil attack)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "Sybil identities with unregistered public keys; share not stated",
+      "result": "transactions from unauthorized address rejected; weight forced to zero (qualitative)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "false data injection",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one manipulated client; bias 0-100%",
+      "result": "unwarranted payment 0.10 to 0.03 CNY/m2 (shopping mall); <20% bias evades detection",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one manipulated HVAC client; residual bias 0-55%",
+      "result": "unwarranted payment 0.32 to 0.03 CNY/m2 (shopping mall)",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "timestamp tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one ES client; shift 0-100%",
+      "result": "unwarranted payment 0.10 to 0.01 CNY/m2; shifts <10% not detected",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "progressive stealthy attack and strategic on-off attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "malicious clients; share not stated",
+      "result": "cumulative unwarranted payments 0.59 and 0.48 CNY/m2 over 70 rounds",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "retroactive falsification of records",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference of sensitive patterns",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on one laptop-class machine with Ganache, Flower and Ray, using 111 Shenzhen buildings with 10 accounts. Compared with coordinate-wise median, trimmed-mean and ablations. Only gas per transaction and unwarranted payments were reported. No device, latency or communication costs.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on one machine: Ganache blockchain, Flower FL with Ray, Intel Core i9-12900H, 32 GB RAM",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "111 buildings in the data; 10 accounts in the blockchain network",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "10 accounts",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "70 rounds in adaptive attack tests",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "hourly load of 111 public buildings in Shenzhen for one year, plus weather data",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "coordinate-wise median",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "trimmed-mean",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "reputation-weighted aggregation without blockchain",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "gas per transaction",
+      "value": "about 54000 gas units",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "concurrent uploads per block",
+      "value": "over 550 per block",
+      "measured on": "simulation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "unwarranted payment (financial)",
+      "value": "0.03 CNY/m2 proposed vs 0.41 CNY/m2 benchmarks",
+      "measured on": "simulation",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Stealthy manipulation at the detection threshold still causes small unwarranted payments. Privacy is only raw-data localisation, with no formal guarantee. Future work is homomorphic encryption. The tests were simulated with 10 accounts, and no device costs were measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Stealthy manipulations at the DTW threshold cause residual unwarranted payments",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Only raw-data confidentiality, no formal cryptographic privacy; shared statistics may leak",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Explore lossless cryptographic extensions such as homomorphic encryption",
+      "who says so": "the authors: future work",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Blockchain and FL tested in a single-machine simulation with 10 accounts",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A central server hosted by the load aggregator does the aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

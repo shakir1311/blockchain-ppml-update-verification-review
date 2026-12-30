@@ -1,0 +1,209 @@
+{
+ "id": "C3528",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "EFP-SOLR",
+   "page": 4,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "not federated",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "cloud server (CS); it computes the outsourced regression step on one client's blinded matrices, no updates of several participants are combined",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "blinding with secret random elementary transformation matrices (multiplication, permutation, addition)",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "the client, who keeps the elementary transformation matrices as secret keys",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "public",
+   "page": 4,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "simulated with Ganache, a private local Ethereum blockchain for developers; smart contract in Solidity, MetaMask wallet",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "checks the updates",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "training data or records",
+    "detail": "task parameters of the outsourced computation; the task inputs are the blinded matrices X1 and X2",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "service fee of the client and deposit of the cloud server, held and transferred by the smart contract",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "blinded computation result R', stored by the blockchain-based fair payment platform when it is valid",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "recomputation or comparison of results",
+    "what": "The blinded result R' is tested with a random vector and the blinded matrices (V1 = V2R'); in the prototype this multiplication runs off-chain.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 0,
+   "page": 0,
+   "quote": ""
+  },
+  "data_sets": [],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "client about 95 s against about 760 s without outsourcing for a 5500 x 5000 matrix; verification about 8.5 s (read from Fig. 4)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "A client blinds its training matrices with secret elementary transformations, a cloud server computes the costly linear regression step on them, and a blockchain payment platform checks the blinded result with a random vector before releasing payment.",
+   "page": 4,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "For a 5500 x 5000 matrix, client time was about 95 s with the scheme against about 760 s for local linear regression without outsourcing (values read from the figure).",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Matrix-vector multiplication for verification exceeds the computation capacity of current Ethereum, especially for large matrices.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "The prototype performs the verification multiplication off-chain; the smart contract only handles payment from that result.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Securely generating the random vector that verification needs is very challenging on a blockchain.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Explore other specific machine learning algorithms with data privacy, verifiable results and fair payment.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet: masking; reading 2: other encryption.",
+   "decision": "Masking: the paper blinds matrices with random secret transformations and names no encryption scheme.",
+   "page": 4
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 and the sheet list the blinded result R'; reading 1 omits it.",
+   "decision": "Included: the blockchain-based fair payment platform is said to store the valid result.",
+   "page": 5
+  },
+  {
+   "field": "on_chain",
+   "difference": "The sheet lists Ethereum addresses and task status; both readings omit them.",
+   "decision": "Left out: they appear as contract variables, but the paper does not expressly say they are stored on the blockchain.",
+   "page": 7
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet lists communication; both readings give computation time only.",
+   "decision": "Communication is given only as matrix dimensions, not measured; only execution time was measured.",
+   "page": 6
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 says figure only with values; reading 2 gives the values.",
+   "decision": "Fig. 4 shows about 95 s against 760 s; the approximate values are recorded.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists the public ledger as a limitation; both readings omit it.",
+   "decision": "Left out: the authors state it as a requirement for outsourcing algorithms, which their publicly verifiable design meets.",
+   "page": 11
+  }
+ ]
+}

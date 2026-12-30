@@ -1,0 +1,361 @@
+{
+ "id": "C0562",
+ "kind": "design",
+ "title": "Blockchain-Based Secure and Efficient Federated Learning Scheme for IoMT Consumer Electronics Devices",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "medical IoT (IoMT consumer electronics, hospitals with home-monitoring devices)",
+  "learning arrangement": "hierarchical (devices -> hospitals -> aggregation server)",
+  "ledger type": "consortium (permissioned) blockchain",
+  "platform": "Hyperledger Fabric 2.4.1",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Hospital aggregates are Paillier-encrypted and noise-masked, so the aggregation server combines ciphertexts without seeing them. Device updates are AES-encrypted to the hospital, which decrypts them. The global model is hidden from hospitals by AES and ECC-PRE.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregation server (aggregates on ciphertext) and other parties",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "AS holds the Paillier private key (it decrypts the aggregate)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "AS and colluding hospitals",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "NPS generates the noise; the noise cancels only on weighted aggregation; the AS holds the HE key",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "outsiders in transit (the hospital decrypts device updates)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the hospital (it receives the AES key encrypted to its ECC public key)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "hospitals (the PRE proxy)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each device holds its ECC private key; the AS holds the AES key",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Hyperledger Fabric ledger stores hashes and signatures of weights, models and noise parameters. A signature-verification smart contract checks origin and tampering. It also records anomaly information. No model or raw data is on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash values and signatures of the global model, weights, noise parameters and hospital aggregated models",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "anomaly information about flagged local models",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The AS and NPS are assumed trusted and non-colluding with hospitals. Hospitals are semi-trusted and may collude. Hospitals check device models, so correctness depends on them. Devices are not fully trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregation server (AS)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Noise parameter server (NPS)",
+      "for what": "privacy",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Hospitals (semi-trusted proxy and local aggregator)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Hospitals test every device model on a small local data set against an accuracy threshold and see it in plaintext. A smart contract verifies the signatures of models, weights and noise, for which it receives the signed data.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "device local model accuracy against a threshold on a small local dataset",
+      "who checks": "hospital",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature of hospital models, weights, noise and global model",
+      "who checks": "signature verification smart contract on Hyperledger Fabric",
+      "sees the update": "partly",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper assumes hospitals are semi-trusted and may collude. It claims protection against hospital inference, collusion, tampering and device dropout. The experiments test only accuracy, dropout and time, with no attack run.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "hospitals",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "IoMT-CE devices",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "IoMT-CE devices (participants): not fully trustworthy, may be compromised by malicious attacks",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion among hospitals",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring sensitive patient information from model parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "The test ran on three Linux servers with simulated devices (50 devices, 5 hospitals), using Chest X-Ray Pneumonia data and ResNet50. It compared encrypted and plain runs and a DP-noise scheme. Chain writes took about 170 ms. Encryption took 75.6 s for 2048 MB.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "three Linux servers, 28-core Intel Gold 6330, 512 GB RAM, RTX 4090 GPU; Hyperledger Fabric 2.4.1; Clumsy simulates network conditions",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 simulated devices across five hospitals",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 iterations shown",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Chest X-Ray Pneumonia, 1,583 healthy and 4,273 pneumonia images",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "non-encrypted variant of the scheme and paper [11] (Gaussian noise on aggregated gradients)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "time to upload hash and signature to Hyperledger Fabric",
+      "value": "about 170 ms",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "on-chain storage per model file",
+      "value": "about 1 KB",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total encryption and decryption time, 2048 MB file",
+      "value": "75.6 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total encryption and decryption time, 500 MB file",
+      "value": "19.1 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "file transfer time, maximum",
+      "value": "353.6 s",
+      "measured on": "emulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The AS and NPS are assumed trusted, and no attack is tested. Evaluation ran on servers with simulated devices. File transfer dominates the time. The authors propose future work on heterogeneous IoMT devices.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "AS and NPS are assumed trusted and non-colluding with hospitals",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure accuracy, dropout and time only; no attack is run",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "File transfer dominates total time, up to 353.6 s",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Future work on collaboration between heterogeneous IoMT devices",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

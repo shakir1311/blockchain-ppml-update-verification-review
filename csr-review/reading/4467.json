@@ -1,0 +1,310 @@
+{
+ "id": "4467",
+ "kind": "design",
+ "title": "Post-Quantum ZKP for Privacy-Preserving Authentication and Model Verification in Decentralized CAV",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Connected and autonomous vehicle (CAV) networks",
+  "learning arrangement": "Decentralised peer-to-peer federated learning (ring-based topology in the experiments)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Vehicles add differential privacy and use lattice commitments and Binius proofs that reveal nothing extra. Updates themselves are still shared with peers; optional MPC aggregation is only mentioned. No key holder is stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (peers receive the updates)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "verifiers of the Binius proof (model and underlying data not revealed by the proof)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "other",
+      "from whom": "verifiers of the lattice commitment (private parameters)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The design describes no blockchain, ledger or smart contract; \"Blockchain\" appears only as an index term (and in a cited title). Nothing is stated as stored on-chain.",
+   "tables": {
+    "Its jobs": [],
+    "Stored on it": []
+   }
+  },
+  "r3": {
+   "answer": "The paper states no trust assumption: it names no trusted party, authority or set-up, and does not claim that nobody need be trusted. Peers verify, but their honesty is not discussed.",
+   "tables": {
+    "Trusted": []
+   }
+  },
+  "r4": {
+   "answer": "Peer vehicles verify lattice commitments (origin), Binius proofs (correctness and integrity) and ML-CCBF membership (duplicates, replays). They receive the updates, which carry differential privacy. No check of update quality or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Lattice commitment binding the update to the node's identity",
+      "who checks": "peer nodes",
+      "sees the update": "with noise",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Binius proof of the update's correctness and integrity (what 'correctness' means is not defined)",
+      "who checks": "peer nodes",
+      "sees the update": "with noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Whether the update's SHA-256 hash is already in the ML-CCBF (duplicate or replay)",
+      "who checks": "peer nodes (ML-CCBF layer)",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims resistance to quantum and adaptive attacks, replayed updates and tampering. Only a simulated Grover-accelerated attack on SHA-256 commitments is tested; the number of attackers is not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "quantum adversaries (attacker on the CAV network)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Grover-accelerated attack (quantum brute-force)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Performance stable at about 2.5 ms per hash, no observable degradation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "adaptive attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replayed updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (tamper-resistant deduplication)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Evaluated on one workstation with the Udacity driving data: commitment time under 5 µs, verification under 0.17 s, about 2.5 ms per hash, no ML-CCBF errors. No baselines or code are given.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single machine (server/workstation): AMD 7950XD CPU, 128 GB RAM, 4 TB SSD, NVIDIA RTX 4090 GPU, Ubuntu 24.04; Python and PyTorch",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Udacity self-driving car (forward-facing sequences; five for training, one for testing)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "1000 nodes (stated only in the abstract for ML-CCBF false positives); number of training silos not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Lattice commitment time",
+      "value": "under 5 µs (text); Fig. 2 shows points up to about 8.6 µs",
+      "measured on": "server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Binius end-to-end verification time",
+      "value": "average under 0.17 s",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SHA-256 hash time under simulated Grover attack",
+      "value": "about 2.5 ms per hash",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The authors propose smaller, faster proofs and validation in digital twins or 5G vehicular testbeds. The paper also shows only workstation measurements, one simulated attack, and no tested aggregation or poisoning defence.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Reduce proof size and latency through adaptive compression and parameter tuning",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Validate in digital twins or 5G vehicular testbeds for latency, fault tolerance and dynamic network behaviour at scale",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Costs measured only on a high-end CPU and GPU workstation, not on vehicle hardware",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The only attack experiment is a simulated Grover attack on SHA-256-based commitments",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Aggregation method is left as examples (MPC or geometric median), with no evaluation reported",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Model updates themselves are shared across the network with peers",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Commit times plotted in Fig. 2 exceed the claimed 5 µs bound in many test cases (up to about 8.6 µs)",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  }
+ }
+}

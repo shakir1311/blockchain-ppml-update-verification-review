@@ -1,0 +1,563 @@
+{
+ "id": "C1119",
+ "kind": "design",
+ "title": "A zero-knowledge proof federated learning on DLT for healthcare data",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Healthcare IoT: blood glucose prediction for people with Type-1 diabetes",
+  "learning arrangement": "central server (single aggregator, or a committee as an option) with peers",
+  "ledger type": "public or private (either allowed)",
+  "platform": "Ethereum (EVM smart contracts, costs estimated in Remix)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on peers, shielded from the aggregator by secret sharing, garbled circuits and zero-knowledge proofs. The aggregator receives local weights and biases readable; only their hashes go on-chain.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all participants (data stay local in federated learning)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "aggregator",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated (garbled circuits conceal gate operations and their inputs)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "aggregator (verifier)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "readers of the ledger (only a hash of the weights is written on-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "parties outside the peer's channel (secure channel; mechanism not stated)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts (two NFT contracts) manage identities and roles, record model and weight hashes and round information, control process and peer status, and let auditors check. Aggregation and proof verification happen off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Decentralized identifiers (DIDs) of participants, with DID documents",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Peer addresses and roles in the smart contracts",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of each peer's local weights and biases",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Hashes of the circuits (from aggregator and peers)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Model hash (architecture summary and model after each round)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Process information from the aggregator (InfoFed: model, peer addresses, round limits)",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Peer status, list of registered peers and last participated round",
+      "personal data": "yes",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Current round number, process status and round information such as participant count",
+      "personal data": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The system manager (certification authority) and the central aggregator (reads updates, verifies proofs, aggregates) must be trusted; also the Groth16 trusted setup and the DLT access nodes.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "System manager (certification authority that verifies identities and deploys contracts)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator (central party that verifies proofs, aggregates and controls the contracts)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted setup of the Groth16 SNARK",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Trusted DLT access nodes",
+      "for what": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator checks each peer's weights against the on-chain hash and verifies zero-knowledge proofs of correct computation, while seeing the weights. No check of aggregation correctness or update quality is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Consistency of received weights and biases with the hash written on-chain",
+      "who checks": "Aggregator",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "kind": "correct training",
+      "what is checked": "Zero-knowledge proofs and commitments that the peer computed the model correctly",
+      "who checks": "Aggregator",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "Status and records of the FL process stored on the blockchain",
+      "who checks": "External auditors and participants",
+      "sees the update": "no",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover incorrect or fabricated peer computation, data reconstruction by the aggregator, identity verification, forged proofs and spam. No attack is tested; the robustness test only randomly excludes peers.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Peers (participants)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator (must not reconstruct peers' data)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "carefully crafted random numbers as local parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "aggregator reconstructing the original data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "identity verification of participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "forged proofs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "immutability of the DLT",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "spam",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulations on one computer with OhioT1DM (12 patients): RMSE against centralised and local training, peer exclusion, gas estimates in Remix. SNARKs raised mean time from 21600 to 127108.3 ms.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on one computer (Intel Core i9-11900K, 64 GB RAM, RTX 3070); gas estimated in Remix",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "12 peers (patients); 0 to 9 excluded per round in the robustness test",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50 per simulation in the overhead analysis (10 simulations)",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "OhioT1DM (12 adults with Type-1 diabetes)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized non-privacy-preserving training (CNPP)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized privacy-preserving training (CPP: each patient separately)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL-Vanilla (FL without SNARK), for overhead",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "FL round computation time with SNARK (Fit phases, mean)",
+      "value": "127108.3 ms (std 13955.8)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "FL computation time without SNARK (mean)",
+      "value": "21600 ms (std 2344)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SNARK proving overhead on peers",
+      "value": "105508.3 ms (std 11611.8)",
+      "measured on": "simulation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "SNARK proof verification time at aggregator",
+      "value": "tens of milliseconds",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas to deploy Fed-Aggregator-NFT",
+      "value": "1546159 gas",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas to deploy Fed-Peer-NFT",
+      "value": "1615224 gas",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas for aggregator mint per round",
+      "value": "211386 gas",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas for peer mint per round",
+      "value": "188457 gas",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note costs rising linearly with peers, heavy SNARK overhead on peers, trade-offs with private ledgers and dataset-specific results; they propose evaluating other DLTs. Attacks were not experimentally tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Ledger costs grow linearly with the number of peers and can become very high",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "SNARK proving adds large computation time on the peer side",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Cheaper private or consortium ledgers may weaken resistance to malicious behaviour and third-party verifiability",
+      "who says so": "the authors: a limitation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend the analysis to other DLTs, including implementation and utilisation costs",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The robustness test only excludes peers at random; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The aggregator receives each peer's weights and biases; only a hash goes on-chain",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Overheads measured on a single desktop computer with GPU, not on peer devices",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Robustness results are tied to the particular dataset used",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

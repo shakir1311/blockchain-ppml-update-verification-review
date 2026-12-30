@@ -1,0 +1,283 @@
+{
+ "id": "N012",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "IoT in general",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 2,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "the smart contract (TrainFL) on the blockchain; each client can also compute the same aggregate",
+   "page": 9,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "distributed ElGamal encryption (elliptic-curve implementation, self-tallying)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "each client Ci keeps its private key xi; reconstructed keys cancel in the product, so only the sum is opened and no single update is decrypted",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum chain with Geth 1.10.17, Solidity contract TrainFL, Web3.py",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "replaces the server",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "ElGamal-encrypted packs of sign-quantized gradients",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "clients' public keys, auxiliary keys and eligible addresses",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "NIZK proof of knowledge of each client's private key, published at registration",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial weights w only, published by the leader client with the other initial parameters",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "precomputed look-up table for decoding the aggregate; system and training parameters",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "recomputation or comparison of results",
+    "what": "Clients or any registered observer recompute the tally from the recorded ciphertexts and compare it with the aggregate",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "recomputation or comparison of results",
+    "what": "Each client can check that its encrypted gradients were recorded on the blockchain as sent",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 6,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Encryption per client 1.09 s (l = 3) and 0.86 s (l = 4); aggregation 0.23 s and 0.16 s; registration 0.03 s",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "26,843,542 gas per aggregation transaction; 17,224,780 gas to submit 200 encrypted gradients; 3,602,173 gas for deployment",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Organizations encrypt packed gradient signs with distributed ElGamal and post them to a permissioned blockchain, whose smart contract computes the majority vote from ciphertexts; clients can recompute the tally to verify the aggregation.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST with LeNetZhu and 3 and 6 clients, accuracy and loss equalled those of unencrypted signSGD, while encryption took 1.09 s or 0.86 s per client with packs of 3 or 4 gradients.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Poisoning by a malicious client that disrupts training is not considered.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Clients are assumed to follow the protocol honestly and not to collude.",
+    "kind": "limitation",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Block gas limits force submission and aggregation to be split, with at most 200 encrypted gradients per transaction.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Larger packs lower communication, but limited computation resources bound the pack size.",
+    "kind": "limitation",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Add a reputation-based incentive mechanism to the system.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods.key_holder",
+   "difference": "Readings and sheet: each participant holds its own key.",
+   "decision": "Keys cancel in the product and no participant decrypts jointly; by definition cancelling masks mean nobody.",
+   "page": 6
+  },
+  {
+   "field": "methods",
+   "difference": "Sheet lists zero-knowledge proof as a concealing method; readings do not.",
+   "decision": "Left out: the NIZK proves knowledge of the private key and conceals no update or data.",
+   "page": 5
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording and proof checking; reading 1 and sheet include them.",
+   "decision": "Included: transactions are recorded publicly, and the contract verifies the NIZK proofs at registration.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 has no separate rows for zero-knowledge proofs and initial weights.",
+   "decision": "Both included: the paper says NIZK proof and ipp, containing w, are published to the blockchain.",
+   "page": 5
+  },
+  {
+   "field": "checks (NIZK at registration)",
+   "difference": "Reading 2 lists it as an integrity check; reading 1 does not.",
+   "decision": "Left out: it verifies a client's identity at registration, not an update; log-ins get no row.",
+   "page": 5
+  },
+  {
+   "field": "checks (recorded as sent)",
+   "difference": "Reading 1 and sheet include it; reading 2 omits it. Sheet says the update is fully seen.",
+   "decision": "Included: clients can check their records. The recorded form is ciphertext, so the update stays concealed.",
+   "page": 7
+  },
+  {
+   "field": "checks (number of submissions)",
+   "difference": "Sheet lists the count of submissions as a check; readings do not.",
+   "decision": "Left out: counting t = n examines no update, training or aggregation.",
+   "page": 7
+  },
+  {
+   "field": "costs (communication volume)",
+   "difference": "Both readings and sheet list about 145 kB per iteration.",
+   "decision": "Left out: calculated from the Table I formulas with c = 4, l = 9, not measured in an experiment.",
+   "page": 9
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "All leave it empty, although the paper runs a gradient inversion attack.",
+   "decision": "Empty confirmed: the attack targets plain signSGD gradients, never the encrypted protocol.",
+   "page": 3
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits gas and computation limits; sheet adds dropout and test-scope remarks.",
+   "decision": "Gas and computation limits are stated by the authors; dropout concerns cross-silo FL generally, and test scope is the reader's view.",
+   "page": 9
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "id": "6611",
+ "kind": "design",
+ "title": "Blockchain and homomorphic encryption-based privacy-preserving data aggregation model in smart grid",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "smart grid (smart meters, home area networks)",
+  "learning arrangement": "federated training with two cloud servers (serverA, serverB) aggregating encrypted data; hierarchical HAN-AP-PC",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated (consensus mechanism mentioned, no named protocol)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Smart meter data are encrypted with a symmetric homomorphic scheme so the aggregator receives no plaintext. The key is distributed by the power center to meters; the aggregation provider cannot read the data.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "raw data",
+      "from whom": "aggregation provider / aggregator",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "power center and smart meters",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records aggregated transactions as tamper-proof blocks in the cloud, with consensus and signature verification. Blocks hold transactions, hashes, Merkle root and aggregated ciphertext.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "aggregated encrypted meter data (ciphertext) and transactions in blocks",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "block header: current hash, previous hash, Merkle root",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A trusted third party initialises the system, and the power center distributes keys and authenticates parties. The aggregator is assumed unable to see plaintext. No claim that nobody needs trusting.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trusted third party (system initialisation)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "power center (authentication and symmetric homomorphic key distribution)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregation provider verifies collected data, and nodes verify blocks and signatures, all on ciphertext. User reliability weighting handles low-quality data; the checker of reliability appears to see usage values.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signatures and verification codes of meters and aggregated ciphertext",
+      "who checks": "aggregation provider and subarea nodes",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "reliability of each user's data, weighting contributions",
+      "who checks": "aggregation process (not clearly stated who)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims to resist collusion, internal, external, false-data-injection, man-in-the-middle and replay attacks. Only smart meter manipulation detection was simulated, with the claimed 80% better detection than the traditional approach.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "internal and external attackers (organisation insiders, outsiders)",
+      "behaviour": "malicious",
+      "how many": "evaluated with manipulation probability from 10% to 100% (Fig. 6: 50 to 1000 manipulated smart meters)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "smart meter manipulation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "manipulation probability 10% to 100% of 30 meters per HAN",
+      "result": "80% more effective than traditional approach in detection",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "false-data-injection attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "man-in-the-middle attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a single Intel i5 laptop in Java, comparing computation and communication cost with LPDA-EC, SEDA, masking, PDAFT and EPPDR. Computation cost reported 20-80% lower; communication is higher than PDAFT and EPPDR.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Intel Core i5-3210M, Windows 7, Java 8 simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "30 meters per HAN",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "1 to 10 cloud servers (simulated)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "LPDA-EC and SEDA (computation cost)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "masking, PDAFT, EPPDR (communication cost)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "traditional approach (smart meter manipulation detection, Fig. 6)",
+      "page": 8,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "computation cost vs existing schemes",
+      "value": "20% to 80% less",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication overhead",
+      "value": "higher than PDAFT and EPPDR",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "verification at the aggregation provider, single and in batches",
+      "value": "grows with the data (Fig. 5)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Communication overhead is higher than some baselines. Only meter manipulation is tested, and no accuracy of a trained model is reported. No future work stated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "communication overhead higher than PDAFT and EPPDR due to authentication and blockchain",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only meter manipulation tested; other attacks argued only",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "relies on a trusted third party for initialisation",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

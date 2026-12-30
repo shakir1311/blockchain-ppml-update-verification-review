@@ -1,0 +1,338 @@
+{
+ "id": "C1178",
+ "kind": "design",
+ "title": "A federated incremental blockchain framework with privacy preserving XAI optimization for securing healthcare data",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "healthcare (heart disease, breast cancer data; smart healthcare IoT)",
+  "learning arrangement": "decentralised federated incremental learning; blockchain replaces central server, though text also mentions a server aggregating",
+  "ledger type": "custom blockchain (SHA-256 hash-linked blocks); type not stated",
+  "platform": "Custom implementation with SHA-256 and smart contract rules; Flower, PyTorch, Tornado HTTP server, Go HTTP client",
+  "consensus": "Proof of Contribution (PoC)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Only local differential privacy (RAPPOR-based LDP) is named for protecting healthcare data, with raw data kept local. Noise gives partial protection; the key holder is not applicable. SHA-256 is hashing, not concealment.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "other participants and attackers/aggregator (not explicit)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "server and other clients",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain stores the initial model and validated global model versions, gives an immutable, auditable record, and uses Proof of Contribution consensus. Model parameters go on-chain; whether they are personal data is not stated.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "initial model parameters M0",
+      "personal data": "no",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "validated global model versions",
+      "personal data": "unclear",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Trust is not discussed explicitly. The design relies on a global validation dataset for checking and on a server that aggregates, but no trusted party is named.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "aggregating server / validator holding global validation dataset",
+      "for what": "correctness",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Aggregated global model is evaluated against accuracy criteria before being recorded; an aggregation step filters abnormal models. Who checks is not clearly stated; hashes protect integrity of blocks.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "global model accuracy against predefined criteria before recording on chain",
+      "who checks": "validation step with global validation dataset (party not named)",
+      "sees the update": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "block hashes for tampering",
+      "who checks": "blockchain nodes",
+      "sees the update": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Colluding malicious participants are assumed (f-1 devices). Tested attacks: extra noise, label flipping, static and dynamic optimisation poisoning, Sybil and collusion, with accuracy results versus other FL schemes. Attacker shares not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "colluding malicious clients/devices",
+      "behaviour": "malicious",
+      "how many": "f-1 devices or f participants",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Extra Noise Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 97.93% heart disease, 96.77% breast cancer",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label-Flipping Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 96.30% heart, 96.66% breast (Fig. 8, attack unspecified); figure values not given in text",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "STAT-OPT and DYN-OPT attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "better accuracy than other methods; numbers not in text",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 96.46% heart, 96.36% breast; loss 3.54%, 3.64%",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion (collision) attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 93.67% heart, 93.75% breast; loss 6.33%, 6.25%",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation (RTX 4070 Ti GPU) using Flower, with Kaggle heart disease and breast cancer data, 500 rounds, compared with FedAvg, FL-MPC, FL-RAEC, PEFL, PPBEFL, PPFBXAIO. Latency, throughput and computation time are reported.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on workstation: NVIDIA RTX 4070 Ti GPU, 32 GB DRAM, Intel i5-13400; Flower simulation",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Heart disease (Kaggle)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Breast cancer Wisconsin (Kaggle)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, FL-MPC, FL-RAEC, PEFL, PPBEFL, PPFBXAIO",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "500",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "latency at 100 rounds (PPFILB-OXAI)",
+      "value": "lower than PPFBXAIO's 70 ms by about 11 ms (exact value not stated)",
+      "measured on": "simulation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "throughput",
+      "value": "89, 105, 114, 121 transactions/second at 25, 50, 75, 100 rounds",
+      "measured on": "simulation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "computational time",
+      "value": "341 seconds",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "scalability",
+      "value": "0.392 MB/s",
+      "measured on": "simulation",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note accuracy loss with privacy methods, extra computation and communication costs, and missing hybrid healthcare work. Evidence shows tests only on one workstation simulation with small datasets; no real-device cost, and no concrete future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "accuracy is reduced when privacy-preserving procedures are used",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "random number generation cost may delay execution",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "secret sharing increases communication costs",
+      "who says so": "the authors: a limitation",
+      "page": 24,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "all experiments are simulated on a single workstation; no IoT device measurements",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  }
+ }
+}

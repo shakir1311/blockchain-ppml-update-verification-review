@@ -1,0 +1,299 @@
+{
+ "id": "6029",
+ "kind": "design",
+ "title": "A reliable and fair federated learning mechanism for mobile edge computing",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "mobile edge computing / IoT (disaster warning, vehicles)",
+  "learning arrangement": "central server (task publisher aggregates) with workers in a network shard",
+  "ledger type": "not stated (miners, consensus by block writing competition)",
+  "platform": "not stated",
+  "consensus": "miners compete to write blocks; workers confirm and sign; not named"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Updates are not hidden from the task publisher, who aggregates. Update privacy is left to methods like differential privacy, not detailed. Only the identity of selected workers is hidden via VRF sortition.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "identity",
+      "from whom": "other nodes/adversaries (selected workers not disclosed)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each worker (its own secret key)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The chain records training outcomes and reputation parameters, runs smart contracts for deposits, rewards and penalties, and supports reputation and model retrieval. Stored are selection counts, signed transactions and model records; no raw data or updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "numbers of times each worker selected/unselected (alpha, beta), signed",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "trained model records",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The task publisher must be trusted: it aggregates, tests, selects the best model, computes contributions and distributes rewards. Miners and workers sign blocks. Certificates of identity imply an authority.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Task publisher (acts as server)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Certificate issuer for worker identities",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The task publisher checks each worker's model on its test set each round and picks the best; it sees the full models. Contribution is computed from the same test results. Signed transactions give integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "accuracy/MAE of each worker's model on test set; best selected as global model",
+      "who checks": "task publisher",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signed transactions confirmed by workers and block verification",
+      "who checks": "workers and miners",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Design addresses poisoning by corrupted workers and workers leaving halfway after getting information. Label-flipping poisoning is tested in simulation with 1–5 of 10 workers and strengths 0.1–0.9. Leaving is shown in a 5-worker simulation. Sybil is mentioned and addressed by sortition.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "corrupted workers (poisoning, leaving halfway)",
+      "behaviour": "malicious",
+      "how many": "1 to 5 of 10 selected workers in tests",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack (label modification)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 to 5 of 10 workers; strength 0.1 to 0.9",
+      "result": "MNIST IID: accuracy drops 0.36% (3 attackers, strength 0.1 to 0.9) vs FedAvg 3.61%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "leaving halfway maliciously",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 5 workers",
+      "result": "deposit of leaving worker distributed to the others by contribution",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with 100 end nodes and one edge node, 10 selected per task, on MNIST and HAPT, IID and non-IID, compared with FedAvg, CSCUCB and E3CS. Accuracy, convergence rounds and point flows reported; no time, communication or gas costs.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation; edge network of one edge node and 100 end nodes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 end nodes, 10 selected per training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HAPT",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, CSCUCB, E3CS, central data",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "convergence rounds",
+      "value": "significantly fewer than FedAvg, similar to CSCUCB and E3CS (Figs 14-15)",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose studying more attacks such as jamming and handling workers joining midway. The evidence shows privacy of updates is left aside, the publisher does all checking, and no cost on devices or the chain is measured.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "consider more attack types, e.g. jamming",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "allow end nodes joining midway while keeping efficiency and fairness",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "update privacy not detailed",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "the task publisher alone tests and selects models",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

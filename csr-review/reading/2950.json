@@ -1,0 +1,549 @@
+{
+ "id": "2950",
+ "kind": "design",
+ "title": "ZK-enabled blockchain framework with federated learning: A trust management methodology for the SIoT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Social Internet of Things (SIoT): trust management",
+  "learning arrangement": "decentralised: local training on nodes with on-chain smart-contract aggregation (FedProx-style)",
+  "ledger type": "not stated",
+  "platform": "Ethereum-style smart contracts (Circom/Groth16); costs compared for Ethereum, Arbitrum, Optimism and Polygon",
+  "consensus": "trust-aware validator selection using reputation and recommendation scores"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Trust metrics are meant to be hidden by zero-knowledge proofs and Pedersen commitments, and training data stay local. No protection of model updates is described. Yet the verifier contract retrieves metrics from IPFS.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifier (smart contract) and blockchain observers: private trust metrics used as witness",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody for the proof itself; the paper also has the contract retrieve the metrics from IPFS",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the blockchain/verifier: Pedersen commitment to the trust metric vector",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated (the prover generates the random blinding factors)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties: each node trains locally on its private trust interaction data",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts authenticate nodes, verify proofs and signatures, aggregate model updates and decide nodes' continued participation. The chain holds commitments, IPFS hashes, data hashes and results; full trust data sit in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Cryptographic hashes of detection results, user commitments and metadata held in IPFS",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Stored Pedersen commitment and IPFS hash of each node's trust metrics",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Last nonce of each node",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed and hashed classification results",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signed local model updates submitted to the smart contract",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Global model maintained by on-chain aggregation",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Security assumes an honest majority of weighted contributions, a persistent and live blockchain, and Groth16's common reference string. Selected validator nodes evaluate interactions.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Honest majority of weighted contributions among participating nodes",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Underlying blockchain network",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Groth16 common reference string set-up (generator not named)",
+      "for what": "both",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Selected validator node, chosen by trust score",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Updates are only signed and sent to the smart contract, which aggregates them. No check of update quality, training correctness or poisoning is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Cryptographic signature on each local model update (the verification step itself is not detailed)",
+      "who checks": "smart contract",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist trust-rating attacks, replay, impersonation, forgery, collusion and poisoning. Only the six rating attacks are tested, as classification on data; other protections rest on arguments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "PPT adaptive adversary that can corrupt SIoT nodes at any time and obtain their keys and internal state",
+      "behaviour": "malicious",
+      "how many": "honest nodes hold strictly more than half of the weighted contribution (A5)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious SIoT nodes launching trust-related attacks",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "Bad Mouthing Attack (BMA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1-score 99.99% (reported for nearly all classes)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Ballot Stuffing Attack (BSA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "recall 98.84%, F1-score 99.21%",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Self-Promoting Attack (SPA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "precision 98.46%, F1-score 99.22%",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Discriminatory Attack (DA), On-Off Attack (OOA) variants: DA",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1-score 99.99% (reported for nearly all classes)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "On-Off Attack (OOA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1-score 99.99% (reported for nearly all classes)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Opportunistic Service Attack (OSA)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1-score 99.99% (reported for nearly all classes)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "FL poisoning via adversarial updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation; false-statement proofs",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "validator set manipulation via collusion",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "forging a trust-record attestation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference-style attacks on the ZKP circuits",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "ZKTP was benchmarked on a local laptop, with on-chain latency estimated from throughput. FedTrust was tested with two nodes on Sigcomm2009 and simulated data against FedAvg and FedNova.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Local machine (Intel Core i7-1165G7, 16 GB RAM, Ubuntu 22.04) for ZKTP; gas from test-network deployments; FedTrust in simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 nodes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "29",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "Sigcomm2009",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Simulated dataset with simplified features (4475 samples reported for the dataset used)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedNova",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated learning model of reference [51]",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Gas, off-chain verification mode",
+      "value": "209,130 gas",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas, on-chain Groth16 verification (from standard benchmarks)",
+      "value": "390,000 gas",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Witness generation time",
+      "value": "118 ms",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof generation time",
+      "value": "294 ms",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof verification time, off-chain",
+      "value": "52 ms",
+      "measured on": "real device",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Estimated on-chain verification latency",
+      "value": "0.09–0.31 s",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Money cost of off-chain-mode verification",
+      "value": "$7.79 (Ethereum) to $0.00614 (Polygon)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Proof size",
+      "value": "804 bytes",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose poisoning defences, differential privacy, secure aggregation, richer features and decentralised aggregation. The paper also shows only two clients, no poisoning test, estimated on-chain latency and no small-device measurements.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Strengthen federated learning against adversarial and poisoning attacks",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Add differential privacy and secure multiparty aggregation to protect model updates",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Security relies on an honest majority of weighted contributions in every round",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Adopt fully decentralised aggregation and finer behavioural and contextual trust features",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Federated learning is tested with only two simulated nodes",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "On-chain latency is calculated from average throughput, not measured",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Proof timings come from a laptop-class local machine, not IoT devices",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

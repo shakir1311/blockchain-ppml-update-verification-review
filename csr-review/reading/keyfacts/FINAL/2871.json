@@ -1,0 +1,258 @@
+{
+ "id": "2871",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "mobile, edge or satellite networks",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Selected aggregator, chosen each epoch from several aggregator candidates by smart contract; pre-processing nodes compute the encrypted semi-aggregations beforehand",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the combining party",
+    "key_detail": "Clients and aggregator candidates hold the private key; pre-processing nodes only the public key. The aggregator receives and decrypts only semi-aggregations and low-dimensional projections, not full individual models.",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Only a PyTorch 1.13.1 simulation on a laptop; evaluation of the DLT-DDSE is referred to the authors' prior work",
+   "page": 4,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Pointers to raw data held off-chain in the Distributed Data Storage Entity, here the encrypted projections and semi-aggregations",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "The global model is uploaded to the DLT-DDSE layer, which keeps raw data in the DDSE and only pointers on the chain",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Data access and exchange records, stored as transactions",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "A graph neural network flags anomalous local models from decrypted low-dimensional projections, client selection history, semi-aggregate performance and graph connections",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The performance of each decrypted semi-aggregated model is measured on a test data set",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "does not apply",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "Untargeted poisoning: local models further trained on a manipulated data set with incorrect labels (perturbation)",
+    "attackers": "Ratio of anomalous models 0.5 by default, varied from 0.2 to 0.8",
+    "result": "Detection accuracy around 98% as the ratio rises (about 96% at 0.8 in Fig. 2a), while the MLP baseline drops to 86%",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 4,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Per global epoch with 50 selected clients: clients 7.53 s, pre-processing layer 2.30 s, aggregator 3.41 s (128-bit Paillier key); encryption about 16% and decryption about 26% of total time",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients encrypt updates with Paillier, intermediate nodes project and partly aggregate the ciphertexts, and an aggregator selected by smart contract decrypts these outputs, flags anomalous models with a graph neural network and builds the global model.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST, detection accuracy for abnormal models stayed around 98% as the malicious ratio rose, while an MLP baseline fell to 86%; under stronger perturbation, global accuracy was at least 8% above the undefended case.",
+   "page": 5,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Add geographical location and communication network characteristics, such as signal strength, to the GNN function for better prediction.",
+    "kind": "future work",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Only untargeted poisoning by malicious clients is considered; targeted model update attacks and evasion attacks are excluded.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "All components other than clients are assumed to be honest but curious and to follow the rules.",
+    "kind": "limitation",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The Paillier scheme introduces overhead, which the authors consider justified by the privacy gained.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "combiner",
+   "difference": "Reading 1: elected leader of the blockchain; reading 2: other.",
+   "decision": "A smart contract selects one aggregator per round from candidates; this matches a node chosen for the round.",
+   "page": 3
+  },
+  {
+   "field": "methods: concealed_from_combiner",
+   "difference": "Reading 1: yes; reading 2: no; sheet: partly.",
+   "decision": "Aggregator receives only semi-aggregations and lossy projections, never a full individual update, although it decrypts these.",
+   "page": 4
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Reading 1: combining party; reading 2: another named party.",
+   "decision": "Aggregator candidates hold the private key, so the combining party could decrypt; clients hold it too, noted in key_detail.",
+   "page": 4
+  },
+  {
+   "field": "methods: projection",
+   "difference": "Sheet lists random linear projection as a separate method; readings do not.",
+   "decision": "No listed technique fits, and it runs inside the Paillier pre-processing; it is noted in key_detail.",
+   "page": 3
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Reading 2 and sheet include it; reading 1 does not.",
+   "decision": "The selected aggregator takes over the server's work; the ledger only selects it, stores records and controls access.",
+   "page": 3
+  },
+  {
+   "field": "on_chain: global model address",
+   "difference": "Neither reading nor the sheet lists it.",
+   "decision": "Step 8 uploads the global model to DLT-DDSE, where raw data stay off-chain and pointers go on the chain.",
+   "page": 4
+  },
+  {
+   "field": "checks: GNN, update_stays_concealed",
+   "difference": "Reading 1: yes; reading 2: no; sheet: partly.",
+   "decision": "The verifier sees a 32-dimensional projection said to prevent recovery of original data, not the update itself.",
+   "page": 3
+  },
+  {
+   "field": "checks: test of semi-aggregates, update_stays_concealed",
+   "difference": "Reading 1: does not apply; reading 2: verifier reads the update.",
+   "decision": "Only the semi-aggregated model is tested, so the check concerns an aggregate.",
+   "page": 4
+  },
+  {
+   "field": "attacks_tested and result",
+   "difference": "Reading 2 gives 98% detection at ratio 0.8.",
+   "decision": "Text says around 98% as the ratio rises; Fig. 2a shows about 96% at 0.8.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 1 and sheet give seconds; reading 2 says figure only.",
+   "decision": "Fig. 4 prints the values in seconds; 7.53, 2.30 and 3.41 s confirmed for 50 clients.",
+   "page": 6
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists only future work; reading 1 adds scope and overhead; sheet adds trust.",
+   "decision": "The authors state the scope, trust assumption and Paillier overhead explicitly, so these are kept.",
+   "page": 3
+  }
+ ]
+}

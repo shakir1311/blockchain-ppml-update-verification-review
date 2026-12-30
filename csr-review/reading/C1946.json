@@ -1,0 +1,325 @@
+{
+ "id": "C1946",
+ "kind": "design",
+ "title": "Security-Enhanced Spatiotemporal Ride-Hailing Demand Prediction—Part II: Vertical Federated Learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "ride-hailing demand prediction (Uber, Lyft; intelligent transportation)",
+  "learning arrangement": "vertical federated learning between two platforms (client 1 provides features, client 2 provides features and labels), with third-party auditors",
+  "ledger type": "consortium blockchain (data blockchain and model blockchain)",
+  "platform": "not stated",
+  "consensus": "modified PoW with difficulty target set to zero; interest-driven mechanism for the model blockchain"
+ },
+ "answers": {
+  "r1": {
+   "answer": "In VFL, client 1's bottom-layer outputs are homomorphically encrypted and sent to client 2, with added noise masks. Client 1 holds the key. There is no central aggregator. In HFL, plain parameters are shared.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "client 2 (the receiving platform)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "client 1 (the first platform)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "client 1 (decrypting party) and client 2",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Two consortium blockchains record ride-hailing order data and model performance results, prevent tampering and support audits and penalties by third parties. They hold order data and performance metrics, not model weights. Order data may be personal.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "ride-hailing order data (with area information)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model performance metrics (MAE, MSE, RMSE, MAPE, R2) and model architecture details",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Third-party authoritative institutions and the participating platforms must be trusted. The paper treats consortium participants as inherently trusted. Auditors do the verification and penalties.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "third-party authoritative institutions (regulators or auditors)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "ride-hailing companies and third parties as blockchain participants",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Third-party institutions periodically retrain the model on the on-chain data and compare its performance with the model blockchain record. They see the data and hyperparameters. Hash chaining checks integrity.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "retrained model performance against recorded last-epoch performance on the model blockchain",
+      "who checks": "third-party authoritative institutions",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "order data authenticity against sensors installed on randomly selected vehicles",
+      "who checks": "third-party authoritative institutions",
+      "sees the update": "fully",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper claims to counter data falsification, gradient poisoning or model manipulation, collusion and inference from parameters, via blockchain audit and homomorphic encryption. No attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "ride-hailing participants who falsify data or model results",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data falsification, tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "adversarial gradient poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion among participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inferring individual sample information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one workstation with a GPU using ride-hailing data for Uber and Lyft, compared with statistical, GCN and TGCN baselines. Training took about 16,182 s for V-TSAGE. No blockchain, security or communication overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "PyTorch on a workstation with a GeForce RTX 3080 Ti GPU",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "2 (Uber and Lyft)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "300 epochs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Uber and Lyft ride-hailing demand data, 265 zones (same as Part I)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HA, AR, MA, ARMA, ARIMA, GCN, H-GCN, V-GCN, TGCN, H-TGCN, V-TGCN",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/yitongshang2021/BFLE (supplementary zone results)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "single learning (each platform alone) and CenVL (centralized vertical learning)",
+      "page": 8,
+      "quote": "",
+      "source": "audit"
+     },
+     {
+      "detail": "compared with",
+      "value": "single learning, centralized vertical learning (CenVL) and the HFL design of Part I (H-TSAGE)",
+      "page": 8,
+      "quote": "",
+      "source": "audit"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "training time V-TSAGE",
+      "value": "16,182 s",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "prediction time per sample, H-TSAGE and V-TSAGE",
+      "value": "304 ms and 980 ms",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Communication transmission time was overlooked, and the authors plan to study it, plus other applications and scalability. Blockchain overhead and attacks are not tested, and trust rests on third-party institutions.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "communication transmission time was not considered; to be investigated",
+      "who says so": "the authors: a limitation",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "extend to other urban mobility applications, more transport modes and scalability",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "relies on trusted third-party institutions and trusted participants",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "only two high-end company servers considered",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

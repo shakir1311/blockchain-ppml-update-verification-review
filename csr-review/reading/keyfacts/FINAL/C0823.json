@@ -1,0 +1,286 @@
+{
+ "id": "C0823",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FedAnil+++",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 2,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Leader Miner",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS-FHE (called multi-key)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "each enterprise generates its own public/private CKKS-FHE key pair; decryption only with the local private key",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Python 3.11/PyTorch with hashlib, cryptography, Flask and SQLAlchemy for the blockchain layer; 10 validators, 1 MB blocks, on an HPC cluster",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Validated compressed updates: CKKS-FHE encrypted medoids, together with arithmetic-coded cluster indices",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Aggregated global model; the flowchart also shows the initial models being recorded",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "CKKS-FHE public key of each enterprise",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity of each local model to the previous global model, with adaptive lower and upper thresholds; outliers are discarded and enterprises removed after five suspicious updates",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "high-intensity malicious attacks (rising malicious enterprise ratio)",
+    "attackers": "10% to 50% of enterprises",
+    "result": "Accuracy falls from 85.6% to 71.2% and attack success rate rises from 4.1% to 22.6% as the malicious ratio goes from 10% to 50%",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "poisoning",
+    "attackers": "15% of enterprises in Figure 2; 25% in Table IV",
+    "result": "With 25% malicious enterprises, accuracy 79.7% (FEMNIST), 76.8% (CIFAR-10), 70.3% (TON-IoT), against 74.4%, 70.5%, 50.2% for RobustPFL",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "attack": "privacy attack (inference, inversion)",
+    "named": "membership inference and reconstruction attacks",
+    "attackers": "not stated",
+    "result": "Gradient Matching Loss stable at 0.16 after round 20, against 0.07–0.14 for privacy-preserving baselines and below 0.05 for FedAvg, FedProx and FedAdam (higher is better)",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 6,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "FEMNIST",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "TON-IoT",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 200 min (FEMNIST), 210 min (CIFAR-10), 220 min (TON-IoT) in total; about 2.8 s per client and round; encryption about 35 ms per enterprise",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "about 9000 (FEMNIST), 10500 (CIFAR-10), 11000 (TON-IoT); unit KB in the table caption, kilobits in the text",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "blockchain verification about 120 ms and total communication delay below 300 ms per round",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/rezafotohi/FedAnilPlusPlusPlus",
+   "page": 1,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Enterprises compress gradients, updates are filtered by cosine similarity to the previous global model, accepted ones are encrypted with CKKS and averaged by a consortium-blockchain leader miner, and clustering with a WGAN personalizes the models.",
+   "page": 3,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On FEMNIST, CIFAR-10 and TON-IoT, the authors report 15.75% higher accuracy, 25.87% less communication and 4.5% less computation than the baseline federated learning methods.",
+   "page": 1,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "attacks covered or tested",
+    "what": "Advanced trigger-based backdoor attacks remain to be addressed.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Efficient validation mechanisms that preserve privacy are still to be designed.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Explainability should be improved to analyze malicious behavior.",
+    "kind": "future work",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Public benchmarks were used instead of proprietary enterprise data because of privacy constraints.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without central server; reading 2: with central server.",
+   "decision": "A server initialises and clusters, but the Leader Miner combines the updates; by definition this is without a central server.",
+   "page": 3
+  },
+  {
+   "field": "iot",
+   "difference": "Reading 2 places the system model quote on page 3.",
+   "decision": "The passage stands on page 2; value no is confirmed, since participants are enterprises.",
+   "page": 2
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet adds arithmetic coding and a separate row for the global model.",
+   "decision": "Arithmetic coding is keyless compression, not concealment; CKKS is one scheme and gets one row.",
+   "page": 4
+  },
+  {
+   "field": "roles",
+   "difference": "Only reading 1 and the sheet list recording; the sheet adds key publication as other.",
+   "decision": "Storage of updates for auditability supports recording; publishing public keys is not described as identity or access management.",
+   "page": 5
+  },
+  {
+   "field": "checks: who",
+   "difference": "Reading 1: not stated; reading 2: central server.",
+   "decision": "The server computes similarity for clustering only; no party is named for the filtering step.",
+   "page": 4
+  },
+  {
+   "field": "checks: update_stays_concealed",
+   "difference": "Both readings: not explained; the text contradicts itself.",
+   "decision": "Filtering is said to precede encryption, yet the formula uses encrypted models; not explained is kept.",
+   "page": 4
+  },
+  {
+   "field": "checks: integrity",
+   "difference": "The sheet lists an integrity check by validators.",
+   "decision": "The sentence concerns the recorded global model and describes no checking step for updates; no row.",
+   "page": 3
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 separates malicious participants and poisoning; reading 2 records Table VIII as poisoning without numbers.",
+   "decision": "Table VIII names no attack type, so malicious participants; poisoning is named for the accuracy experiments. Numbers read from the tables.",
+   "page": 9
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 gives relative reductions and puts 2.8 s under latency; reading 1 gives absolute values.",
+   "decision": "Absolute values from Table IV are used; 2.8 s is total runtime including training, hence computation time.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists two items, reading 1 five; the sheet adds the honest-but-curious server.",
+   "decision": "Explainability, benchmark data and dominant runtime are stated by the authors; the server assumption is a threat model, not a limitation.",
+   "page": 7
+  }
+ ]
+}

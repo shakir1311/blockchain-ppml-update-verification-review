@@ -1,0 +1,280 @@
+{
+ "id": "C2956",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "FedAvg-Blockchain",
+   "page": 10,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "leader r0, selected per episode in Algorithm 2; elsewhere the paper says only \"the blockchain network\"",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "BGV (Ring-LWE based), with internal and external ciphertexts",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "secret key sk_i for participant i; the ledger holds SKC1 (negative sum of all s_i) and SKC2, which open the sum. Page 2 instead says hospitals are assigned the same secret key",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "noise added to the model weights, privacy budget 0.10 to 0.50; noise mechanism not named",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise only, no key",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 6,
+   "quote": ""
+  },
+  "platform": {
+   "value": "not stated",
+   "detail": "",
+   "page": 0,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Work with a directed acyclic graph (hybrid DAG-based scheme)",
+   "page": 4,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "records the training",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "encrypted local gradients or weights, sent to the blockchain network and added as transactions to the DAG",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "global model M(e), included by the leader and read from the permissioned blockchain by participants",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "hashes attached when a new block (transaction) is generated for the DAG",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "Accuracy of the local models in two transactions is validated before a new transaction joins the DAG; accuracy feeds the cumulative weight used for confirmation.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "other",
+    "what": "Selected permissioned blockchain nodes verify the aggregated model that the leader broadcasts; how they do so is not explained.",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 6,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "CC-19",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "name": "Harvard Dataverse data set (doi 10.7910/DVN/6ACUZJ)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "5.5 h training and 12 s prediction",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals train capsule networks on COVID-19 CT images, encrypt gradients with BGV homomorphic encryption and send them to a permissioned DAG blockchain, which aggregates them and validates local models by accuracy.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "In COVID-19 lesion segmentation, the blockchain-based model reached a global test average of 84.21 ± 0.43, against 83.61 ± 0.18 for FedAvg and 84.12 ± 0.58 for FedProx.",
+   "page": 10,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "The authors aim to improve blockchain latency and provide a more cost-effective solution.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "More iterations and more hospitals raise the computation cost.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Performance falls as more users drop out, a reduction the authors call insignificant.",
+    "kind": "limitation",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "A smaller privacy budget, meaning stronger privacy, lowers accuracy.",
+    "kind": "limitation",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "name",
+   "difference": "Reading 1 gives FedAvg-Blockchain; reading 2 gives none.",
+   "decision": "The dropout table caption labels the authors' proposed method FedAvg-Blockchain, so the label is recorded.",
+   "page": 10
+  },
+  {
+   "field": "iot",
+   "difference": "Readings agree on no, but the conclusion mentions internet of things applications.",
+   "decision": "Kept no: the participants are described as hospitals; the single closing phrase does not make them IoT devices.",
+   "page": 11
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: all blockchain nodes; reading 2: elected leader.",
+   "decision": "Algorithm 2 selects a leader r0 each episode, which averages the models and broadcasts M(e) for verification.",
+   "page": 7
+  },
+  {
+   "field": "methods: key_holder of homomorphic encryption",
+   "difference": "Reading 1: participants share one key; reading 2 and sheet: each its own key.",
+   "decision": "The paper contradicts itself; the detailed setup gives sk_i per participant and ledger parts that open only the sum.",
+   "page": 6
+  },
+  {
+   "field": "methods: key_holder of differential privacy",
+   "difference": "Reading 1: nobody; reading 2: not stated.",
+   "decision": "Noise has no key and no party is described as removing it, so nobody.",
+   "page": 10
+  },
+  {
+   "field": "methods: differential privacy concealment",
+   "difference": "Sheet says partly hidden; readings say no.",
+   "decision": "By definition, noise alone does not conceal the update from the combiner.",
+   "page": 10
+  },
+  {
+   "field": "consensus",
+   "difference": "Reading 1: PoW with DAG; reading 2: hybrid DAG scheme with PoW-style walk.",
+   "decision": "Page 4 names DAG with Proof-of-Work; page 6 calls it a hybrid DAG-based scheme. Both names combined.",
+   "page": 4
+  },
+  {
+   "field": "roles: records the training",
+   "difference": "Reading 1 and sheet list it; reading 2 does not.",
+   "decision": "Included: Algorithm 2 writes all local model transactions and the global model to the ledger.",
+   "page": 7
+  },
+  {
+   "field": "on_chain: hashes",
+   "difference": "Reading 1 and sheet list hashes; reading 2 does not.",
+   "decision": "Included as other: the paper says hashes are attached when a new block is generated.",
+   "page": 7
+  },
+  {
+   "field": "checks: correct aggregation",
+   "difference": "Reading 1 and sheet list it; reading 2 does not.",
+   "decision": "Included: selected permissioned nodes verify the aggregation, and the leader broadcasts the model for verification.",
+   "page": 7
+  },
+  {
+   "field": "clients",
+   "difference": "Sheet notes six hospitals but five in the tables.",
+   "decision": "Six is the largest number stated; the figures and segmentation experiment use five.",
+   "page": 8
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 gives five entries; reading 2 only future work.",
+   "decision": "Kept the computation, dropout and privacy trade-offs the authors state themselves; merged latency and cost into one entry.",
+   "page": 11
+  }
+ ]
+}

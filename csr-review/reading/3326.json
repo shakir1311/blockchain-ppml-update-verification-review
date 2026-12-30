@@ -1,0 +1,435 @@
+{
+ "id": "3326",
+ "kind": "design",
+ "title": "Blockchain-Enhanced Secure Federated Learning for IoT Systems",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Resource-constrained IoT (cross-device)",
+  "learning arrangement": "central aggregation server with a blockchain verification layer",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on the clients. Updates are clipped and given Gaussian differential-privacy noise by each client before submission; no encryption is described, so the verification layer and server read the noisy updates. No keys protect confidentiality.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated precisely; meant to limit leakage from uploaded updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "central server (data kept local by federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain layer verifies client identity and update digests, logs accepted or rejected submissions, and records reputation changes. On-chain are hashes, signatures, client IDs, timestamps, verification results and reputation events; gradients and models stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash (digest) of the noisy update",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Client's digital signature",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "Client ID",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Timestamp / round",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Verification result (accepted or rejected)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "Reputation changes (reputation events)",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The aggregation server and the blockchain layer are assumed to follow the protocol. Most clients are assumed honest, with only a minority compromised, faulty or unstable.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Aggregation server",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain verification layer",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of clients",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The blockchain layer checks signatures and recomputes digests from the submitted noisy update. The server then scores each accepted update's distance from the coordinate-wise median to flag suspicious ones. Training and aggregation correctness are not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Signature against the claimed client identity",
+      "who checks": "blockchain verification layer",
+      "sees the update": "with noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Digest recomputed from the submitted protected update matches the sent hash",
+      "who checks": "blockchain verification layer",
+      "sees the update": "with noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Anomaly score: normalised distance from the coordinate-wise median, threshold 3.0",
+      "who checks": "aggregation server",
+      "sees the update": "with noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to stop forged identities and tampered packages, mitigate signed poisoned updates, and reduce gradient leakage. Only malicious updates (20% malicious clients) are tested in simulation; adaptive backdoors and collusion are left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Compromised or adversarial clients",
+      "behaviour": "malicious",
+      "how many": "a minority; 20% in the experiments",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Network observer or disrupter on the communication channel",
+      "behaviour": "both",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "signed poisoned update / malicious-client attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20% malicious clients",
+      "result": "accuracy drop 3.6% (FL 12.4%, FL+DP 8.9%)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "forged identity / identity spoofing",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "tampered package",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "reuse stale information",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "adaptive backdoors",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusive poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on generated non-IID IoT-like time-series data, 10/15/20 clients, 50 rounds, against FL and FL+DP. Overhead is only convergence rounds (31 vs 23 and 28) and qualitative communication remarks.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation in a local environment; equipment not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 / 15 / 20",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "self-generated IoT-like time series, Dirichlet non-IID split",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL (standard federated averaging)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL + DP (local differential privacy only)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Convergence rounds (training time proxy)",
+      "value": "31 rounds (FL 23, FL+DP 28)",
+      "measured on": "simulation",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Added communication (hashes, signatures, reputation records)",
+      "value": "no figure; qualitatively much smaller than full model tensors",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "No real datasets or edge hardware yet; stronger attacks are not covered; blockchain checks cannot judge update quality; server and ledger are assumed honest; privacy is update-level only. Authors propose these tests and more efficient consensus.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluate on real IoT datasets and hardware-backed edge platforms",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Extend to adaptive backdoors, collusive poisoning, stealthy long-horizon manipulation",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Blockchain checks cover identity and digest only, not model correctness or usefulness",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Server and blockchain layer assumed to follow the protocol",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Privacy accounting is update-level only, not a deployment-wide guarantee",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Explore more efficient trust management or consensus for large-scale deployments",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Overhead is described only qualitatively; no time, energy or byte figures",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Converges in more rounds than plain FL",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,308 @@
+{
+ "id": "C0484",
+ "kind": "design",
+ "title": "DADM2D-SFL: Decentralised Aggregation framework based on DBSCAN Malicious Model Detection for Secure Federated Learning",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "generic FL (Fashion-MNIST/MNIST as proxies for healthcare imaging)",
+  "learning arrangement": "decentralised aggregation via blockchain smart contracts; server only selects clients and initialises weights",
+  "ledger type": "not stated",
+  "platform": "not stated (Python 3.12 simulation)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "The design does not hide updates. Local models are submitted to the blockchain and the smart contract clusters them in the clear. It only claims raw data stay local. No encryption, masking or noise is described.",
+   "tables": {
+    "Hidden": []
+   }
+  },
+  "r2": {
+   "answer": "The blockchain runs the two-stage DBSCAN filtering and aggregation smart contracts and stores local model updates and the global model. Updates are stored on-chain for tamper-proof validation. The chain's own contents are not otherwise described.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "local model updates",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper claims no trusted aggregator is needed. The server still selects clients and sets initial weights, and the blockchain's smart-contract execution is relied on. Trust in the chain nodes is not discussed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Server (client selection, initial weights)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain nodes executing smart contracts",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "An on-chain smart contract runs hierarchical DBSCAN on the flattened model updates, so it sees them fully. It filters outliers and rescues the largest coherent outlier group. No proof of training or aggregation is used.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "density of flattened updates; outliers filtered, largest outlier cluster rescued",
+      "who checks": "on-chain smart contract (hierarchical DBSCAN)",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Malicious clients doing label flipping and backdoor poisoning are assumed, up to 70%, and both are tested. Single point of failure is claimed mitigated but not tested. Privacy attacks are not evaluated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients (data manipulation of local datasets)",
+      "behaviour": "malicious",
+      "how many": "1% to 70% of clients",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label Flipping (replace_1_with_9)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2% to 60% of 50 clients",
+      "result": "Fashion-MNIST accuracy 83% vs traditional FL down to 75% at 50-60% attackers; MNIST 82% at majority",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor (trigger_0_to_9)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2% to 70%",
+      "result": "Fashion-MNIST 82-84% at 70% attackers vs baseline 81%; MNIST 84% at 70% vs baseline 88% at 50%",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single point of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one laptop (i7-7500U) with Fashion-MNIST and MNIST, 50 clients, 5 per round, against traditional FL and three defences. Per-client time about 1-3 s; on-chain filtering about 0.59 s extra.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single Windows 11 laptop, Intel i7-7500U, 15.9 GB RAM, Python 3.12",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 clients, 5 selected per round",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "traditional FL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "EMDG-FL, D2MIF, FoolsGold",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/AmiraAilane/DADM2D-SFL",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "on-chain protocol latency T_Chain (backdoor, Fashion-MNIST)",
+      "value": "about 0.59 s",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "aggregator client execution time per round",
+      "value": "about 1.0-3.0 s",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "per-client execution time (LF Fashion-MNIST, client 1)",
+      "value": "0.8869 s vs 1.3479 s traditional",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit the defence is heuristic and uses static DBSCAN parameters; they plan certified defences, adaptive tuning, unlearning, more datasets, attacks and non-IID tests. Tests ran on one laptop with no privacy protection.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "heuristic, not certified; adaptive adversary could evade density check",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "static DBSCAN parameters; adaptive tuning proposed",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only LF and backdoor tested; other attacks planned",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "more datasets and non-IID settings",
+      "who says so": "the authors: future work",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "federated unlearning via on-chain history",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "updates are stored on chain in the clear; no protection of updates described",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

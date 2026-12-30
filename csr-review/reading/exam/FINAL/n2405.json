@@ -1,0 +1,59 @@
+{
+ "id": "n2405",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "tests": [
+   {
+    "test": "correct computation of the training",
+    "form": "a proof about the concealed update",
+    "examiner": "Peers (each receiving vehicle verifies independently)",
+    "disclosed": "nothing beyond the decision or the proved statement",
+    "seen_by": "",
+    "description": "in part",
+    "missing_step": "The proved relation is only a polynomial evaluation y = F(α); no statement or circuit links the update to local training, clipping or noise.",
+    "in_procedure": "yes",
+    "assumption": "Binius proofs, Merkle trees and symmetric encryption are computationally secure",
+    "explanation": "Each vehicle attaches a Binius zero-knowledge proof to its update; peers verify it and exclude updates with invalid proofs. The paper claims this guarantees legitimate training, but the stated relation covers only the encoded update's evaluation at a random challenge.",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "test": "accuracy or loss of the model",
+    "form": "a copy of the update with noise",
+    "examiner": "Peers (each receiving vehicle)",
+    "disclosed": "the reduced or noisy version",
+    "seen_by": "Peers, who receive the broadcast tuple",
+    "description": "in part",
+    "missing_step": "On which data peers compute the loss and RMSE changes, and how the broadcast update fits with secret-sharing and claims that updates stay unrevealed.",
+    "in_procedure": "yes",
+    "assumption": "Thresholds are carefully calibrated; malicious participants remain below one third",
+    "explanation": "Vehicles broadcast clipped, noise-perturbed updates to peers, who reject those whose loss and RMSE changes exceed thresholds and feed both values into the reputation score. The paper does not explicitly say that the checks use this noisy copy.",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "test": "similarity or distance between updates",
+    "form": "the protected update itself",
+    "examiner": "Participants jointly, through the MPC aggregation protocol (MPC_agg)",
+    "disclosed": "not stated",
+    "seen_by": "",
+    "description": "in part",
+    "missing_step": "No protocol for medians, distances or Krum selection on shares; the share holders, sharing scheme and party reconstructing the result are unspecified.",
+    "in_procedure": "yes",
+    "assumption": "Honest majority holds; malicious fraction below one third",
+    "explanation": "Accepted updates are secret-shared and combined inside multi-party computation by coordinate-wise median, geometric median or Krum selection, which limit or discard outliers. Individual updates are said to stay hidden; whether intermediate distances or selections become readable is not stated.",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "contract_secret": {
+   "value": "no",
+   "what": "",
+   "page": 0,
+   "quote": ""
+  }
+ },
+ "agreed": false
+}

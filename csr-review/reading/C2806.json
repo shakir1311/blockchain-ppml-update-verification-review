@@ -1,0 +1,385 @@
+{
+ "id": "C2806",
+ "kind": "design",
+ "title": "A Healthcare Data Sharing Scheme Based on Homomorphic Encryption and Federated Metric Learning",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Medical data sharing among healthcare institutions",
+  "learning arrangement": "Decentralised federated learning; aggregation by smart contract through a selected leader node",
+  "ledger type": "Consortium blockchain",
+  "platform": "Hyperledger Fabric (with IPFS off-chain storage)",
+  "consensus": "TBFT"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay local (though the flow also stores data on IPFS); model updates get differential privacy noise and Paillier encryption for aggregation. A CA generates the key pair and gives it to participating institutions.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the blockchain during aggregation (smart contract, leader node)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "participating medical institutions (private key); the CA generates the key pair",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "malicious attackers inferring data from model parameters",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other parties; federated learning keeps raw data from being uploaded",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated (encrypted IPFS hash address of stored data)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric smart contracts aggregate encrypted models, store and serve models, manage identity and access, and distribute rewards. On-chain: encrypted local and global models, encrypted IPFS hash addresses and user information.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local models of benign clients",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted global model",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted IPFS hash address of institutions' data",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "User registration information",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The CA must be trusted with keys, identities and model verification; an authentication authority with admission and validation; institutions holding the private key with confidentiality; and more than two-thirds of consensus votes with correct blocks.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Certificate authority (CA)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authentication authority (selected from medical institutions)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participating medical institutions holding the private key",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "More than two-thirds of consensus nodes (TBFT)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Clients are labelled benign or malicious by Euclidean distance between models; uploaders' identities are checked and the CA verifies uploaded models. What the checker can read, given encryption, is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Euclidean distance between client models; only benign ones are aggregated",
+      "who checks": "medical institutions (the paper says 'they calculate the similarity')",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "legitimacy of the uploading user's identity",
+      "who checks": "the system (identity management and model processing)",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "uploaded model, before aggregation; criterion not stated",
+      "who checks": "CA",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "data parameters during local model training, at the authority's discretion",
+      "who checks": "authentication authority",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to inference and model inversion, exclusion of malicious clients and data integrity through blockchain. No experiment carries out any attack; only accuracy is tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attackers inferring data from model parameters",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Malicious clients (medical institutions)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "security and integrity of the data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on one laptop with ten clients on PneumoniaMNIST, comparing accuracy with traditional federated learning (reported 89.10%). No time, communication, storage, energy or gas overhead was measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a laptop (AMD Ryzen R7-5800H, 16 GB RAM, Windows 10; Python 3.7, PyTorch 1.12.1)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 simulated clients; 8 or 10 selected as benign in the main comparison",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Global epochs 1 to 4; local epochs 10, 20, 30, 40",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "PneumoniaMNIST (5,856 chest X-ray images, 9:1 train/test)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional federated learning",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The authors state no limitations or future work. The paper shows no overhead measurements, no attack experiments, a single-laptop test on one dataset, heavy reliance on the CA and unclear checking of encrypted models.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy and security protections are argued only; no attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The CA generates the Paillier key pair and distributes it to all participating institutions",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Models are encrypted before distance-based classification, with no account of how distances are computed on them",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is a simulation on one laptop with ten clients and one dataset",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Efficiency is claimed, but the reported experiments measure accuracy, not time, communication or blockchain overhead",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Differential privacy noise is mentioned without any noise level or privacy budget",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

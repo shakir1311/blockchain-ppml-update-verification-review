@@ -1,0 +1,363 @@
+{
+ "id": "C0153",
+ "kind": "design",
+ "title": "Machine learning-integrated private blockchain framework for bias detection in clinical trials data",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "clinical trials data (multi-site cardiovascular trial, simulated)",
+  "learning arrangement": "central ML ensemble run off-chain before ledger commit; not federated (federated learning is future work)",
+  "ledger type": "permissioned/private (Hyperledger Fabric) plus Ethereum Solidity for public registration",
+  "platform": "Hyperledger Fabric v2.2, IPFS, Go chaincode, Solidity, CouchDB",
+  "consensus": "Raft (etcdraft) ordering; majority-voting (>=4 of 6 models) for pre-chain bias gating"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw patient records are AES-256 encrypted before IPFS storage, and only hashes/CIDs go on-chain. ZKPs let regulators audit without seeing PHI. Keys are held by the data owner. No update-aggregation scheme exists; this is not federated learning.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "nodes, IPFS storage, regulators",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "data owner",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "regulators/auditors",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The ledger stores IPFS CIDs, bias certificates/flags and hashes, logs access and consent, runs chaincode that verifies ZKPs and bias flags, and raises tamper alerts. Raw records stay off-chain, encrypted in IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS Content Identifier (CID) and bias certificate/flag",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "SHA-256 hashes of encrypted patient records",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "consent status and access/transaction logs",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Actors are assumed known but not necessarily trusted. Still relied on: the Fabric Certificate Authority for identities, and the CRO for manual audit of flagged reports. Raft orderer and endorsing peers must also work correctly.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Fabric Certificate Authority",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clinical Research Organization (manual audit of flagged reports)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric endorsing peers and Raft ordering service",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "An off-chain ML ensemble of six models votes on bias in whole trial records before commit. Fabric chaincode then checks the ZKP and bias certificate, and compares hashes on retrieval. No model updates are checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "trial report bias via six-model majority vote before ledger commit",
+      "who checks": "off-chain ML ensemble",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "ZKP of consent/eligibility and bias certificate",
+      "who checks": "chaincode on endorsing peers",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "IPFS data matched against on-chain SHA-256 hash",
+      "who checks": "retrieving client/chaincode",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover Sybil attacks, data tampering and privacy leaks via a CA, hashes and ZKPs. Only integrity of IPFS data was tested (100% hashes validated). No attack simulations were run; the bias gatekeeper is tested only for accuracy.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "actors (hospitals, CROs, regulators) and compromised nodes",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "Data Tampering",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "100% of retrieved IPFS data validated against on-chain hashes; no tampering attack simulated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Privacy Leaks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one 16 GB, 8-core machine with a synthetic 10,000-record CTGAN dataset, using Fabric 2.2 and Caliper. Reports ML accuracy (XGBoost 0.91, ensemble 0.93), about 150 TPS, 0.15 s write latency and ZKP verification under 0.08 s. No code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Single laptop-class machine, Intel i7-11800H 8 cores, 16 GB, Docker, Fabric v2.2",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "4 peers over 2 organizations, 2-3 orderer nodes (inconsistent)",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "10,000 synthetic cardiovascular trial records, 15 features (CTGAN)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Decision Tree, Linear Regression, Logistic Regression, SVM, Random Forest, XGBoost",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "write latency (ML flagging to commit)",
+      "value": "0.15 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "write throughput",
+      "value": "152.8-165.4 TPS",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ZKP verification time",
+      "value": "<0.08 s (also stated <150 ms)",
+      "measured on": "server",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP proof generation time",
+      "value": "2.4 s",
+      "measured on": "server",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "XGBoost inference latency",
+      "value": "0.45 ms",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "XGBoost training time",
+      "value": "5.2 s",
+      "measured on": "server",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit use of simulated data only and name possible noise from heterogeneous real data. Future work: federated learning, wearables, multimodal extensions. Evidence shows no attack tests, no personal-device costs, and a toy ZKP implementation.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Only simulated cardiovascular data used",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Add federated learning for training without moving data",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add real-time wearables and federated learning",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Vector similarity bias detection may miss detail; multimodal extensions needed",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Threats are argued but no attack was simulated",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

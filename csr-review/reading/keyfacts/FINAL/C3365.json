@@ -1,0 +1,278 @@
+{
+ "id": "C3365",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "PBFL",
+   "page": 4,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 11,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "Solver, working with a second, non-colluding server (Verifier)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS (fully homomorphic encryption)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "another named party",
+    "key_detail": "Verifier, a non-colluding server, holds skv for the uploaded gradients; clients hold skx for the re-encrypted values and the global model; the KGC generates the keys",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "random vector and random value multiplied onto encrypted gradients and scores",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "the combining party",
+    "key_detail": "Solver chooses the random values and removes them; they hide gradients and scores from Verifier, while CKKS still hides them from Solver",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 10,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "Private Ethereum chain on one Intel CPU; Solidity contracts deployed with Truffle; version not stated",
+   "page": 10,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "Gradients multiplied by a random vector and encrypted, first under Verifier's key pkv, then under the clients' key pkx",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "Global model of each iteration, encrypted under the clients' key pkx; also the initial model w0",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "User list C of clients found to have normalized their gradients",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Deposits of Solver, Verifier and clients paid to the smart contract",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Intermediate results: encrypted inner products of gradients, masked encrypted client scores, and the sum of scores in plaintext",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "norm or range of the update",
+    "what": "Solver computes the encrypted inner product of each gradient with itself; Verifier decrypts only this value and lists the client if it equals 1",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Solver computes on ciphertext the cosine similarity of each gradient to its root-dataset gradient; negative scores become zero, the others weight the aggregation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "untargeted attack (arbitrary updates)",
+    "attackers": "10% to 50% of 10 clients",
+    "result": "At 50% malicious clients, test error rate 0.04 on MNIST (Krum 0.42) and 0.15 on FashionMNIST (Krum 0.46)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "attack": "poisoning",
+    "named": "targeted attack (label-flipping)",
+    "attackers": "10% to 50% of 10 clients",
+    "result": "At 50% malicious clients, test error rate 0.04 on MNIST (Krum 0.22) and 0.14 on FashionMNIST (Krum 0.28)",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 12,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "name": "FashionMNIST",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "figure only",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "2.97 × 10^11 gas with 10 clients to 14.89 × 10^11 gas with 50 clients for the whole training (NN network)",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients normalize gradients and encrypt them with CKKS; two non-colluding servers check the norm and weight gradients by encrypted cosine similarity to a root-dataset gradient, while a blockchain records intermediate results and encrypted global models.",
+   "page": 6,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 50% malicious clients among 10, test error was 0.04 on MNIST and 0.14 to 0.15 on FashionMNIST, against 0.22 to 0.42 and 0.28 to 0.46 for Krum.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "realistic testing",
+    "what": "Only balanced client data was evaluated; non-IID client data very different from the root dataset is left for future exploration.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet record masking by Solver; reading 2 omits it.",
+   "decision": "Kept: Algorithm 5 multiplies gradients by a random vector, hiding them from Verifier. Solver removes it, so it conceals nothing from the combiner.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet has a second homomorphic encryption row for the global model.",
+   "decision": "Merged: same CKKS scheme, and the global model is neither an update nor training data.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "User list C: identifiers in reading 1, other in reading 2.",
+   "decision": "Identifiers: the list names the clients admitted to aggregation.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 and the sheet record the plaintext sum of scores.",
+   "decision": "Kept as other: the paper says the blockchain exposes the sum to all participants.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists a correct aggregation check; the readings do not.",
+   "decision": "Left out: a verification mechanism is only mentioned; no step checking the aggregation is described, only deposits as incentive.",
+   "page": 11
+  },
+  {
+   "field": "clients",
+   "difference": "50 in reading 1, 10 in reading 2.",
+   "decision": "50: Table VIII measures gas with 10 to 50 clients; 10 applies to the accuracy tests only.",
+   "page": 12
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 gives error rates; reading 2 gives only a general statement.",
+   "decision": "Error rates confirmed in Tables V and VI.",
+   "page": 11
+  },
+  {
+   "field": "costs",
+   "difference": "Gas: numbers in reading 1 and the sheet, figure only in reading 2.",
+   "decision": "Table VIII prints the total gas values.",
+   "page": 12
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet gives approximate encryption and decryption seconds; the readings say figure only.",
+   "decision": "Figure only: the times appear solely as bars in Figure 7, without printed values.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists n−1 malicious clients as a limitation; reading 2 does not.",
+   "decision": "Left out: authors call the case unrealistic and argue that privacy holds even then; no weakness is conceded.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "The sheet lists non-colluding servers and the root dataset as limitations.",
+   "decision": "Left out: the authors state them as assumptions and requirements of the design, not as limitations.",
+   "page": 5
+  }
+ ]
+}

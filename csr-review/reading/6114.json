@@ -1,0 +1,545 @@
+{
+ "id": "6114",
+ "kind": "design",
+ "title": "Blockchain-based Privacy-preserving Data Service Provisioning for Internet of Things",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT data service provisioning, mainly smart healthcare",
+  "learning arrangement": "decentralised federated learning with smart-contract aggregation",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Raft (written 'Ratf' in the paper)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Threshold Paillier encryption hides gradients and aggregates, with key shares held by participants, although the blockchain generates the keys. Raw data stays off-chain. The trained model is encrypted against IPFS and customers.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "blockchain nodes (HBC) and anyone without the private key",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "participants paA to paN hold shares of SK; the blockchain runs key generation and splitting",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties without the private key, including blockchain nodes and outside adversaries",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "participants holding shares of the private key (computational nodes decrypt)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "IPFS server and customers (trained model)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "IPFS and customers (symmetric encryption assumed in Theorem 2)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the blockchain; data are kept by the owner in the local computational node (federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain registers participants and data summaries, matches requests, aggregates encrypted gradients, handles validation and rewards, and keeps an audit trail. It holds data records, encrypted updates and model hashes.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Data tuple registered by IoT devices: owner ID, serial number, sensor data d, hash(d), summary (the paper also says sensitive data cannot be stored on-chain)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Data records: hash(d), provider ID, data type and attributes, crowd attributes, purpose, reputation, timestamp, public key",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Customer data requests (customer ID, data preferences, timestamp)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted model gradient updates",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the initial model held on IPFS",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Baseline value (average or median of parameters)",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Records of all data access activity",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Blockchain nodes, customers and computational nodes are trusted to follow the protocol, though curious. Computational nodes must not collude or impersonate others. The blockchain also generates the decryption keys. Distributed servers are untrusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain nodes",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Computational nodes (follow protocol, no collusion, no impersonation)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Customers",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "The blockchain as key generator and splitter",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Aggregation is checked on ciphertexts with a random vector, parameters through zk-SNARK proofs against a baseline, and submissions against performance thresholds. Who performs these checks, and what they see, is mostly unclear.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Whether the aggregated ciphertext matches the product of the individual encrypted gradients, using a random vector R",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "zk-SNARK proof over encrypted gradients relative to a baseline; valid gives reward, otherwise penalty",
+      "who checks": "not stated",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Each submission's accuracy, precision, recall and F1 score against a predefined threshold",
+      "who checks": "computational nodes (per the abstract's validation incentive)",
+      "sees the update": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist inference attacks, model theft and false or low-quality updates. Privacy is argued by proof only. The sole behavioural test simulates a data owner behaving incorrectly and tracks reputation.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Blockchain nodes (Type I)",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Computational nodes (Type II), assumed not to collude",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Customer (Type III), may eavesdrop on all channels",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "IPFS server (Type IV)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Data owners or participating nodes submitting false or low-quality parameters",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "member inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "upload false parameters or low-quality models",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "one data owner behaving incorrectly in interactions 5 to 20 of 30; share not stated",
+      "result": "reputation declines, fastest in the first erroneous interactions (initial score 50); drop not quantified",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "steal trained models or abuse them (IPFS server)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "eavesdrop on all communication channels",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "central servers do not strictly adhere to the predefined protocols",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on a laptop running Hyperledger Fabric plus two Windows computers, using four datasets against centralised, DPSGD, CYAC and BRPC. The only overhead reported is running time.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Laptop (i5-1340P, 16 GB) running Hyperledger Fabric in Docker; two Windows computers (8 cores, 16 GB) as computational nodes; incentives by simulation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "Varied up to 100 training nodes (50 for accuracy over iterations); 6 data owners in the incentive test",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "Up to 60 iterations",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "ECGD (electrocardiography)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "HDD (heart disease)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CXD (chest X-ray)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralised model (CM)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DPSGD",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "CYAC",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BRPC",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Computational overhead saved versus the other schemes at 30 iterations (ECGD, HDD, CXD, MNIST)",
+      "value": "at least 40.54%, 79.31%, 40.88%, 43.55%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Computational overhead saved versus DPSGD, including validation (ECGD, HDD, CXD, MNIST)",
+      "value": "at least 21.42%, 50.10%, 18.96%, 22.64%",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note blockchain resource costs, and leave the trade-off, scalability and other applications to future work. The paper also shows untested privacy attacks, no small-device measurements and sensor data in registration tuples.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Security assumes honest-but-curious blockchain nodes, customers and computational nodes, with no collusion or impersonation by computational nodes",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Blockchain demands more resources; precise quantification of the efficiency-privacy trade-off is left for future research",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Analyse the scalability of the framework",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluate on other real-world applications such as electric vehicles, smart buildings and smart energy systems",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Privacy is supported by analysis; the experiments cover accuracy, convergence, efficiency and reputation, with no privacy attack carried out",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "The registration tuple submitted to the chain includes the sensor data d and its hash",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The blockchain itself runs key generation before splitting the private key",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Aggregation verification is given only as a basic idea with one equation, without naming who runs it",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

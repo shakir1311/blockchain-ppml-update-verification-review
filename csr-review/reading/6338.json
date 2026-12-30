@@ -1,0 +1,474 @@
+{
+ "id": "6338",
+ "kind": "design",
+ "title": "Accountable and Verifiable Secure Aggregation for Federated Learning in IoT Networks",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "IoT networks",
+  "learning arrangement": "central server, with a separate aggregator",
+  "ledger type": "not stated",
+  "platform": "Ethereum (geth client, Solidity smart contracts)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client updates are encrypted with homomorphic proxy re-encryption, so the aggregator cannot read them. The server holds the decryption key and is meant to receive only the aggregate. The global model travels over a secure channel.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregator, other clients; server receives only the aggregate",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts and transactions record the task, client set, deposits, update signatures, aggregated ciphertexts and challenge-response tracing, and penalise malicious clients by deducting their deposits.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task contract: task model description and system parameters (ContractTx)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Selected client set (SetTx)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client deposit transactions (DepositTx)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Signature of each client's encrypted update (UpdateTx)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated ciphertext (AggregateTx)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Tracing challenge set of user indices (TracingTx)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Challenge response: selected ciphertexts (ResponseTx)",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client identity and challenge-response proof (PunishmentTx)",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The server must be semi-honest and not collude with the aggregator; it decrypts, verifies and punishes. The blockchain is assumed secure with sufficient miners.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Server",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregator (must not collude with the server)",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Blockchain miners",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The server verifies integrity and origin with proxy re-authenticators, then inspects the decrypted aggregate and traces bad clients by challenge-response. The aggregator checks update transactions. Neither reads individual updates directly.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Client ciphertext integrity and that it comes from a real client",
+      "who checks": "server",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Clients' UpdateTx transactions, which carry the ciphertext signature",
+      "who checks": "aggregator",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "Aggregation results",
+      "who checks": "cloud server",
+      "sees the update": "partly",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Exceptions in the decrypted aggregated model update",
+      "who checks": "server",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Behaviour of clients, from aggregates over challenged client subsets",
+      "who checks": "server, with the aggregator answering",
+      "sees the update": "partly",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims privacy of updates, authentication, unforgeability against clients and aggregator, and tracing and punishment of clients submitting fake updates. None of these attacks is tested experimentally; security is argued only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Server",
+      "behaviour": "follows the rules but curious",
+      "how many": "one server; no collusion with the aggregator",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator",
+      "behaviour": "both",
+      "how many": "one aggregator",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "data leakage to other participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation / signature forgery",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "aggregator forging client data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "fake local updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Cryptography was timed on a laptop and Raspberry Pi, gas measured on an Ethereum prototype, and model accuracy simulated on MNIST with 50 clients. Aggregation time is compared with two schemes.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Laptop (AMD Ryzen 9 5900HS, 16 GB) and Raspberry Pi 3 Model B for cryptography; simulation on Windows 10 PC (i5-8400, RTX 3070); Ethereum geth prototype",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 in the FL simulation; 100 for aggregation timing; 10 for gas cost",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "131 aggregation rounds to convergence",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bonawitz et al. [3]",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Awan et al. [11]",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Training-phase cryptography time on Raspberry Pi",
+      "value": "client 367 ms; server 166 ms",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Setup-phase time on Raspberry Pi",
+      "value": "client 101 ms; server 263 ms",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Update-phase server time",
+      "value": "463 ms on Raspberry Pi; 32.76 ms on laptop",
+      "measured on": "real device",
+      "page": 5,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregation time, 100 clients",
+      "value": "5.5 ms without signature algorithm (compared: [3] 8.50 ms, [11] 5.6 ms)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication complexity (analytical)",
+      "value": "O(mn); m = data vector size, n = clients",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas for AggregateTx (10 clients)",
+      "value": "1233720 gas (0.02467440 ether)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas for ResponseTx (tracing)",
+      "value": "5735890 gas (0.1147178 ether)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Gas for UpdateTx",
+      "value": "456367 gas (0.00912734 ether)",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "The design assumes a semi-honest, non-colluding server and a secure blockchain; tracing responses cost much gas. Attacks are untested and evaluation is small-scale. The authors propose no future work.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Server is assumed semi-honest and not colluding with the aggregator",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No attack is carried out; simulations measure only the global model's prediction performance",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "The tracing response transaction uses a very large amount of gas",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Gas cost of aggregation was evaluated with only ten clients",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Reported 5.5 ms aggregation time excludes the signature algorithm",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Blockchain security and enough miners are assumed rather than analysed",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

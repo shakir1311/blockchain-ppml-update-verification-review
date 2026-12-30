@@ -1,0 +1,259 @@
+{
+ "id": "C1399",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "DMAFL",
+   "page": 13,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 5,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 1,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract (SC) deployed on the blockchain, called the aggregator",
+   "page": 2,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "TFHE: threshold fully homomorphic encryption based on CKKS, secret key split with Shamir's secret sharing (L-TreeSSS)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Clients hold key shares and any t of N can decrypt; the trusted Key Generation Center (KGC) generates keys and distributes the shares",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 6,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "Hyperledger-based implementation used in the experiments; version and number of nodes not stated",
+   "page": 6,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "PBFT",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 1,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "local models of the clients encrypted with TFHE",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "aggregation result, in plaintext after final decryption by the smart contract",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "partial decryption results of the aggregated model, input of the final decryption",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Cosine similarity of each encrypted, normalised local model with a root model trained on a small clean data set; ReLU sets results of zero or less to zero",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "label-flipping attack",
+    "attackers": "attack rates of 0%, 20% and 40% with 30 clients",
+    "result": "From 0% to 40% attack rate, accuracy falls by 2.32% on MNIST and 7.44% on CIFAR-10 per the text; Table 3 gives 0.8203 to 0.7283 for CIFAR-10 IID",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 13,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 36 s per training round on MNIST under IID (about 43 s under Non-IID); encryption peaks at about 75 s",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "1.75 s average delay for writing encrypted updates to the chain; 2.34 s per round for smart contract aggregation",
+    "page": 17,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Clients screened through verifiable secret sharing encrypt local models with threshold CKKS; a smart contract filters the ciphertexts by cosine similarity to a root model and aggregates them, and t clients jointly decrypt the aggregate.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Under 40% label flipping, reported accuracy fell by 2.32% on MNIST and 7.44% on CIFAR-10, against 6.62% and 10.52% for PPVFL, 7.26% and 10.63% for threshold Paillier, and 10.17% and 15.01% for FedAvg.",
+   "page": 14,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "who must be trusted",
+    "what": "The Key Generation Center is a trusted third party whose compromise is unresolved; decentralised key generation is left for later.",
+    "kind": "future work",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Stealth poisoning that keeps a non-negative cosine similarity with benign gradients is difficult to detect with the similarity check alone.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Only up to 50 clients tested; high concurrency may stress the blockchain; batch writing, scheduling or hybrid architectures are planned.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Adaptive tuning of the decryption threshold by client availability and trust assumptions is left open.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "The approach slightly increases the number of interactions between clients and the blockchain.",
+    "kind": "limitation",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "checks",
+   "difference": "Both readings list Pedersen verifiable secret sharing as an integrity check; they differ on concealment.",
+   "decision": "Removed: clients verify key shares committed by the KGC before any update exists; this authenticates clients and examines no update.",
+   "page": 7
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists secret sharing as a separate row; the readings do not.",
+   "decision": "One row: Shamir sharing only splits the decryption key of the threshold CKKS scheme.",
+   "page": 8
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits records the training; the sheet adds other jobs.",
+   "decision": "Included: encrypted updates are recorded immutably. Final decryption and model initialisation match no listed role.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits the partial decryption results.",
+   "decision": "Included: the paper says the partially decrypted result is uploaded again to the blockchain.",
+   "page": 8
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "The stated 7.44% drop on CIFAR-10 does not match Table 3.",
+   "decision": "Text value kept as reported; Table 3 gives 0.8203 to 0.7283, which is 9.20 points, so both are recorded.",
+   "page": 15
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits the additional client-blockchain interactions; aspect of stealth poisoning differs.",
+   "decision": "Included, as the authors state it in the conclusion. Stealth poisoning concerns the similarity check, hence checking the updates.",
+   "page": 17
+  },
+  {
+   "field": "domain",
+   "difference": "Reading 2 cites page 4 for the setting.",
+   "decision": "The passage stands on page 5, at the start of Section 4; the value is unchanged.",
+   "page": 5
+  },
+  {
+   "field": "costs",
+   "difference": "The sheet also lists encryption and key generation times.",
+   "decision": "All are computation time, so one row; round time is the main value and peak encryption time is added.",
+   "page": 16
+  }
+ ]
+}

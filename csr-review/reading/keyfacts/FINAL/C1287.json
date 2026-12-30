@@ -1,0 +1,272 @@
+{
+ "id": "C1287",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "finance and commerce",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 1,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 12,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "smart contract SCupdate, with aggregation on the blockchain in the experimental setup; pages 7 and 10 inconsistently name a \"central aggregator\"",
+   "page": 9,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier (2048-bit key)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "each node can decrypt the global model alone \"using their private key\"; page 12 says \"respective private keys\"; no threshold or multi-key decryption and no key distribution is described",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian noise, variance 0.01",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "noise is added to local updates before encryption and aggregation; no key",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 12,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Ethereum",
+   "detail": "private Ethereum blockchain on the Ganache simulator; contracts in Solidity",
+   "page": 12,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "voting protocol in which 75% of the participating nodes must agree",
+   "page": 12,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "local model updates recorded by SCsubmit; the experimental setup encrypts the noisy updates with Paillier and aggregates them on the blockchain, while page 9 does not mention encryption",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "other",
+    "what": "Nodes vote on the validity of each local update against unspecified predefined criteria and the current global model; 75% must agree. The paper says this also ensures integrity and authenticity.",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "not explained",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 100,
+   "page": 11,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Synthetic financial transaction data (own generator)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "Bitcoin transaction dataset",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "Ethereum transaction dataset",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "180 s training; 5 ms inference per sample",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "120 ms average smart contract validation time",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "500 MB memory usage",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Blockchain nodes train models locally, add Gaussian noise and Paillier encryption to updates, and smart contracts record, validate by node voting and aggregate them into a global model used for detecting fraudulent transactions.",
+   "page": 12,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "The global model reached 94.5% accuracy, against 91.2%, 89.8% and 87.3% for three baseline methods, with an average contract validation time of 120 ms against 150 to 180 ms.",
+   "page": 16,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Homomorphic encryption brings computational overheads; optimised, lighter encryption schemes are left to later work.",
+    "kind": "limitation",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Tune differential privacy with other noise distributions to balance privacy and model accuracy.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Extend smart contracts with more sophisticated validation protocols and automated dispute resolution.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Apply the framework to massive real-world data sets in health care, supply chain and IoT networks.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Explore personalised federated learning that meets each node's needs while keeping a generalising global model.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Combine CNNs with RNNs or transformers to capture spatial and temporal transaction patterns.",
+    "kind": "future work",
+    "page": 17,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "arrangement",
+   "difference": "Reading 1: without a central server; reading 2: with a central server.",
+   "decision": "Pages 7 and 10 name a central aggregator, but the contract design (page 9) and the implemented setup (page 12) aggregate on the blockchain.",
+   "page": 12
+  },
+  {
+   "field": "combiner",
+   "difference": "Reading 1: smart contract; reading 2: central aggregator.",
+   "decision": "SCupdate aggregates validated updates and the experiment aggregates on the blockchain; the inconsistency is noted in detail.",
+   "page": 9
+  },
+  {
+   "field": "methods: key_holder",
+   "difference": "Both readings: each participant holds its own key.",
+   "decision": "Each node decrypts the global model alone, without threshold or multi-key decryption; the definition then requires the shared-key value.",
+   "page": 10
+  },
+  {
+   "field": "methods: secure aggregation",
+   "difference": "The sheet has a separate secure aggregation row; the readings have none.",
+   "decision": "No row: \"secure aggregation techniques\" is a general phrase, made concrete only by homomorphic encryption.",
+   "page": 7
+  },
+  {
+   "field": "roles: replaces the server",
+   "difference": "Reading 1 and the sheet include it; reading 2 does not.",
+   "decision": "Included: contracts manage and aggregate updates with no central authority, consistent with on-chain aggregation in the setup.",
+   "page": 9
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1: encrypted updates; reading 2: plaintext updates.",
+   "decision": "Page 9 is silent on encryption; the setup encrypts noisy updates and aggregates the encrypted updates on the blockchain.",
+   "page": 12
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 1 and the sheet add an integrity row; reading 2 has one row.",
+   "decision": "One row: integrity and authenticity are claimed for the same voting step, with no separate mechanism described.",
+   "page": 9
+  },
+  {
+   "field": "limits: homomorphic encryption overhead",
+   "difference": "Reading 1: speed or scale; reading 2: cost on small devices.",
+   "decision": "The authors speak of computational overhead and efficiency, not of small devices.",
+   "page": 16
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "The sheet lists fraudulent transactions as tested; the readings list none.",
+   "decision": "Fraudulent transactions are the classification target, not an attack on the design.",
+   "page": 12
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "id": "6397",
+ "kind": "design",
+ "title": "A Network-Elastic Scalable Blockchain for Privacy-Preserving Federated Learning in Cloud-Edge collaboration Industrial Internet of Things",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial Internet of Things, cloud-edge collaborative computing",
+  "learning arrangement": "hierarchical cloud-edge: edge nodes train, a central cloud server aggregates",
+  "ledger type": "not stated",
+  "platform": "not stated (blockchain handled in the Go language; IPFS for off-chain storage)",
+  "consensus": "Raft optimised with Named-data Networking (NDN)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local models are protected in transit by Feldman verifiable secret sharing, but the cloud server reconstructs them. Raw data stays at edge nodes. Models on IPFS should be encrypted; the key holder is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "attackers during transmission to the cloud server; up to (n−1)/2 colluding participants",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "cloud server (reconstructs the secret)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "anyone who can access the IPFS file through its CID",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "parties other than the edge node that holds it (data kept local in federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records the converged global model for traceability and tamper resistance: a smart contract stores its IPFS hash, while the model sits off-chain on IPFS. An optimised NDN-based Raft orders the blocks.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "IPFS hash of the converged global model",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The cloud server must be trusted to reconstruct and aggregate models. Privacy assumes at most (n−1)/2 colluding, semi-honest participants. The ledger relies on Raft's elected leader and majority.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Cloud server (aggregator, reconstructs the shared secret)",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Majority of participants (no more than (n−1)/2 colluding)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Raft leader and majority of blockchain nodes",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Participants check their received secret shares against Feldman commitments. The IPFS hash can reveal tampering with stored model files. No check of update quality, training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "that each secret share is valid against the broadcast Feldman commitments",
+      "who checks": "each participant receiving a share",
+      "sees the update": "partly",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "whether the model file stored on IPFS has been tampered with, using its IPFS hash",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist collusion of up to (n−1)/2 participants, wrong or untrue secret shares, attacks during model transmission and tampering. No attack is tested experimentally; support is argument only.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Colluding participants",
+      "behaviour": "both",
+      "how many": "up to (n−1)/2; called malicious, under a semi-honest model",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Key distributor or share holders giving wrong share data",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "Collusion Attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious key distributor distributing wrong fragment data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "holder of key partition providing untrue partition data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "attacks in the model transmission",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampered with by malicious nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on one PC with MNIST, 10 clients and 20 rounds, against variants without secret sharing, IPFS or NDN. Secret sharing made FL about 5.7 times slower; IPFS and NDN cut storage and latency.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "one computer: Core i7-8700 3.2GHz, GTX 1060 GPU, 12GB memory, Ubuntu 20.04; no real IIoT devices reported",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "5 to 21 (x-axis of the consensus latency figure)",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "rounds",
+      "value": "20 global iterations (3 local iterations)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL without Feldman VSS",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Storage without IPFS",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Raft without NDN",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total FL running time per epoch, with vs without Feldman VSS",
+      "value": "about 101–104 s vs about 17–21 s; text says nearly 5.7 times",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Feldman VSS encryption and decryption time",
+      "value": "encryption 70.8–71.88 s; decryption 12.12–12.36 s",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Uploaded data size for 100 models, with vs without IPFS",
+      "value": "4.68 KB vs 17859 KB",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Raft consensus latency, 5 to 21 nodes, with vs without NDN",
+      "value": "about 562–660 ms vs 573–694 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Raft transaction throughput, 300 to 1900 transactions, with vs without NDN",
+      "value": "about 3000–8700 vs 2100–2300 (unit not stated); peak at 1500 transactions",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note secret sharing is time-consuming, NDN throughput hits a bottleneck and IPFS files need encryption; they propose optimising decryption time. Attacks are not tested, and evaluation used one PC and MNIST.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Secret sharing adds much running time; the authors propose optimising its decryption time during model transmission.",
+      "who says so": "the authors: future work",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The performance analysis covers accuracy, running time, data size and consensus; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single cloud server reconstructs the shared secret, so it can read what secret sharing protects in transit.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The verification described concerns only whether secret shares are valid, not the content of the model.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation ran on one desktop-class configuration, not on IIoT edge devices or a cloud deployment.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "IPFS files are globally accessible by CID, so they must be encrypted before storage.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

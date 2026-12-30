@@ -1,0 +1,607 @@
+{
+ "id": "C0023",
+ "kind": "design",
+ "title": "A privacy-preserving federated learning and graph-driven reinforcement governance framework for intelligent data analytics, intrusion detection, and blockchain audit security",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Blockchain governance auditing and intrusion detection (finance, public procurement and industrial IoT energy-trading scenarios)",
+  "learning arrangement": "central server (server-side aggregation of validators' updates; RL controller global, not federated)",
+  "ledger type": "consortium (simulated)",
+  "platform": "not stated",
+  "consensus": "Delegated proof-of-stake"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw records stay local, and Groth16 hides the audit witness. Model updates are only clipped, not encrypted or noised, so the aggregating server receives them readable; the authors say updates remain exposed to inference attacks.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the aggregating server (only model/representation updates leave the validator)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "verifiers of the audit proof (anomaly score, selected action, nonce/salt, authentication path)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The audit ledger anchors each accepted governance decision: the zero-knowledge proof, the decision hash and the governance action. The paper gives it no aggregation role and describes no smart contract of its own for the design.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Zero-knowledge (Groth16) proof",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Decision hash",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Governance action",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The Groth16 trusted setup must be honest for proof soundness. A server aggregates readable updates and the proof does not cover it, though the paper states no explicit trust assumption about that server.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Groth16 trusted set-up (generator of the common reference string)",
+      "for what": "correctness",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation server",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Client updates are clipped and consistency-scored during server-side aggregation, seen in full. The zero-knowledge proof checks only the governance decision predicate, not training, aggregation or the network's correctness.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "L2 clipping and a bounded consistency score that weights each client update",
+      "who checks": "the server-side aggregator",
+      "sees the update": "fully",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "a finished model or its use, not an update",
+      "what is checked": "that the committed anomaly score meets the decision threshold and the action satisfies the policy/safety predicate",
+      "who checks": "verifiers of the Groth16 proof (regulators in the use case)",
+      "sees the update": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The threat matrix covers collusion, stake concentration, flooding, poisoned updates, Sybils and more. Results are reported for collusion, stake manipulation, contract anomalies, fraud and privacy attacks; poisoning variants are said to be evaluated without results.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Colluding validators",
+      "behaviour": "malicious",
+      "how many": "7% of validators in the primary setting; five of 32 in the procurement scenario",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Poisoning, Byzantine and colluding clients",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attacker on exposed model updates or representation interface (membership inference, reconstruction)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "collusion",
+      "named in the paper": "validator collusion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "7% of validators (primary); 5 of 32 (procurement scenario)",
+      "result": "procurement scenario: exploit persistence 11 blocks with mitigation vs 21 without",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "stake accumulation / adversarial stake manipulation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "Stability Index 0.88; exploit persistence 11 blocks; centralization score 0.28",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "delayed propagation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "5 of 32 validators",
+      "result": "voting strength of colluders cut by 22%; latency below 160 ms",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "transaction flooding",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "DDoS or privilege escalation (validator-communication attacks)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious contracts / smart-contract exploitation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "accuracy 94.6%, F1 93.1%, AUC 0.96",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "systematic fraudulent bidding",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "F1 0.93; false negatives about 5%",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "sign-flip",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "scaling",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model-replacement",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "targeted-poisoning/backdoor",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding-client",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil enrollment",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "controller perturbation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "membership inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "3.4% success",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reconstruction/exposure",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "2.9% exposure risk",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "property inference and gradient inversion",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A simulated consortium blockchain with 25 validators on four public data sets, compared with three blockchain verifiability methods. Reported overheads: 0.48 s proof time, 160 ms query latency, 610 queries/s, 12.4% verification overhead.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: consortium-style blockchain, 25 validators, 8-core CPUs, 32 GB RAM, 1 Gbps links",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "25 validators, each training locally (primary benchmark)",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "25 validators (32 and 120 nodes in illustrative scenarios)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "60 communication rounds, five local epochs",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Ethereum transactions",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "SmartBugs Wild",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Elliptic Bitcoin transaction graph",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CICIDS2017",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Verifiable multiple client analysis [29]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Redactable blockchain [22]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "zk-SNARKs [24]",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Coordinate-wise median",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Trimmed mean",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Krum/Multi-Krum",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PPO governance controller",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Rule-based governance",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "https://colab.research.google.com/drive/1W6DpszZNURzucTupZalLIudPMqMrxJ9j",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Groth16 proof generation time per accepted decision (excluding setup)",
+      "value": "about 0.48 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Query latency",
+      "value": "160 ms",
+      "measured on": "simulation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "End-to-end verification overhead",
+      "value": "12.4%",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Query/verification throughput (not proof generation)",
+      "value": "610 queries/s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Policy convergence (training)",
+      "value": "320 episodes (baselines 450–510)",
+      "measured on": "simulation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZK circuit size",
+      "value": "about 35,000 R1CS constraints",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Updates are not protected (secure aggregation or differential privacy are future work), the benchmark is only 25 validators, causal identifiability is unproven, data sets are separate domains, and broader Byzantine threats and real-world validation remain.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Groth16 does not protect federated updates from inference, reconstruction or inversion; secure aggregation and differential privacy are separate extensions",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Main benchmark has only 25 validators; larger cases are scenario stress tests",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Heterogeneous public data sets are processed separately, not as one natural governance data set",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The proof covers the decision predicate only, not the neural network's correctness",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluate broader Byzantine and reorganization threats",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Proof completeness and soundness depend on Groth16 trusted-setup assumptions",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Causal identifiability is not established; unmeasured confounding and cross-window feedback remain possible",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Graph sampling and hierarchical aggregation for networks over 1,000 nodes",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

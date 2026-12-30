@@ -1,0 +1,314 @@
+{
+ "id": "C1248",
+ "kind": "design",
+ "title": "BAFL-SVM: A blockchain-assisted federated learning-driven SVM framework for smart agriculture",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "smart agriculture (rice pest and disease image recognition, IoT)",
+  "learning arrangement": "central server with a trust committee acting as aggregator (federated prototype learning plus SVM)",
+  "ledger type": "alliance (consortium) chain",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Training prototypes/updates are Paillier-encrypted with a task public key; the private key is split by Shamir secret sharing among the trust committee, which jointly decrypts the accumulated ciphertext. Individual updates are hidden; the committee sees the aggregate.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "other participants, blockchain observers and the task publisher",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "trust committee (shares of the private key)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "individual committee members",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "trust committee members each hold a share",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain posts tasks, rewards and identity information, generates and publishes the Paillier keys, stores the encrypted accumulator, and uses smart contracts to evaluate the quality of local models. The identity information of participants is on the chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "task content, initial model and bonus",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "participants' identity verification information",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "accumulator ciphertext of encrypted prototypes",
+      "personal data": "yes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Paillier public key",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The trust committee, chosen from reputable participants, holds the key shares, decrypts and aggregates, so it must be trusted. Training participants are assumed honest (not poisoning). The blockchain generates the keys.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "trust committee",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "training participants (honest, no poisoning)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain (key generation)",
+      "for what": "privacy",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts on the blockchain are said to evaluate local model quality; the paper gives no detail on what they see. A trust committee is to oversee training and audit participants.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "quality of participants' local models",
+      "who checks": "smart contracts on the blockchain",
+      "sees the update": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Participants are assumed honest but possibly curious (inference attacks). The design claims to resist inference attacks and low-quality submissions by malicious participants. No attack was tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "training participants",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious participants submitting low-quality models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated federated learning on a server (Xeon CPU, RTX 3090) with 5896 rice leaf images, compared with Local, FedAvg and FedProto; accuracy about 93% and faster encryption/decryption than standard Paillier. Clients, nodes and rounds are not clearly stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Server with Intel Xeon Silver 4210R 2.40 GHz CPU, NVIDIA RTX 3090 GPU, Linux, PyTorch; no real blockchain deployment",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Rice leaf disease images, 5896 images, four classes",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProto",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Local training",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "conventional Paillier (encryption speed)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "encryption speed vs conventional Paillier",
+      "value": "faster than baseline; no numeric value in text (shown in Fig. 7)",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "decryption speed",
+      "value": "faster than baseline; no numeric value in text",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limited application scope and plan to increase data volume. The evidence shows no attack tests, honest participants assumed, a trusted committee decrypting, and costs only on a server.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Framework is limited to smart agriculture; plan to increase data volume",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Participants assumed honest, no poisoning; no attack experiments",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Trust committee holds key shares and aggregates",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

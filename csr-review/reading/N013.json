@@ -1,0 +1,419 @@
+{
+ "id": "N013",
+ "kind": "design",
+ "title": "Blockchain-Based Federated Learning With Enhanced Privacy and Security Using Homomorphic Encryption and Reputation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Industrial Internet of Things with edge computing",
+  "learning arrangement": "decentralised blockchain network of edge nodes, with a task publisher performing global aggregation",
+  "ledger type": "described as a 'public, traceable, and immutable record'; permissioned or permissionless not stated",
+  "platform": "not stated",
+  "consensus": "PBFT (practical byzantine fault tolerance)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Paillier encryption conceals local models, global model and evaluations from outsiders and other edge nodes. The task publisher, which aggregates, holds the private key and decrypts them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "external attackers and edge nodes; not the task publisher, which decrypts local models",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "task publisher",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "global model",
+      "from whom": "parties without the private key",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "task publisher",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "parties without the private key (peer evaluation values of local models)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "task publisher",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records encrypted models, evaluations, reputations, contributions and bounties as transactions, verifies them by PBFT consensus, agrees setup parameters, and distributes rewards through a smart contract.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "encrypted local model parameters (T−wi)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted matrices of local models (T−W)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted mutual evaluation values (T−ui)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "global model, reputations and contributions (T−p), encrypted",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "bounties (reward transactions)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The task publisher, assumed honest but curious, holds the private key, decrypts local models and aggregates. PBFT also needs the faulty blockchain nodes to stay within its bound.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "task publisher",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "more than two thirds of blockchain nodes (PBFT bound)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Edge nodes score each other's encrypted models on their own data (MSE); the task publisher decrypts the scores and weights models by reputation. Blockchain replicas verify signatures and MACs.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "MSE of each local model on peers' data, turned into reputation and aggregation weight",
+      "who checks": "edge nodes score; task publisher decrypts scores and updates reputation",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signatures and MAC of a new block and its transactions",
+      "who checks": "PBFT replica nodes",
+      "sees the update": "no",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover inference on models, data poisoning, tampering and interference, and malicious behaviour including collusion. Simulations test only Flip data poisoning and malicious attacks over channel interference.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "task publisher",
+      "behaviour": "follows the rules but curious",
+      "how many": "one",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "malicious edge nodes",
+      "behaviour": "malicious",
+      "how many": "not stated (PBFT tolerates up to (N−1)/3 faulty nodes)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attackers",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Flip data poisoning attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "share of malicious nodes not stated; poisoning rate 0 to 0.25 of local data",
+      "result": "reputation gives approximately 71% less degradation in MSE",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering with model data and parameters; interfering with aggregation (channel interference)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "proposed scheme MSE about 0.0125–0.0133 versus about 0.015–0.018 without blockchain (N=3 to 7)",
+      "page": 13,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference methods on intercepted local models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "providing false or misleading information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "colluding with other participants",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "withholding information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single-point attack on a centralized parameter server",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation on house price and loan data with mainly 3 to 7 edge nodes, measuring MSE, loss, reputation and reward. Costs are only modelled analytically; no time, latency, communication or storage overhead is reported as measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation; equipment not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3, 5 and 7 executing edge nodes (3 to 7 in the channel interference test)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated for the test; the design has N+1 (edge nodes plus task publisher)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "no fixed number stated; figures show up to 10 global aggregations and 450 iterations",
+      "page": 12,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "house price data set (HPD), 1460 samples",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "loan data set (LD), subset of 16 800 samples",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "federated learning with homomorphic encryption [44]",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "homomorphic encryption [44] plus blockchain [45], without reputation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "suboptimised version of the proposed scheme without resource optimisation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "The authors state no explicit limitations section or future work. Visible limits: the key-holding publisher sees local models, analysis assumes convex linear regression, transmission delay is ignored, testing is simulated, and overheads are unreported.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The aggregating task publisher decrypts local models and works on them in plaintext.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "The design assumes an honest-but-curious task publisher.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Learning and convergence analysis rest on linear regression with a convex, Lipschitz loss.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Training under encryption consumes much computation and communication, a challenge for lightweight edge servers.",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Transmission delay is left out of the optimisation; only computation time is counted.",
+      "who says so": "the authors: a limitation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The poisoning experiments use only one attack algorithm, Flip data poisoning.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is by simulation only, with no real devices or deployment described.",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

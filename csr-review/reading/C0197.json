@@ -1,0 +1,491 @@
+{
+ "id": "C0197",
+ "kind": "design",
+ "title": "A Blockchain-based Federated Learning Framework with Knowledge Graphs for Smart Supply Chain Finance: Integrating Risk Pricing, Governance, and Secure Computation",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Supply chain finance (automotive enterprises)",
+  "learning arrangement": "central server with an SMPC committee of nodes",
+  "ledger type": "not stated",
+  "platform": "Ethereum (simulated), Solidity smart contracts",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are encrypted and aggregated by SMPC among a node committee, with differential privacy noise; knowledge-graph embeddings get noise; zero-knowledge proofs hide contribution inputs. Who holds the keys is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "updates",
+      "from whom": "the aggregating server and committee (semi-honest corrupted parties, t<N/2)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "the aggregating server (256-bit encryption, scheme not named)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "parties seeing updates during transmission and aggregation",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "other",
+      "from whom": "attackers inferring from graph structure (knowledge-graph embeddings)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifier of contributions (private inputs of the contribution computation)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Smart contracts verify contribution proofs and distribute token rewards; a verifiable random function on the blockchain selects clients. The paper does not clearly say what is stored on-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks proofs",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Participants' zero-knowledge contribution proofs (implied by smart-contract verification; storage not explicit)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Token reward distribution transactions (implied; contents not described)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design assumes semi-honest parties with fewer than half corrupted: the aggregation committee, server and participants are relied on to follow the protocol. Malicious behaviour is left to future work.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "SMPC committee of nodes (majority uncorrupted)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregating server (follows the protocol under the semi-honest model)",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Participants (assumed semi-honest; poisoning and collusion not covered)",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract verifies each participant's zero-knowledge proof that its approximate Shapley contribution was computed correctly, without seeing private inputs. No check of update content, training or aggregation is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "Correctness of each participant's approximate Shapley-value contribution (zero-knowledge proof)",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes semi-honest adversaries (fewer than half). Claims resistance to inversion, membership inference, reconstruction and Byzantine attacks, reported only qualitatively, without attacker setup. Poisoning and collusion are left to future work.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "corrupted parties in the secure aggregation protocol",
+      "behaviour": "follows the rules but curious",
+      "how many": "up to t<N/2",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Model Inversion",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "\"Resistant\" (FedAvg vulnerable, SecureFed partially resistant); no number",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership Inference",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "\"Resistant\" (FedAvg vulnerable, SecureFed resistant); no number",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Data Reconstruction",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "\"Resistant\" (FedAvg vulnerable, SecureFed partially resistant); no number",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Byzantine Attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "\"Resistant\" (FedAvg vulnerable, SecureFed resistant); no number",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks based on graph structure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks on individual updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "collusion attacks",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A PyTorch/PySyft prototype with simulated Ethereum, on automotive supply chain data against seven baselines. Reported: 312.7 MB per round, 35% added aggregation computation, 420 ms proof latency per participant.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation: prototype in PyTorch, PySyft (SMPC) and simulated Ethereum with Solidity contracts; hardware not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 and 100 participants (scalability test); dataset covers 12,800 enterprises",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Real-world automotive supply chain data (2018-2023): 12,800 enterprises, over 450,000 transactions",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Logistic Regression",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "XGBoost",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Isolated GNN-TST",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SCAFFOLD",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SecureFed",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication per round",
+      "value": "312.7 MB (SecureFed 893.4 MB)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication relative to FedAvg",
+      "value": "61% of FedAvg (SecureFed 174%)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Added computation time of secure aggregation",
+      "value": "about 35% per round over plaintext FedAvg",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Overall round time",
+      "value": "reduced by 28% through gradient compression",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP generation and verification latency",
+      "value": "420 ms per participant",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "ZKP latency with batch verification (groups of 10)",
+      "value": "120 ms per participant",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput at 100 participants",
+      "value": "92% of throughput at 10 participants",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Security assumes semi-honest adversaries; malicious settings, collusion and poisoning remain open. Bias and leakage through transparency need care. Authors propose homomorphic encryption, quantum-resistant primitives, adaptive privacy and other industries.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Only a semi-honest adversary model is assumed",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Strengthen security against fully malicious adversaries, including collusion and model poisoning",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Integrate fully homomorphic encryption, quantum-resistant primitives and adaptive privacy mechanisms",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "The blockchain is only simulated",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Proof latency remains 120 ms per participant even when batched; practicality is claimed for medium-scale federations",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Blockchain transparency versus privacy must be managed to avoid unintended leakage",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The described on-chain verification covers contribution proofs for rewards, not the content of updates or the aggregation",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Non-IID data may still bias the model; continuous auditing is recommended",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

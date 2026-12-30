@@ -1,0 +1,447 @@
+{
+ "id": "C3887",
+ "kind": "design",
+ "title": "Blockchain-based privacy protection medical collaboration platform",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Medical: cross-institutional collaboration between hospitals",
+  "learning arrangement": "central server (a coordinator aggregates participants' updates)",
+  "ledger type": "consortium blockchain",
+  "platform": "FISCO BCOS",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay at hospitals and zero-knowledge proofs avoid disclosing them; differential privacy adds noise to updates. No encryption or masking hides updates from the coordinator that aggregates them.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated (said to prevent privacy breaches)",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "the verifier of the proof (the coordinator)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "parties outside the participant's own domain (data stay local under federated learning)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A FISCO BCOS consortium chain with smart contracts records tasks, hashes, proofs and privacy budgets for audit, tracks differential-privacy budget, and handles registration and on-chain validation of updates.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Task metadata: task ID, initial model hash, participant list, timeout rules",
+      "personal data": "no",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Task status and model hashes (including each new global model hash)",
+      "personal data": "unclear",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Proofs (hash proofs and aggregate proofs)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Privacy budget allocation and consumption per institution (event logs)",
+      "personal data": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated results of each round",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model updates ledger (label in Figure 1; the text speaks of hash storage)",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A coordinator must be trusted to verify proofs and aggregate honestly. The ledger is jointly maintained by authorised consortium members. The paper does not claim trust is unnecessary.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Coordinator",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Authorised consortium members maintaining the ledger",
+      "for what": "correctness",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The coordinator batch-verifies Groth16 proofs of compliant training and rejects invalid updates before weighted aggregation. The paper also mentions on-chain validation of updates through a smart contract, without detail.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct training",
+      "what is checked": "Groth16 proof that the update used compliant datasets and algorithms",
+      "who checks": "coordinator",
+      "sees the update": "with noise",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "authenticity of the model update source and tampering, via the same proofs",
+      "who checks": "coordinator",
+      "sees the update": "with noise",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "on-chain validation of model updates (content of the check not stated)",
+      "who checks": "smart contract (TaskRegistry)",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to counter model poisoning, malicious tampering, gradient-based privacy leakage, audit-record tampering and budget abuse. No attack is described as carried out in the experiments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Participants (malicious nodes) submitting updates",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient backpropagation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "malicious tampering (of model updates)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering (of audit evidence)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "budget overspending and abuse",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Experiments compared four schemes over 10,000 rounds; data set, clients and hardware are not stated. Reported: traffic, latency, on-chain storage, throughput and proof-verification time, before and after optimisation.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "experiments on identical hardware; real, emulated or simulated set-up and equipment not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10,000",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "not stated (not named)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Traditional federated learning",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated Learning + ZKP",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated Learning + DP",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Total traffic (same for all four schemes)",
+      "value": "2738 MB",
+      "measured on": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Single-round traffic, full blockchain vs optimised",
+      "value": "8.0 MB to 1.6 MB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "End-to-end latency, full blockchain vs optimised",
+      "value": "10+ s to 2-3 s",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "On-chain storage per round, full blockchain vs optimised",
+      "value": "8.0 MB to 0.0001 MB",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "System effective throughput, full blockchain vs optimised",
+      "value": "8-50 TPS to 2000+ TPS",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "ZKP verification time, full blockchain vs optimised",
+      "value": "6 s to 0.3 s",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Privacy layers add computation and start-up latency. Authors propose lightweight ZKPs, multimodal data, regulatory technology with unlearning, and large models. No attack tests are reported and test details are missing.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Computational overhead from the privacy-enhancing layers",
+      "who says so": "the authors: a limitation",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation reports performance and resource use only; no poisoning or privacy attack is carried out",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single coordinator both validates the proofs and aggregates the updates",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "On-chain interactions add latency in the initial training phase",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Data sets and hardware are mentioned but not named or described",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Adopt lightweight ZKP protocols to reduce computational overhead",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Expand to multimodal data; integrate regulatory technologies and study model forgetting",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Support large-scale collaborative foundation models",
+      "who says so": "the authors: future work",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

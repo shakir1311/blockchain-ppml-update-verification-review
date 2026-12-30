@@ -1,0 +1,275 @@
+{
+ "id": "C0562",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 4,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated and hierarchical",
+   "page": 7,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "aggregation server (AS), after a preliminary aggregation by each hospital",
+   "page": 7,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Paillier",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the combining party",
+    "key_detail": "The AS holds the HE private key and decrypts the aggregate; each hospital's model is also masked with noise, so the key alone does not reveal it",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "weighted noise parameters that sum to zero",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "The noise cancels in the weighted aggregate; the trusted noise parameter server (NPS) generates it and each hospital knows its own value",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "AES with ECC-encrypted AES key (local model from device to hospital)",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "another named party",
+    "key_detail": "The hospital, which performs the preliminary aggregation, decrypts the AES key with its private key and then the local model",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "Hyperledger Fabric",
+   "detail": "version 2.4.1, experiments run on three Linux servers",
+   "page": 8,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "Hash of each hospital's aggregated model and sample size",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "Hash of the global model, stored with the AS signature",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Signatures of the AS, NPS and hospitals over models, weights and noise parameters",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Hashes of the aggregation weights and of the noise parameters",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Anomaly information about local models excluded from the aggregation",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "accuracy or loss on test data",
+    "what": "The hospital validates each device's local model on a small local dataset against an accuracy threshold and excludes models below it",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The smart contract verifies the hospital's signature over its aggregated model and sample size",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "The smart contract verifies that the global model received by a device comes from the AS and is unchanged",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "does not apply",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 50,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Chest X-Ray Pneumonia",
+    "page": 8,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "19.1 s for a 500 MB file and 75.6 s for a 2048 MB file (signing, AES and ECC encryption and decryption, signature verification)",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "about 170 ms to upload signatures and hashes to Hyperledger Fabric; file transfer up to 353.6 s",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "storage or memory",
+    "value": "about 1 KB of hash values and signature data",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals validate and combine device models, then send Paillier-encrypted, noise-masked aggregates to a server that combines ciphertexts, while a consortium blockchain stores hashes and signatures and a smart contract verifies origin and integrity.",
+   "page": 3,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 60% of devices dropping out, the model reached 85% accuracy by the 50th iteration, 6% below normal conditions; encrypted and non-encrypted variants ended with nearly identical accuracy.",
+   "page": 9,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "Explore collaboration between heterogeneous IoMT consumer devices to improve model generalization and practicality in resource-constrained environments.",
+    "kind": "future work",
+    "page": 10,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods: homomorphic encryption, concealed_from_combiner",
+   "difference": "Reading 1 yes; reading 2 no; sheet yes.",
+   "decision": "Yes: the AS holds the key, but receives each model also masked and decrypts only the aggregate.",
+   "page": 8
+  },
+  {
+   "field": "methods: masking, key_holder",
+   "difference": "Reading 1 trusted authority; reading 2 nobody; sheet names the NPS as generator.",
+   "decision": "Nobody: the weighted noise sums to zero, and the rule assigns this value when masks cancel. NPS noted in detail.",
+   "page": 6
+  },
+  {
+   "field": "methods: other encryption",
+   "difference": "Reading 1 records AES/ECC for local models; reading 2 records proxy re-encryption; sheet has both.",
+   "decision": "Only AES/ECC protects updates and the hospital removes it. Proxy re-encryption protects the global model, so no row.",
+   "page": 7
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 separates global model hash, weights and noise; reading 2 merges all hashes under updates.",
+   "decision": "Global model hash is its own kind; hashes of weights and noise are neither updates nor models, so one 'other' row.",
+   "page": 6
+  },
+  {
+   "field": "checks: quality, who",
+   "difference": "Reading 1 aggregator; reading 2 the participants; sheet hospital.",
+   "decision": "Page 4 says the hospital validates, and it is the first-level aggregator; page 7's 'IoMT-CE device' conflicts with that procedure.",
+   "page": 4
+  },
+  {
+   "field": "checks: global model signature",
+   "difference": "Reading 1 gives a separate row; reading 2 and sheet merge it.",
+   "decision": "Separate step by each device before training, concerning only the aggregate, so its own row with 'does not apply'.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Sheet says 'checks proofs'; both readings say 'checks the updates'.",
+   "decision": "The contract verifies signatures on models, not zero-knowledge proofs, so 'checks the updates'.",
+   "page": 3
+  },
+  {
+   "field": "costs: latency",
+   "difference": "Reading 1 and sheet include file transfer of 353.6 s; reading 2 omits it.",
+   "decision": "File transfer time was measured in the experiment, so it is included in the single latency row.",
+   "page": 10
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 and sheet list trusted AS and NPS as a limitation; reading 1 does not.",
+   "decision": "Left out: the authors state it as an assumption, not as a limitation or future work.",
+   "page": 3
+  },
+  {
+   "field": "limits: aspect of future work",
+   "difference": "Reading 1 and sheet 'other'; reading 2 'realistic testing'.",
+   "decision": "Other: it concerns heterogeneous device collaboration and generalization, not the realism of tests.",
+   "page": 10
+  }
+ ]
+}

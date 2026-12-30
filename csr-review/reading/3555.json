@@ -1,0 +1,436 @@
+{
+ "id": "3555",
+ "kind": "design",
+ "title": "Quantum Safe Federated Learning with Gossip Based Communication",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "edge computing (IoT mentioned); tested on MNIST image data",
+  "learning arrangement": "central server with edge nodes (clients share data to edges; FedAvg at a central aggregator), with Gossip dissemination",
+  "ledger type": "private blockchain",
+  "platform": "Ethereum (Ganache local simulator)",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Client data are secret-shared to edge nodes, and model updates are encrypted with NTRU, FrodoKEM or Kyber against interception. The receiving server apparently decrypts; no homomorphic or secure aggregation is described.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "secret sharing or SMPC",
+      "what": "raw data",
+      "from whom": "unauthorised parties; data are split into shares across edge nodes (threshold and collusion not stated)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "interceptors on untrusted channels, including quantum-capable adversaries (post-quantum NTRU, FrodoKEM or Kyber)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the recipient's private key (central aggregator for updates); the algorithm also generates a key pair per device",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A private Ethereum (Ganache) smart contract verifies signatures and hashes of model updates, admits only authenticated ones and records transaction ID, sender address and model hash. A Gossip protocol runs on top.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hash of each model update (Keccak-256; described on page 8 as encrypted)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "sender's Ethereum address",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "transaction ID",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "signed hash with model metadata (the transaction)",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "model weights (figure caption says weight storage; the text describes hashes)",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no trust assumptions. The design relies on the single central aggregator, the edge nodes holding data shares and training, and a local Ganache blockchain.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central server (aggregator)",
+      "for what": "both",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "edge nodes (receive data shares and train)",
+      "for what": "both",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "operator of the private Ganache blockchain",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract checks each update's signature and hash (origin and integrity) without reading the update. The conclusion also claims model update behaviour is checked, but gives no method.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "sender's signature and that the update hash is unaltered",
+      "who checks": "Ethereum smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "model update behaviour (criterion and method not stated)",
+      "who checks": "\"the system\" (party not specified)",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist quantum interception, data and model poisoning, model manipulation, evasion, privacy leakage and unauthorised updates. No attack is tested experimentally; adversary shares are not stated.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious participant",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "quantum-capable external adversary on untrusted communication channels",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (spelled \"model posioning\")",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "evasion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "model inference attacks; privacy leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "data interception",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "unauthorized modifications; model manipulation",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "unauthorized updates",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on a local Ganache blockchain with MNIST, comparing NTRU, FrodoKEM and Kyber. Reports accuracy, encryption and decryption time, latency and throughput; no attacks, gas or hardware details.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation on a local Ganache Ethereum simulator; hardware not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 client nodes (plus 1 central server)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 federated rounds in latency and throughput figures; accuracy and loss plotted up to 100 epochs",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (70,000 images)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "NTRU variant",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FrodoKEM variant",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Kyber variant",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "communication round latency (Fig. 9)",
+      "value": "approx. NTRU 0.010–0.020 s; Kyber 0.020–0.027 s; FrodoKEM 0.030–0.033 s",
+      "measured on": "simulation",
+      "page": 9,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "transaction throughput (Fig. 8)",
+      "value": "approx. NTRU 0.0009; Kyber 0.0008; FrodoKEM 0.0007 Tx/s",
+      "measured on": "simulation",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "NTRU encryption / decryption time (Fig. 4)",
+      "value": "approx. 0.022 s / 0.043 s at largest key size n≈8192",
+      "measured on": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "FrodoKEM encryption / decryption time (Fig. 5)",
+      "value": "approx. 0.65 s / 1.33 s at largest key size n≈32768",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Kyber encryption / decryption time (Fig. 6)",
+      "value": "approx. 0.060 s / 0.104 s at largest key size n≈8192",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "figure"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors propose larger real-world tests, defences against poisoning, inversion and evasion, better scalability and lightweight IoT designs. The evidence shows a local simulator, no attack tests and one central aggregator.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Develop solutions against data poisoning, model inversion and evasion attacks (none is tested, although the conclusion claims protection).",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Extensive experiments on large real-world data and distributed frameworks to test robustness.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single central aggregator receives all updated weights and computes the global model.",
+      "who says so": "the evidence in the paper",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Optimise encryption and blockchain integration to improve scalability and adaptability.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Better resource management and lightweight design for constrained systems such as IoT.",
+      "who says so": "the authors: future work",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Post-quantum protection brings a slight trade-off in model performance.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "The described contract check covers only signature and hash integrity, not the content of an update.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

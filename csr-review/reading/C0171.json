@@ -1,0 +1,359 @@
+{
+ "id": "C0171",
+ "kind": "design",
+ "title": "Edge-AI enabled secure IoT framework for real-time patient monitoring and anomaly detection in smart healthcare systems",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Smart healthcare, real-time patient monitoring (bedside/wearable ECG, SpO2)",
+  "learning arrangement": "Federated learning with a central aggregator/server over edge devices (three simulated hospital nodes)",
+  "ledger type": "Private (permissioned) Ethereum blockchain",
+  "platform": "Private Ethereum test network (Geth v1.12), Solidity 0.8 smart contracts; PySyft FL; NVIDIA Jetson Nano",
+  "consensus": "Proof-of-Authority (Table 12 ablation lists PBFT)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Sensor data and gradients are encrypted with Paillier homomorphic encryption and TLS 1.3 between device and gateway. Who holds the key is not stated, and whether the aggregator sees gradients in the clear is unclear.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "intermediate nodes and central aggregator",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "raw data",
+      "from whom": "network eavesdroppers on device-to-gateway links",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The private blockchain logs hashed anomaly events and audit trails, and smart contracts enforce access control and integrity. Stored on-chain are event hashes, timestamps and device/patient identifiers, which count as personal data.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "hashed anomaly events with model output, timestamp and device or patient ID",
+      "personal data": "yes",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hashed logs and smart contracts",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "system health records of nodes",
+      "personal data": "unclear",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper does not list trusted parties explicitly. The central aggregator that receives gradients and the private-chain authority nodes (Proof-of-Authority) must implicitly be relied on, yet the paper calls the design zero-trust.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregator / server",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Proof-of-Authority validator nodes of the private chain",
+      "for what": "not stated",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "No update-quality or poisoning check is described. Smart contracts verify hashed event integrity and access on the chain. Whether verifiers see plaintext is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hashed anomaly events verified against smart contract",
+      "who checks": "smart contract / blockchain nodes",
+      "sees the update": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "The paper names no explicit adversary model. It claims tamper-resistance and privacy of raw data, and the blockchain was stress-tested only with duplicate transactions and access-denial attempts. Poisoning is mentioned but not described as tested.",
+   "tables": {
+    "Adversary model": [],
+    "Attacks": [
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "denial of service",
+      "named in the paper": "duplicate transactions and access denial attempts",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "throughput fell from 75 to 58–62 events/s; verification latency rose from 4.1 to 6.8 ms",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "privacy risks / data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Prototype on a Jetson Nano with three simulated hospital nodes, MIT-BIH plus synthetic data, compared with cloud-only and other baselines. Overheads: HE adds about 14 ms, blockchain logs 75 events/s, communication 36.2 MB/day. Code is on request only.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "NVIDIA Jetson Nano prototype with emulated sensors; private Ethereum test network",
+      "page": 22,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 simulated hospital nodes",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 rounds",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIT-BIH Arrhythmia",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic clinical dataset, 1,000 records",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Cloud-only baseline",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated (no encryption), FL+HE, blockchain audit only, edge quantized CNN-LSTM",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated (on request; Docker image to be released)",
+      "page": 23,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "HE added latency per window",
+      "value": "~14 ms (~12%)",
+      "measured on": "real device",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "inference latency",
+      "value": "118 ms vs 246 ms cloud",
+      "measured on": "real device",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "communication",
+      "value": "36.2 MB/day",
+      "measured on": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "blockchain throughput",
+      "value": "75 events/s",
+      "measured on": "real device",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "energy",
+      "value": "1.21 mW/sample",
+      "measured on": "real device",
+      "page": 9,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "power draw during inference",
+      "value": "4.8–5.3 W",
+      "measured on": "real device",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "memory for FL training",
+      "value": "~380 MB",
+      "measured on": "real device",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note limited datasets, Jetson power unsuitable for wearables, and plan multi-hospital validation, differential privacy and secure aggregation. Evidence shows no poisoning tests, unstated key holder, and one ablation table marked illustrative.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Jetson power draw may be unsuitable for ultra-constrained wearables; plan profiling on Cortex-M4/STM32",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Datasets do not reflect real-world variability; external multi-cohort validation planned",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Secure aggregation with differential-privacy budgets planned",
+      "who says so": "the authors: future work",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Record only high-severity events on chain",
+      "who says so": "the authors: future work",
+      "page": 26,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Security ablation table is marked as illustrative, not measured",
+      "who says so": "the evidence in the paper",
+      "page": 21,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "No poisoning or inference attack experiment described, only blockchain stress test",
+      "who says so": "the evidence in the paper",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

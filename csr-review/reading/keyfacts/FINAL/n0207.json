@@ -1,0 +1,281 @@
+{
+ "id": "n0207",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "",
+   "page": 0,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 3,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 3,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "edge or fog servers",
+   "detail": "MEC server, acting as FL server",
+   "page": 3,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "Improved Dijk-Gentry-Halevi-Vaikutanathan (DGHV) algorithm, traceable scheme only",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "MBS, the trusted third party, chooses p and decrypts the aggregate; it gives every vehicle the same p and a, which suffice for decryption",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 3,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Simulation in Python; blockchain consensus latency is simulated and no blockchain platform is named",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of Authority (PoA); the latency model and Fig. 3 name Proof of Work instead",
+   "page": 3,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 3,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "The information collected by the MEC server in the slot, which includes the DGHV-encrypted parameters uploaded by the vehicles",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation grades of the vehicles, recorded to avoid tampering",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "homomorphically encrypted aggregated model",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Accuracy value from the earth mover's distance between the vehicle's local parameter and the previous global model; it updates the vehicle's reputation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "not explained",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Each encrypted update is weighted in the aggregation by the vehicle's reputation, which is computed from its earlier updates",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "recomputation or comparison of results",
+    "what": "Vehicles read the blockchain records to see whether the MEC server altered the information they uploaded, and report to the MBS",
+    "who": "the participants",
+    "update_stays_concealed": "not explained",
+    "page": 3,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 15,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Road images recorded around Rancho Palos Verdes and San Pedro, California (about 63,000 images, 3.1 GB)",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "latency",
+    "value": "Whole process, 1 to 15 vehicles (read from Fig. 10): about 17 to 19 s for the traceable scheme, about 9 s for the anonymous scheme",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "cost": "computation time",
+    "value": "Encryption and decryption with improved DGHV about 1 to 1.5 ms at key sizes of 200 to 1000 bits (read from Fig. 8a)",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Vehicles train driving models that an edge server aggregates under improved DGHV encryption, weighted by reputation and recorded on a permissioned blockchain; a second scheme without blockchain authenticates anonymous vehicles by zero-knowledge proof.",
+   "page": 10,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "After five consecutive rounds of training and sharing, the federated system lowered training loss by 73.7% compared with single-vehicle training; the authors also report an accuracy increase of around 5.55%.",
+   "page": 8,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "other",
+    "what": "The anonymous scheme gives up part of latency and traceability to protect vehicle identity.",
+    "kind": "limitation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "aspect": "attacks covered or tested",
+    "what": "The traceable scheme does not protect privacy enough against a semi-honest MEC server that infers further information.",
+    "kind": "limitation",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "The federated system can only approximate the centralized result because data across vehicles are non-IID.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Training with lower image resolution brings some uncertainty in driving accuracy.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "name",
+   "difference": "Reading 1 gives RIADM; reading 2 gives none.",
+   "decision": "RIADM names only the incentive mechanism adopted within the traceable scheme; the whole design has no name.",
+   "page": 1
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 2 adds a zero-knowledge proof row; reading 1 does not.",
+   "decision": "The proof hides the vehicle's identity secret, not updates or training data, so it is a check only.",
+   "page": 7
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Both readings give a trusted authority; the sheet adds the vehicles.",
+   "decision": "MBS sends every vehicle p and a, and decryption needs only p and a, so each participant can decrypt alone.",
+   "page": 5
+  },
+  {
+   "field": "consensus",
+   "difference": "Readings give PoA only.",
+   "decision": "PoA is named for the design on page 3, but page 6 and Fig. 3 name Proof of Work; the inconsistency is noted.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Neither reading records checking of updates.",
+   "decision": "Vehicles, as light nodes, check on the chain whether uploaded information was tampered with; this meets the definition.",
+   "page": 3
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists encrypted updates; reading 2 lists only reputation.",
+   "decision": "The slot's collected information forms the new block, and vehicles check their uploaded information there; uploads are encrypted parameters.",
+   "page": 5
+  },
+  {
+   "field": "checks (distance)",
+   "difference": "Reading 1: concealment not explained; reading 2: verifier reads the update.",
+   "decision": "The server receives only ciphertexts, yet the formula uses plaintext parameters; the paper does not explain how.",
+   "page": 5
+  },
+  {
+   "field": "checks (reputation)",
+   "difference": "Only reading 1 has a row for reputation weighting.",
+   "decision": "Kept: reputation comes from the updates' accuracy and weights the ciphertexts in equation 5.",
+   "page": 5
+  },
+  {
+   "field": "checks (zero-knowledge proof)",
+   "difference": "Reading 1: verifier reads the update; reading 2: does not apply; sheet: no.",
+   "decision": "The anonymous scheme describes no encryption; the verifying MEC server then receives the parameter itself.",
+   "page": 7
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 1 lists identity guessing; reading 2 and the sheet list none.",
+   "decision": "Fig. 9 plots the guessing probability of equation 17; no attacker acts against the running design.",
+   "page": 9
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1 gives 15; reading 2 gives 5.",
+   "decision": "Training uses 5 vehicles, but the latency simulation in Fig. 10 runs up to 15.",
+   "page": 9
+  },
+  {
+   "field": "costs",
+   "difference": "Reading 2 omits encryption time; the sheet adds transmission size.",
+   "decision": "Fig. 8 measures encryption time. The file-size reduction is stated only in the conclusion, without a reported measurement.",
+   "page": 9
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 lists meaningless blockchain tracing separately.",
+   "decision": "Merged with the loss of traceability, which is the same limitation.",
+   "page": 7
+  }
+ ]
+}

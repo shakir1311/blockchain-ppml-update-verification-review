@@ -1,0 +1,323 @@
+{
+ "id": "C1125",
+ "kind": "design",
+ "title": "TREEMA: an implementation of resilient and transparent consensus learning on Web3",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "general decentralised machine learning (MNIST test); not IoT-specific",
+  "learning arrangement": "decentralised consensus learning (ensemble of experts, manager-coordinated)",
+  "ledger type": "public blockchain (Ethereum) with IPFS off-chain storage",
+  "platform": "Ethereum smart contracts (Solidity, Foundry local), IPFS Kubo, Python",
+  "consensus": "Snow family (Slush, Snowball, Snowflake) for prediction consensus; Ethereum PoS mentioned"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data partitions are encrypted by the manager with each expert's public key and sent via IPFS. Only predictions, not model updates, are shared, in plain form. No protection of predictions from the combining party is stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "IPFS storage and other experts (data partitions encrypted per expert)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "each expert holds the private key; the manager encrypts with public keys",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "other participants (model parameters never exchanged; only predictions shared)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The Ethereum ledger stores expert key and partition CIDs, predictions, ground truth and consensus values, and runs the smart contract that computes reputation and pays incentives. Encrypted data and keys sit on IPFS.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "CID of each expert's public key",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "CID of encrypted data partition per expert",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "expert predictions, ground truth and consensus values",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The manager (an expert) must be trusted to partition and encrypt the data, restrict contract functions and supply ground truth. The user is assumed to provide clean data. The paper does not claim nobody is trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Manager",
+      "for what": "both",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "User (data provider)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The smart contract, driven by the manager, scores each expert's predictions against the ground truth and the consensus. It sees the predictions in full. No check of model updates, training or aggregation proofs.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "expert predictions compared with label and consensus to update reputation score",
+      "who checks": "Weightage Calculator smart contract, invoked by manager",
+      "sees the update": "fully",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "only valid experts may submit predictions",
+      "who checks": "smart contract isValidExpert",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Malicious experts that always give wrong predictions are assumed. Their effect on accuracy was tested at 0–80 percent of experts. Reputation weighting held 89.6 percent accuracy at 80 percent malicious. Privacy and other attacks are claimed but not tested.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious experts",
+      "behaviour": "malicious",
+      "how many": "0 to 80 percent of experts tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "malicious experts / Byzantine attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "20, 40, 60, 80 percent of experts",
+      "result": "Reputation hard voting 89.60 percent vs accuracy-based 20.49 percent at 80 percent malicious",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "leakage of model information",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "single point of failure",
+      "named in the paper": "single points of failure",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one server with local Foundry chain and offline IPFS, using MNIST and five scikit-learn models, each experiment repeated 10 times. Gas use was measured. Accuracy was compared against accuracy-based weighting.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "single server, 4 Intel Xeon E5-4610 v2, 256 GB, Ubuntu 20.04; local Foundry chain; offline IPFS",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST CSV",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "accuracy-based weighting (hard and soft voting)",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5 experts in Table 2; number varied",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "5 to 14 rounds",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/R9512/TREEMA",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "gas of Manager vs number of experts",
+      "value": "linear increase; no figure given in text",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "gas per Expert",
+      "value": "marginally decreases as experts grow",
+      "measured on": "server",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Evaluation covers only simple scikit-learn models on MNIST with one attack type, on one server. Authors propose deep learning support, a hierarchical ensemble for scale, a time-bound auction and tuning of Snow parameters.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "hierarchical ensemble structure for scalability to larger datasets",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "extend to deep learning models",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "optimal Snow family hyperparameters under malicious actors",
+      "who says so": "the authors: future work",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "functions restricted to the manager, one party",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "only always-wrong malicious experts tested",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "accuracy declines beyond 40 percent malicious experts",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

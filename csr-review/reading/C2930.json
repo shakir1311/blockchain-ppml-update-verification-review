@@ -1,0 +1,416 @@
+{
+ "id": "C2930",
+ "kind": "design",
+ "title": "Blockchain-Enabled: Multi-Layered Security Federated Learning Platform for Preserving Data Privacy",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "General federated image classification (Fashion-MNIST) on decentralized nodes; no specific IoT domain stated for the design",
+  "learning arrangement": "Federated learning with one central aggregator, with blockchain-based verification",
+  "ledger type": "Public permissionless",
+  "platform": "Ethereum (Rinkeby testnet via Infura), ERC-20 tokens, MetaMask",
+  "consensus": "Proof-of-work (PoW)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on nodes. Laplace noise is added to local models and data are said to be PKI-encrypted; the paper does not say from whom encryption hides them or who holds the decryption key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "other participants and the server (data are kept local; only model weights are exchanged)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ethereum smart contracts coordinate training and aggregation, verify submissions, reward nodes with ERC-20 tokens and identify them by wallet. The chain holds global model updates, transactions and node IDs; accounts differ on local weights.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "combines the updates",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "global model and its updates",
+      "personal data": "unclear",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local model weights sent as data sharing transactions",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "data sharing and recovered (retrieval) transactions",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "unique identifiers of all nodes",
+      "personal data": "yes",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "position (address) of the global model weights",
+      "personal data": "unclear",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design keeps one central aggregator and relies on honest nodes and consensus to reject faulty aggregation. The paper speaks of decentralizing trust but does not state what the aggregator is trusted for.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "central aggregator",
+      "for what": "not stated",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "honest nodes reaching consensus",
+      "for what": "correctness",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Participating nodes check the submitter's token balance and that update procedures were followed; consensus selects one aggregation output. The paper does not say what verifiers can read, or describe any content-quality check.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "submitting node has enough tokens and followed the procedures required to generate a new local update",
+      "who checks": "all participating nodes",
+      "sees the update": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "aggregation output address; consensus selects one as the new global weight and a faulty one is ignored",
+      "who checks": "consensus protocol / honest nodes",
+      "sees the update": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist data and model poisoning, backdoor, inference and faulty aggregation. Experiments cover poisoning with 2–50% malicious nodes; losses stay at most 7.24, though susceptibility appears beyond 30%.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "training nodes (data or model poisoning agents)",
+      "behaviour": "malicious",
+      "how many": "m% of N = 10 nodes, m from 2% to 50%",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversary attacking communication to trainer nodes and hijacking training",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning, shirt→t-shirt/top (6→0)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2–50% of nodes",
+      "result": "source→target loss 0.00 up to 20%, 5.84 at 50% (conventional FL: 47.51)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning, trouser→dress (1→3)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2–50% of nodes",
+      "result": "source→target loss 0.00 up to 20%, 4.56 at 50% (conventional FL: 46.25)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning, coat→shirt (4→6)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2–50% of nodes",
+      "result": "source→target loss 0.00 up to 20%, 7.24 at 50% (conventional FL: 43.21)",
+      "page": 18,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "2–50% of nodes",
+      "result": "not stated",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "faulty aggregation / tampering with the aggregation mechanism",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated in Python with Fashion-MNIST, 10 nodes, one aggregator, 10 rounds and Rinkeby testnet, compared with conventional FL. Accuracy and attack impact are reported; no time, communication, storage, energy or gas overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation in Python 3.9.0 (Keras, TensorFlow); nodes assumed single-core, 4 GB RAM, Ubuntu 18.04; Ethereum Rinkeby testnet via Infura",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 decentralized nodes and one central aggregator",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "10",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST (60,000 training, 10,000 test images)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "conventional FL system without blockchain",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "multinomial logistic regression",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "support vector machine (RBF and polynomial kernels)",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors note a homogeneous-data assumption, susceptibility beyond 30% malicious nodes and testnet-only use. They propose studying asynchronous, heterogeneous data and mainnet deployment. No overhead is measured and one central aggregator remains.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Design assumes a homogeneous data set",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Model becomes susceptible when malicious nodes exceed 30%",
+      "who says so": "the authors: a limitation",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Study incentive-based blockchains with asynchronous and heterogeneous training data",
+      "who says so": "the authors: future work",
+      "page": 18,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Assess impact on mainnets; only the Rinkeby testnet was used",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "A single central aggregator remains in the design",
+      "who says so": "the evidence in the paper",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Described node verification covers tokens and procedure, not update content",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "No overhead is reported; device specification is only assumed and nodes do not run their own Ethereum node",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

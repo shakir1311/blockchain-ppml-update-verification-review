@@ -1,0 +1,339 @@
+{
+ "id": "C1943",
+ "kind": "design",
+ "title": "TPE-BFL: Training Parameter Encryption scheme for Blockchain based Federated Learning system",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "not stated",
+  "learning arrangement": "decentralised (workers, validators, miners; no central server)",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "Proof of Stake (PoS)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Local model parameters are Paillier-encrypted by workers, mainly against attackers during transmission. Validators and miners hold the private key and decrypt them, so the combining side can read individual updates.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "attackers or parties without the private key, during transmission",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "validators and miners (private key)",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain, run by miners with proof of stake, stores blocks holding encrypted model updates, voting outcomes and reward records. It gives a tamper-proof record, supports rewards and avoids a central server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Encrypted local model updates",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Voting records and verification results",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Reward records",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Validators and miners must be trusted with the private key and with honest voting, validation and block creation. Whoever generates the key pair is also relied on; the paper only says \"system\".",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Validators",
+      "for what": "both",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Miners",
+      "for what": "both",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "The system that generates the Paillier key pair",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validators check signatures, then decrypt each worker's update and vote on its validity, seeing it in full. Miners validate the validators' transactions and also decrypt. The criterion for a positive vote is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "validity of the decrypted local model parameters, by positive or negative vote; criterion not stated",
+      "who checks": "validators",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "signature of the worker transaction",
+      "who checks": "validators",
+      "sees the update": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "validator transactions and voting results, so only validated models enter the global update",
+      "who checks": "miners",
+      "sees the update": "fully",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims protection against parameter theft, inference and malicious nodes. Only malicious nodes (3 or 5 of 20; behaviour unspecified) are tested through accuracy. Privacy is argued by a Paillier security proof, not experiments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Malicious devices (nodes) among the participants",
+      "behaviour": "malicious",
+      "how many": "0, 3 or 5 of 20 devices (0%, 15%, 20%) in experiments",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Attackers trying to steal parameters during transmission",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "stealing parameters / data leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious nodes / malicious devices (harmful model updates)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "3 of 20 (15%) and 5 of 20 (20%)",
+      "result": "Accuracy, 3 and 5 malicious: MNIST 0.92 and 0.86; Fashion-MNIST 0.75 and 0.72 (0.88 with none)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malicious actions from servers attempting to steal parameters",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof source of data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Run on one Xeon/GTX 3090 Ti machine with 20 devices, 100 rounds, MNIST and Fashion-MNIST, against Vanilla FL and VBFL. Only accuracy is reported; no time, communication or other overhead is measured.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "One machine: Intel Xeon Gold 6326 CPU, NVIDIA GTX 3090 Ti, Python 3.7.0, PyTorch 1.13.1",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "20 devices in total; 12 or 8 of them workers",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3 miners (plus 5 or 9 validators)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100 communication rounds",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "Fashion-MNIST",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Vanilla FL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "VBFL",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": []
+   }
+  },
+  "r7": {
+   "answer": "Authors propose improving communication efficiency and computing overhead with a cheaper consensus. The paper also shows validators and miners decrypt updates, no overhead is measured, and testing is small, on one machine.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "Validators (and miners) decrypt individual updates with the private key, so encryption does not hide them from these parties.",
+      "who says so": "the evidence in the paper",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Communication efficiency and computing overhead still need attention.",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Adjust the PoS consensus and choose an algorithm with less computational overhead to improve efficiency.",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Malicious nodes are varied only in number; the quoted setup does not say what attack they carry out.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Accuracy on Fashion-MNIST falls markedly when malicious nodes are present (0.88 to 0.75 and 0.72).",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation runs on a single machine with simple image benchmarks, not on real distributed devices.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,396 @@
+{
+ "id": "C3626",
+ "kind": "design",
+ "title": "A Three-layer Security Assurance Model for a Decentralized Federated Learning System",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "decentralised federated learning for applications such as medical big data, distributed cognitive learning and autonomous driving",
+  "learning arrangement": "decentralised: no central server; nodes take turns as fusion node, chosen by the blockchain",
+  "ledger type": "not stated",
+  "platform": "not stated",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Training data stays local, and training and fusion run in TEEs on nodes with enough resources. The paper does not say updates are unreadable to the fusion node, or name any key holder.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "trusted execution environment",
+      "what": "raw data",
+      "from whom": "not stated (external attackers implied by the layer's purpose)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "trusted execution environment",
+      "what": "updates",
+      "from whom": "not stated; the stated aim for parameters is protection against tampering and external attacks",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain registers and authenticates participants, chooses the node that fuses models in each round, and receives detection scores. What exactly is stored on-chain is barely specified.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "participant registration for authentication",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "detection scores of other nodes",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on TEE hardware for protected execution, on the blockchain for authentication and fusion-node selection, and on trustworthy nodes to run fusion and attacker detection.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "TEE (Intel SGX enclaves with Occlum)",
+      "for what": "both",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "blockchain system (authentication and choice of fusion node)",
+      "for what": "correctness",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "trustworthy nodes that fuse models and run detection",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Trustworthy nodes, including the fusion node, collect other nodes' parameters in the clear form needed to run SD or SDNN detection and localisation. TEEs guard against tampering, but no attestation check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "whether neighbours send biased parameters (insider detection and localisation with SD/SDNN)",
+      "who checks": "each trustworthy node, including the fusion node",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to resist unidentified, external code and insider attacks. Only the insider attack is tested, with one malicious node among ten.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "unidentified adversary trying to join",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "external attacker tampering with participants' local code",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "insider attackers posing as honest participants (nodes without TEE), possibly coordinated",
+      "behaviour": "malicious",
+      "how many": "not stated in general; one of 10 nodes (Node-10) in the simulation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Unidentified attack (erroneous model updates)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "Unidentified attack (stealing trained models)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "External code attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Insider attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 of 10 nodes (Node-10)",
+      "result": "accuracy falls from 90% to 30%; 80% after the attacker is detected and removed",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "coordinated insider attackers",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "reverse the data distribution of terminal nodes",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulation with 10 participants on MNIST, using a quad-core Linux server and Occlum on SGX. Occlum added about one minute and raised memory occupancy from 2.6% to 39.7%.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulations; quad-core Linux server, with and without SGX enclaves through Occlum",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 participants, 6000 training samples each",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "more than 75 (accuracy plot); maximum 200 training epochs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST (60,000 training, 10,000 test images)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "plain Linux without SGX protection",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SD against SDNN detection and localisation methods",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "time, Linux, normal network",
+      "value": "51 min 24 s",
+      "measured on": "server",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "time, Occlum (SGX), normal network",
+      "value": "52 min 17 s",
+      "measured on": "server",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "time, attacked network, Linux / Occlum",
+      "value": "51 min 31 s / 52 min 33 s",
+      "measured on": "server",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "memory occupancy, Linux / Occlum",
+      "value": "2.6% / 39.7%",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "CPU usage, both environments",
+      "value": "120% to 160% (of 400% maximum)",
+      "measured on": "server",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Not every participant can run a TEE, and TEEs cost memory. A credibility-score smart contract is future work. External attacks, the blockchain layer and multiple attackers are not tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Some participants may lack resources for a TEE, leaving an opening for insider attackers.",
+      "who says so": "the authors: a limitation",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Design a smart contract to record credibility scores and combine all nodes' judgements to identify internal attackers.",
+      "who says so": "the authors: future work",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Running in Occlum carries a memory performance penalty.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The insider attack is simulated with only one malicious node, although coordinated attackers are the stated focus.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The fusion node averages parameters and collects other nodes' states for detection, so it works on them directly.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation is by simulation on a single image data set, MNIST.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Resource measurements compare only Linux and Occlum on a server; no blockchain overhead is reported.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

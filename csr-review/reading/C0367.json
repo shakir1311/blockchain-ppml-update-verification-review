@@ -1,0 +1,399 @@
+{
+ "id": "C0367",
+ "kind": "design",
+ "title": "Privacy-Preserving Healthcare Informatics Model for Remote Patient Monitoring Using Secure Federated Deep Learning and Blockchain Authentication",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Internet of Medical Things; remote patient monitoring with wearables",
+  "learning arrangement": "hierarchical (wearables, edge nodes, blockchain-backed aggregation)",
+  "ledger type": "permissioned",
+  "platform": "Hyperledger Fabric",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw vital signs stay on edge nodes. A figure says vitals and updates are encrypted, without scheme or key holder. Access control restricts the global model to authorised stakeholders. Whether the combiner can read updates is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "the blockchain aggregation system and other parties (data stay at the edge; only model weights are shared)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "method": "other encryption",
+      "what": "updates",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "method": "other",
+      "what": "global model",
+      "from whom": "stakeholders not authorised by attribute-based access control",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned ledger registers devices, authenticates them, checks update hashes, aggregates updates and records aggregations. It holds identities, hashes and transaction records; the paper is inconsistent on whether updates themselves are sent to it.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "manages identity or access",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "edge device identities",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "hashes of local model updates",
+      "personal data": "yes",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "local model updates submitted with their hashes to the smart contract (on-chain storage not stated)",
+      "personal data": "yes",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "aggregation transaction record",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on the permissioned blockchain to verify and aggregate correctly, and on edge nodes to keep patient data local.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "permissioned blockchain network and its smart contract (consensus nodes)",
+      "for what": "correctness",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "edge nodes in partner hospitals or home-monitoring gateways",
+      "for what": "privacy",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "A smart contract authenticates the device and matches the update hash; aggregation integrity verification is also claimed, without detail. No check of update quality or training. The algorithm sends the update itself, though page 2 says only hashes.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "authentication credentials of the device sending the update",
+      "who checks": "blockchain smart contract",
+      "sees the update": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "hash of the local update against the on-chain record",
+      "who checks": "blockchain smart contract",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "integrity of aggregation / aggregated model parameters (method not described)",
+      "who checks": "blockchain (smart contracts and cryptographic verification)",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "It claims to block spoofed or unauthorised devices, tampered or corrupt updates, and unauthorised access to outputs. No attack is carried out experimentally; no formal adversary model or attacker share is given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "spoofed, malicious or unauthorised devices",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "unnamed party that tampers with a local update",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "spoofed or malicious devices",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampered update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "corrupt or unauthorized information update",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "unauthorised access to diagnostic results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated on an i7/GPU platform with PyTorch and a Hyperledger Fabric testbed, against four baselines. The only overhead measured is blockchain authentication latency, 112 ms. Client, node and round numbers are not stated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "multi-node simulation on an Intel Core i7 CPU, 16 GB RAM, NVIDIA GPU; PyTorch and a permissioned Hyperledger Fabric testbed",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "several simulated edge nodes; number not stated",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "multi-node remote patient monitoring vital-sign time series from simulated IoMT wearables (unnamed)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ML/DL Baseline",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "CNN + Blockchain FL",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blockchain-IoMT FL",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Federated Anomaly Detect.",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "blockchain authentication latency per local model update (average)",
+      "value": "112 ms (baselines: 312, 247, 198 ms)",
+      "measured on": "simulation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note extra blockchain computation and communication and dependence on edge-node count; they propose lightweight consensus, off-chain verification and layer-2. No attacks are tested and data are simulated.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "speed or scale",
+      "what": "Blockchain consensus and smart contracts add computation and communication; performance may depend on the number of edge nodes.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Develop lightweight consensus feasible on wearables, off-chain verification and layer-2 solutions to cut authentication costs.",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Evaluation metrics cover accuracy, F1, authentication latency and privacy rate; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Data and edge nodes are simulated; no real wearables or patients.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Updates are checked for sender authentication and hash match, not for harmful content.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "The algorithm submits the update itself to the smart contract and names no protection scheme.",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Investigate explainable AI, quantum-resistant cryptography and inter-institutional federated learning across national healthcare systems.",
+      "who says so": "the authors: future work",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

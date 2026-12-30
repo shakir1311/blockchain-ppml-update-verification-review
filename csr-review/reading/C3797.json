@@ -1,0 +1,493 @@
+{
+ "id": "C3797",
+ "kind": "design",
+ "title": "Blockchain-Driven Optimistic Fair Exchange Based on PVSS and zkSNARKs",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "two-party data exchange (seller and buyer); no IoT or machine learning setting",
+  "learning arrangement": "not stated",
+  "ledger type": "public blockchain (Ethereum), used as a public bulletin board",
+  "platform": "Ethereum (Solidity smart contracts)",
+  "consensus": "Ethereum consensus mechanism (specific algorithm not stated)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "No model updates exist. The seller's data is AES-encrypted under a PVSS-shared key, revealed to the buyer by public-key encryption; zero-knowledge proofs hide it from verifiers. A majority of arbiters can recover the key.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other encryption",
+      "what": "raw data",
+      "from whom": "everyone but seller and buyer (AES ciphertext c of data m)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "seller; buyer after key reveal or recovery; t or more arbiters together can reconstruct it",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "secret sharing or SMPC",
+      "what": "other",
+      "from whom": "fewer than t arbiters and others (symmetric key S, shared by PVSS)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "seller as dealer; any t = n/2 + 1 arbiters together",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "all but the buyer (key S sent on-chain as ciphertext cE)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "buyer (skb)",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "all but the buyer (arbiters' decrypted shares; optional, not detailed)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "buyer",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "raw data",
+      "from whom": "verifiers and the public",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "nobody",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Ethereum serves as public bulletin board and smart-contract engine: it verifies proofs, holds the buyer's assets and pays out. On-chain: public keys, verification key, ciphertext, encrypted and decrypted shares, and proofs.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "arbiters' public keys {pki} and verification key vkz",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "buyer's public key pkb",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "ciphertext c of the seller's data",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "PVSS proof πD (with encrypted shares) and zkSNARK proof (π, y), where y is a hash over data including m",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "IPFS hash link to a large ciphertext",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "encrypted key cE and DLEQ proof πS",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "arbiters' decrypted shares and proofs πi",
+      "personal data": "unclear",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "A majority of arbiters (t = n/2 + 1) must be honest, for both fairness and privacy. The PVSS set-up is also assumed to be correctly initialised.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "majority of the arbiters (PVSS shareholders)",
+      "for what": "both",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "PVSS set-up (who runs it is not stated)",
+      "for what": "not stated",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "There are no model updates. A smart contract verifies the seller's encrypted shares, data commitment and key encryption without seeing data or key, and verifies arbiters' decrypted shares, which it can read.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "other",
+      "what is checked": "validity of the seller's encrypted PVSS shares",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "zkSNARK proof of the commitment to data m, ciphertext c and key S",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "that cE correctly encrypts the key S for the buyer (DLEQ proof)",
+      "who checks": "smart contract",
+      "sees the update": "no",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "correctness of each arbiter's decrypted share during recovery",
+      "who checks": "smart contract",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to a cheating seller, a buyer falsely seeking recovery, colluding minority arbiters and outsiders reading the data. Arguments are theoretical; no attack is tested experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "seller",
+      "behaviour": "malicious",
+      "how many": "the one seller",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "buyer",
+      "behaviour": "malicious",
+      "how many": "the one buyer",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "arbiters",
+      "behaviour": "malicious",
+      "how many": "a minority; a majority is honest (t = n/2 + 1)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "other",
+      "named in the paper": "forging committed data",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "seller fails to provide a valid key",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "buyer seeks arbiter help without transferring assets",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "adversaries collude (arbiters)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "unauthorized access by others",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Implemented in Python, Go and Solidity on a VMware virtual machine (i7 CPU, 4GB RAM), with 5–30 arbiters. Off-chain time, sizes and gas were measured; no data set, baseline comparison or code link.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Ubuntu 22.10 virtual machine on VMware, Intel Core i7-9750 @ 2.60 GHz, 4GB RAM (personal computer)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "one buyer, one seller, n arbiters (plotted for n = 5 to 30)",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "PVSS.GenShare time, 30 arbiters",
+      "value": "2752 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PVSS.Decrypt time per arbiter",
+      "value": "25.39 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "PVSS.Reconstruct time, 30 arbiters",
+      "value": "195 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "zkSNARK proving time (zk.Prove)",
+      "value": "30.512 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "zkSNARK key generation time (zk.KeyGen)",
+      "value": "132.107 ms",
+      "measured on": "real device",
+      "page": 6,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "zk.Verify on-chain gas",
+      "value": "217,090 gas (paper labels it Wei), constant",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "total on-chain gas, PVSS.VerifyDec (figure legend: VerifyShare) plus zk.Verify, 30 arbiters",
+      "value": "1,803,218 (paper labels it Wei)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "size of verification key and buyer public key",
+      "value": "723 bytes (vkz; Table I gives it as zk.Prove size) and 111 bytes (pkb)",
+      "measured on": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Relies on an honest arbiter majority; incentives, share encryption, IPFS storage and withdrawal are left undiscussed; no attacks are tested. Authors propose investigating use in resource-constrained environments.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "who must be trusted",
+      "what": "Design assumes a majority of arbiters are honest.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "Encrypting arbiters' decrypted shares to keep key S private is only suggested, with details left out.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Experiments measure only gas and time; no attack is carried out.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Collateral-staking incentive against malicious arbiters is mentioned but not discussed.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Apply the framework in resource-constrained environments.",
+      "who says so": "the authors: future work",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "PVSS share generation, set-up and reconstruction times grow linearly with the number of arbiters.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "data stored on the blockchain",
+      "what": "Off-chain IPFS storage of large ciphertexts is not detailed.",
+      "who says so": "the authors: a limitation",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Data price and the buyer's withdrawal of deposits are not covered.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "id": "C0908",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "ZK-RBFL (Zero-Knowledge Reputation-aware Blockchain Federated Learning)",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "healthcare",
+   "page": 4,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 7,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated with a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "central server or cloud",
+   "detail": "central server S",
+   "page": 10,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "CKKS",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "the participants share one key",
+    "key_detail": "Every client decrypts the encrypted global model itself; how the key is generated and distributed is not described",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 14,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Private custom blockchain written from scratch in Python (Jupyter Notebook)",
+   "page": 12,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof of Reputation-Weighted Voting (PoRWV)",
+   "page": 1,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "IPFS content identifiers and SHA-256 hashes of the CKKS-encrypted local models",
+    "page": 1,
+    "quote": ""
+   },
+   {
+    "item": "hash or address of the global model",
+    "detail": "IPFS content identifier of the encrypted global model",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "Proof of each client per round, shown as a proof file name in the block snapshot (Fig. 4)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "Client identifiers and ECDSA signatures",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Reputation scores of the clients",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "Voting outcomes; also reported accuracy, round number, timestamp and Merkle root (Fig. 4)",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "zero-knowledge proof",
+    "what": "Proof that one SGD step on a challenge-selected batch was executed correctly, verified by a peer client",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "zero-knowledge proof",
+    "what": "Proof that the reported validation accuracy of the local model matches the hidden inference, verified by a peer client",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Server recomputes the hash of the encrypted model fetched from IPFS and compares it with the reported hash",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Each client verifies the previous client's ECDSA signature over the hash of its encrypted model",
+    "who": "the participants",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "reputation or past behaviour",
+    "what": "Reputation computed from proven validation accuracy, with smoothing and decay, weights each update in the aggregation",
+    "who": "central server or aggregator",
+    "update_stays_concealed": "yes",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "false clients influencing the block vote",
+    "attackers": "0 to 10 of 10 clients",
+    "result": "Decision flip rate 20% with both ZKP and PoRWV, against 50% when either or both are absent (Table VII)",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "other",
+    "named": "underperforming clients, with drop-and-spike simulation",
+    "attackers": "0 to 4 of 10 clients",
+    "result": "With 4 underperforming clients accuracy is about 81%, against about 62% for standard FL (read from Fig. 6(c))",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "collusion on the consensus",
+    "attackers": "collusion fraction 0.1 to 1.0",
+    "result": "PoRWV attack success rate 0 up to fraction 0.3, about 0.43 at 0.5, 0.93 at 0.6, 1.0 from 0.7 (read from Fig. 6(e))",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "attack": "collusion",
+    "named": "tier-wise collusion",
+    "attackers": "0 to 100% of the clients in one reputation tier",
+    "result": "Low and medium tiers never succeed; high tier succeeds with probability about 0.6 at 80% and 1.0 at 90% (read from Fig. 6(f))",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 50,
+   "page": 12,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Brain Tumor MRI Dataset (7,023 images, combination of the three sets below)",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "SARTAJ",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "Figshare",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "Br35H",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "name": "MNIST",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "Proof generation 360.77 s, proving key generation 191.6 s, verification key generation 70.27 s, proof verification 0.12 s (Table IV)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "Encrypted model uploaded per client 7.33 MB, against 214 KB for the plain model",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "figure only",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "figure only",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Hospitals encrypt local models with CKKS, prove one training step and the reported accuracy in zero knowledge to peer clients, and vote by reputation on blocks before a server aggregates the encrypted updates weighted by reputation.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With ten clients, the LeNet global model reaches 94.22% accuracy on brain tumour images, against 95.43% without CKKS encryption and 98.48% for ResNet18 without encryption or proof compatibility.",
+   "page": 15,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Only one SGD step is proved, because proving the entire training of deep networks is currently infeasible.",
+    "kind": "limitation",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Proof-based verification works only for lightweight models such as LeNet, not for deeper architectures.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Some residual leakage may arise from protocol execution and system-level interactions.",
+    "kind": "limitation",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Colluding high-reputation clients could influence voting; honest clients must hold most of the reputation-weighted voting power.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Experiments use only IID data; extension to heterogeneous non-IID data is left for later.",
+    "kind": "future work",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Incentives for clients and personalised global models are planned.",
+    "kind": "future work",
+    "page": 15,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 1 and the sheet list the zero-knowledge proof as a concealing method; reading 2 does not.",
+   "decision": "No row: the proof accompanies the encrypted update as evidence, so it is a check. CKKS conceals the update.",
+   "page": 8
+  },
+  {
+   "field": "methods.key_holder",
+   "difference": "Reading 1: participants share one key; reading 2: each holds its own key.",
+   "decision": "Each client decrypts the global model alone, with no threshold step, which matches one shared key. Key distribution is not described.",
+   "page": 11
+  },
+  {
+   "field": "access",
+   "difference": "Same value; reading 1 quotes the private custom blockchain, reading 2 the permissioned environment.",
+   "decision": "Permissioned confirmed; the page 14 passage states it directly.",
+   "page": 14
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits identity management; no reading lists checks of updates or proofs.",
+   "decision": "Page 2 stores authenticated client details. Algorithm 4 has voting clients verify signatures and proofs within the consensus, so both check roles are added.",
+   "page": 10
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 2 omits identifiers and signatures, reputation scores and voting outcomes.",
+   "decision": "Included: page 12 names signatures and client information, page 13 names reputation scores and voting outcomes as immutably recorded.",
+   "page": 13
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 merges both proof statements and omits the peer signature check and reputation weighting.",
+   "decision": "Circuit proves SGD step and accuracy separately; peers verify signatures; reputation derives from update accuracy. Five rows kept.",
+   "page": 9
+  },
+  {
+   "field": "checks",
+   "difference": "The sheet lists the reputation-weighted block vote as a check.",
+   "decision": "No row: the vote approves a block of transactions, not an individual update.",
+   "page": 10
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Reading 2 merges underperforming and false clients and gives no numbers; the sheet separates tier-wise collusion.",
+   "decision": "Table VII and Fig. 6(c), (e), (f) are four separate experiments with readable values.",
+   "page": 13
+  },
+  {
+   "field": "clients",
+   "difference": "Reading 1: 50; reading 2: 15.",
+   "decision": "Fig. 5 timing experiments run 10 to 50 clients; 15 is only the largest training experiment.",
+   "page": 12
+  },
+  {
+   "field": "data_sets",
+   "difference": "Reading 1 lists the three component sets; reading 2 only the combined set.",
+   "decision": "All named sets are listed; SARTAJ, Figshare and Br35H are named as components of the combined set.",
+   "page": 11
+  },
+  {
+   "field": "costs",
+   "difference": "Model size is communication volume in reading 1, storage in reading 2; reading 2 omits latency.",
+   "decision": "Size is reported to explain IPFS transfer time, hence communication. Block finalization time in Fig. 5(c) is latency.",
+   "page": 12
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 omits residual leakage and the honest-majority assumption.",
+   "decision": "Both are stated by the authors about their own design and are included.",
+   "page": 14
+  }
+ ]
+}

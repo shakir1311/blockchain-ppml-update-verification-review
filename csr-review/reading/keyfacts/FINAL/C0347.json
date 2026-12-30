@@ -1,0 +1,392 @@
+{
+ "id": "C0347",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "OceanWeave",
+   "page": 1,
+   "quote": ""
+  },
+  "domain": {
+   "value": "finance and commerce",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 15,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 11,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "smart contract or all blockchain nodes",
+   "detail": "Aggregator Contract A; the nodes assigned by VRF compute the single results",
+   "page": 10,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "BGV (Brakerski-Gentry-Vaikuntanathan)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "The result is released after threshold decryption; the holders of the BGV secret key are not named",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "method": "secret sharing or SMPC",
+    "scheme": "Shamir secret sharing (5-of-9 for the AES data key; also used to partition C2D jobs)",
+    "conceals": "training data",
+    "concealed_from_combiner": "not stated",
+    "key_holder": "another named party",
+    "key_detail": "geographically dispersed DataDAO nodes hold the shares of the data key",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "method": "trusted execution environment",
+    "scheme": "Intel SGXv2",
+    "conceals": "updates",
+    "concealed_from_combiner": "not stated",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 9,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "own implementation or simulation",
+   "detail": "Hybrid testbed: 1,536 Docker containers on AWS EC2 and 512 Raspberry Pi 5 nodes, running Proof-of-Data-Compliance v3.2",
+   "page": 9,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "Proof-of-Data-Compliance (PoDC) with intra-shard PBFT",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "combines the updates",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "checks proofs",
+    "page": 2,
+    "quote": ""
+   },
+   {
+    "role": "pays rewards or keeps reputation",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "manages identity or access",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 11,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "other",
+    "detail": "ERC-721 data tokens with embedded access policies; hashes of the encrypted key shares anchored to the DataDAO governance chain",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "item": "reputation, contribution or payment",
+    "detail": "Settlement of each C2D job",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "encrypted, masked or shared updates",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "item": "zero-knowledge proofs",
+    "detail": "zero-knowledge proofs",
+    "page": 10,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct aggregation",
+    "how": "zero-knowledge proof",
+    "what": "Groth16 zk-SNARK that a node correctly performed the BGV gradient aggregation, given a commitment to a data shard and a public result",
+    "who": "blockchain nodes or smart contract",
+    "update_stays_concealed": "yes",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "kind": "correct training",
+    "how": "recomputation or comparison of results",
+    "what": "Validators re-execute a random 3% of the C2D jobs",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "not explained",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "other",
+    "what": "BGV homomorphic integrity checks, named as a cause of Byzantine resistance but not described",
+    "who": "not stated",
+    "update_stays_concealed": "not explained",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "fake or malicious participants",
+    "named": "Byzantine nodes (malicious or faulty actors)",
+    "attackers": "35% of nodes (figure up to 40%)",
+    "result": "97.9% accuracy on IID MNIST and 85.3% under extreme non-IID data with 35% Byzantine nodes; FedAvg drops to 72%",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 2048,
+   "page": 9,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 14,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "BGV 28.7 ± 1.9 ms per gradient update on Raspberry Pi 5; zk-SNARK proof generation 12.4 to 58.7 ms, verification about 4 ms",
+    "page": 10,
+    "quote": ""
+   },
+   {
+    "cost": "communication volume",
+    "value": "2.8 MB per round against 0.6 MB for FedAvg; 336.0 MB in total to 98% accuracy against 51.0 MB",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "cost": "latency",
+    "value": "380 ms end to end at 64 shards (95 ms at 4 shards, 1,100 ms at 256 shards)",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "cost": "throughput",
+    "value": "4,800 TPS at 2,048 nodes; 3,200 TPS at 1,024 nodes",
+    "page": 11,
+    "quote": ""
+   },
+   {
+    "cost": "gas or fees",
+    "value": "$0.07 per C2D job; $0.003 per cross-shard transaction; storage price $0.004 per GB per year",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "linked",
+   "link": "https://github.com/oceanweave/artifact",
+   "page": 9,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "A sharded blockchain data marketplace runs federated learning in which nodes share BGV-encrypted gradients, shards aggregate them under encryption, and zk-SNARK proofs plus random re-execution of jobs verify the computation.",
+   "page": 2,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "On MNIST with 64 nodes, the design reaches 98% accuracy in 120 rounds against 85 for FedAvg, and keeps 97.9% with 35% Byzantine nodes, where FedAvg drops to 72%.",
+   "page": 14,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "cost on small devices",
+    "what": "BGV operations take about 2.7 times longer on older ARMv7 devices, a barrier for low-end IoT nodes.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Cross-shard coordination adds a 9–15% latency penalty compared with monolithic PBFT.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "who must be trusted",
+    "what": "Stake accumulation by institutional actors could still skew voting power in the DataDAO.",
+    "kind": "limitation",
+    "page": 15,
+    "quote": ""
+   },
+   {
+    "aspect": "checking the updates",
+    "what": "Use recursive zk-SNARKs to cut the audit overhead from 18% to below 5%.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "Add differential privacy to federated learning through gradient clipping and noise.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   },
+   {
+    "aspect": "realistic testing",
+    "what": "Deploy a 5,000-node testnet and benchmark against Layer-2 rollups to validate large-scale use.",
+    "kind": "future work",
+    "page": 16,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "domain",
+   "difference": "Finance and commerce versus no particular domain",
+   "decision": "The abstract names decentralized finance and a data marketplace as the place of use, beside IoT.",
+   "page": 1
+  },
+  {
+   "field": "iot",
+   "difference": "Yes versus no",
+   "decision": "The paper targets IoT ecosystems, runs on Raspberry Pi nodes and speaks of low-end IoT nodes joining.",
+   "page": 15
+  },
+  {
+   "field": "methods: BGV key holder",
+   "difference": "Not stated versus DataDAO nodes",
+   "decision": "Shamir shares at DataDAO nodes concern the AES data key; holders for BGV threshold decryption are never named.",
+   "page": 7
+  },
+  {
+   "field": "methods: AES-256-GCM",
+   "difference": "Row in reading 1 and sheet, none in reading 2",
+   "decision": "It is storage encryption of data chunks in IPFS and does not protect updates, so no row.",
+   "page": 5
+  },
+  {
+   "field": "methods: Shamir key holder",
+   "difference": "Another named party versus each participant",
+   "decision": "Shares go to DataDAO nodes, named as such, not to the training participants as owners.",
+   "page": 5
+  },
+  {
+   "field": "methods: SGX",
+   "difference": "Updates versus both; key holder not stated versus nobody",
+   "decision": "The enclave is named for model aggregation; whether it alone processes plaintext is not said.",
+   "page": 9
+  },
+  {
+   "field": "methods: differential privacy",
+   "difference": "Row in sheet, none in readings",
+   "decision": "Only a privacy budget is claimed; adding noise to learning is future work.",
+   "page": 16
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 omits recording, combining, checking updates and replacing the server",
+   "decision": "Audit trails, aggregation in PBFT shards and validator re-execution are all described; no central server exists.",
+   "page": 11
+  },
+  {
+   "field": "on_chain: share hashes",
+   "difference": "Hash of updates versus other",
+   "decision": "The hashes are of encrypted key shares, not of updates.",
+   "page": 9
+  },
+  {
+   "field": "on_chain: credentials on IOTA",
+   "difference": "Included in reading 1 and sheet, absent in reading 2",
+   "decision": "Only an example of what healthcare tokens may do, on another ledger; excluded.",
+   "page": 5
+  },
+  {
+   "field": "checks: zk-SNARK",
+   "difference": "Correct aggregation versus correct training; verifier not stated versus blockchain nodes",
+   "decision": "The circuit proves gradient aggregation; Fig. 1 places a PoDC Verifier in the proof and settlement layer.",
+   "page": 14
+  },
+  {
+   "field": "checks: re-execution",
+   "difference": "Correct training versus correct aggregation",
+   "decision": "Validators repeat whole C2D jobs, which test the computation of the training itself.",
+   "page": 7
+  },
+  {
+   "field": "checks: homomorphic integrity checks",
+   "difference": "Integrity, quality, or no row",
+   "decision": "The paper calls them integrity checks and credits them for resistance; no quality test is described.",
+   "page": 13
+  },
+  {
+   "field": "attacks_tested: Byzantine nodes",
+   "difference": "Malicious participants versus poisoning",
+   "decision": "The experiment names only Byzantine nodes and does not specify poisoned updates.",
+   "page": 14
+  },
+  {
+   "field": "attacks_tested: DDoS",
+   "difference": "Row in reading 1, not tested elsewhere",
+   "decision": "Only a figure of 24 Gbps is listed; no experiment is described.",
+   "page": 14
+  },
+  {
+   "field": "data_sets: ImageNet",
+   "difference": "Included in reading 1 only",
+   "decision": "ImageNet appears only as a label for the data dimension 3,072 in proof timing; no training on it.",
+   "page": 15
+  },
+  {
+   "field": "costs: energy and storage",
+   "difference": "Rows in reading 1 only",
+   "decision": "Emission reduction is claimed without measurement; the storage figure is a price, recorded under fees.",
+   "page": 15
+  }
+ ]
+}

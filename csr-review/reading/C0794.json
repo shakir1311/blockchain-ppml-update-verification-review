@@ -1,0 +1,636 @@
+{
+ "id": "C0794",
+ "kind": "design",
+ "title": "Blockchain-Assisted Improved Cryptographic Privacy-Preserving FL Model with Consensus Algorithm for ORAN",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Open RAN (ORAN) multi-base-station mobile networks, 5G/B5G",
+  "learning arrangement": "decentralised: xApps train locally; an aggregator rApp is chosen each round by hash distance from non-RT RIC nodes",
+  "ledger type": "consortium (permissioned)",
+  "platform": "Hyperledger Fabric",
+  "consensus": "Upgraded delegated proof of stake (Up-DPoS)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Model updates are masked before the aggregator combines them, and masking values and updates are encrypted with homomorphic proxy re-encryption. The aggregator is the re-encryption delegate with access; who could remove the masks is not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "masking or secure aggregation",
+      "what": "updates",
+      "from whom": "the aggregator rApp and others reading the ledger (masked models are sent to the blockchain)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the proxy (blockchain network or re-encryption node); the aggregator is given access",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregator rApp (delegate of the proxy re-encryption)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "homomorphic encryption",
+      "what": "other",
+      "from whom": "not stated; these are the random masking values published on the ledger",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "the aggregator rApp, which decrypts the xApps' contributions",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "global model",
+      "from whom": "not stated",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "Hyperledger Fabric records masked local models, aggregated models, masking commitments, parameters and participant lists; its nodes validate contributions, support aggregation, act as re-encryption proxy and authenticate members, replacing reliance on a central server.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "pays rewards or keeps reputation",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Cryptographic domain parameters",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial DL models",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Masked local model updates",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Aggregated model",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted masking values and masking commitments",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of participating xApps and their contributions",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "List of malicious xApps",
+      "personal data": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Validation results",
+      "personal data": "no",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Participants must trust the blockchain network, the re-encryption proxy (to a degree) and Fabric's membership service provider; consensus assumes fewer than one third of validators are malicious.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Blockchain network",
+      "for what": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Re-encryption proxy",
+      "for what": "privacy",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Membership service provider (MSP)",
+      "for what": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "More than two thirds of the validators",
+      "for what": "correctness",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator rApp checks masking commitments and verifies masked models against commitments; blockchain nodes and Up-DPoS validate integrity and contributions. Aggregation validation is claimed, but who performs it is not stated.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "xApps' masking contributions against the pairwise encrypted masking commitments",
+      "who checks": "aggregator rApp",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "received masked model against model and mask commitments",
+      "who checks": "aggregator rApp",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "model integrity",
+      "who checks": "blockchain nodes",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "validity of contributions through consensus; criteria not stated",
+      "who checks": "Up-DPoS validators",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "correct aggregation",
+      "what is checked": "final model aggregation; method not stated",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 1,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover inference, deep leakage, malicious aggregators, xApps and validators, Sybil, double-spend and quantum attacks. Only privacy leakage (DLG, iDLG, inference) is evaluated experimentally.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Adversaries after private information (including man-in-the-middle attackers)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregator",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "xApps (local model contributors)",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Blockchain validators",
+      "behaviour": "malicious",
+      "how many": "fewer than one third",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Deep Leakage from Gradients (DLG)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "leakage rate about 4.05% (given jointly for DLG and IDLG)",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "improved DLG (IDLG)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "leakage rate about 4.05% (given jointly for DLG and IDLG)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inference attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "1 to 4 attacks attempted; share not stated",
+      "result": "leakage rate falls from about 5% to 3% (Fig. 8)",
+      "page": 17,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "malevolent or unreliable aggregator",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "malicious xApps supplying inaccurate masking models",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "double-spend attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "quantum attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "A Hyperledger Fabric prototype on one 20-core server, using 5G-NIDD and CIFAR-100. Reported overheads include 12 ms encryption, 1.3 MB communication per round and 150–340 ms aggregation.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "server: prototype on Hyperledger Fabric, 20 CPU cores, 128 GB RAM",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "50 (dropout test); 2–5 base stations in comparisons; 20–100 nodes in dynamic test",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "100",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "5G NIDD",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "CIFAR-100",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "TFL (traditional FL) and PPFL (privacy-preserving FL)",
+      "page": 14,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "DRL and FL",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "FL framework with HSADR",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "MCORANFed",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "TEA (encryption time)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Blowfish (encryption time)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HE, homomorphic encryption (encryption time)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "ECC (encryption time)",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Encryption time",
+      "value": "12 ms (TEA 13, Blowfish 14, HE 18, ECC 22 ms)",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Communication overhead per round",
+      "value": "1.3 MB (compared methods 0.5, 1.2, 1.0 MB)",
+      "measured on": "not stated",
+      "page": 20,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Average aggregation time",
+      "value": "150 ms (20 stable nodes) to 340 ms (100 nodes, 50% leave or join)",
+      "measured on": "server",
+      "page": 19,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Processing time, 2 to 5 base stations",
+      "value": "about 190 ms falling to 179 ms",
+      "measured on": "server",
+      "page": 17,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Data exchanged, 2 to 5 base stations",
+      "value": "about 7.5 MB falling to 6.0 MB",
+      "measured on": "not stated",
+      "page": 16,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "cost": "Layer 2 confirmation latency",
+      "value": "about 2–3 s",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Layer 1 finality time",
+      "value": "at least 24 h",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Throughput (calculated from assumed block size and time)",
+      "value": "200 TPS per layer",
+      "measured on": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note latency on constrained base stations, rising computation with more stations, and dropout sensitivity; they propose hardware acceleration and heterogeneous data with richer models. Active malicious behaviour is never tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "cost on small devices",
+      "what": "Computational latency in practical deployment, especially on resource-constrained base stations such as O-RUs",
+      "who says so": "the authors: a limitation",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Cryptography adds latency affecting real-time performance",
+      "who says so": "the authors: a limitation",
+      "page": 20,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "High client dropout lowers accuracy and convergence; better fault tolerance is needed",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Use hardware acceleration to improve computational efficiency",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Extend to heterogeneous data sources and more complex AI models",
+      "who says so": "the authors: future work",
+      "page": 21,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The attack comparison measures only privacy leakage (DLG, IDLG); malicious aggregators, xApps or validators are not simulated",
+      "who says so": "the evidence in the paper",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Experiments run on a single server, not on base-station hardware",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Text says the proposed method adds processing time, but Fig. 7 plots it as the lowest of the three methods",
+      "who says so": "the evidence in the paper",
+      "page": 16,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

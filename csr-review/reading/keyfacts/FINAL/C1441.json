@@ -1,0 +1,331 @@
+{
+ "id": "C1441",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "EVFL-DCs",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "no particular domain",
+   "page": 1,
+   "quote": ""
+  },
+  "iot": {
+   "value": "no",
+   "page": 5,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 13,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "elected leader, miner or committee of the blockchain",
+   "detail": "Aggregation Committee (members selected from the verification committee)",
+   "page": 6,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "masking or secure aggregation",
+    "scheme": "Double-masking protocol within groups (Diffie-Hellman pairwise masks plus a self-chosen random mask, with Shamir secret sharing for recovery)",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "nobody",
+    "key_detail": "pairwise masks cancel in the group sum; online users upload shares so the Aggregation Committee removes only the remaining masks",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "method": "differential privacy",
+    "scheme": "Gaussian mechanism",
+    "conceals": "updates",
+    "concealed_from_combiner": "no",
+    "key_holder": "nobody",
+    "key_detail": "the noise added to the gradients is irreversible",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "The set-up describes only PyTorch on one computer; no blockchain platform is named",
+   "page": 12,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "not stated",
+   "page": 0,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "role": "replaces the server",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "updates with noise only",
+    "detail": "noisy gradients of the trainers",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "encrypted, masked or shared updates",
+    "detail": "masked gradients of the qualified trainers",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "hash, commitment or address of updates",
+    "detail": "two polynomial commitments per trainer, later signed by the verification committee",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "global model",
+    "detail": "initial global model in the genesis block",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "identifiers, keys or signatures of participants",
+    "detail": "public keys of trainers and verification committee members; committee signatures on commitments",
+    "page": 6,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "training, commitment and privacy parameters; encrypted key shares; verification results of the global model",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Verification I: the noisy gradient must match the trainer's two polynomial commitments within a 95% interval from the Central Limit Theorem",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "quality or poisoning of the update",
+    "how": "distance, similarity or clustering of updates",
+    "what": "Multi-Krum filters malicious noisy gradients and selects the benign ones, whose commitments are then signed",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "the update carries noise only",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Signatures on the trainers' commitments are verified before the masked gradients are aggregated",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 8,
+    "quote": ""
+   },
+   {
+    "kind": "integrity or origin of the update",
+    "how": "hash, signature or commitment",
+    "what": "Verification II: masked gradients, summed per group, must match the summed signed commitments",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "yes",
+    "page": 9,
+    "quote": ""
+   },
+   {
+    "kind": "correct aggregation",
+    "how": "hash, signature or commitment",
+    "what": "Verification II also shows that the group aggregate is correct, through the homomorphic property of the commitments",
+    "who": "selected validators or committee",
+    "update_stays_concealed": "does not apply",
+    "page": 2,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [
+   {
+    "attack": "poisoning",
+    "named": "deceptive attackers who pass commitments from other gradients so that malicious gradients are aggregated",
+    "attackers": "15%, 25% and 30% of trainers",
+    "result": "At ϵ = 6, CIFAR-10 accuracy is 58.38% with 15% and 58.51% with 30% attackers; filtering accuracy is 100% at ϵ = 6 and about 98% at ϵ = 5",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "clients": {
+   "largest": 100,
+   "page": 12,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "MNIST",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "name": "CIFAR-10",
+    "page": 12,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "about 8.8 s preparation, 6.6 s verification and 0.0057 s aggregation at about 90 trainers (read from Fig. 8)",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Trainers publish noisy gradients with two polynomial commitments; a committee checks their consistency statistically and filters with Multi-Krum, then an aggregation committee sums masked gradients per group and checks each sum against the signed commitments.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "With 100 clients and ϵ = 6, CIFAR-10 accuracy was 58.38% and 58.51% under 15% and 30% deceptive attackers, while the accuracy of FedAvg, VDFChain and SVCA declined under attack.",
+   "page": 13,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "checking the updates",
+    "what": "Noise added for privacy can irreparably affect the results of Multi-Krum filtering.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "hiding the updates",
+    "what": "A higher ϵ keeps filtering accurate but gives lower privacy protection.",
+    "kind": "limitation",
+    "page": 12,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Adding noise and generating double commitments makes local training longer than in original federated learning.",
+    "kind": "limitation",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "More efficient consensus algorithms are to be designed.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   },
+   {
+    "aspect": "other",
+    "what": "Reward mechanisms for the blockchain committees are to be considered.",
+    "kind": "future work",
+    "page": 13,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "methods",
+   "difference": "Reading 2 and the sheet list secret sharing separately; reading 1 merges it with masking.",
+   "decision": "One row: Shamir shares only mask secrets, as part of the double-masking protocol.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Key holder of the masks: each participant (reading 1), nobody (reading 2).",
+   "decision": "Nobody: pairwise masks cancel in the group sum, and shares serve only to remove remaining masks from it.",
+   "page": 8
+  },
+  {
+   "field": "methods",
+   "difference": "The sheet lists commitments and symmetric encryption as concealing methods.",
+   "decision": "Left out: commitments serve verification, and the encryption protects key shares, not updates.",
+   "page": 7
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 1: not stated; reading 2: no blockchain was run.",
+   "decision": "No blockchain was run: the set-up describes only PyTorch on one computer, and only training and committee computations are timed.",
+   "page": 12
+  },
+  {
+   "field": "roles",
+   "difference": "The sheet adds identity management and a check of the number of trainers.",
+   "decision": "Left out: the TA assigns identities, registration is only assumed, and counting trainers is no listed role.",
+   "page": 6
+  },
+  {
+   "field": "roles",
+   "difference": "Combining and checking are not listed although committees do both.",
+   "decision": "The paper gives these tasks to committees of federated participants and describes the blockchain itself as storage.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Reading 1 lists the global model; reading 2 puts it under other.",
+   "decision": "Separate row: the initial global model is uploaded to the genesis block.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Verification I method: commitment (reading 1), other (reading 2).",
+   "decision": "Commitment: the noisy gradient is tested against two polynomial commitments; the statistical interval only sets the tolerance.",
+   "page": 7
+  },
+  {
+   "field": "checks",
+   "difference": "Verification II: two kinds (reading 1, sheet), aggregation only (reading 2).",
+   "decision": "Both kinds kept: the paper assigns it correctness of aggregation and consistency of masked gradients with commitments.",
+   "page": 2
+  },
+  {
+   "field": "attacks_tested",
+   "difference": "Poisoning (reading 1, sheet) or other (reading 2); 25% attackers missing in reading 2.",
+   "decision": "Poisoning: the deception gets malicious gradients aggregated. Figures 6 and 7 show 15%, 25% and 30%.",
+   "page": 13
+  },
+  {
+   "field": "costs",
+   "difference": "Both readings say figure only; the sheet gives values.",
+   "decision": "Values read from the bars of Fig. 8 and marked as approximate.",
+   "page": 13
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 1 lists the 33% bound on attackers; the others do not.",
+   "decision": "Left out: it is an experimental setting justified by Multi-Krum, not a stated limitation.",
+   "page": 4
+  }
+ ]
+}

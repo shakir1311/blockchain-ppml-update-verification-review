@@ -1,0 +1,366 @@
+{
+ "id": "C0233",
+ "kind": "design",
+ "title": "Edge-AI integrated secure wireless IoT architecture for real time healthcare monitoring and federated anomaly detection",
+ "reader": [
+  "claude-sonnet-5-5"
+ ],
+ "facts": {
+  "setting": "Healthcare IoT patient monitoring (wearables, Jetson Nano edge, LoRaWAN + 5G)",
+  "learning arrangement": "Federated learning with a central aggregator (FedAvg), 5 edge clients",
+  "ledger type": "Private permissioned blockchain",
+  "platform": "Hyperledger Besu (Ethereum PoA)",
+  "consensus": "Proof-of-Authority (3 validators, 5 s block interval)"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Gradients are Paillier-encrypted before sending; the paper says the aggregator never sees actual values. Key holder is not stated, though clients decrypt the aggregate. TLS protects transport.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "central aggregator and intermediaries",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "encryption in transit",
+      "what": "updates",
+      "from whom": "network eavesdroppers",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The PoA ledger keeps tamper-proof audit logs of inferences, model updates and access, and smart contracts handle access control and update verification. Only hashes of event ID, timestamp and model version or node ID are stored.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Hash of event ID, timestamp, model version for each model update or anomaly event",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Per-round transaction hash with model version, timestamp and node ID",
+      "personal data": "unclear",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Access logs and anomaly detection event records",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The design relies on authorised PoA validators (hospital servers), the central aggregator, and trusted edge hardware roots. It does not claim nobody need be trusted.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "PoA validator nodes (hospital servers, certified hubs)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Edge hardware trusted roots",
+      "for what": "both",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Central aggregator (also decrypts/redistributes the global model)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Smart contracts are said to automate update verification, and the aggregator multiplies encrypted updates it cannot read. How verification works is not described. Block hashes give integrity of logged records.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Update verification by smart contract; details not given",
+      "who checks": "Smart contracts on the PoA ledger",
+      "sees the update": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Hash of event ID, timestamp and model version for integrity",
+      "who checks": "Blockchain validators",
+      "sees the update": "no",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Assumes an honest-but-curious adversary and claims to mitigate tampering, replay, gradient leakage, poisoning and Sybil attacks by argument. No attack was run in experiments.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Attackers who eavesdrop or attempt gradient inversion",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion / gradient leakage",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "data tampering and replay attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil or unauthorized node injection",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Tested on five Jetson Nano clients with a Besu PoA ledger (3 validators) over 10 rounds on a 1,000-sample synthetic dataset. HE adds about 112.6 ms per round (8.7%). No attacks were evaluated.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "NVIDIA Jetson Nano edge devices",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "5",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "3 validators",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "rounds",
+      "value": "10 global rounds",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Synthetic 1000 samples modelled on MIT-BIH",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg, FedDF, FedFLD, MOON, ElGamal HE + FL",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Cloud LSTM; CNN, LSTM, DenseNet baselines",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/psundaravadivel/WirelessEdgeHealth",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "HE overhead per FL round",
+      "value": "112.6 ms (~8.7%)",
+      "measured on": "real device",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Encrypting gradients (client)",
+      "value": "49.3 ms",
+      "measured on": "real device",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Aggregating encrypted updates",
+      "value": "17.5 ms",
+      "measured on": "real device",
+      "page": 16,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Communication overhead (proposed)",
+      "value": "106% (relative to FedAvg 100%)",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Latency, proposed PoA+HE+FL",
+      "value": "122 ms",
+      "measured on": "not stated",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain throughput",
+      "value": "about 180 tps, 5 s block interval",
+      "measured on": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors admit synthetic data, unquantified encryption and blockchain overhead on device, and pending clinical trials. Future work adds TPM, secure boot and differential privacy. No attack was tested.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluation used synthetic data lacking clinical heterogeneity",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Overhead of encryption and blockchain on throughput or battery not quantified",
+      "who says so": "the authors: a limitation",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Edge device compromise not covered; TPM, secure boot, differential privacy planned",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Security claims are not backed by attack experiments",
+      "who says so": "the evidence in the paper",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Clinical trials remain future work",
+      "who says so": "the authors: future work",
+      "page": 19,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

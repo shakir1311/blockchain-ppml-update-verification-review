@@ -1,0 +1,243 @@
+{
+ "id": "C1946",
+ "reader": [
+  "claude-opus-5-6"
+ ],
+ "facts": {
+  "name": {
+   "value": "BFLF",
+   "page": 2,
+   "quote": ""
+  },
+  "domain": {
+   "value": "vehicles and transport",
+   "page": 2,
+   "quote": ""
+  },
+  "iot": {
+   "value": "yes",
+   "page": 6,
+   "quote": ""
+  },
+  "arrangement": {
+   "value": "federated without a central server",
+   "page": 4,
+   "quote": ""
+  },
+  "combiner": {
+   "value": "the participants themselves",
+   "detail": "the second ride-hailing platform (Client 2), which holds the middle and top models",
+   "page": 5,
+   "quote": ""
+  },
+  "methods": [
+   {
+    "method": "homomorphic encryption",
+    "scheme": "homomorphic encryption (scheme not named), with noise zC2 and rC1 added to the exchanged middle-layer output",
+    "conceals": "updates",
+    "concealed_from_combiner": "yes",
+    "key_holder": "each participant holds its own share or key",
+    "key_detail": "Client 1 (first platform) encrypts its bottom output and decrypts the returned result; Client 2 removes only its own noise zC2",
+    "page": 4,
+    "quote": ""
+   },
+   {
+    "method": "other encryption",
+    "scheme": "encryption scheme for sample alignment, such as private set intersection",
+    "conceals": "training data",
+    "concealed_from_combiner": "yes",
+    "key_holder": "not stated",
+    "key_detail": "",
+    "page": 4,
+    "quote": ""
+   }
+  ],
+  "access": {
+   "value": "permissioned",
+   "page": 5,
+   "quote": ""
+  },
+  "platform": {
+   "value": "no blockchain was run",
+   "detail": "Only the prediction model was run, in PyTorch on one workstation; no blockchain platform is named",
+   "page": 7,
+   "quote": ""
+  },
+  "consensus": {
+   "value": "modified Proof of Work with the difficulty target set to zero",
+   "page": 6,
+   "quote": ""
+  },
+  "roles": [
+   {
+    "role": "records the training",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "role": "checks the updates",
+    "page": 6,
+    "quote": ""
+   }
+  ],
+  "on_chain": [
+   {
+    "item": "training data or records",
+    "detail": "ride-hailing order data of each platform, on its data blockchain",
+    "page": 5,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "model performance results (MAE, MSE, RMSE, MAPE, R2) of the second platform at each epoch; possibly model architecture",
+    "page": 7,
+    "quote": ""
+   },
+   {
+    "item": "other",
+    "detail": "model updates; the form (plaintext or protected) is not stated",
+    "page": 5,
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "kind": "correct training",
+    "how": "recomputation or comparison of results",
+    "what": "The federated training is run again on the recorded data, and its last-epoch performance is compared with the model blockchain record; an excessive difference is penalised",
+    "who": "trusted authority",
+    "update_stays_concealed": "no, the verifier reads the update",
+    "page": 7,
+    "quote": ""
+   }
+  ],
+  "attacks_tested": [],
+  "clients": {
+   "largest": 2,
+   "page": 8,
+   "quote": ""
+  },
+  "data_sets": [
+   {
+    "name": "Uber and Lyft ride-hailing demand datasets (same as in Part I)",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "costs": [
+   {
+    "cost": "computation time",
+    "value": "V-TSAGE: training 16,182 s; average inference 1.3 s on the test set (H-TSAGE: 15,959 s and 0.4 s)",
+    "page": 13,
+    "quote": ""
+   }
+  ],
+  "code": {
+   "value": "not linked",
+   "link": "",
+   "page": 0,
+   "quote": ""
+  },
+  "idea": {
+   "sentence": "Two ride-hailing platforms train a demand model by vertical federated learning, conceal exchanged layer outputs with homomorphic encryption and noise, and record data and model results on consortium blockchains, which third parties audit by retraining.",
+   "page": 1,
+   "quote": ""
+  },
+  "result": {
+   "sentence": "Compared with horizontal federated learning, vertical federated learning improved the prediction metrics by 4.01% on average for Lyft and 0.78% for Uber.",
+   "page": 11,
+   "quote": ""
+  },
+  "limits": [
+   {
+    "aspect": "speed or scale",
+    "what": "Communication transmission time related to physical hardware was overlooked.",
+    "kind": "limitation",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Investigate the communication transmission time in depth.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   },
+   {
+    "aspect": "speed or scale",
+    "what": "Extend to other urban mobility applications and transport modes, and explore scalability across geographical and operational contexts.",
+    "kind": "future work",
+    "page": 14,
+    "quote": ""
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "field": "iot",
+   "difference": "Reading 1 yes, reading 2 no",
+   "decision": "Yes: the paper names ride-hailing vehicles as the source of the order data, although the clients are companies.",
+   "page": 6
+  },
+  {
+   "field": "arrangement",
+   "difference": "Reading 1 without central server, reading 2 not federated",
+   "decision": "Vertical federated learning is federated; the second platform combines the outputs and no server exists.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Reading 1 and sheet give the noise a separate masking row; reading 2 does not",
+   "decision": "The noise terms are steps of the described homomorphic encryption procedure, so one scheme gets one row.",
+   "page": 4
+  },
+  {
+   "field": "methods",
+   "difference": "Only reading 1 lists private set intersection",
+   "decision": "Kept: encrypted sample alignment is step 1 of the design and protects non-overlapping data; set intersection is its example.",
+   "page": 4
+  },
+  {
+   "field": "platform",
+   "difference": "Reading 2 gives no page",
+   "decision": "The experiments describe only a PyTorch workstation; no chain is run or named.",
+   "page": 7
+  },
+  {
+   "field": "roles",
+   "difference": "Reading 2 and sheet add checks the updates; sheet adds rewards",
+   "decision": "The model blockchain is designed to record and verify models. Penalties come from the third party, not the chain.",
+   "page": 6
+  },
+  {
+   "field": "on_chain",
+   "difference": "Only reading 1 lists model updates",
+   "decision": "Kept: the paper says the model blockchain stores model updates; performance results are recorded separately.",
+   "page": 5
+  },
+  {
+   "field": "checks",
+   "difference": "Reading 2 and sheet add the vehicle sensor comparison",
+   "decision": "Omitted: it examines order data of randomly selected vehicles, not an update, its training or the aggregation.",
+   "page": 6
+  },
+  {
+   "field": "checks",
+   "difference": "Verifier is trusted authority or selected validators; concealment differs",
+   "decision": "Third-party authoritative institutions, called trusted entities, retrain on the data and read the recorded results openly.",
+   "page": 7
+  },
+  {
+   "field": "code",
+   "difference": "Reading 2 and sheet linked, reading 1 not linked",
+   "decision": "The GitHub address is cited only for supplementary prediction results of 265 zones, not for code.",
+   "page": 15
+  },
+  {
+   "field": "limits",
+   "difference": "Reading 2 labels transmission time as cost on small devices",
+   "decision": "The authors speak of communication transmission time, not of small devices; hence speed or scale.",
+   "page": 14
+  }
+ ]
+}

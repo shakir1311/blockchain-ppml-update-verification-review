@@ -1,0 +1,627 @@
+{
+ "id": "C2029",
+ "kind": "design",
+ "title": "Blockchain-Audited Federated Learning: Securing Data and Model Updates With On-Chain Provenance",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "general federated learning with simulated edge clients; suggested for smart hospitals, digital forensics, financial audit and government analytics",
+  "learning arrangement": "central server (off-chain aggregator, FedAvg)",
+  "ledger type": "permissioned blockchain with two channels (provenance and update-audit)",
+  "platform": "Hyperledger Fabric v2.x",
+  "consensus": "Raft ordering service"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stay on clients; full updates, models and proofs stay off-chain. The aggregator receives updates it can read. zk-SNARK proofs avoid revealing gradients to verification. An encrypted off-chain store is listed, key holder not stated.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "aggregator and other parties (data stay on the client device)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "updates",
+      "from whom": "proof verifier and ledger (gradients and weights not revealed); not the aggregator",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "nobody",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "updates",
+      "from whom": "the blockchain (only hashes and summaries are on-chain)",
+      "hidden from the party that combines the updates": "no",
+      "who holds the key": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other encryption",
+      "what": "other",
+      "from whom": "not stated (off-chain artifacts in an encrypted object store)",
+      "hidden from the party that combines the updates": "not stated",
+      "who holds the key": "not stated",
+      "page": 4,
+      "quote": "",
+      "source": "table"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned two-channel ledger records data/model lineage and per-round update audits; chaincode checks signatures, schema, bounds and proof commitments. It stores hashes, metadata, summaries and verification results; full updates stay off-chain.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "dataset hashes",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "figure"
+     },
+     {
+      "item": "preprocessing metadata and model version identifiers",
+      "personal data": "unclear",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "update (gradient) hash",
+      "personal data": "unclear",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "client ID, round ID, timestamp and signature",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "update summary statistics (L2 norm, shape, update rate)",
+      "personal data": "unclear",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "proof commitment hash (proof_hash)",
+      "personal data": "unclear",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "verification boolean",
+      "personal data": "unclear",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "item": "anomaly detection results",
+      "personal data": "unclear",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "The paper states no explicit trust assumptions. The design relies on the off-chain aggregator (reads updates, aggregates, detects anomalies), the off-chain proof verifier, the two organisations' Fabric peers and a single Raft orderer.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "off-chain aggregator",
+      "for what": "both",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "off-chain zk proof verifier (aggregator/verifier service)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Fabric peers of the two organisations (either one may endorse)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Raft ordering service (single orderer in the prototype)",
+      "for what": "correctness",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "The aggregator checks readable updates by gradient clustering and backdoor tests. Fabric peers check signatures, schema, norm bounds and proof commitments. An off-chain verifier checks zk proofs of summary properties. No check of aggregation correctness is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "outlier updates, by gradient clustering",
+      "who checks": "off-chain aggregator",
+      "sees the update": "fully",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "backdoor patterns, by trigger tests",
+      "who checks": "off-chain aggregator",
+      "sees the update": "fully",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "summary statistics within bounds (L2 norm, update rate)",
+      "who checks": "Fabric peers (chaincode)",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "client's digital signature",
+      "who checks": "Fabric peers (chaincode)",
+      "sees the update": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "schema conformity (types and fields present)",
+      "who checks": "Fabric peers (chaincode)",
+      "sees the update": "partly",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "zk-SNARK proof that the summary vector meets a norm bound and tensor shape (proof of concept)",
+      "who checks": "off-chain verifier",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "proof commitment, with the outcome appended to the audit channel",
+      "who checks": "Fabric peers (chaincode)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "modified or replayed submissions, by mismatch with stored hashes",
+      "who checks": "not stated",
+      "sees the update": "not stated",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims cover data and model poisoning, backdoor, Sybil, inversion and tampering/replay. Poisoning and Sybil attacks were simulated, backdoor listed within model poisoning without its own result; inversion and tampering untested. Attacker shares are not given.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "malicious clients poisoning their local data",
+      "behaviour": "malicious",
+      "how many": "p% (value not stated)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "adversaries submitting manipulated model updates",
+      "behaviour": "malicious",
+      "how many": "q% of gradient updates (value not stated)",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "clients acting as fake identities (Sybil)",
+      "behaviour": "malicious",
+      "how many": "q% of clients (value not stated)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "attacker making gradient queries (inversion)",
+      "behaviour": "not stated",
+      "how many": "not stated",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "who": "external adversaries",
+      "behaviour": "malicious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "data poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (p%)",
+      "result": "anomalies detected ~18% faster than baseline (joint figure with model poisoning)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "model poisoning (sign-flip)",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "anomalies detected ~18% faster than baseline (joint figure with data poisoning)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "backdoor attacks / backdoor triggers",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "Sybil attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated (q% of clients)",
+      "result": "malicious participants isolated without affecting honest clients; no number",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "inversion attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tampering or retroactive modification",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "replay of submissions",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated prototype (TensorFlow Federated, Hyperledger Fabric, Docker) on one workstation, 10 clients, MNIST, against FL without blockchain: 97.5% versus 97.1% accuracy, ~18% faster anomaly detection, ~6% communication and ~8% energy overhead.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "simulation: Docker prototype on a workstation (Intel i9-13900K; RTX 4090 on p9, RTX 3060 Ti on p7)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "10 (containers, 2 vCPUs and 8 GB RAM each)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "2 peers (2 organisations) and 1 orderer",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "50",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST, non-IID (Dirichlet α = 0.5)",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "standard FL without blockchain",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BlockFL (qualitative only)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "PrivateFL (qualitative only)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "BFL-SA (qualitative only)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "BRFL (qualitative only)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "LiteChain (qualitative only)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "https://github.com/Seid-Com/ChainSecureLearn",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "zk proof generation time",
+      "value": "36 ± 3.1 ms (50 runs)",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "zk proof verification time",
+      "value": "8.7 ± 1.2 ms",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "proof size",
+      "value": "~8.4 KB",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "communication overhead over baseline",
+      "value": "~6% bytes per round",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "energy overhead over baseline",
+      "value": "~8%",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "zk-SNARK share of energy overhead",
+      "value": "3%–4% of the +8%",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "anomaly detection latency",
+      "value": "≈18% faster than baseline (absolute ms not stated)",
+      "measured on": "simulation",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "proof share of per-submission latency",
+      "value": "less than 10%",
+      "measured on": "server",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Proofs verify only structural properties; scalability, storage and energy remain challenges; tests use only MNIST; one orderer. The aggregator reads updates. Authors propose richer proofs, ToN-IoT and healthcare data, better consensus, SMPC, interoperability and incentives.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "zk proof verifies only structural properties; gradient similarity or backdoor-free guarantees are possible extensions",
+      "who says so": "the authors: a limitation",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "hiding the updates",
+      "what": "the aggregator receives gradients or parameters without any described protection",
+      "who says so": "the evidence in the paper",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "only MNIST used; ToN-IoT and healthcare data planned",
+      "who says so": "the authors: future work",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "blockchain scalability, storage overhead and energy efficiency remain challenges",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "prototype uses a single orderer; at least three recommended for fault tolerance",
+      "who says so": "the authors: a limitation",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "attack parameters p, q, τ are said to be defined in Section 3.6, but no values appear",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "proof costs measured on a high-end workstation only",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "legacy ML integration needs standard smart contract templates and interoperable APIs",
+      "who says so": "the authors: a limitation",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

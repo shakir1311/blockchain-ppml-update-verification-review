@@ -1,0 +1,761 @@
+{
+ "id": "3570",
+ "kind": "design",
+ "title": "MediChain-FSL: A Blockchain-Integrated Federated Semi-Supervised Learning System for Secure Breast Cancer Diagnosis in Smart Home Healthcare Devices",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Smart home healthcare IoT for breast cancer risk assessment (wearables, thermal imaging, smart mirrors)",
+  "learning arrangement": "Central coordinator and aggregation server with blockchain validation; federated semi-supervised learning with personalisation",
+  "ledger type": "not stated",
+  "platform": "Hyperledger Fabric 2.5",
+  "consensus": "Proof-of-stake, with multi-criteria validation of update transactions"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Raw data stays on devices; updates get differential-privacy noise and threshold homomorphic encryption against the aggregation server; unidentified key holders (k of n) decrypt. Yet the transaction formula also lists the unencrypted update.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "aggregation server (individual gradients)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "k out of n key holders (not identified)",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "differential privacy",
+      "what": "updates",
+      "from whom": "anyone inferring individual data points from model updates",
+      "hidden from the party that combines the updates": "partly",
+      "who holds the key": "nobody",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "other",
+      "what": "raw data",
+      "from whom": "all parties outside the household (data kept local)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "nobody",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "The blockchain records each update as a transaction, validation nodes check it, and it keeps an immutable audit trail. Transactions hold client ID, update, hash, metadata, signature and round number.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "records the training",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks the updates",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "Client ID",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Model update (gradient); the protocol also says updates are encrypted before submission",
+      "personal data": "yes",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Hash of the update",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Metadata: local loss, dataset size, validation metrics",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client's digital signature",
+      "personal data": "yes",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Round index t",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "An honest quorum of blockchain nodes, threshold key holders, the aggregation server that combines updates, and fewer than one third of clients being malicious must be relied on.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "Quorum of honest blockchain (validation) nodes",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Threshold decryption key holders (k of n)",
+      "for what": "privacy",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Aggregation server (computes the weighted sum; no check of it is described)",
+      "for what": "correctness",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients (more than two thirds honest)",
+      "for what": "correctness",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Validation nodes check signature, update norm and a quality score (computed in the client's loop in Algorithm 1). How they check an encrypted update is not stated. No aggregation check is described.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "Client's digital signature on the transaction",
+      "who checks": "blockchain validation nodes",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Update norm below a maximum",
+      "who checks": "blockchain validation nodes",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Quality score on a shared public validation set above a threshold",
+      "who checks": "validation nodes apply the threshold; Algorithm 1 computes the score in each client's loop",
+      "sees the update": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "quality or poisoning of the update",
+      "what is checked": "Temporal consistency of updates (no procedure given)",
+      "who checks": "MediChain-FSL multi-criteria validation",
+      "sees the update": "not stated",
+      "page": 12,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Claims resistance to poisoning, inference, impersonation, tampering and single points of failure. Poisoning and backdoor variants (10–30% malicious clients) and membership inference are tested; the others are not.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients (Byzantine participants)",
+      "behaviour": "malicious",
+      "how many": "up to f < N/3",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "who": "Aggregation server",
+      "behaviour": "follows the rules but curious",
+      "how many": "not stated",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "poisoning",
+      "named in the paper": "Label Flipping",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20% clients",
+      "result": "accuracy 0.918 (10%), 0.901 (20%)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gaussian Noise",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20% clients",
+      "result": "accuracy 0.925 (10%), 0.912 (20%)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Model Poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20% clients",
+      "result": "accuracy 0.908 (10%), 0.887 (20%)",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "backdoor",
+      "named in the paper": "Backdoor Attack / Backdoor Injection",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20% clients",
+      "result": "accuracy 0.920 (10%, Table IX), 0.8956 (20%, Table XIII)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Targeted Misclassification",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "10%, 20% clients",
+      "result": "accuracy 0.9134 (10%), 0.8912 (20%)",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "Coordinated Attack",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% clients",
+      "result": "accuracy 0.8647",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Adaptive Poisoning",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% clients",
+      "result": "accuracy 0.8523",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Temporal Attack Pattern",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% clients",
+      "result": "accuracy 0.8581",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "Gradient Manipulation",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "30% clients",
+      "result": "accuracy 0.8694",
+      "page": 12,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "Membership inference attacks",
+      "claimed": "yes",
+      "tested": "yes",
+      "attackers in the test": "not stated",
+      "result": "52.3% attack success (random 50%)",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "aggregation server observing individual gradients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "impersonation attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "exploding gradient attacks",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "tampering with records",
+      "named in the paper": "tamper-proof blockchain audit trails",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "other",
+      "named in the paper": "denial of actions (non-repudiation)",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Simulated federation of 100 virtual clients (A100 servers, Raspberry Pi 4 clients, Hyperledger Fabric), 200 rounds, plus a 45-home field deployment. Per round: 113.7 MB, 51.3 s, 19.8 J.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation with NVIDIA A100 GPUs (server) and Raspberry Pi 4 Model B (4GB) clients; PySyft, Hyperledger Fabric 2.5; injected latency",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "where",
+      "value": "Field deployment in 45 smart home environments over 6 months",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "100 virtual clients (10 per round)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "200",
+      "page": 8,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "WDBC Clinical (569 samples)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Thermal Imaging (1,850, synthesized)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Wearable Biosignals (1,381, synthesized)",
+      "page": 7,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "data set",
+      "value": "Kaggle Breast Cancer (extended WDBC)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "ISIC 2019 skin lesions (transfer test)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MIT-BIH arrhythmia (transfer test)",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized-SL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Centralized-SSL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedAvg",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedProx",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedSSL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "FedMatch",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SemiFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "BlockFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "PrivacyFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "HybridFL",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Qi et al. [13]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Yang et al. [14]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Xiong et al. [15]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Dai et al. [16]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Mao et al. [17]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Barua et al. [19]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Zhao et al. [29]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Xia et al. [27]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Sharma et al. [11]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "compared with",
+      "value": "Bratu et al. [23]",
+      "page": 14,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Communication per round",
+      "value": "113.7 MB (FedAvg 245.8 MB)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Total convergence time",
+      "value": "5.8 hours (FedAvg 8.2 hours)",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total time and memory per round",
+      "value": "51.3 s, 2.1 GB",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Energy per training round",
+      "value": "19.8 J",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Encryption time and energy",
+      "value": "31.2 ms, 0.45 J",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain transaction submission",
+      "value": "24.8 ms, 0.38 J",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Model inference latency",
+      "value": "173 ms",
+      "measured on": "real device",
+      "page": 11,
+      "quote": "",
+      "source": "table"
+     },
+     {
+      "cost": "Blockchain communication overhead",
+      "value": "about 8% of base communication",
+      "measured on": "server",
+      "page": 10,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Authors note binary-only diagnosis, standalone sensor data and blockchain overhead, proposing multi-class staging, health-record integration and hybrid blockchains. The paper also shows synthesized data and unclear handling of encrypted updates.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "hiding the updates",
+      "what": "The transaction formula lists the update itself and the check takes its norm, while elsewhere updates are encrypted before submission; the two are not reconciled.",
+      "who says so": "the evidence in the paper",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Thermal and biosignal data, two of the three modalities, are synthesized.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "checking the updates",
+      "what": "Algorithm 1 has each client's loop compute the quality score that validation relies on.",
+      "who says so": "the evidence in the paper",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Hybrid blockchain architectures proposed to reduce computational overhead.",
+      "who says so": "the authors: future work",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Only binary classification; multi-class cancer staging is proposed.",
+      "who says so": "the authors: a limitation",
+      "page": 15,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "Claim of over 90% accuracy at 20% attackers across all attack types conflicts with 0.887 for model poisoning in Table IX.",
+      "who says so": "the evidence in the paper",
+      "page": 11,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Threshold decryption needs k of n key holders, but who they are is not said.",
+      "who says so": "the evidence in the paper",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "Near-linear scaling holds up to 500 clients, after which coordination overhead becomes noticeable.",
+      "who says so": "the evidence in the paper",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Evaluated only on the sensor types and data distributions of its own data sets.",
+      "who says so": "the authors: a limitation",
+      "page": 13,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}

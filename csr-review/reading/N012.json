@@ -1,0 +1,490 @@
+{
+ "id": "N012",
+ "kind": "design",
+ "title": "Privacy-Preserving Cross-Silo Federated Learning Atop Blockchain for IoT",
+ "reader": [
+  "claude-sonnet-5-6"
+ ],
+ "facts": {
+  "setting": "Cross-silo IoT; organisations such as medical and financial institutions",
+  "learning arrangement": "decentralised (no central server; blockchain or clients self-aggregate)",
+  "ledger type": "permissioned blockchain",
+  "platform": "Private Ethereum (Geth 1.10.176) with a Solidity smart contract",
+  "consensus": "not stated"
+ },
+ "answers": {
+  "r1": {
+   "answer": "Each client's 1-bit gradient signs are encrypted with distributed ElGamal, hiding them from the smart contract and other clients; each client holds its own private key. Aggregated signs are computed publicly.",
+   "tables": {
+    "Hidden": [
+     {
+      "method": "homomorphic encryption",
+      "what": "updates",
+      "from whom": "the blockchain/smart contract that aggregates, other clients and registered observers",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client, for its own private key and auxiliary keys",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "method": "zero-knowledge proof",
+      "what": "other",
+      "from whom": "the verifying smart contract and other readers of the chain (client's private key)",
+      "hidden from the party that combines the updates": "yes",
+      "who holds the key": "each client (its own private key)",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "answer": "A permissioned blockchain replaces the server: it registers clients, verifies their key proofs, picks a leader, stores public parameters, keys and encrypted gradient signs, and its smart contract aggregates them.",
+   "tables": {
+    "Its jobs": [
+     {
+      "job": "replaces the server",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "combines the updates",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "checks proofs",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "manages identity or access",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "records the training",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "job": "other",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Stored on it": [
+     {
+      "item": "System public parameters",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Client public keys",
+      "personal data": "no",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "NIZK proofs of the clients' private keys",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Initial parameters ipp (initial weights, learning rate, batch size, packing values)",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Auxiliary keys per client, pack and training batch",
+      "personal data": "no",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Encrypted sign gradients of each client",
+      "personal data": "unclear",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "item": "Precomputed table of possible aggregation results",
+      "personal data": "no",
+      "page": 6,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r3": {
+   "answer": "Clients must follow the protocol honestly and not collude. The design also relies on designated permissioned-blockchain peers and on the system that sets eligible addresses. No central server is needed.",
+   "tables": {
+    "Trusted": [
+     {
+      "party": "All clients (honest-but-curious, send no fake updates)",
+      "for what": "correctness",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Clients as a group (no collusion)",
+      "for what": "privacy",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "Designated peers of the permissioned blockchain (consensus)",
+      "for what": "not stated",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "party": "The system (unnamed operator) that sets which addresses may register",
+      "for what": "not stated",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r4": {
+   "answer": "Clients or registered observers can check their ciphertexts were recorded and recompute the aggregate from ciphertexts. The contract aggregates only when all have submitted. Update quality and training are not checked.",
+   "tables": {
+    "Checks": [
+     {
+      "kind": "correct aggregation",
+      "what is checked": "that the recorded encrypted gradients were aggregated as recorded, by recomputing the tally",
+      "who checks": "clients or any registered observer",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "integrity or origin of the update",
+      "what is checked": "that a client's own gradients were recorded as sent",
+      "who checks": "each client, for its own gradients",
+      "sees the update": "fully",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "kind": "other",
+      "what is checked": "that the number of collected encrypted gradients equals the number of clients before aggregating",
+      "who checks": "blockchain (smart contract)",
+      "sees the update": "no",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r5": {
+   "answer": "Clients are assumed honest-but-curious and non-colluding. It claims resistance to gradient inversion, server misbehaviour and illegal registration; none is tested against the protocol. Poisoning is excluded.",
+   "tables": {
+    "Adversary model": [
+     {
+      "who": "Clients",
+      "behaviour": "follows the rules but curious",
+      "how many": "all clients; no collusion among them",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Attacks": [
+     {
+      "attack": "privacy attack (inference, inversion)",
+      "named in the paper": "gradient inversion attack",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "dishonest server",
+      "named in the paper": "compromised server tampering with aggregated results",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "free riding",
+      "named in the paper": "“lazy” server",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 2,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "fake or malicious participants",
+      "named in the paper": "registration of illegal clients",
+      "claimed": "yes",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "poisoning",
+      "named in the paper": "poisoning attack",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "attack": "collusion",
+      "named in the paper": "clients colluding",
+      "claimed": "no",
+      "tested": "no",
+      "attackers in the test": "not tested",
+      "result": "not tested",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r6": {
+   "answer": "Python simulation on a workstation and a private Ethereum chain, using MNIST and LeNetZhu. Measured accuracy, client operation time, communication and gas; accuracy matched SignSGD.",
+   "tables": {
+    "The test": [
+     {
+      "detail": "where",
+      "value": "Simulation on a workstation (Threadripper 3970X, RTX 3090 Ti, 256 GB RAM); private Ethereum chain with Geth",
+      "page": 7,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "clients",
+      "value": "3 and 6 (accuracy); 3 (timing); c = 4 (communication analysis)",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "blockchain nodes",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "rounds",
+      "value": "30 epochs",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "data set",
+      "value": "MNIST",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "SignSGD",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "compared with",
+      "value": "Original FL without sign-based quantization",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "detail": "code",
+      "value": "not stated",
+      "page": 0,
+      "quote": "",
+      "source": "text"
+     }
+    ],
+    "Costs": [
+     {
+      "cost": "Client encryption time per round",
+      "value": "1.09 s (l = 3); 0.86 s (l = 4)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Client aggregation (verification) time",
+      "value": "0.23 s (l = 3); 0.16 s (l = 4)",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Registration time (key pair and NIZK proof)",
+      "value": "0.03 s",
+      "measured on": "server",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Total communication per training iteration (c = 4, l = 9)",
+      "value": "about 145 kB",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas: submit encrypted gradients",
+      "value": "17,224,780 gas per transaction of 200 gradients",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas: on-chain aggregation",
+      "value": "26,843,542 gas per transaction",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas: contract deployment",
+      "value": "3,602,173 gas",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "cost": "Gas: client registration",
+      "value": "157,970 gas",
+      "measured on": "server",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  },
+  "r7": {
+   "answer": "Clients are assumed honest and non-colluding; poisoning is excluded; the inversion attack is not run against the protocol; on-chain gas is high. The authors propose a reputation-based incentive mechanism.",
+   "tables": {
+    "Limitations and future work": [
+     {
+      "aspect": "checking the updates",
+      "what": "Malicious clients and poisoning attacks are not considered.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "who must be trusted",
+      "what": "Assumes clients do not collude.",
+      "who says so": "the authors: a limitation",
+      "page": 5,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "attacks covered or tested",
+      "what": "The inversion attack experiment targets plain sign-based quantized gradients, not the proposed encrypted protocol.",
+      "who says so": "the evidence in the paper",
+      "page": 3,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "speed or scale",
+      "what": "On-chain work hits block gas limits, so submission and aggregation are split and capped at 200 encrypted gradients per transaction.",
+      "who says so": "the evidence in the paper",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "cost on small devices",
+      "what": "Larger packs reduce communication but are bounded by limited computation resources.",
+      "who says so": "the authors: a limitation",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "realistic testing",
+      "what": "Accuracy is evaluated only with LeNetZhu on MNIST, with 3 and 6 clients.",
+      "who says so": "the evidence in the paper",
+      "page": 8,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Client dropout is not treated as a primary issue; aggregation runs only when all n clients have submitted.",
+      "who says so": "the authors: a limitation",
+      "page": 4,
+      "quote": "",
+      "source": "text"
+     },
+     {
+      "aspect": "other",
+      "what": "Add a reputation-based incentive mechanism.",
+      "who says so": "the authors: future work",
+      "page": 9,
+      "quote": "",
+      "source": "text"
+     }
+    ]
+   }
+  }
+ }
+}
