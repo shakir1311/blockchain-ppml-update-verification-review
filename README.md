@@ -47,7 +47,7 @@ python csr-review/paper/figures.py             # the charts
 python csr-review/paper/overview_figures.py    # the overview figures
 ```
 
-The scripts that assemble the article (`make_paper.py`, `render.py`, `docx_out.py`, `supplementary.py`) are included for inspection; they require the text of the article, which is not part of this archive. The readings with language models require the publications, which are not included, and the application Claude Code. The models were Claude Opus 5.6, Claude Sonnet 5.6 and Claude Sonnet 5.5 (Anthropic).
+The scripts that assemble the article (`make_paper.py`, `render.py`, `docx_out.py`, `supplementary.py`, and `figures_pptx.py`, which writes all figures and tables as one editable PowerPoint file) are included for inspection; they require the text of the article, which is not part of this archive. The readings with language models require the publications, which are not included, and the application Claude Code. The models were Claude Opus 5.6, Claude Sonnet 5.6 and Claude Sonnet 5.5 (Anthropic).
 
 ## Licence
 

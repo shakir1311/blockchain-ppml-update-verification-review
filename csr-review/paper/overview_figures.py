@@ -28,6 +28,11 @@ def organisation(s):
     return F.render('organisation', W, 600, ''.join(b))
 
 
+def elbow(x1, y1, xm, y2, x2, color, sw=2.8, head=13):
+    """an arrow in right angles: from x1, y1 to the right, up or down at xm, and into x2, y2 from the left"""
+    return f'<path d="M {x1} {y1} H {xm} V {y2} H {x2 - head}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/><polygon points="{x2},{y2} {x2 - head},{y2 - head * .55:.1f} {x2 - head},{y2 + head * .55:.1f}" fill="{color}" stroke="{color}"/>'
+
+
 def process(s):
     b, W = [], 1240; X = [(10, 206), (268, 214), (534, 226), (812, 214), (1078, 152)]; y, h = 150, 212
     st = [('device-mobile', 'Participants', ['Train a local model', 'on their own data']), ('lock', 'Concealment', ['Homomorphic or', 'functional encryption,', 'masks, shares,', 'enclave']), ('seal-check', 'Verification', ['Content: similarity,', 'accuracy, norm', 'Training, aggregation,', 'integrity: proof, hash']), ('sigma', 'Combination', ['Contract, elected', 'nodes, server,', 'participants or', 'enclave']), ('brain', 'Global model', ['Next round'])]
@@ -35,13 +40,13 @@ def process(s):
         b += [box(x, y, w, h, PALE if k in (0, 4) else WHITE, NAVY, 1.5, 9), V.icon(i, x + w / 2 - 24, y + 10, 48), T(x + w / 2, y + 74, t, 20.5, 'bold', 'middle', NAVY)] + [T(x + w / 2, y + 104 + 25 * j, u, 19, a='middle') for j, u in enumerate(l)]
         b += [V.bold_arrow(x + w + 4, y + 100, X[k + 1][0] - 4, y + 100, sw=3.2, head=14)] if k < 4 else []
     at = [(10, 206, ['Poisoning, backdoor,', 'free riding, Sybil']), (268, 214, ['Inference, collusion', 'of key holders']), (534, 226, ['Inference from values', 'that a test discloses']), (812, 214, ['Dishonest aggregator,', 'denial of service'])]
-    b.append(T(1078, 34, ['Attacks, at', 'the step at', 'which they act'], 19.5, 'bold', c=RED))
+    b.append(T(1078, 47, ['Attacks, at', 'the step at', 'which they act'], 19.5, 'bold', c=RED))
     for x, w, l in at: b += [box(x, 10, w, 74, REDL, RED, 1.3, 8)] + [T(x + w / 2, 35 + 25 * j, u, 18.5, a='middle', c=RED) for j, u in enumerate(l)] + [V.bold_arrow(x + w / 2, 88, x + w / 2, y - 5, RED, 2.8, 13)]
     b += [box(268, 404, 758, 104, LIGHT, NAVY, 1.5, 9), V.icon('cube', 284, 430, 52), T(352, 432, 'Blockchain', 20.5, 'bold', c=NAVY), T(352, 459, 'Records updates or their hashes, models, identities and reputation;', 19), T(352, 484, 'its nodes or contracts verify, combine and pay rewards', 19)]
-    b += [V.bold_arrow(x, y + h + 4, x, 400, sw=2.8, head=13) for x in (375, 647, 919)] + [box(10, 404, 206, 104, GOLD, GOLD_E, 1.3, 9), V.icon('eye', 20, 430, 48), T(76, 432, 'Key holder', 20, 'bold', c=NAVY), T(76, 459, 'RQ1: who can', 18.5), T(76, 484, 'read an update', 18.5), V.bold_arrow(160, 400, 292, y + h + 4, GOLD_E, 2.8, 13)]
+    b += [V.bold_arrow(x, y + h + 4, x, 400, sw=2.8, head=13) for x in (375, 647, 919)] + [box(10, 404, 206, 104, GOLD, GOLD_E, 1.3, 9), V.icon('eye', 20, 430, 48), T(76, 432, 'Key holder', 20, 'bold', c=NAVY), T(76, 459, 'RQ1: who can', 18.5), T(76, 484, 'read an update', 18.5), elbow(220, 456, 242, 318, 264, GOLD_E)]
     b += [box(1078, 404, 152, 104, REDL, RED, 1.3, 9)] + [T(1154, 431 + 25 * j, u, 18.5, a='middle', c=RED) for j, u in enumerate(['Tampering with', 'records; reading', 'of the ledger'])] + [V.bold_arrow(1074, 456, 1032, 456, RED, 2.8, 13)]
-    for x, t in ((268, 'RQ1'), (534, 'RQ3'), (812, 'RQ2')): b += [box(x + 4, y + 4, 50, 26, NAVY, NAVY, 1, 5), T(x + 29, y + 17, t, 18.5, 'bold', 'middle', WHITE)]
-    b += [box(972, 408, 50, 26, NAVY, NAVY, 1, 5), T(997, 421, 'RQ2', 18.5, 'bold', 'middle', WHITE)]
+    for x, t in ((268, 'RQ1'), (534, 'RQ3'), (812, 'RQ2')): b += [box(x + 4, y + 4, 54, 26, NAVY, NAVY, 1, 5), T(x + 31, y + 17, t, 18.5, 'bold', 'middle', WHITE)]
+    b += [box(968, 408, 54, 26, NAVY, NAVY, 1, 5), T(995, 421, 'RQ2', 18.5, 'bold', 'middle', WHITE)]
     return F.render('process', W, 520, ''.join(b))
 
 

@@ -9,6 +9,7 @@
 | `docx_out.py` | The Word version of the CSR paper: one column, numbered sections, real tables with repeated heads, figures, and formulas as Word equations (converted by pandoc). |
 | `extra.py` | Counts and sets used by single sentences of the text; every name says what is counted. |
 | `figures.py` | Draws the figures of the CSR paper from the numbers of data.py: selection flow, years and domains, roles and stored items, attacks claimed and tested, techniques against verification, quality appraisal, and limitations. |
+| `figures_pptx.py` | The figures and the tables of the CSR paper as one editable PowerPoint file, made from the same scripts and numbers as the paper. |
 | `make_paper.py` | Builds the CSR paper from parts/*.md: resolves counts, names, citations and cross-references, and writes the text (build/paper.md), the LaTeX version in Elsevier's class with its PDF, and the Word version. |
 | `overview_figures.py` | Draws the three overview figures of the CSR paper: the organisation of the review, the process of a round with the places at which techniques, checks and attacks act, and the classification of the included designs with its counts. |
 | `render.py` | Renders the resolved text of make_paper.py: LaTeX in Elsevier's class (two columns, as the journal prints) with its PDF, and Word in one column (as the journal accepts). |

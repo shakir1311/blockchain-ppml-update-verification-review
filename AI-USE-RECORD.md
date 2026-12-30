@@ -16,7 +16,7 @@ A reading is one call of a model with the full text of one publication, or with 
 
 ## Tools
 
-The tools of the review were written with generative AI. The table states for each tool its purpose, its location, the models that wrote it, the models that it calls, and its control.
+The tools of the review were written with generative AI. The scripts that extract the text of a publication and the shared drawing functions were written with earlier models and earlier versions of Claude Code than the other tools. The table states for each tool its purpose, its location, the models that wrote it, the models that it calls, and its control.
 
 | Tool | Purpose | Location | Written with | Models in operation | Control |
 |---|---|---|---|---|---|
