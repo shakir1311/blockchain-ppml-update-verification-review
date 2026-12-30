@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update search P-L (): the approved blocks of the main searches for privacy, learning and the NG-IoT, joined with a block of ledger terms, for designs and surveys alike, in Scopus and IEEE Xplore.
+"""Update search P-L: the approved blocks of the main searches for privacy, learning and the NG-IoT, joined with a block of ledger terms, for designs and surveys alike, in Scopus and IEEE Xplore.
 
 Why: the main strings name no ledger term, so a ledger-based design that names privacy only in its abstract, without a threat term, was not
 returned (Section VI of V131). Privacy here may stand in the title, abstract or keywords, since the ledger block keeps the set small. The

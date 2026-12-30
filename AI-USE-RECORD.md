@@ -14,4 +14,17 @@ Large language models formed part of the method of the review and were used in t
 
 A reading is one call of a model with the full text of one publication, or with a group of records during the screening, together with written definitions or statements. The instructions stand in the scripts that are named; the locations refer to this archive.
 
+## Tools
+
+The tools of the review were written with generative AI. The table states for each tool its purpose, its location, the models that wrote it, the models that it calls, and its control.
+
+| Tool | Purpose | Location | Written with | Models in operation | Control |
+|---|---|---|---|---|---|
+| **PPML Screening** | Desktop application for the screening by title and abstract: presents each record with the answers of the model and the passages on which they rest, so that a person can confirm, change and store each decision | `csr-review/tools/screening_app_v2.py`; description and picture in `csr-review/apps/` | Claude Opus 5.6 | No model is called; the application displays answers of Claude Sonnet 5.6 | Self-test; no decision is stored before a person makes it |
+| **PPML Reading** | Desktop application for the assessment of the full texts: presents the answers to seven questions and the recommendation beside the publication, so that a person can confirm, correct and decide | `csr-review/tools/reading_app.py`, `notes-verifier/app.py` (display of the publication); description and pictures in `csr-review/apps/` | Claude Opus 5.6; the display of the publication: Claude Opus 5.5 | No model is called; the application displays answers of Claude Sonnet 5.6, Claude Sonnet 5.5 and Claude Opus 5.6 | Self-test; no decision is stored before a person makes it, and a correction keeps the first answer of the model |
+| **Comparison of statements with publications** | Compares each statement of a text with the full text of its source | `.claude/skills/check-facts/fact_check.py` | Claude Opus 5.6 | Calls Claude Sonnet 5.5 | Errors were inserted deliberately; every quotation was located on its page by a script |
+| **Scripts of the search, the selection, the extraction and the verification** | See `csr-review/tools/README.md` | `csr-review/tools/` | Claude Opus 5.6 | Call the models that the table of the stages states | See the table of the stages |
+| **Extraction of the text of a publication** | Extracts the text of every page in the order of reading and divides it into sections | `scripts/run_extraction.sh` and the scripts that it runs | Claude Fable 5.1, Claude Opus 5.5 | No language model; optical character recognition by Apple Vision and Tesseract | The text of every page was compared with the characters recognised on its picture |
+| **Scripts of the counts, the tables and the figures** | See `csr-review/paper/README.md` | `csr-review/paper/`; shared functions in `scripts/` | Claude Opus 5.6; the shared functions: Claude Opus 5.5 and Claude Fable 5.1 | No model is called | The counts were recomputed from the finished article by separate code |
+
 The complete logs of the working sessions are not published, because they contain the full text of publications that are protected by copyright. The authors keep the logs and provide information on request.

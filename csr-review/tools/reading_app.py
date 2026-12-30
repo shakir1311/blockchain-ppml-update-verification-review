@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PPML Reading: the author's app for the full-text questions (seven for a design, three for a survey), each answer of Claude Sonnet 5.6 beside the PDF, to be confirmed or corrected one question at a time.
+"""PPML Reading: the author's app for the full-text questions (seven for a design, three for a survey), each answer of the language model beside the PDF, to be confirmed or corrected one question at a time.
 
 Left: the designs recommended for inclusion; a design recommended for
 exclusion is not listed, stays in csr-review/reading/ with its reason, and is listed in RECOMMENDATIONS.csv. A "?" marks one to be looked at closely. Middle: one question, its short answer and its rows; click a row to see the quoted words in the PDF;
@@ -86,8 +86,9 @@ class Window(W.QMainWindow):
         self.clear(self.tabs)
         self.tab = []; self.dec = W.QPushButton('Decide', checkable=True); self.dec.setFocusPolicy(Qt.FocusPolicy.NoFocus); self.dec.clicked.connect(self.show_decision); self.dec.setVisible(s['kind'] == 'design'); self.tabs.addWidget(self.dec)
         for k, _ in enumerate(form): b = W.QPushButton(str(k + 1), checkable=True); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.setFixedWidth(46); b.clicked.connect(lambda _=False, k=k: self.show_q(k)); self.tabs.addWidget(b); self.tab.append(b)
-        self.tabs.addStretch(1); pdf = next(iter(sorted((ROOT / s['folder']).glob('*.pdf'))), None)
+        self.tabs.addStretch(1); place = s.get('folder') or f'csr-review/papers/{s["id"]}'; pdf = next(iter(sorted((ROOT / place).glob('*.pdf'))), None)
         if pdf: self.pdf.open(s['id'], pdf)
+        else: self.pdf.close_doc(); self.statusBar().showMessage(f'The publication is not in this copy. Place its PDF in {place}/ to see it here.')
         if s['kind'] == 'design': self.show_decision()
         else: self.show_q(next((k for k, f in enumerate(form) if not self.rec.get(i, {}).get(f[0])), 0))
 
@@ -193,5 +194,6 @@ if __name__ == '__main__':
     if TEST: self_test(sys.argv[sys.argv.index('--self-test') + 1])
     a = W.QApplication(sys.argv); a.setApplicationName('PPML Reading'); lock = QtCore.QLockFile(str(D / '.app.lock')); lock.setStaleLockTime(0)
     if not list(D.glob('*.json')): W.QMessageBox.information(None, 'PPML Reading', 'No study has been read yet.'); sys.exit(0)
+    if not (F.S / 'RESULT4-all.csv').exists(): print('The records of the screening are not in this copy. They are contained in the archive at https://doi.org/10.5281/zenodo.25775929: copy its folder csr-review/screening/ to this place.', flush=True); W.QMessageBox.information(None, 'PPML Reading', 'The records of the screening are not in this copy. They are contained in the archive at https://doi.org/10.5281/zenodo.25775929: copy its folder csr-review/screening/ to this place.'); sys.exit(1)
     if not lock.tryLock(200): W.QMessageBox.warning(None, 'PPML Reading', 'The app is already open.'); sys.exit(1)
     w = Window(); w.show(); sys.exit(a.exec())

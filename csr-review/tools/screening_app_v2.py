@@ -75,7 +75,7 @@ class Store:
 class Window(QMainWindow):
     def __init__(self, name='pool', out=D):
         super().__init__(); pool = {r['id']: r for r in rows(D / f'{name.upper()}.csv')}
-        self.recs = [{**pool[r['id']], **{k: v for k, v in r.items() if k not in ('title', 'abstract', 'keywords')}} for r in rows(D / f'RESULT4-{name}.csv') if r['kind'] != 'survey']          # surveys are related work, not studies under review (the author)
+        self.recs = [{**dict.fromkeys(('abstract', 'keywords', 'q2_quote', 'q3_quote', 'q4_quote'), ''), **pool[r['id']], **{k: v for k, v in r.items() if k not in ('title', 'abstract', 'keywords')}} for r in rows(D / f'RESULT4-{name}.csv') if r['kind'] != 'survey']          # surveys are related work, not studies under review (the author)
         self.recs.sort(key=lambda r: ({'INCLUDE': 0, 'UNSURE': 1, 'EXCLUDE': 2}[r['recommend']], r['kind'] != 'design', -int(r['year'] or 0), r['title']))
         clear = [r['id'] for r in self.recs if r['recommend'] == 'EXCLUDE' and not near_miss(r)]; self.sample = set(random.Random(20261227).sample(clear, min(100, len(clear))))   # always the same sample
         c = D / f'CLOSEST-{name}.json'; self.close_ids = set(json.loads(c.read_text())) if c.exists() else set()      # they conceal the update by cryptography or an enclave and check it
@@ -143,7 +143,7 @@ class Window(QMainWindow):
         r = self.cur = next(x for x in self.recs if x['id'] == i); s = self.store.state.get(i, {}); self.opened = time.monotonic(); quotes = [r['q2_quote'], r['q3_quote'], r['q4_quote']]
         link = f'<a href="https://doi.org/{html.escape(r["doi"])}">{html.escape(r["doi"])}</a>' if r['doi'] else 'no DOI'; note = '; '.join(x.rstrip('.') for x in (r['reason'], r['q4_reason']) if x)
         self.view.setHtml(f'<h2>{self.mark(r["title"], quotes)}</h2><p style="color:#777">{html.escape(r["year"])} · {html.escape(r["venue"])} · {link}</p><p style="background:#eef3f8;color:#1d2330"><b>Sonnet:</b> {html.escape(note)}.</p>'
-                          f'<p style="font-size:15px;line-height:150%">{self.mark(r["abstract"], quotes)}</p><p><b>Keywords:</b> {self.mark(r["keywords"], quotes)}</p>'
+                          f'<p style="font-size:15px;line-height:150%">{self.mark(r["abstract"], quotes) or "<i>The abstract is not part of the public archive; the link opens the publication.</i>"}</p><p><b>Keywords:</b> {self.mark(r["keywords"], quotes)}</p>'
                           '<p style="color:#777">Underlined: the words Sonnet relied on. Green privacy, pink blockchain, blue setting, yellow attacks and checks.</p>')
         src = s if s else r; self.ans = {k: src.get(k, '') or ('unsure' if k == 'q4' and r['recommend'] != 'EXCLUDE' else '') for k in self.groups}; have = {x.strip() for x in (src.get('attacks') or '').split(';')}
         for a, c in self.angle.items(): c.setChecked(a in have)
@@ -185,6 +185,7 @@ def self_test(out):
 def main():
     if TEST: self_test(sys.argv[sys.argv.index('--self-test') + 1])
     app = QApplication(sys.argv); app.setApplicationName('PPML Screening V2'); name = sys.argv[sys.argv.index('--set') + 1] if '--set' in sys.argv else 'pool'
+    if not (D / f'RESULT4-{name}.csv').exists(): print('The records of the screening are not in this copy. They are contained in the archive at https://doi.org/10.5281/zenodo.25775929: copy its folder csr-review/screening/ to this place.', flush=True); QMessageBox.information(None, 'PPML Screening', 'The records of the screening are not in this copy. They are contained in the archive at https://doi.org/10.5281/zenodo.25775929: copy its folder csr-review/screening/ to this place.'); sys.exit(1)
     lock = QLockFile(str(D / f'.app-{name}.lock')); lock.setStaleLockTime(0)
     if not lock.tryLock(200): QMessageBox.warning(None, 'PPML Screening', 'The app is already open. Use that window, so that no decision is lost.'); sys.exit(1)
     w = Window(name); st = QSettings('Abertay', 'PPMLScreeningV2'); g = st.value('geometry'); g is not None and w.restoreGeometry(g); w.show(); code = app.exec(); st.setValue('geometry', w.saveGeometry()); sys.exit(code)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second title-and-abstract screening of the records excluded (), by Claude Sonnet 5.6 with a decision derived by script; the author reviews and decides.
+"""Second title-and-abstract screening of the records excluded, by Claude Sonnet 5.6 with a decision derived by script; the author reviews and decides.
 
 Why: the assessment for Computer Science Review found designs and surveys missing from the review; the decision log shows that 2,352 of
 the 2,780 exclusions were recorded between 23:22 and 23:31, too fast for each record to have been read, and most carry no
